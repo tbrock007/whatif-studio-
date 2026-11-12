@@ -1,0 +1,8 @@
+frames/
+**/frames/
+**/video_silent.mp4
+**/sfx.wav
+**/mix.wav
+**/plan.json
+*.zip
+__pycache__/

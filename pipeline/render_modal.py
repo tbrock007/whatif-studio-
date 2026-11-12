@@ -1,0 +1,59 @@
+"""Renders an episode's plan.json on Modal GPUs (EEVEE first, Cycles fallback) -> <ep>/frames/<shot>/NNNN.jpg
+   EP=episodes/<ep> modal run pipeline/render_modal.py"""
+import io, os, time, json, zipfile, shutil, tempfile
+from pathlib import Path
+import modal
+
+ROOT = Path(__file__).resolve().parent.parent
+EP = Path(os.environ.get("EP", "episodes/ep2_sga"))
+EPD = (ROOT / EP) if not EP.is_absolute() else EP
+
+image = (modal.Image.debian_slim(python_version="3.13")
+         .apt_install("libxrender1", "libxxf86vm1", "libxfixes3", "libxi6", "libxkbcommon0", "libsm6", "libgl1", "libegl1", "libgomp1")
+         .pip_install("bpy==5.3.0")
+         .add_local_dir(ROOT / "kit", "/root/kit")
+         .add_local_dir(EPD, "/root/ep", ignore=["frames", "voice", "*.wav", "*.mp4", "*.zip"]))
+app = modal.App("whatif-render", image=image)
+
+
+def _run(args, engine, out):
+    import subprocess
+    env = dict(os.environ, GPU="1", JPEG="1", OUT_DIR=out, KIT_DIR="/root/kit", ENGINE=engine)
+    return subprocess.run(["python", "/root/ep/scene.py", *args], env=env, capture_output=True, text=True, cwd="/root/ep")
+
+
+def _count(out):
+    return sum(1 for _, _, fs in os.walk(out) for f in fs if f.endswith(".jpg"))
+
+
+@app.function(gpu=["L4", "A10G", "T4"], cpu=4.0, memory=8192, timeout=3600, retries=0, max_containers=10)
+def render(args: list, prefer: str = "EEVEE") -> bytes:
+    out = tempfile.mkdtemp(); t0 = time.time(); used = prefer
+    p = _run(args, prefer, out)
+    if p.returncode != 0 or _count(out) == 0:
+        shutil.rmtree(out); out = tempfile.mkdtemp(); used = "CYCLES"
+        p = _run(args, "CYCLES", out)
+    n = _count(out)
+    if p.returncode != 0 or n == 0:
+        raise RuntimeError(f"{args} failed on {used}:\n{(p.stdout + p.stderr)[-2500:]}")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
+        for root, _, fs in os.walk(out):
+            for f in fs:
+                z.write(os.path.join(root, f), os.path.relpath(os.path.join(root, f), out))
+    shutil.rmtree(out)
+    print(args, used, n, f"{time.time() - t0:.0f}s")
+    return buf.getvalue()
+
+
+@app.local_entrypoint()
+def main(scale: float = 0.75):
+    plan = json.load(open(EPD / "plan.json"))
+    jobs = [(["chunk", n, str(f0), str(f1), str(scale)],) for n, f0, f1 in plan]
+    print(f"Rendering {len(jobs)} jobs for {EPD.name}")
+    t0 = time.time(); done = 0
+    for data in render.starmap(jobs, order_outputs=False):
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            z.extractall(EPD / "frames")
+        done += 1
+        print(f"  {done}/{len(jobs)} ({time.time() - t0:.0f}s)", flush=True)

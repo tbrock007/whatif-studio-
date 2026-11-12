@@ -1,0 +1,24 @@
+name: voice
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "episode folder, e.g. ep3_clark", required: true}
+      lines: {description: "line ids to re-record (blank = only missing lines)", required: false, default: ""}
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install requests
+      - run: python pipeline/voice.py "episodes/${{ inputs.episode }}" ${{ inputs.lines }}
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      - name: commit voice back
+        run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add "episodes/${{ inputs.episode }}/voice" "episodes/${{ inputs.episode }}/timing.json" "episodes/${{ inputs.episode }}/voice.wav"
+          git commit -m "voice: ${{ inputs.episode }}" || echo "nothing new"
+          git push

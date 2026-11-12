@@ -1,0 +1,53 @@
+"""Records an episode's voiceover: Sam's delivery re-voiced as Atlas (the show voice), then trims dead air,
+builds voice.wav and timing.json.   python pipeline/voice.py episodes/<ep> [line_id ...]
+Needs ELEVENLABS_API_KEY. Re-records only lines without an mp3 unless line ids are given."""
+import json, os, re, subprocess, sys, requests
+
+SAM, ATLAS = "gnPxliFHTp6OK6tcoA6i", "zfWx5IjUaWGWTId9hv9t"
+EP = sys.argv[1]; ONLY = sys.argv[2:]
+KEY = os.environ["ELEVENLABS_API_KEY"]
+H = {"xi-api-key": KEY}
+lines = json.load(open(f"{EP}/lines.json"))
+os.makedirs(f"{EP}/voice/raw", exist_ok=True); os.makedirs(f"{EP}/voice/tight", exist_ok=True)
+
+
+def sh(*a):
+    return subprocess.run(a, capture_output=True, text=True, check=True)
+
+
+for name, text in lines:
+    out = f"{EP}/voice/{name}.mp3"
+    if os.path.exists(out) and not (ONLY and name in ONLY):
+        continue
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{SAM}?output_format=mp3_44100_128", headers=H,
+                      json={"text": text, "model_id": "eleven_v3", "voice_settings": {"stability": 0.0}}, timeout=180)
+    r.raise_for_status(); open(f"{EP}/voice/raw/{name}.mp3", "wb").write(r.content)
+    r = requests.post(f"https://api.elevenlabs.io/v1/speech-to-speech/{ATLAS}?output_format=mp3_44100_128", headers=H,
+                      files={"audio": open(f"{EP}/voice/raw/{name}.mp3", "rb")},
+                      data={"model_id": "eleven_multilingual_sts_v2", "remove_background_noise": "false",
+                            "voice_settings": json.dumps({"stability": 0.4, "similarity_boost": 0.95, "style": 0.0})}, timeout=180)
+    r.raise_for_status(); open(out, "wb").write(r.content)
+    print("recorded", name, flush=True)
+
+# tighten pauses, pace up 7%, then lay the lines end to end with 0.25s gaps
+AF = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
+      "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
+      "silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26,atempo=1.07")
+t = 0.2; timing = []; parts = []
+for name, text in lines:
+    w = f"{EP}/voice/tight/{name}.wav"
+    sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"{EP}/voice/{name}.mp3", "-af", AF, "-ar", "44100", "-ac", "1", w)
+    d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", w).stdout)
+    err = subprocess.run(["ffmpeg", "-i", w, "-af", "silencedetect=n=-35dB:d=0.18", "-f", "null", "-"], capture_output=True, text=True).stderr
+    ss = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]; se = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
+    timing.append(dict(id=name, text=re.sub(r"\[[a-z ]+\]\s*", "", text), start=round(t, 3), end=round(t + d, 3),
+                       pauses=[(round(t + a, 2), round(t + b, 2)) for a, b in zip(ss, se)]))
+    parts.append(w); t += d + 0.25
+json.dump(timing, open(f"{EP}/timing.json", "w"), indent=1)
+sh("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.25", "/tmp/gap.wav")
+sh("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.2", "/tmp/lead.wav")
+open("/tmp/list.txt", "w").write("file '/tmp/lead.wav'\n" + "".join(f"file '{os.path.abspath(p)}'\nfile '/tmp/gap.wav'\n" for p in parts))
+sh("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "/tmp/list.txt", "-c", "pcm_s16le", f"{EP}/voice.wav")
+print("voice.wav", round(t, 2), "sec")
+for x in timing:
+    print(f"{x['start']:6.2f}-{x['end']:6.2f} {x['id']}: {x['text'][:70]}")
