@@ -166,37 +166,38 @@ SEATS = [mat(f"seat{i}", c, 0.7) for i, c in enumerate([(0.08, 0.1, 0.3), (0.5, 
 M_STAND = mat("stand", (0.03, 0.035, 0.06), 0.8)
 M_LED = mat("led", CFG["led"], 0.5, emit=3.0)
 
-# ---------------------------------------------------------------- court
-floor = cube((30, 40, 0.2), (0, 6, -0.1), M_OOB) if CFG.get("set", "arena") == "arena" else None
-court = cube((15, 28, 0.02), (0, 0, 0.0), M_WOOD)
-key = cube((4.9, 5.8, 0.004), (0, 13.9 - 2.9, 0.012), M_PAINT)
-W = 0.06
-for pts in [
-    [(-7.5, 13.9), (7.5, 13.9)], [(-7.5, -14), (-7.5, 13.9)], [(7.5, -14), (7.5, 13.9)], [(-7.5, 0), (7.5, 0)],
-    [(-2.45, 13.9), (-2.45, 8.1), (2.45, 8.1), (2.45, 13.9)],
-]:
-    strip(pts, W, M_LINE, 0.016)
-strip(arc(0, 0, 1.8, 0, 2 * math.pi), W, M_LINE, 0.016)
-strip(arc(0, 8.1, 1.8, math.pi, 2 * math.pi), W, M_LINE, 0.016)
-a = math.acos(6.6 / 6.75)
-strip([(-6.6, 13.9), (-6.6, 12.37 - 0.0)] + arc(0, 12.37, 6.75, math.pi + a - 0.0, 2 * math.pi - a)[::-1][::-1] if False else
-      [(-6.6, 13.9), (-6.6, 12.37 - 6.75 * math.sin(a))] + arc(0, 12.37, 6.75, math.pi + a, 2 * math.pi - a) + [(6.6, 12.37 - 6.75 * math.sin(a)), (6.6, 13.9)], W, M_LINE, 0.016)
-# fix arc orientation: arc should bulge toward half court (negative y) -> sin negative between pi and 2pi ok
+if CFG.get("set", "arena") != "field":
+    # ---------------------------------------------------------------- court
+    floor = cube((30, 40, 0.2), (0, 6, -0.1), M_OOB) if CFG.get("set", "arena") == "arena" else None
+    court = cube((15, 28, 0.02), (0, 0, 0.0), M_WOOD)
+    key = cube((4.9, 5.8, 0.004), (0, 13.9 - 2.9, 0.012), M_PAINT)
+    W = 0.06
+    for pts in [
+        [(-7.5, 13.9), (7.5, 13.9)], [(-7.5, -14), (-7.5, 13.9)], [(7.5, -14), (7.5, 13.9)], [(-7.5, 0), (7.5, 0)],
+        [(-2.45, 13.9), (-2.45, 8.1), (2.45, 8.1), (2.45, 13.9)],
+    ]:
+        strip(pts, W, M_LINE, 0.016)
+    strip(arc(0, 0, 1.8, 0, 2 * math.pi), W, M_LINE, 0.016)
+    strip(arc(0, 8.1, 1.8, math.pi, 2 * math.pi), W, M_LINE, 0.016)
+    a = math.acos(6.6 / 6.75)
+    strip([(-6.6, 13.9), (-6.6, 12.37 - 0.0)] + arc(0, 12.37, 6.75, math.pi + a - 0.0, 2 * math.pi - a)[::-1][::-1] if False else
+          [(-6.6, 13.9), (-6.6, 12.37 - 6.75 * math.sin(a))] + arc(0, 12.37, 6.75, math.pi + a, 2 * math.pi - a) + [(6.6, 12.37 - 6.75 * math.sin(a)), (6.6, 13.9)], W, M_LINE, 0.016)
+    # fix arc orientation: arc should bulge toward half court (negative y) -> sin negative between pi and 2pi ok
 
-# hoop
-cyl(0.1, 3.4, (0, 14.9, 1.7), M_POLE)
-cube((0.12, 1.4, 0.12), (0, 14.2, 3.35), M_POLE)
-cube((1.83, 0.04, 1.07), (0, 12.75 + 0.0, 3.45), M_GLASS)
-for pts in [[(-0.3, 0), (0.3, 0)]]:
-    pass
-cube((0.6, 0.045, 0.04), (0, 12.725, 3.2), M_LINE); cube((0.6, 0.045, 0.04), (0, 12.725, 3.62), M_LINE)
-cube((0.04, 0.045, 0.45), (-0.3, 12.725, 3.41), M_LINE); cube((0.04, 0.045, 0.45), (0.3, 12.725, 3.41), M_LINE)
-bpy.ops.mesh.primitive_torus_add(major_radius=0.23, minor_radius=0.012, location=RIM)
-add(bpy.context.object, M_RIM)
-bpy.ops.mesh.primitive_cone_add(radius1=0.15, radius2=0.23, depth=0.42, location=(RIM.x, RIM.y, RIM.z - 0.21), end_fill_type="NOTHING", vertices=14)
-net = add(bpy.context.object, M_NET)
-wf = net.modifiers.new("w", "WIREFRAME"); wf.thickness = 0.008
-cube((0.1, 0.25, 0.03), (0, 12.55, 3.05), M_RIM)
+    # hoop
+    cyl(0.1, 3.4, (0, 14.9, 1.7), M_POLE)
+    cube((0.12, 1.4, 0.12), (0, 14.2, 3.35), M_POLE)
+    cube((1.83, 0.04, 1.07), (0, 12.75 + 0.0, 3.45), M_GLASS)
+    for pts in [[(-0.3, 0), (0.3, 0)]]:
+        pass
+    cube((0.6, 0.045, 0.04), (0, 12.725, 3.2), M_LINE); cube((0.6, 0.045, 0.04), (0, 12.725, 3.62), M_LINE)
+    cube((0.04, 0.045, 0.45), (-0.3, 12.725, 3.41), M_LINE); cube((0.04, 0.045, 0.45), (0.3, 12.725, 3.41), M_LINE)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.23, minor_radius=0.012, location=RIM)
+    add(bpy.context.object, M_RIM)
+    bpy.ops.mesh.primitive_cone_add(radius1=0.15, radius2=0.23, depth=0.42, location=(RIM.x, RIM.y, RIM.z - 0.21), end_fill_type="NOTHING", vertices=14)
+    net = add(bpy.context.object, M_NET)
+    wf = net.modifiers.new("w", "WIREFRAME"); wf.thickness = 0.008
+    cube((0.1, 0.25, 0.03), (0, 12.55, 3.05), M_RIM)
 
 # stands with toy fans (linked duplicates for speed)
 _fan_cols = CFG["fans"]

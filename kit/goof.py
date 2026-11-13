@@ -187,6 +187,31 @@ class Goof(Person):
                 p.parent = kn; p.matrix_parent_inverse = kn.matrix_world.inverted()
                 for poly in p.data.polygons:
                     poly.use_smooth = False
+        # ---- football gear: shoulder pads, helmet with facemask, knee pants
+        if kit.get("football"):
+            for sx in (-1, 1):
+                pad = ico(name + "_pad", 0.13 * s, (sx * (tw * 0.75), 0, 0.47 * s), J, self.torso, 1, (1.15, 1.05, 0.55))
+            HC_ = smat("helm" + str(kit["helmet"]), kit["helmet"], st)
+            hr_ = [(z, rx * 1.13, ry * 1.13) for z, rx, ry in rings[1:]]
+            hel = loft(name + "_helmet", [(-0.02 * s, hw * 1.08, hd * 1.1)] + hr_, HS, HC_, self.neck, False)
+            cut_mesh(hel, lambda x, y, z: not (y > hd * 0.25 and 0.03 * s < z < 0.47 * s and abs(x) < hw * 0.78))
+            if kit.get("helmet_stripe"):
+                loft(name + "_hstripe", [(z, rx * 1.005 * 0.12 / 0.12, ry * 1.005) for z, rx, ry in hr_[2:]], HS, smat("hs" + str(kit["helmet_stripe"]), kit["helmet_stripe"], st), self.neck, False, cap=False) if False else None
+                box(name + "_hstripe", (0.05 * s, hd * 2.3, 0.02 * s), (0, -0.02 * s, 0.70 * s), smat("hs" + str(kit["helmet_stripe"]), kit["helmet_stripe"], st), self.neck)
+            FM = smat("mask", kit.get("facemask", (0.85, 0.85, 0.88)), st)
+            yb = hd * 1.18
+            for zb in (0.1 * s, 0.22 * s):
+                box(name + "_bar", (hw * 1.5, 0.018 * s, 0.018 * s), (0, yb, zb), FM, self.neck)
+            box(name + "_vbar", (0.018 * s, 0.018 * s, 0.14 * s), (0, yb, 0.16 * s), FM, self.neck)
+            for sx in (-1, 1):
+                box(name + "_mside", (0.018 * s, hd * 0.35, 0.018 * s), (sx * hw * 0.76, yb - hd * 0.17, 0.16 * s), FM, self.neck)
+        if look.get("visor"):
+            VC = smat("visor" + str(look["visor"]), look["visor"], st)
+            loft(name + "_vband", [(0.47 * s, hw * 1.03, hd * 1.03), (0.53 * s, hw * 1.02, hd * 1.02)], HS, VC, self.neck, False, cap=False)
+            box(name + "_brim", (hw * 1.5, 0.16 * s, 0.015 * s), (0, hd * 1.05, 0.48 * s), VC, self.neck, rot=(math.radians(-10), 0, 0))
+        if look.get("shades"):
+            GM2 = smat("shade", (0.03, 0.03, 0.04), st)
+            box(name + "_shades", (hw * 1.25, 0.02 * s, 0.075 * s), (0, self.fy + 0.025 * s if hasattr(self, "fy") else hd + 0.025 * s, 0.34 * s), GM2, self.neck)
         # ---- lettering
         if kit.get("number") is not None:
             text3d(str(kit["number"]), 0.15 * s, TR, self.torso, (0, td * 1.0 + 0.004 * s, 0.24 * s), (math.pi / 2, 0, math.pi))
