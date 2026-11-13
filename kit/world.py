@@ -591,6 +591,12 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
             S.render.filepath = f"{d}/{f:04d}.{ext}"
             bpy.ops.render.render(write_still=True)
             print("FRAME", f, round(_time.time() - tf, 2), flush=True)
+            if not globals().get("_GLSAID"):
+                globals()["_GLSAID"] = 1
+                try:
+                    import gpu; print("GL", gpu.platform.vendor_get(), "|", gpu.platform.renderer_get(), "|", gpu.platform.backend_type_get(), flush=True)
+                except Exception as e:
+                    print("GL unknown", e, flush=True)
     print("SECONDS", round(time.time() - t0, 1), flush=True)
 
 

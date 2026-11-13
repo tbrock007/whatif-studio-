@@ -29,6 +29,9 @@ def _count(out):
 @app.function(gpu=["L4", "A10G", "T4"], cpu=4.0, memory=8192, timeout=int(os.environ.get("CHUNK_TIMEOUT", "900")), retries=0, max_containers=10)
 def render(args: list, prefer: str = "EEVEE") -> bytes:
     out = tempfile.mkdtemp(); t0 = time.time(); used = prefer
+    import subprocess, glob
+    gi = subprocess.run("nvidia-smi --query-gpu=name --format=csv,noheader; ls /usr/share/glvnd/egl_vendor.d/ 2>&1; ls /usr/lib/x86_64-linux-gnu/ | grep -i nvidia | head -5",
+                        shell=True, capture_output=True, text=True).stdout
     p = _run(args, prefer, out)
     if p.returncode != 0 or _count(out) == 0:
         shutil.rmtree(out); out = tempfile.mkdtemp(); used = "CYCLES"
@@ -42,11 +45,11 @@ def render(args: list, prefer: str = "EEVEE") -> bytes:
             for f in fs:
                 z.write(os.path.join(root, f), os.path.relpath(os.path.join(root, f), out))
     shutil.rmtree(out)
-    print(args, used, n, f"{time.time() - t0:.0f}s")
-    timing = "\n".join(l for l in p.stdout.splitlines() if l.startswith(("BUILD", "FRAME", "SECONDS")))
+    print(args, used, n, f"{time.time() - t0:.0f}s", "| HW:", gi.replace("\n", " ; "))
+    timing = "\n".join(l for l in p.stdout.splitlines() if l.startswith(("BUILD", "FRAME", "SECONDS", "GL")))
     if os.environ.get("PROBE") or True:
         with zipfile.ZipFile(buf, "a") as z:
-            z.writestr(f"logs/{'_'.join(args)}.txt", f"engine {used}\n{timing}\n")
+            z.writestr(f"logs/{'_'.join(args)}.txt", f"engine {used}\nHW {gi}\n{timing}\n")
     return buf.getvalue()
 
 
