@@ -413,7 +413,8 @@ class Person:
         # keep the shoes on the court: planted pose -> lowest sole exactly on the floor; jumping -> never below it
         from mathutils import Vector as _V
         bpy.context.view_layer.update()
-        lo = min((self.limbs[k]["kn"].matrix_world @ _V((0, 0.03 * self.s, -0.43 * self.s))).z for k in ("L", "R"))
+        fo = getattr(self, "foot_off", (0.03, -0.43))
+        lo = min((self.limbs[k]["kn"].matrix_world @ _V((0, fo[0] * self.s, fo[1] * self.s))).z for k in ("L", "R"))
         corr = -lo if z <= 0.001 else max(0.0, -lo)
         if abs(corr) > 1e-4:
             self.hips.location.z += corr
