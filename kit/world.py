@@ -23,7 +23,7 @@ S.cycles.max_bounces = 3
 S.cycles.diffuse_bounces = 2
 S.cycles.glossy_bounces = 1
 S.cycles.transmission_bounces = 0
-S.cycles.transparent_max_bounces = 2
+S.cycles.transparent_max_bounces = 8
 S.render.use_persistent_data = True
 if os.environ.get("GPU"):
     _p = bpy.context.preferences.addons["cycles"].preferences
@@ -167,7 +167,7 @@ M_STAND = mat("stand", (0.03, 0.035, 0.06), 0.8)
 M_LED = mat("led", CFG["led"], 0.5, emit=3.0)
 
 # ---------------------------------------------------------------- court
-floor = cube((30, 40, 0.2), (0, 6, -0.1), M_OOB)
+floor = cube((30, 40, 0.2), (0, 6, -0.1), M_OOB) if CFG.get("set", "arena") == "arena" else None
 court = cube((15, 28, 0.02), (0, 0, 0.0), M_WOOD)
 key = cube((4.9, 5.8, 0.004), (0, 13.9 - 2.9, 0.012), M_PAINT)
 W = 0.06
@@ -219,6 +219,8 @@ def _fan(x, y, z):
 
 def build_crowd():
     """built last: every bpy.ops call gets slower with each object in the scene"""
+    if not ARENA:
+        return
     for side in (-1, 1):
         for row in range(9):
             x = side * (10 + row * 0.9)
@@ -233,24 +235,26 @@ def build_crowd():
             if random.random() < 0.85:
                 _fan(-16 + k * 0.78 + random.uniform(-0.1, 0.1), y, 0.5 + row * 0.5)
 
-for side in (-1, 1):
-    cube((0.1, 30, 0.6), (side * 9.3, 4, 0.3), M_LED)
-cube((20, 0.1, 0.6), (0, 17.2, 0.3), M_LED)
-# roof, truss lights, jumbotron
-cube((60, 60, 0.5), (0, 4, 16), mat("roof", (0.02, 0.025, 0.04), 0.9))
-for x in (-6, -2, 2, 6):
-    for y in (-6, 0, 6, 12):
-        cube((0.5, 0.5, 0.15), (x, y, 15.6), mat("lamp", (1, 0.97, 0.9), 0.3, emit=8))
-jb = cube((4.2, 2.4, 2.4), (0, 4, 11.5), mat("jbody", (0.05, 0.05, 0.06), 0.5))
-for sx, sy, rz in ((0, -1.21, 0), (0, 9.21 - 4, 0)):
-    pass
-cube((3.8, 0.02, 1.9), (0, 4 - 1.22, 11.5), mat("jscreen", CFG["jumbo"], 0.3, emit=2.5))
-# lights
-for x, y in [(-4, -4), (4, -4), (-4, 6), (4, 6), (0, 12)]:
-    bpy.ops.object.light_add(type="AREA", location=(x, y, 11))
-    L = bpy.context.object; L.data.energy = 1100; L.data.size = 5; L.data.color = (1, 0.96, 0.9)
-bpy.ops.object.light_add(type="SUN", location=(0, 0, 20))
-sun = bpy.context.object; sun.data.energy = 0.35; sun.rotation_euler = (0.6, 0.3, 0.4)
+ARENA = CFG.get("set", "arena") == "arena"
+if ARENA:
+    for side in (-1, 1):
+        cube((0.1, 30, 0.6), (side * 9.3, 4, 0.3), M_LED)
+    cube((20, 0.1, 0.6), (0, 17.2, 0.3), M_LED)
+    # roof, truss lights, jumbotron
+    cube((60, 60, 0.5), (0, 4, 16), mat("roof", (0.02, 0.025, 0.04), 0.9))
+    for x in (-6, -2, 2, 6):
+        for y in (-6, 0, 6, 12):
+            cube((0.5, 0.5, 0.15), (x, y, 15.6), mat("lamp", (1, 0.97, 0.9), 0.3, emit=8))
+    jb = cube((4.2, 2.4, 2.4), (0, 4, 11.5), mat("jbody", (0.05, 0.05, 0.06), 0.5))
+    for sx, sy, rz in ((0, -1.21, 0), (0, 9.21 - 4, 0)):
+        pass
+    cube((3.8, 0.02, 1.9), (0, 4 - 1.22, 11.5), mat("jscreen", CFG["jumbo"], 0.3, emit=2.5))
+    # lights
+    for x, y in [(-4, -4), (4, -4), (-4, 6), (4, 6), (0, 12)]:
+        bpy.ops.object.light_add(type="AREA", location=(x, y, 11))
+        L = bpy.context.object; L.data.energy = 1100; L.data.size = 5; L.data.color = (1, 0.96, 0.9)
+    bpy.ops.object.light_add(type="SUN", location=(0, 0, 20))
+    sun = bpy.context.object; sun.data.energy = 0.35; sun.rotation_euler = (0.6, 0.3, 0.4)
 
 # ---------------------------------------------------------------- characters
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
