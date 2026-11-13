@@ -18,12 +18,26 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install modal numpy soundfile pillow
       - run: python pipeline/plan.py "episodes/${{ inputs.episode }}"
+      - name: restore frames from an interrupted run
+        id: frames
+        if: inputs.probe != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: episodes/${{ inputs.episode }}/frames
+          key: frames-${{ inputs.episode }}-${{ inputs.scale }}-${{ hashFiles('kit/**', format('episodes/{0}/*.py', inputs.episode), format('episodes/{0}/*.json', inputs.episode)) }}
+          restore-keys: frames-${{ inputs.episode }}-${{ inputs.scale }}-${{ hashFiles('kit/**', format('episodes/{0}/*.py', inputs.episode), format('episodes/{0}/*.json', inputs.episode)) }}-
       - name: render on Modal GPUs
         run: modal run pipeline/render_modal.py --scale ${{ inputs.scale }} $([ "${{ inputs.probe }}" = "true" ] && echo --probe)
         env:
           EP: episodes/${{ inputs.episode }}
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      - name: save frames so a rerun picks up where this one stopped
+        if: always() && inputs.probe != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: episodes/${{ inputs.episode }}/frames
+          key: frames-${{ inputs.episode }}-${{ inputs.scale }}-${{ hashFiles('kit/**', format('episodes/{0}/*.py', inputs.episode), format('episodes/{0}/*.json', inputs.episode)) }}-${{ github.run_id }}
       - if: inputs.probe != 'true'
         run: bash pipeline/finish.sh "episodes/${{ inputs.episode }}"
       - if: inputs.probe != 'true'

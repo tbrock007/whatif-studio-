@@ -55,7 +55,12 @@ def main(scale: float = 0.75, probe: bool = False):
     plan = json.load(open(EPD / "plan.json"))
     if probe:
         plan = [plan[len(plan) // 2][:2] + [plan[len(plan) // 2][1] + 6]]
-    jobs = [(["chunk", n, str(f0), str(f1), str(scale)],) for n, f0, f1 in plan]
+    def have(n, f0, f1):  # frames restored from an earlier, interrupted run
+        return all((EPD / "frames" / n / f"{f:04d}.jpg").exists() for f in range(f0, f1))
+    todo = plan if probe else [c for c in plan if not have(*c)]
+    if len(todo) < len(plan):
+        print(f"Resuming: {len(plan) - len(todo)} of {len(plan)} chunks already rendered")
+    jobs = [(["chunk", n, str(f0), str(f1), str(scale)],) for n, f0, f1 in todo]
     print(f"Rendering {len(jobs)} jobs for {EPD.name}")
     t0 = time.time(); done = 0
     for data in render.starmap(jobs, order_outputs=False):
