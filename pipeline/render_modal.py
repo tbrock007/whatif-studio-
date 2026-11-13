@@ -109,6 +109,8 @@ def main(scale: float = 0.75, probe: bool = False, max_cost: float = 5.0, env: s
             raise SystemExit(f"Refusing to render: one container would need ~{longest / 60:.0f} min, too close to the {TIMEOUT // 60} min limit.")
         if worst > max_cost:
             raise SystemExit(f"Refusing to render: worst case ${worst:.2f} is over the ${max_cost:.2f} cap.")
+    if not jobs:   # every frame already rendered (e.g. an overlay-only fix): nothing to send to Modal
+        print(f"Nothing to render for {EPD.name}: all frames cached"); return
     print(f"Rendering {len(jobs)} jobs for {EPD.name}")
     t0 = time.time(); done = 0
     for data in render.starmap(jobs, order_outputs=False):
