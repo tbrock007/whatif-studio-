@@ -231,3 +231,44 @@ class Goof(Person):
             P.append(disc(n + "_m", 0.06 * s, 6, (0, fy, mz), self.BLK, self.neck, (1.2, 0.55), 0))
             P.append(box(n + "_teeth", (0.1 * s, 0.012 * s, 0.018 * s), (0, fy + 0.004 * s, mz + 0.012 * s), smat("teeth", (0.97, 0.97, 0.95), "slab"), self.neck))
         return P
+
+
+# ---------------------------------------------------------------- matching world: Goof crowd + brighter, flatter light
+def goofify_world(bright=True):
+    """swap the peg-people crowd for mini Goof fans (dome heads, hexagon eyes) and brighten the arena"""
+    st = "slab"
+    blk = smat("ink", (0.02, 0.02, 0.025), st)
+    WD._fan_body.clear(); WD._fan_head.clear()
+    for c in WD._fan_cols:
+        o = loft("fanbody", [(0.0, 0.2, 0.15), (0.32, 0.21, 0.155), (0.44, 0.17, 0.13)], 8, smat("fb" + str(c), c, st), None, False)
+        o.location = (0, 0, -50); WD._fan_body.append(o)
+    for c in WD._skins:
+        h = loft("fanhead", [(0.0, 0.15, 0.13), (0.22, 0.155, 0.135), (0.3, 0.12, 0.105), (0.35, 0.05, 0.045)], 8, smat("fh" + str(c), c, st), None, False)
+        for sx in (-1, 1):
+            e = disc("fe", 0.03, 6, (sx * 0.05, 0.128, 0.17), blk, None, (1, 1.15), math.pi / 6)
+            e.parent = h
+        h.location = (0, 0, -50)
+        # join eyes into the head so each fan stays one object
+        bpy.ops.object.select_all(action="DESELECT")
+        for ch in list(h.children):
+            ch.select_set(True)
+        h.select_set(True); bpy.context.view_layer.objects.active = h
+        bpy.ops.object.join()
+        WD._fan_head.append(h)
+    # fans face the court: the original builder places heads at z+0.62; our dome sits a bit lower
+    _orig = WD._fan
+
+    def _fan(x, y, z):
+        bd = random.choice(WD._fan_body).copy(); bd.location = (x, y, z); S.collection.objects.link(bd)
+        hd = random.choice(WD._fan_head).copy(); hd.location = (x, y, z + 0.44 + random.uniform(-0.02, 0.04)); S.collection.objects.link(hd)
+        hd.rotation_euler = (0, 0, -math.atan2(0 - x, 4 - y))
+        bd.rotation_euler = hd.rotation_euler
+    WD._fan = _fan
+    if bright:
+        wn = bpy.context.scene.world.node_tree.nodes["Background"]
+        wn.inputs[0].default_value = (0.05, 0.06, 0.11, 1); wn.inputs[1].default_value = 1.6
+        for o in bpy.data.objects:
+            if o.type == "LIGHT" and o.data.type == "SUN":
+                o.data.energy = 1.4
+            if o.type == "LIGHT" and o.data.type == "AREA":
+                o.data.energy *= 1.15
