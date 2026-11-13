@@ -587,10 +587,10 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
         print("BUILD", round(_time.time() - _T0, 1), "objects", len(bpy.data.objects), "materials", len(bpy.data.materials), flush=True)
         for f in range(int(args[2]), int(args[3])):
             tf = _time.time()
-            S.frame_set(f); bpy.context.view_layer.update()
+            S.frame_set(f); bpy.context.view_layer.update(); ts = _time.time() - tf
             S.render.filepath = f"{d}/{f:04d}.{ext}"
             bpy.ops.render.render(write_still=True)
-            print("FRAME", f, round(_time.time() - tf, 2), flush=True)
+            print("FRAME", f, round(_time.time() - tf, 2), "set", round(ts, 2), flush=True)
             if not globals().get("_GLSAID"):
                 globals()["_GLSAID"] = 1
                 try:

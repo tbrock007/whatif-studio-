@@ -19,6 +19,8 @@ app = modal.App("whatif-render", image=image)
 def _run(args, engine, out):
     import subprocess
     env = dict(os.environ, GPU="1", JPEG="1", OUT_DIR=out, KIT_DIR="/root/kit", ENGINE=engine)
+    while args and "=" in args[-1]:   # trailing KEY=VALUE args become env for the scene (NOBLUR=1, TAA=8, ...)
+        k, v = args[-1].split("=", 1); env[k] = v; args = args[:-1]
     return subprocess.run(["python", "/root/ep/scene.py", *args], env=env, capture_output=True, text=True, cwd="/root/ep")
 
 
@@ -49,12 +51,12 @@ def render(args: list, prefer: str = "EEVEE") -> bytes:
     timing = "\n".join(l for l in p.stdout.splitlines() if l.startswith(("BUILD", "FRAME", "SECONDS", "GL")))
     if os.environ.get("PROBE") or True:
         with zipfile.ZipFile(buf, "a") as z:
-            z.writestr(f"logs/{'_'.join(args)}.txt", f"engine {used}\nHW {gi}\n{timing}\n")
+            z.writestr(f"logs/{'_'.join(a.replace('=', '-').replace(' ', '') for a in args)}.txt", f"engine {used}\nHW {gi}\n{timing}\n")
     return buf.getvalue()
 
 
 @app.local_entrypoint()
-def main(scale: float = 0.75, probe: bool = False, max_cost: float = 5.0):
+def main(scale: float = 0.75, probe: bool = False, max_cost: float = 5.0, env: str = "", variants: str = ""):
     plan = json.load(open(EPD / "plan.json"))
     if probe:
         plan = [plan[len(plan) // 2][:2] + [plan[len(plan) // 2][1] + 6]]
@@ -63,11 +65,15 @@ def main(scale: float = 0.75, probe: bool = False, max_cost: float = 5.0):
     todo = plan if probe else [c for c in plan if not have(*c)]
     if len(todo) < len(plan):
         print(f"Resuming: {len(plan) - len(todo)} of {len(plan)} chunks already rendered")
-    jobs = [(["chunk", n, str(f0), str(f1), str(scale)],) for n, f0, f1 in todo]
+    E = env.split()
+    jobs = [(["chunk", n, str(f0), str(f1), str(scale), *E],) for n, f0, f1 in todo]
+    if probe and variants:   # same 6 frames under several settings, side by side: "NOBLUR=1|TAA=8 NOBLUR=1"
+        n, f0, f1 = todo[0]
+        jobs = [(["chunk", n, str(f0), str(f1), str(scale), *v.split()],) for v in [""] + variants.split("|")]
     if not probe and todo:
         # cost gate: time 6 frames of a middle chunk, project the whole run, refuse if it's over max_cost
         n, f0, f1 = todo[len(todo) // 2]
-        data = render.remote(["chunk", n, str(f0), str(min(f1, f0 + 6)), str(scale)])
+        data = render.remote(["chunk", n, str(f0), str(min(f1, f0 + 6)), str(scale), *E])
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             log = "".join(z.read(nm).decode() for nm in z.namelist() if nm.startswith("logs/"))
         build = next(float(l.split()[1]) for l in log.splitlines() if l.startswith("BUILD"))
