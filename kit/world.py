@@ -1,8 +1,8 @@
 """Reusable world kit: render setup, arena + court, toy characters (Person), ball, camera, helpers, render runner.
 An episode sets WORLD_CFG (optional) then `from world import *`, builds its cast and shots, and calls run(SHOTS, DUR)."""
-import bpy
+import bpy, bmesh, math, random, sys, os, json, time
 import time as _time
-_T0 = _time.time(), bmesh, math, random, sys, os, json, time
+_T0 = _time.time()
 from mathutils import Vector
 
 random.seed(7)
