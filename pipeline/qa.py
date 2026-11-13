@@ -5,9 +5,14 @@ EP = os.path.abspath(sys.argv[1])
 sys.argv = [os.path.join(EP, "scene.py"), "plan"]
 os.chdir(EP)
 g = runpy.run_path(os.path.join(EP, "scene.py"), run_name="qa")
-import street
-cars = [v for v in g.values() if isinstance(v, street.Car)] + list(g.get("POOL", []))
+try:
+    import street
+    cars = [v for v in g.values() if isinstance(v, street.Car)] + list(g.get("POOL", []))
+except Exception:
+    cars = []
 cars = list({id(c): c for c in cars}.values())
+from goof import Goof
+people = [v for v in g.values() if isinstance(v, Goof)]
 bad = {}
 def box(c):
     x, y = c.root.location.x, c.root.location.y
@@ -20,11 +25,17 @@ for name, a, b, fn, st in g["SHOTS"]:
     t = a
     while t < b:
         fn(t)
+        for i in range(len(people)):       # two people standing inside each other (walk-throughs)
+            for j in range(i + 1, len(people)):
+                a_, b_ = people[i].root.location, people[j].root.location
+                if abs(a_.z) < 0.05 and abs(b_.z) < 0.05 and a_.y > -50 and b_.y > -50 and (a_.xy - b_.xy).length < 0.5:
+                    bad.setdefault((name, people[i].root.name, people[j].root.name), []).append(round(t, 2))
         live = [c for c in cars if c.root.location.y > -250 and abs(c.root.location.x) < 200]
         bx = [box(c) for c in live]
-        cam = g["S"].camera.location if "S" in g else None
         import bpy
         cam = bpy.context.scene.camera.location
+        if g.get("WORLD_CFG", {}).get("set", "arena") == "arena" and (abs(cam.x) > 9.2 or cam.y > 17.0 or cam.z > 14):
+            bad.setdefault((name, "CAMERA", "outside the arena floor"), []).append(round(t, 2))
         for c, (x0, x1, y0, y1) in zip(live, bx):
             if x0 - 0.3 < cam.x < x1 + 0.3 and y0 - 0.3 < cam.y < y1 + 0.3 and cam.z < 2.6:
                 bad.setdefault((name, "CAMERA", c.root.name), []).append(round(t, 2))

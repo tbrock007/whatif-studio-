@@ -6,12 +6,17 @@ EP = sys.argv[1]; ONLY = sys.argv[2:]
 src = open(f"{EP}/scene.py").read()
 TM = json.load(open(f"{EP}/timing.json")); DUR = TM[-1]["end"] + 0.35
 E = EDL(EP, DUR)
-shots = re.findall(r'\("(s\d\d\w*)", ([\d.]+), (DUR|[\d.]+)', src)
+BEATS = json.load(open(f"{EP}/beats.json")) if os.path.exists(f"{EP}/beats.json") else {}
+num = r'(DUR|[\d.]+|B\["\w+"\])'
+shots = re.findall(r'\("(s\d\d\w*)", ' + num + ', ' + num, src)
+def val(v):
+    return v if v == "DUR" else (BEATS[v[3:-2]] if v.startswith("B[") else float(v))
+shots = [(n, val(a), val(b)) for n, a, b in shots]
 plan = []
 for n, a, b in shots:
     if ONLY and n not in ONLY:
         continue
-    a = float(a); b = DUR if b == "DUR" else float(b)
+    b = DUR if b == "DUR" else b
     nf = int(round((E.old_to_new(b) - E.old_to_new(a)) * 24))
     for f0 in range(0, nf, 40):
         plan.append([n, f0, min(nf, f0 + 40)])
