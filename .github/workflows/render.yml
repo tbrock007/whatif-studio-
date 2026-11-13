@@ -5,6 +5,7 @@ on:
       episode: {description: "episode folder, e.g. ep3_clark", required: true}
       scale: {description: "render scale (0.75 = 810x1440, upscaled to 1080x1920)", required: false, default: "0.75"}
       probe: {description: "true = render 6 frames and print timings only", required: false, default: "false"}
+      max_cost: {description: "refuse to render if the projected cost (USD) is above this", required: false, default: "5"}
 permissions:
   contents: write
 jobs:
@@ -27,7 +28,7 @@ jobs:
           key: frames-${{ inputs.episode }}-${{ inputs.scale }}-${{ hashFiles('kit/**', format('episodes/{0}/*.py', inputs.episode), format('episodes/{0}/*.json', inputs.episode)) }}
           restore-keys: frames-${{ inputs.episode }}-${{ inputs.scale }}-${{ hashFiles('kit/**', format('episodes/{0}/*.py', inputs.episode), format('episodes/{0}/*.json', inputs.episode)) }}-
       - name: render on Modal GPUs
-        run: modal run pipeline/render_modal.py --scale ${{ inputs.scale }} $([ "${{ inputs.probe }}" = "true" ] && echo --probe)
+        run: modal run pipeline/render_modal.py --scale ${{ inputs.scale }} --max-cost ${{ inputs.max_cost }} $([ "${{ inputs.probe }}" = "true" ] && echo --probe)
         env:
           EP: episodes/${{ inputs.episode }}
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}

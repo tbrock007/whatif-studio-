@@ -26,7 +26,7 @@ def _count(out):
     return sum(1 for _, _, fs in os.walk(out) for f in fs if f.endswith(".jpg"))
 
 
-@app.function(gpu=["L4", "A10G", "T4"], cpu=4.0, memory=8192, timeout=3600, retries=0, max_containers=10)
+@app.function(gpu=["L4", "A10G", "T4"], cpu=4.0, memory=8192, timeout=int(os.environ.get("CHUNK_TIMEOUT", "900")), retries=0, max_containers=10)
 def render(args: list, prefer: str = "EEVEE") -> bytes:
     out = tempfile.mkdtemp(); t0 = time.time(); used = prefer
     p = _run(args, prefer, out)
@@ -51,7 +51,7 @@ def render(args: list, prefer: str = "EEVEE") -> bytes:
 
 
 @app.local_entrypoint()
-def main(scale: float = 0.75, probe: bool = False):
+def main(scale: float = 0.75, probe: bool = False, max_cost: float = 5.0):
     plan = json.load(open(EPD / "plan.json"))
     if probe:
         plan = [plan[len(plan) // 2][:2] + [plan[len(plan) // 2][1] + 6]]
@@ -61,6 +61,20 @@ def main(scale: float = 0.75, probe: bool = False):
     if len(todo) < len(plan):
         print(f"Resuming: {len(plan) - len(todo)} of {len(plan)} chunks already rendered")
     jobs = [(["chunk", n, str(f0), str(f1), str(scale)],) for n, f0, f1 in todo]
+    if not probe and todo:
+        # cost gate: time 6 frames of a middle chunk, project the whole run, refuse if it's over max_cost
+        n, f0, f1 = todo[len(todo) // 2]
+        data = render.remote(["chunk", n, str(f0), str(min(f1, f0 + 6)), str(scale)])
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            log = "".join(z.read(nm).decode() for nm in z.namelist() if nm.startswith("logs/"))
+        build = next(float(l.split()[1]) for l in log.splitlines() if l.startswith("BUILD"))
+        fr = sorted(float(l.split()[2]) for l in log.splitlines() if l.startswith("FRAME"))[1:]  # drop the warm-up frame
+        per = sum(fr) / max(1, len(fr)); frames = sum(b - a for _, a, b in todo)
+        hours = (frames * per + len(todo) * (build + 20)) / 3600
+        cost = hours * float(os.environ.get("RATE_PER_HOUR", "1.25"))
+        print(f"COST GATE: build {build:.0f}s, {per:.2f}s/frame, {frames} frames, {len(todo)} chunks -> ~{hours:.1f} GPU-hours, ~${cost:.2f} (cap ${max_cost:.2f})", flush=True)
+        if cost > max_cost:
+            raise SystemExit(f"Refusing to render: projected ${cost:.2f} is over the ${max_cost:.2f} cap. Speed the scene up or rerun with a higher max_cost.")
     print(f"Rendering {len(jobs)} jobs for {EPD.name}")
     t0 = time.time(); done = 0
     for data in render.starmap(jobs, order_outputs=False):
