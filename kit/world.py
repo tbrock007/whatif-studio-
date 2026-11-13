@@ -71,13 +71,16 @@ def mat(name, color, rough=0.5, emit=0.0, metal=0.0):
     return m
 
 
+POLY = os.environ.get("STYLE", CFG.get("style", "")) == "poly"
+
+
 def add(obj, m=None, parent=None):
     if m:
         obj.data.materials.append(m)
     if parent:
         obj.parent = parent
     for poly in getattr(obj.data, "polygons", []):
-        poly.use_smooth = True
+        poly.use_smooth = not POLY
     return obj
 
 
@@ -91,12 +94,14 @@ def cube(size, loc, m=None, parent=None, bevel=0.0):
 
 
 def cyl(r, depth, loc, m=None, parent=None, verts=16):
-    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=depth, location=loc, vertices=verts)
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=depth, location=loc, vertices=min(verts, 8) if POLY else verts)
     return add(bpy.context.object, m, parent)
 
 
 def sphere(r, loc, m=None, parent=None, seg=24):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=seg, ring_count=seg // 2)
+    if POLY:
+        seg = min(seg, 10)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=seg, ring_count=max(5, seg // 2))
     return add(bpy.context.object, m, parent)
 
 
