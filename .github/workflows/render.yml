@@ -6,8 +6,8 @@ on:
       scale: {description: "render scale (0.75 = 810x1440, upscaled to 1080x1920)", required: false, default: "0.75"}
       probe: {description: "true = render 6 frames and print timings only", required: false, default: "false"}
       shots: {description: "redo only these shots (comma list) and reuse the last run's frames for the rest", required: false, default: ""}
-      env: {description: "scene settings for every chunk, e.g. NOBLUR=1 TAA=8", required: false, default: ""}
-      variants: {description: "probe only: compare settings, e.g. NOBLUR=1|TAA=8 NOBLUR=1", required: false, default: ""}
+      env: {description: "scene settings for every chunk, e.g. BLUR=1 TAA=8", required: false, default: ""}
+      variants: {description: "probe only: compare settings, e.g. BLUR=1|TAA=8", required: false, default: ""}
       max_cost: {description: "refuse to render if the projected cost (USD) is above this", required: false, default: "5"}
 permissions:
   contents: write

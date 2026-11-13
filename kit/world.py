@@ -570,6 +570,18 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
     S.render.resolution_percentage = 100
     ext = "jpg" if os.environ.get("JPEG") else "png"
     t0 = time.time()
+    if mode == "multi":   # one scene build, many ranges: multi s03:0:40,s03:40:80,s04:0:40 <scale>
+        S.render.use_motion_blur = os.environ.get("BLUR") is not None; S.render.motion_blur_shutter = 0.5
+        print("BUILD", round(_time.time() - _T0, 1), "objects", len(bpy.data.objects), "materials", len(bpy.data.materials), flush=True)
+        for seg in args[1].split(","):
+            name, f0, f1 = seg.split(":")
+            d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True)
+            if on_chunk and cur["shot"] != name:
+                on_chunk(name)
+            cur["shot"] = name
+            _render_range(S, d, ext, int(f0), int(f1))
+        print("SECONDS", round(time.time() - t0, 1), flush=True)
+        return
     name = args[1]
     d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True)
     if on_chunk:
@@ -583,21 +595,25 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
         bpy.ops.render.render(write_still=True)
     elif mode == "chunk":
         cur["shot"] = name
-        S.render.use_motion_blur = os.environ.get("NOBLUR") is None; S.render.motion_blur_shutter = 0.5
+        S.render.use_motion_blur = os.environ.get("BLUR") is not None; S.render.motion_blur_shutter = 0.5
         print("BUILD", round(_time.time() - _T0, 1), "objects", len(bpy.data.objects), "materials", len(bpy.data.materials), flush=True)
-        for f in range(int(args[2]), int(args[3])):
-            tf = _time.time()
-            S.frame_set(f); bpy.context.view_layer.update(); ts = _time.time() - tf
-            S.render.filepath = f"{d}/{f:04d}.{ext}"
-            bpy.ops.render.render(write_still=True)
-            print("FRAME", f, round(_time.time() - tf, 2), "set", round(ts, 2), flush=True)
-            if not globals().get("_GLSAID"):
-                globals()["_GLSAID"] = 1
-                try:
-                    import gpu; print("GL", gpu.platform.vendor_get(), "|", gpu.platform.renderer_get(), "|", gpu.platform.backend_type_get(), flush=True)
-                except Exception as e:
-                    print("GL unknown", e, flush=True)
+        _render_range(S, d, ext, int(args[2]), int(args[3]))
     print("SECONDS", round(time.time() - t0, 1), flush=True)
+
+
+def _render_range(S, d, ext, f0, f1):
+    for f in range(f0, f1):
+        tf = _time.time()
+        S.frame_set(f); bpy.context.view_layer.update(); ts = _time.time() - tf
+        S.render.filepath = f"{d}/{f:04d}.{ext}"
+        bpy.ops.render.render(write_still=True)
+        print("FRAME", f, round(_time.time() - tf, 2), "set", round(ts, 2), flush=True)
+        if not globals().get("_GLSAID"):
+            globals()["_GLSAID"] = 1
+            try:
+                import gpu; print("GL", gpu.platform.vendor_get(), "|", gpu.platform.renderer_get(), flush=True)
+            except Exception as e:
+                print("GL unknown", e, flush=True)
 
 
 # ---------------------------------------------------------------- shot-library helpers

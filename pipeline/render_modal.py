@@ -28,7 +28,12 @@ def _count(out):
     return sum(1 for _, _, fs in os.walk(out) for f in fs if f.endswith(".jpg"))
 
 
-@app.function(gpu=["L4", "A10G", "T4"], cpu=4.0, memory=8192, timeout=int(os.environ.get("CHUNK_TIMEOUT", "900")), retries=0, max_containers=10)
+GPUS = ["T4", "L4"]            # T4 renders this style as fast as L4 with blur off, for ~25% less
+RATE = {"T4": 0.59, "L4": 0.80, "A10": 1.10}   # $/hr GPU (modal.com/pricing); + CPU/memory below
+CPU, MEM_GB = 2.0, 8
+CPU_MEM_RATE = CPU * 0.0472 + MEM_GB * 0.0080
+TIMEOUT = 1500                 # one container's bundle; the gate refuses plans that would come close
+@app.function(gpu=GPUS, cpu=CPU, memory=MEM_GB * 1024, timeout=TIMEOUT, retries=0, max_containers=10)
 def render(args: list, prefer: str = "EEVEE") -> bytes:
     out = tempfile.mkdtemp(); t0 = time.time(); used = prefer
     import subprocess, glob
@@ -66,24 +71,44 @@ def main(scale: float = 0.75, probe: bool = False, max_cost: float = 5.0, env: s
     if len(todo) < len(plan):
         print(f"Resuming: {len(plan) - len(todo)} of {len(plan)} chunks already rendered")
     E = env.split()
-    jobs = [(["chunk", n, str(f0), str(f1), str(scale), *E],) for n, f0, f1 in todo]
-    if probe and variants:   # same 6 frames under several settings, side by side: "NOBLUR=1|TAA=8 NOBLUR=1"
+    # one scene build per container: split the remaining frames into <= MAXC balanced bundles of plan chunks
+    MAXC = int(os.environ.get("CONTAINERS", "10"))
+    total = sum(b - a for _, a, b in todo)
+    bundles, cur, acc = [], [], 0
+    for c in todo:
+        cur.append(c); acc += c[2] - c[1]
+        if acc >= total / MAXC and len(bundles) < MAXC - 1:
+            bundles.append(cur); cur, acc = [], 0
+    if cur:
+        bundles.append(cur)
+    spec = lambda b: ",".join(f"{n}:{f0}:{f1}" for n, f0, f1 in b)
+    jobs = [(["multi", spec(b), str(scale), *E],) for b in bundles]
+    if probe and variants:   # same 6 frames under several settings, side by side: "BLUR=1|TAA=8"
         n, f0, f1 = todo[0]
         jobs = [(["chunk", n, str(f0), str(f1), str(scale), *v.split()],) for v in [""] + variants.split("|")]
     if not probe and todo:
-        # cost gate: time 6 frames of a middle chunk, project the whole run, refuse if it's over max_cost
+        # cost gate: time 8 frames of a middle chunk on a real container, project the run, add 25% headroom,
+        # refuse if that worst case is over max_cost. The number printed is the one to quote.
         n, f0, f1 = todo[len(todo) // 2]
-        data = render.remote(["chunk", n, str(f0), str(min(f1, f0 + 6)), str(scale), *E])
+        data = render.remote(["chunk", n, str(f0), str(min(f1, f0 + 8)), str(scale), *E])
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             log = "".join(z.read(nm).decode() for nm in z.namelist() if nm.startswith("logs/"))
-        build = next(float(l.split()[1]) for l in log.splitlines() if l.startswith("BUILD"))
-        fr = sorted(float(l.split()[2]) for l in log.splitlines() if l.startswith("FRAME"))[1:]  # drop the warm-up frame
-        per = sum(fr) / max(1, len(fr)); frames = sum(b - a for _, a, b in todo)
-        hours = (frames * per + len(todo) * (build + 20)) / 3600
-        cost = hours * float(os.environ.get("RATE_PER_HOUR", "1.25"))
-        print(f"COST GATE: build {build:.0f}s, {per:.2f}s/frame, {frames} frames, {len(todo)} chunks -> ~{hours:.1f} GPU-hours, ~${cost:.2f} (cap ${max_cost:.2f})", flush=True)
-        if cost > max_cost:
-            raise SystemExit(f"Refusing to render: projected ${cost:.2f} is over the ${max_cost:.2f} cap. Speed the scene up or rerun with a higher max_cost.")
+        L = log.splitlines()
+        build = next(float(l.split()[1]) for l in L if l.startswith("BUILD"))
+        fr = [float(l.split()[2]) for l in L if l.startswith("FRAME")]
+        warm, per = fr[0], sum(sorted(fr[1:])[-4:]) / 4          # first frame compiles shaders; take the slowest 4 of the rest
+        hw = next((l.split(None, 1)[1] for l in L if l.startswith("HW")), "")
+        gpu_rate = max(RATE.values()) if not any(k in hw for k in RATE) else next(v for k, v in RATE.items() if k in hw)
+        rate = max(gpu_rate, max(RATE[g] for g in GPUS)) + CPU_MEM_RATE   # price it as the dearest GPU we might get
+        secs = total * per + len(bundles) * (build + warm + 30)
+        est = secs / 3600 * rate; worst = est * 1.25
+        print(f"COST GATE: {hw.strip()} build {build:.0f}s, {per:.2f}s/frame, {total} frames in {len(bundles)} containers "
+              f"-> ~{secs / 3600:.2f} container-hours, ~${est:.2f}, worst case ${worst:.2f} (cap ${max_cost:.2f})", flush=True)
+        longest = max(sum(c[2] - c[1] for c in b) for b in bundles) * per + build + warm
+        if longest > 0.7 * TIMEOUT:
+            raise SystemExit(f"Refusing to render: one container would need ~{longest / 60:.0f} min, too close to the {TIMEOUT // 60} min limit.")
+        if worst > max_cost:
+            raise SystemExit(f"Refusing to render: worst case ${worst:.2f} is over the ${max_cost:.2f} cap.")
     print(f"Rendering {len(jobs)} jobs for {EPD.name}")
     t0 = time.time(); done = 0
     for data in render.starmap(jobs, order_outputs=False):
