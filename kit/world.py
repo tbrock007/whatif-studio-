@@ -1,6 +1,8 @@
 """Reusable world kit: render setup, arena + court, toy characters (Person), ball, camera, helpers, render runner.
 An episode sets WORLD_CFG (optional) then `from world import *`, builds its cast and shots, and calls run(SHOTS, DUR)."""
-import bpy, bmesh, math, random, sys, os, json, time
+import bpy
+import time as _time
+_T0 = _time.time(), bmesh, math, random, sys, os, json, time
 from mathutils import Vector
 
 random.seed(7)
@@ -581,11 +583,14 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
         bpy.ops.render.render(write_still=True)
     elif mode == "chunk":
         cur["shot"] = name
-        S.render.use_motion_blur = True; S.render.motion_blur_shutter = 0.5
+        S.render.use_motion_blur = os.environ.get("NOBLUR") is None; S.render.motion_blur_shutter = 0.5
+        print("BUILD", round(_time.time() - _T0, 1), "objects", len(bpy.data.objects), "materials", len(bpy.data.materials), flush=True)
         for f in range(int(args[2]), int(args[3])):
+            tf = _time.time()
             S.frame_set(f); bpy.context.view_layer.update()
             S.render.filepath = f"{d}/{f:04d}.{ext}"
             bpy.ops.render.render(write_still=True)
+            print("FRAME", f, round(_time.time() - tf, 2), flush=True)
     print("SECONDS", round(time.time() - t0, 1), flush=True)
 
 

@@ -4,6 +4,7 @@ on:
     inputs:
       episode: {description: "episode folder, e.g. ep3_clark", required: true}
       scale: {description: "render scale (0.75 = 810x1440, upscaled to 1080x1920)", required: false, default: "0.75"}
+      probe: {description: "true = render 6 frames and print timings only", required: false, default: "false"}
 permissions:
   contents: write
 jobs:
@@ -18,13 +19,15 @@ jobs:
       - run: pip install modal numpy soundfile pillow
       - run: python pipeline/plan.py "episodes/${{ inputs.episode }}"
       - name: render on Modal GPUs
-        run: modal run pipeline/render_modal.py --scale ${{ inputs.scale }}
+        run: modal run pipeline/render_modal.py --scale ${{ inputs.scale }} $([ "${{ inputs.probe }}" = "true" ] && echo --probe)
         env:
           EP: episodes/${{ inputs.episode }}
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
-      - run: bash pipeline/finish.sh "episodes/${{ inputs.episode }}"
-      - name: publish to the videos branch
+      - if: inputs.probe != 'true'
+        run: bash pipeline/finish.sh "episodes/${{ inputs.episode }}"
+      - if: inputs.probe != 'true'
+        name: publish to the videos branch
         run: bash pipeline/publish.sh "episodes/${{ inputs.episode }}/${{ inputs.episode }}.mp4"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

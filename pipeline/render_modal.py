@@ -43,17 +43,27 @@ def render(args: list, prefer: str = "EEVEE") -> bytes:
                 z.write(os.path.join(root, f), os.path.relpath(os.path.join(root, f), out))
     shutil.rmtree(out)
     print(args, used, n, f"{time.time() - t0:.0f}s")
+    timing = "\n".join(l for l in p.stdout.splitlines() if l.startswith(("BUILD", "FRAME", "SECONDS")))
+    if os.environ.get("PROBE") or True:
+        with zipfile.ZipFile(buf, "a") as z:
+            z.writestr(f"logs/{'_'.join(args)}.txt", f"engine {used}\n{timing}\n")
     return buf.getvalue()
 
 
 @app.local_entrypoint()
-def main(scale: float = 0.75):
+def main(scale: float = 0.75, probe: bool = False):
     plan = json.load(open(EPD / "plan.json"))
+    if probe:
+        plan = [plan[len(plan) // 2][:2] + [plan[len(plan) // 2][1] + 6]]
     jobs = [(["chunk", n, str(f0), str(f1), str(scale)],) for n, f0, f1 in plan]
     print(f"Rendering {len(jobs)} jobs for {EPD.name}")
     t0 = time.time(); done = 0
     for data in render.starmap(jobs, order_outputs=False):
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             z.extractall(EPD / "frames")
+            if probe:
+                for nm in z.namelist():
+                    if nm.startswith("logs/"):
+                        print(z.read(nm).decode())
         done += 1
         print(f"  {done}/{len(jobs)} ({time.time() - t0:.0f}s)", flush=True)
