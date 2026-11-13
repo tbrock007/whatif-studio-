@@ -1,172 +1,176 @@
 [
  {
   "id": "00_hook",
-  "text": "What if your morning commute was a video game? Every red light, every merge, every dumbass in the left lane... is a fucking BOSS FIGHT. Meet Kevin. Kevin is already late.",
+  "text": "What if your morning commute was a fucking video game? Every red light, every merge, every dipshit in the left lane... BOSS FIGHT. This is Kevin. Kevin is late as hell.",
   "start": 0.2,
-  "end": 11.493,
+  "end": 11.28,
   "pauses": []
  },
  {
   "id": "01_redlight",
-  "text": "Boss one. The Red Light. Health bar? Infinite. Kevin honks. Nothing. Kevin flashes his brights. Nothing. Kevin is screaming COME ON at a piece of metal on a pole! It turns green... for one car. Not Kevin.",
-  "start": 11.743,
-  "end": 29.234,
+  "text": "Boss one. The Red Light. Health bar? Infinite. Kevin honks. Nothing. Kevin flashes his brights. NOTHING. Kevin is screaming COME ON MOTHERFUCKER at a pole! It turns green... for one asshole. Never fucking Kevin.",
+  "start": 11.53,
+  "end": 29.492,
   "pauses": [
    [
-    12.7,
-    13.01
+    13.28,
+    13.52
    ],
    [
-    13.83,
-    14.23
+    14.28,
+    14.49
    ],
    [
-    14.77,
-    15.01
+    15.06,
+    15.51
    ],
    [
-    15.65,
-    16.01
+    16.34,
+    16.7
    ],
    [
-    16.78,
-    17.13
+    17.2,
+    17.63
    ],
    [
-    17.59,
-    17.99
+    18.99,
+    19.37
    ],
    [
-    19.54,
-    19.87
+    20.06,
+    20.41
    ],
    [
-    20.31,
-    20.53
+    24.12,
+    24.43
    ],
    [
-    24.97,
-    25.25
+    25.5,
+    25.79
    ],
    [
-    26.36,
-    26.79
-   ],
-   [
-    28.1,
-    28.5
+    27.3,
+    27.68
    ]
   ]
  },
  {
   "id": "02_merge",
-  "text": "Boss two. The Merge. Some asshole in a pickup is matching Kevin's speed. Exactly. On purpose. Kevin speeds up. He speeds up. Kevin slows down. HE SLOWS DOWN. THIS IS A HOSTAGE SITUATION!",
-  "start": 29.484,
-  "end": 44.854,
+  "text": "Boss two. The Merge. Some jacked-up pickup is matching Kevin's speed. On purpose. Kevin speeds up. He speeds up. Kevin slows down. HE SLOWS DOWN. LET ME IN, YOU SON OF A BITCH!",
+  "start": 29.742,
+  "end": 44.416,
   "pauses": [
    [
-    30.3,
-    30.49
+    30.44,
+    30.69
    ],
    [
-    31.13,
-    31.33
+    31.33,
+    31.78
    ],
    [
-    35.57,
-    35.9
+    34.56,
+    34.8
    ],
    [
-    38.27,
-    38.55
+    36.96,
+    37.33
+   ],
+   [
+    38.16,
+    38.64
+   ],
+   [
+    41.66,
+    41.86
    ]
   ]
  },
  {
   "id": "03_cone",
-  "text": "Mini boss. One orange cone. Just one. Nobody's working. There's no construction. It's been there since twenty nineteen. And it closes TWO WHOLE LANES!",
-  "start": 45.104,
-  "end": 56.546,
+  "text": "Mini boss. One cone. Nobody's working. No construction. That cone's been there since twenty nineteen. AND IT'S SHUTTING DOWN TWO LANES LIKE IT PAYS FUCKING TAXES!",
+  "start": 44.666,
+  "end": 55.312,
   "pauses": [
    [
-    45.82,
-    46.38
+    45.43,
+    45.63
+   ],
+   [
+    46.41,
+    46.84
    ],
    [
     47.76,
-    48.28
+    48.15
    ],
    [
-    48.92,
+    49.12,
     49.45
    ],
    [
-    50.31,
-    50.58
-   ],
-   [
-    51.67,
-    52.11
-   ],
-   [
-    53.86,
-    54.18
+    51.59,
+    51.93
    ]
   ]
  },
  {
   "id": "04_prius",
-  "text": "And then... the final boss. A silver Prius... doing forty-five... in the fast lane. Kevin uses HONK! It's not very effective! Kevin uses BRIGHTS! The Prius uses... blinker on for six miles. Critical hit. Kevin's soul just left his body.",
-  "start": 56.796,
-  "end": 76.383,
+  "text": "And then... the final boss. A silver Prius... doing forty-five... in the fast lane. Kevin uses HONK! Not very effective! Kevin uses BRIGHTS! Jack shit! The Prius uses... blinker on for six fucking miles. Critical hit. Kevin's soul just left his body.",
+  "start": 55.562,
+  "end": 76.591,
   "pauses": [
    [
-    57.47,
-    57.81
+    56.35,
+    56.6
    ],
    [
-    59.21,
-    59.57
+    57.94,
+    58.23
    ],
    [
-    60.78,
-    61.01
+    62.37,
+    62.68
    ],
    [
-    62.35,
-    62.62
+    65.23,
+    65.42
    ],
    [
-    63.65,
-    63.84
-   ],
-   [
-    65.3,
-    65.48
-   ],
-   [
-    68.84,
-    69.07
-   ],
-   [
-    72.37,
-    72.57
+    68.01,
+    68.21
    ]
   ]
  },
  {
   "id": "05_end",
-  "text": "Kevin finally makes it to work. Forty minutes late. The meeting got cancelled. It was an email. It could've been an email.",
-  "start": 76.633,
-  "end": 84.87,
+  "text": "Kevin makes it. Forty minutes late. Pit stains. Meeting cancelled. It was an email. It was always a fucking email.",
+  "start": 76.841,
+  "end": 87.093,
   "pauses": [
    [
-    79.69,
-    80.11
+    77.59,
+    77.93
    ],
    [
-    81.49,
-    81.77
+    78.89,
+    79.32
+   ],
+   [
+    80.03,
+    80.57
+   ],
+   [
+    81.5,
+    82.04
+   ],
+   [
+    83.02,
+    83.3
+   ],
+   [
+    84.22,
+    84.73
    ]
   ]
  }
