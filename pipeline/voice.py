@@ -21,12 +21,16 @@ for name, text in lines:
         continue
     r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{SAM}?output_format=mp3_44100_128", headers=H,
                       json={"text": text, "model_id": "eleven_v3", "voice_settings": {"stability": 0.0}}, timeout=180)
-    r.raise_for_status(); open(f"{EP}/voice/raw/{name}.mp3", "wb").write(r.content)
+    if not r.ok:
+        sys.exit(f"ElevenLabs text-to-speech failed {r.status_code}: {r.text[:400]}")
+    open(f"{EP}/voice/raw/{name}.mp3", "wb").write(r.content)
     r = requests.post(f"https://api.elevenlabs.io/v1/speech-to-speech/{ATLAS}?output_format=mp3_44100_128", headers=H,
                       files={"audio": open(f"{EP}/voice/raw/{name}.mp3", "rb")},
                       data={"model_id": "eleven_multilingual_sts_v2", "remove_background_noise": "false",
                             "voice_settings": json.dumps({"stability": 0.4, "similarity_boost": 0.95, "style": 0.0})}, timeout=180)
-    r.raise_for_status(); open(out, "wb").write(r.content)
+    if not r.ok:
+        sys.exit(f"ElevenLabs speech-to-speech failed {r.status_code}: {r.text[:400]}")
+    open(out, "wb").write(r.content)
     print("recorded", name, flush=True)
 
 # tighten pauses, pace up 7%, then lay the lines end to end with 0.25s gaps
