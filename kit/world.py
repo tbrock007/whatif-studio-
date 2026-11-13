@@ -168,7 +168,7 @@ SEATS = [mat(f"seat{i}", c, 0.7) for i, c in enumerate([(0.08, 0.1, 0.3), (0.5, 
 M_STAND = mat("stand", (0.03, 0.035, 0.06), 0.8)
 M_LED = mat("led", CFG["led"], 0.5, emit=3.0)
 
-if CFG.get("set", "arena") != "field":
+if CFG.get("set", "arena") not in ("field", "street"):
     # ---------------------------------------------------------------- court
     floor = cube((30, 40, 0.2), (0, 6, -0.1), M_OOB) if CFG.get("set", "arena") == "arena" else None
     court = cube((15, 28, 0.02), (0, 0, 0.0), M_WOOD)
