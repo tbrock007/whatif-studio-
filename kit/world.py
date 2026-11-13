@@ -45,7 +45,7 @@ if os.environ.get("GPU"):
 if os.environ.get("ENGINE") == "EEVEE":
     S.render.engine = "BLENDER_EEVEE"
     try:
-        S.eevee.taa_render_samples = 32; S.eevee.use_raytracing = True
+        S.eevee.taa_render_samples = int(os.environ.get("TAA", "16")); S.eevee.use_raytracing = os.environ.get("RAYTRACE") is not None
     except Exception as e:
         print("eevee", e)
     S.view_settings.exposure = 0.35  # EEVEE renders ~25% darker than Cycles; match the v3 look
