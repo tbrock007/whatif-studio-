@@ -5,6 +5,7 @@ on:
       episode: {description: "episode folder, e.g. ep3_clark", required: true}
       scale: {description: "render scale (0.75 = 810x1440, upscaled to 1080x1920)", required: false, default: "0.75"}
       probe: {description: "true = render 6 frames and print timings only", required: false, default: "false"}
+      shots: {description: "redo only these shots (comma list) and reuse the last run's frames for the rest", required: false, default: ""}
       max_cost: {description: "refuse to render if the projected cost (USD) is above this", required: false, default: "5"}
 permissions:
   contents: write
@@ -26,7 +27,19 @@ jobs:
         with:
           path: episodes/${{ inputs.episode }}/frames
           key: frames-${{ inputs.episode }}-${{ inputs.scale }}-${{ hashFiles('kit/**', format('episodes/{0}/*.py', inputs.episode), format('episodes/{0}/*.json', inputs.episode)) }}
-          restore-keys: frames-${{ inputs.episode }}-${{ inputs.scale }}-${{ hashFiles('kit/**', format('episodes/{0}/*.py', inputs.episode), format('episodes/{0}/*.json', inputs.episode)) }}-
+          restore-keys: |
+            frames-${{ inputs.episode }}-${{ inputs.scale }}-${{ hashFiles('kit/**', format('episodes/{0}/*.py', inputs.episode), format('episodes/{0}/*.json', inputs.episode)) }}-
+            frames-${{ inputs.episode }}-${{ inputs.scale }}-
+      - name: keep only frames that are still valid
+        if: inputs.probe != 'true'
+        run: |
+          F="episodes/${{ inputs.episode }}/frames"
+          HIT="${{ steps.frames.outputs.cache-matched-key }}"
+          if [ -n "$HIT" ] && [[ "$HIT" != "${{ steps.frames.outputs.cache-primary-key }}"* ]]; then
+            if [ -z "${{ inputs.shots }}" ]; then echo "scene changed and no shots listed: full re-render"; rm -rf "$F"
+            else for s in $(echo "${{ inputs.shots }}" | tr ',' ' '); do echo "redoing $s"; rm -rf "$F/$s"; done; fi
+          elif [ -n "${{ inputs.shots }}" ]; then for s in $(echo "${{ inputs.shots }}" | tr ',' ' '); do rm -rf "$F/$s"; done; fi
+          ls "$F" 2>/dev/null | while read d; do echo "$d $(ls $F/$d | wc -l) frames kept"; done
       - name: render on Modal GPUs
         run: modal run pipeline/render_modal.py --scale ${{ inputs.scale }} --max-cost ${{ inputs.max_cost }} $([ "${{ inputs.probe }}" = "true" ] && echo --probe)
         env:

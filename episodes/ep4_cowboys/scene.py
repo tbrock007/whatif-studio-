@@ -86,7 +86,12 @@ def gary_blow(t, x, y, face, ex="determined", aim_up=0.0, mode="blow", on=True, 
     """Gary braced, tube aimed forward (aim_up tilts it up), with wind streaks"""
     gary.set_face(ex)
     shake = 2.0 * math.sin(t * 60)
-    gary.pose(x, y, face, crouch=0.06, lean=-6, armR=(75 + aim_up + shake, 4), elR=5, armL=(60 + aim_up, -28), elL=45, legL=-12, legR=12, knL=10, knR=10)
+    if aim_up <= 20:
+        gary.pose(x, y, face, crouch=0.06, lean=-6, armR=(75 + aim_up + shake, 4), elR=5, armL=(60 + aim_up, -28), elL=45, legL=-12, legR=12, knL=10, knR=10)
+    else:   # aiming up: tube braced at the hip and angled up with the elbow, so it rises beside him, never across his face
+        a = aim_up
+        gary.pose(x, y, face, crouch=0.08, lean=-6 - 0.15 * a, armR=(30 + 0.2 * a + shake, 28), elR=45 + 0.95 * a,
+                  armL=(45 + 0.4 * a, -18), elL=55, legL=-22, legR=14, knL=18, knR=10, head=-0.2 * a)
     nz, d = nozzle(LB)
     wind(t, nz, d, on=on, length=wind_len, spread=0.08, speed=2.4, suck=(mode == "suck"))
     return nz, d
@@ -171,6 +176,34 @@ def s02_setup(t):  # 12.2 - 22.65
 SNAP1, THROW1, BLOW1 = 24.0, 27.3, 28.4
 
 
+def dak_throw(t, back, **legs):
+    """drop back with the ball at the chest, cock it behind the ear, whip it over the top, follow through"""
+    DX, DY = 0.0, LOS - 4.5 - 3.0 * back
+    aim = facing(0.0, LOS - 7.5, -9.0, LOS + 38)
+    c = ease(clamp((t - (THROW1 - 0.55)) / 0.35))      # wind-up
+    w = ease(clamp((t - (THROW1 - 0.18)) / 0.18))      # whip to release
+    f = ease(clamp((t - THROW1) / 0.3))                # follow-through
+    armR = (lerp(40, 90, c), lerp(15, 0, c)); elR = lerp(60, 100, c); twR = lerp(0, -120, c)      # cocked: elbow out, ball by the ear
+    armR = (lerp(armR[0], 140, w), armR[1]); elR = lerp(elR, 15, w); twR = lerp(twR, -10, w)     # release: up and over the top
+    armR = (lerp(armR[0], 50, f), lerp(armR[1], -30, f)); elR = lerp(elR, 15, f); twR = lerp(twR, 0, f)
+    armL = (lerp(40, 95, c), lerp(20, 15, c)); elL = lerp(60, 15, c)                              # front arm points at Pickens
+    armL = (lerp(armL[0], 35, f), lerp(armL[1], 35, f)); elL = lerp(elL, 50, f)
+    face = lerp(0, aim + 45, c); face = lerp(face, aim, w); face = lerp(face, aim - 15, f)
+    lean = lerp(0, -8, c); lean = lerp(lean, 10, w); lean = lerp(lean, 22, f)
+    step = {} if c == 0 else dict(legL=lerp(0, -28, c), knL=lerp(0, 12, c), legR=lerp(0, 16, c))
+    if f > 0:
+        step = dict(legL=-28, knL=12, legR=lerp(16, -10, f), knR=lerp(0, 35, f))
+    dak.pose(DX, DY, face, crouch=0.05, armL=armL, armR=armR, elL=elL, elR=elR, twR=twR, lean=lean, **(step or legs))
+
+
+_REL = {}
+def release_point():
+    """where the ball leaves Dak's hand (posed once at the release instant)"""
+    if "p" not in _REL:
+        dak_throw(THROW1, 1.0); _REL["p"] = dak.hand_world("R") + Vector((0, 0.08, 0.05))
+    return _REL["p"]
+
+
 def s03_play1(t):  # 22.65 - 35.8
     crowd_fans(t); park([kick])
     if t < SNAP1:
@@ -186,28 +219,33 @@ def s03_play1(t):  # 22.65 - 35.8
     run_to(wr2, t, SNAP1, SNAP1 + 4, (13.0, LOS - 0.8), (12.0, LOS + 18))
     run_to(rb, t, SNAP1, SNAP1 + 2, (1.3, LOS - 4.6), (2.5, LOS - 3.5), speed=9, amp=25)
     px, py = run_to(pick, t, SNAP1, SNAP1 + 6.5, (-13.0, LOS - 0.8), (-9.0, LOS + 38), speed=14, amp=45)
-    if t < THROW1:
-        d = clamp((t - SNAP1 - 0.4) / 1.4)
-        dak.set_face("determined")
-        cock = ease(clamp((t - (THROW1 - 0.5)) / 0.4))
-        dak.pose(0, LOS - 4.5 - 3.0 * ease(d), 0 - 25 * cock, crouch=0.05, armL=(40, 20), armR=(lerp(40, 160, cock), lerp(15, 45, cock)), elL=60, elR=lerp(60, 90, cock),
-                 **(run_cycle(t, 10, 25) if d < 1 else {}))
-        if t < SNAP1 + 0.35:   # snap to the shotgun
-            u = (t - SNAP1) / 0.35
-            place_ball(ball_arc(Vector((0, LOS, 0.15)), Vector((0, LOS - 4.3, 1.1)), u, 0.3).to_tuple()); spiral(t, (0, -1, 0))
-        else:
-            place_ball((dak.hand_world("R") + Vector((0, 0.05, 0.06))).to_tuple()); spiral(t, (0, 1, 0.3))
-        gary_idle(t, *G_DEF, 180, ex="determined")
-        look(vlerp((2.8, LOS - 12, 2.6), (2.2, LOS - 11, 2.4), ease((t - SNAP1) / 4)), (0, LOS - 3, 1.3), 26)
-        return
+    DX, DY = 0.0, LOS - 7.5
+    aim = facing(DX, DY, -9.0, LOS + 38)
+    target = Vector((-9.0, LOS + 38, 1.6)); p0 = release_point()   # before posing: it poses Dak once to measure
     dak.set_face("determined" if t < BLOW1 else "shocked")
-    dak.pose(0, LOS - 7.5, -15, armL=(40, 20), armR=(100, 30), elL=60, elR=10, lean=10)
-    p0 = Vector((0.4, LOS - 7.3, 2.3)); target = Vector((-9.0, LOS + 38, 1.6))
-    if t < BLOW1:
+    d = clamp((t - SNAP1 - 0.4) / 1.4)
+    if t < THROW1 + 0.6:
+        dak_throw(t, ease(d), **(run_cycle(t, 10, 25) if 0 < d < 1 else {}))
+    else:
+        dak.pose(DX, DY, aim, armL=(40, 20), armR=(50, -25), elL=60, elR=10, lean=8)
+    if t < SNAP1 + 0.35:   # snap to the shotgun
+        u = (t - SNAP1) / 0.35
+        place_ball(ball_arc(Vector((0, LOS, 0.15)), Vector((0, LOS - 4.3, 1.1)), u, 0.3).to_tuple()); spiral(t, (0, -1, 0))
+    elif t < THROW1:         # in his hand through the wind-up
+        place_ball((dak.hand_world("R") + Vector((0, 0.04, 0.05))).to_tuple()); spiral(0, (0.3, 1, 0.6))
+    elif t < BLOW1:
         u = (t - THROW1) / 3.0
-        p = ball_arc(p0, target, u, 9.0); spiral(t, (target - p0))
+        p = ball_arc(p0, target, u, 9.0); spiral(t, (target - p0)); place_ball(p.to_tuple())
+    if t < THROW1 + 0.45:    # stay on Dak through the throw so you see it leave his hand
+        gary_idle(t, *G_DEF, 180, ex="determined")
+        if t < THROW1 - 0.8:
+            look(vlerp((2.8, LOS - 12, 2.6), (2.6, LOS - 10.5, 2.4), ease((t - SNAP1) / 4)), (0, LOS - 6.5, 1.5), 26)
+        else:   # cut in front of him for the throw itself
+            look((3.6, DY + 2.6, 1.7), (0.2, DY + 0.3, 1.5), 30)
+        return
+    if t < BLOW1:
+        p = ball_arc(p0, target, (t - THROW1) / 3.0, 9.0)
         gary_blow(t, *G_DEF, 160, ex="determined", aim_up=55, wind_len=26)
-        place_ball(p.to_tuple())
         look((p.x + 3, p.y - 7, p.z - 1), (p.x, p.y + 4, p.z), 30)
         return
     # AND GARY BLOWS THAT SHIT INTO THE THIRD ROW
@@ -238,12 +276,28 @@ def s04_play2(t):  # 35.8 - 51.05
         o.set_face("stern"); o.pose(-2.4 + 1.2 * i, LOS + 0.6, 0, crouch=0.15, lean=25, armL=(80, 15), armR=(80, 15), elL=40, elR=40, knL=25, knR=25)
     for p, a in ((te, (3.8, LOS - 0.9)), (wr2, (13, LOS - 0.8)), (pick, (-13, LOS - 0.8))):
         p.pose(a[0], a[1] + 2, 0, crouch=0.1, lean=10)
+    # shotgun snap, Dak turns and puts it in the back's gut, back runs through the mesh
+    SN = 37.45
     dak.set_face("determined")
-    dak.pose(0, LOS - 4.5, 0, armL=(50, 10), armR=(50, 10), elL=60, elR=60)
-    # RB takes the handoff and runs to the end zone, keeps running after the ball is gone
-    ry0 = LOS - 4.6
+    turn = ease(clamp((t - (SN + 0.3)) / 0.25)); give = ease(clamp((t - (HAND2 - 0.2)) / 0.2)); done = ease(clamp((t - (HAND2 + 0.15)) / 0.4))
+    dak.pose(0, LOS - 4.5, lerp(0, 60, turn) - 20 * done, crouch=0.06, lean=lerp(0, 15, give) - 10 * done,
+             armL=(lerp(50, 75, give) - 30 * done, lerp(10, 5, give)), armR=(lerp(50, 75, give) - 30 * done, lerp(10, 5, give)),
+             elL=lerp(60, 15, give) + 30 * done, elR=lerp(60, 15, give) + 30 * done)
+    ry0 = LOS - 3.9
     if t < HAND2:
-        rb.pose(1.3, ry0, -20, crouch=0.1, lean=10); place_ball((dak.hand_world("R") + Vector((0, 0.1, 0))).to_tuple()); spiral(0, (1, 0, 0))
+        u = ease(clamp((t - SN) / (HAND2 - SN)))
+        rb.set_face("determined")
+        rb.pose(lerp(1.3, 0.6, u), lerp(LOS - 4.6, ry0, u), lerp(-20, 0, u), crouch=0.1, lean=lerp(10, 20, u),
+                armL=(lerp(20, 95, u), 25), elL=lerp(60, 95, u), armR=(lerp(20, 35, u), 20), elR=lerp(60, 80, u), **run_cycle(t, 11, 30 * u))
+        if t < SN:
+            place_ball((0, LOS, 0.15)); spiral(0)
+        elif t < SN + 0.3:
+            place_ball(ball_arc(Vector((0, LOS, 0.15)), Vector((0.05, LOS - 4.2, 1.15)), (t - SN) / 0.3, 0.25).to_tuple()); spiral(t, (0, -1, 0))
+        else:
+            mid = (dak.hand_world("L") + dak.hand_world("R")) / 2 + Vector((0, 0, 0.05))
+            if t > HAND2 - 0.1:   # into the pocket
+                mid = mid.lerp(rb.torso.matrix_world @ Vector((0, 0.3 * rb.s, 0.25 * rb.s)), ease((t - (HAND2 - 0.1)) / 0.1))
+            place_ball(mid.to_tuple()); spiral(0, (1, 0.4, 0))
     else:
         u = (t - HAND2) / 8.3
         ry = lerp(ry0, GL + 4, clamp(u))
@@ -267,7 +321,9 @@ def s04_play2(t):  # 35.8 - 51.05
             place_ball(p.to_tuple()); spiral(t * 8, (0.3, -1, 0.5))
     gy = G_DEF[1] + 6
     gary_blow(t, 0.0, gy, 180, ex="smug", aim_up=0, wind_len=14, on=39.3 < t < 41.5)
-    if t < BLOW2 - 0.7:
+    if t < HAND2 + 0.5:   # the mesh, close
+        look((2.2, LOS - 0.6, 3.4), (0.3, LOS - 4.3, 1.0), 30)
+    elif t < BLOW2 - 0.7:
         look((6, LOS - 2, 1.6), (0.6, LOS - 2, 1.2), 26)
     elif t < 41.9:   # ball ripped out of his hands
         ry = rb.root.location.y
@@ -339,7 +395,7 @@ UP_Y = GL + EZ
 
 def fg_ball(t):
     """kick to the far uprights, then Gary blows it the length of the field through the other goalposts"""
-    k0 = Vector((0, FG_SPOT, 0.25))
+    k0 = Vector((0, FG_SPOT, 0.17))
     if t < KICK:
         return k0
     if t < BACK:
@@ -358,8 +414,11 @@ def s06_fg(t):  # 65.48 - 81.9
     crowd_fans(t); hawaii(t)
     park([pick, rb, te, wr2] + OL)
     gx, gy = 0.0, UP_Y + 4.0          # Gary in the far end zone, behind the uprights
+    # holder: down on his right knee beside the spot, finger on the tip of the upright ball, hand off it as the foot arrives
     dak.set_face("determined")
-    dak.pose(0.0, FG_SPOT + 0.2, 0, crouch=0.3, lean=30, armL=(80, 0), armR=(80, 0), elL=20, elR=20, knL=60, knR=50, legL=-40, legR=-20)  # holder
+    off = ease(clamp((t - (KICK - 0.08)) / 0.2))
+    dak.pose(0.55, FG_SPOT - 0.1, -25, crouch=0.35, lean=lerp(28, 10, off), legL=-85, knL=85, legR=15, knR=95,
+             armL=(lerp(40, 70, off), lerp(28, 45, off)), elL=lerp(25, 60, off), armR=(lerp(20, 30, off), 10), elR=lerp(40, 70, off), head=15)
     kx, ky = -2.4, FG_SPOT - 3.2
     if t < 70.0:     # here comes the kicker: jogs out
         run_to(kick, t, 67.4, 70.0, (-8, FG_SPOT - 10), (kx, ky), speed=10, amp=28)
@@ -372,7 +431,11 @@ def s06_fg(t):  # 65.48 - 81.9
         kick.pose(lerp(kx, -0.4, u), lerp(ky, FG_SPOT - 0.6, u), 15, lean=5, armL=(30, 40), armR=(30, 40), elL=20, elR=20,
                   legR=lerp(-30, 85, swing), knR=lerp(60, 0, swing), **({} if u < 1 else {}))
     p = fg_ball(t)
-    place_ball(p.to_tuple()); spiral(t * 5, (0, 1 if t < BACK else -1, 0.2))
+    place_ball(p.to_tuple())
+    if t < KICK:
+        spiral(0, (0, 0.12, 1))   # standing on its tip under the holder's finger
+    else:
+        spiral(t * 5, (0, 1 if t < BACK else -1, 0.2))
     if t < 75.2:
         gary_idle(t, gx, gy, 180, ex="bored")
     else:
@@ -383,8 +446,8 @@ def s06_fg(t):  # 65.48 - 81.9
         look((-1.5, FG_SPOT - 9, 1.8), (0, UP_Y, 3.5), 26)
     elif t < GOOD + 0.4:   # it's up... it's good: from behind the uprights looking back at the ball
         look((3, UP_Y + 9, 2.0), (p.x, p.y, p.z), 30)
-    elif t < BACK + 0.6:   # it's... coming back?! Gary in the foreground blasting
-        look((gx + 2.0, gy + 4.5, 2.2), (0, UP_Y - 3, 5.5), 26)
+    elif t < BACK + 0.15:   # it's... coming back?! side-on so Gary AND the ball are both in frame
+        look((gx + 4.0, UP_Y - 5.0, 1.0), (gx + 0.3, UP_Y + 1.5, 4.6), 22)   # low in front: Gary blasting AND the ball overhead
     elif t < 79.6:         # chase cam: ball screaming back down the field
         look((p.x + 6, p.y + 10, p.z + 2), (p.x, p.y - 6, p.z - 1), 30)
     else:                  # through their own goalposts: SAFETY
@@ -431,6 +494,16 @@ SHOTS = [("s01_hook", 0.0, 12.2, s01_hook, False), ("s02_setup", 12.2, 22.65, s0
          ("s03_play1", 22.65, 35.8, s03_play1, False), ("s04_play2", 35.8, 51.05, s04_play2, False),
          ("s05_play3", 51.05, 65.48, s05_play3, False), ("s06_fg", 65.48, 81.9, s06_fg, False),
          ("s07_end", 81.9, DUR, s07_end, False)]
+
+if os.environ.get("DBG"):   # DBG=gary:angle:dist:height:lens -> orbit camera on one character (pose checks)
+    _who, _a, _d, _h, _l = os.environ["DBG"].split(":")
+    def _dbg(fn):
+        def g(t):
+            fn(t); WD.settle()
+            c = globals()[_who].root.location; a = math.radians(float(_a))
+            look((c.x + float(_d) * math.sin(a), c.y + float(_d) * math.cos(a), float(_h)), (c.x, c.y, 1.1), float(_l))
+        return g
+    SHOTS = [(n, a, b, _dbg(fn), st) for n, a, b, fn, st in SHOTS]
 
 if __name__ == "__main__":
     build_crowd_field(rows=12, density=float(os.environ.get("CROWD", "0.7")))

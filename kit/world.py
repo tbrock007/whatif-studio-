@@ -403,7 +403,7 @@ class Person:
         self.set_face(faces[0])
 
     def pose(self, x, y, face=0.0, z=0.0, legL=0, legR=0, knL=0, knR=0, armL=(0, 0), armR=(0, 0), elL=0, elR=0,
-             lean=0, head=0, crouch=0.0):
+             lean=0, head=0, crouch=0.0, twL=0, twR=0):
         """angles in degrees. arm=(forward, sideways-out). face in degrees, 0 = +Y"""
         r = math.radians
         self.root.location = (x, y, 0)
@@ -414,8 +414,8 @@ class Person:
         L, R = self.limbs["L"], self.limbs["R"]
         L["hp"].rotation_euler = (r(-legL), 0, 0); R["hp"].rotation_euler = (r(-legR), 0, 0)
         L["kn"].rotation_euler = (r(-knL), 0, 0); R["kn"].rotation_euler = (r(-knR), 0, 0)
-        L["sh"].rotation_euler = (r(armL[0]), r(armL[1]), 0)
-        R["sh"].rotation_euler = (r(armR[0]), r(-armR[1]), 0)
+        L["sh"].rotation_euler = (r(armL[0]), r(armL[1]), r(-twL))   # tw: swing the raised arm around the body (deg)
+        R["sh"].rotation_euler = (r(armR[0]), r(-armR[1]), r(twR))
         L["el"].rotation_euler = (r(elL), 0, 0); R["el"].rotation_euler = (r(elR), 0, 0)
         # ground snap is deferred: settle() does ONE depsgraph update for everybody posed this frame
         self._z = z
