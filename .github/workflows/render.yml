@@ -4,6 +4,8 @@ on:
     inputs:
       episode: {description: "episode folder, e.g. ep3_clark", required: true}
       scale: {description: "render scale (0.75 = 810x1440, upscaled to 1080x1920)", required: false, default: "0.75"}
+permissions:
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -22,7 +24,7 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
       - run: bash pipeline/finish.sh "episodes/${{ inputs.episode }}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ inputs.episode }}
-          path: episodes/${{ inputs.episode }}/${{ inputs.episode }}.mp4
+      - name: publish to the videos branch
+        run: bash pipeline/publish.sh "episodes/${{ inputs.episode }}/${{ inputs.episode }}.mp4"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
