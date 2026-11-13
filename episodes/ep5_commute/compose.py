@@ -20,12 +20,12 @@ TM = json.load(open(f"{BASE}/timing.json"))
 DUR = TM[-1]["end"] + 0.35
 from edl import EDL
 E = EDL(BASE, DUR)
-SHOTS = [("s01_hook", 0.0), ("s02_redlight", 11.6), ("s03_merge", 29.35), ("s04_cone", 45.0), ("s05_prius", 56.7), ("s06_end", 76.5)]
+SHOTS = [("s01_hook", 0.0), ("s02_redlight", 11.5), ("s03_merge", 29.6), ("s04_cone", 44.55), ("s05_prius", 55.45), ("s06_end", 76.7)]
 OV.CAP["start"] = 3.0
 CHUNKS = caption_chunks(TM)
 GREEN = (60, 205, 90); PURPLE = (120, 60, 200); CONE = (255, 110, 20); GREY = (90, 95, 110); DARK = (10, 12, 26)
-BOSSES = [(11.6, 29.35, "BOSS 1", "THE RED LIGHT", RED), (29.35, 45.0, "BOSS 2", "THE MERGE", PURPLE),
-          (45.0, 56.7, "MINI BOSS", "ONE CONE", CONE), (56.7, 76.5, "FINAL BOSS", "THE PRIUS", (160, 165, 175))]
+BOSSES = [(11.5, 29.6, "BOSS 1", "THE RED LIGHT", RED), (29.6, 44.55, "BOSS 2", "THE MERGE", PURPLE),
+          (44.55, 55.45, "MINI BOSS", "ONE CONE", CONE), (55.45, 76.7, "FINAL BOSS", "THE PRIUS", (160, 165, 175))]
 _cache = {}
 
 
@@ -75,8 +75,8 @@ def title(img, t):
 
 def kevin_hp(t):
     """Kevin's patience bar, chipped by each boss, zeroed by the critical hit"""
-    keys = [(11.6, 100), (17.0, 92), (19.6, 84), (24.0, 72), (28.6, 60), (35.0, 52), (38.5, 40), (43.5, 32), (49.0, 28),
-            (55.5, 20), (64.6, 17), (68.0, 14), (71.0, 11), (72.6, 0)]
+    keys = [(11.5, 100), (16.6, 92), (19.9, 84), (24.0, 72), (28.0, 60), (34.6, 52), (41.6, 40), (44.0, 32), (49.0, 28),
+            (55.0, 20), (63.6, 17), (67.6, 14), (71.6, 11), (72.4, 0)]
     v = 100
     for (t0, a), (t1, b) in zip(keys, keys[1:]):
         if t0 <= t < t1:
@@ -102,17 +102,17 @@ def bar(d, x, y, w, h, frac, col, label, val_txt, right=False):
 
 
 def hud(img, t):
-    if not (11.6 <= t < 76.5):
+    if not (11.5 <= t < 76.7):
         return
     L, d = layer()
     hp = kevin_hp(t)
-    shake = 8 * math.sin(t * 60) if any(k - 0.4 <= t < k for k in (17.0, 19.6, 24.0, 28.6, 38.5, 72.6)) else 0
+    shake = 8 * math.sin(t * 60) if any(k - 0.4 <= t < k for k in (16.6, 19.9, 24.0, 28.0, 41.6, 72.4)) else 0
     col = GREEN if hp > 50 else (GOLD if hp > 20 else RED)
     bar(d, 40 + shake, 110, 480, 50, hp / 100, col, "KEVIN", f"PATIENCE {int(hp)}")
     for t0, t1, kind, name, c in BOSSES:
         if t0 <= t < t1:
             inf = name == "THE RED LIGHT"
-            hpb = 1.0 if t < 72.6 or name != "THE PRIUS" else 1.0
+            hpb = 1.0
             bar(d, W - 520, 110, 480, 50, hpb, c, name, "HP: INFINITE" if inf else "HP: FULL", right=True)
     img.alpha_composite(L)
 
@@ -150,48 +150,49 @@ def phone_card(img, t, t0, t1):
     d.text((165, y + 75), "31", font=F(40), fill=WHITE, anchor="mm")
     d.text((235, y + 55), "CALENDAR  ·  now", font=F(30, False), fill=(110, 110, 120), anchor="lm")
     d.text((235, y + 108), "Meeting canceled", font=F(46), fill=(20, 20, 25), anchor="lm")
-    d.text((125, y + 175), "\"we'll just send an email instead\"", font=F(36, False), fill=(60, 60, 70), anchor="lm")
+    d.text((125, y + 175), "\"this could have been an email\"", font=F(36, False), fill=(60, 60, 70), anchor="lm")
     img.alpha_composite(L)
 
 
 def game_over(img, t):
-    if t < 82.6:
+    if t < 83.3:
         return
     L, d = layer()
-    p = pop(t, 82.6, 0.35)
+    p = pop(t, 83.3, 0.35)
     d.rectangle((0, 0, W, H), fill=(0, 0, 0, int(120 * p)))
     d.text((W / 2, 560), "GAME OVER", font=F(int(150 * (0.5 + 0.5 * p))), fill=RED, anchor="mm", stroke_width=14, stroke_fill=(0, 0, 0))
-    if t > 83.3 and (t * 2) % 1 < 0.65:
+    if t > 84.0 and (t * 2) % 1 < 0.65:
         d.text((W / 2, 700), "CONTINUE?  10... 9...", font=F(54), fill=WHITE, anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0))
     img.alpha_composite(L)
 
 
 def overlays(img, t):
     title(img, t)
-    stamp(img, t, 6.9, 8.3, "BOSS FIGHT", RED, y=720, size=170, rot=-6)
-    card(img, t, 8.6, 11.5, "KEVIN", GREY, [(8.8, "Time", "8:52 AM"), (9.6, "Meeting", "9:00 AM"), (10.4, "Status", "LATE")], y=200)
+    stamp(img, t, 7.6, 8.9, "BOSS FIGHT", RED, y=720, size=170, rot=-6)
+    card(img, t, 9.0, 11.4, "KEVIN", GREY, [(9.1, "Time", "8:52 AM"), (9.8, "Meeting", "9:00 AM"), (10.5, "Status", "LATE AS HELL")], y=200)
     hud(img, t)
     for t0, t1, kind, name, c in BOSSES:
         boss_intro(img, t, t0 + 0.15, kind, name, c, 2.2 if kind != "MINI BOSS" else 1.4)
-    dmg(img, t, 16.3, "-0", (W / 2 + 120, 560))
-    dmg(img, t, 18.3, "-0", (W / 2 + 120, 560))
-    dmg(img, t, 19.0, "MISS", (W / 2 - 60, 600), GREY, 80)
-    tag(img, t, 26.4, 28.2, "+1 CAR (NOT KEVIN)", GREEN, (W / 2, 420))
-    tag(img, t, 31.6, 35.4, "SPEED: EXACTLY KEVIN'S", PURPLE, (W / 2, 420))
-    stamp(img, t, 39.9, 42.3, "HOSTAGE SITUATION", RED, y=760, size=110, rot=5)
-    tag(img, t, 46.5, 49.0, "CONES: 1", CONE, (W / 2, 420), size=64)
-    tag(img, t, 49.5, 51.8, "WORKERS: 0", GREY, (W / 2, 420), size=64)
-    stamp(img, t, 52.2, 54.0, "EST. 2019", CONE, y=760, size=130, rot=-4)
-    tag(img, t, 54.3, 56.6, "LANES CLOSED: 2", RED, (W / 2, 420), size=64)
-    tag(img, t, 60.9, 63.6, "45 MPH  ·  FAST LANE", (160, 165, 175), (W / 2, 420))
-    dmg(img, t, 64.0, "HONK!", (W / 2, 640), GOLD, 110)
-    tag(img, t, 65.5, 66.8, "IT'S NOT VERY EFFECTIVE...", GREY, (W / 2, 420))
-    dmg(img, t, 67.0, "BRIGHTS!", (W / 2, 640), GOLD, 110)
-    dmg(img, t, 67.8, "-0", (W / 2 + 150, 560))
-    tag(img, t, 69.2, 72.3, "BLINKER: ON  ·  6 MILES", CONE, (W / 2, 420))
-    stamp(img, t, 72.6, 74.2, "CRITICAL HIT!", RED, y=760, size=140, rot=-7)
-    stamp(img, t, 74.4, 76.4, "K.O.", RED, y=760, size=230, rot=4)
-    phone_card(img, t, 80.1, 82.5)
+    dmg(img, t, 15.9, "-0", (W / 2 + 120, 560))
+    dmg(img, t, 17.8, "-0", (W / 2 + 120, 560))
+    dmg(img, t, 19.4, "MISS", (W / 2 - 60, 600), GREY, 80)
+    tag(img, t, 25.8, 27.6, "+1 ASSHOLE (NOT KEVIN)", GREEN, (W / 2, 420))
+    tag(img, t, 31.9, 35.6, "SPEED: EXACTLY KEVIN'S", PURPLE, (W / 2, 420))
+    stamp(img, t, 41.9, 44.3, "LET ME IN!", RED, y=760, size=130, rot=5)
+    tag(img, t, 45.7, 46.8, "CONES: 1", CONE, (W / 2, 420), size=64)
+    tag(img, t, 46.9, 49.3, "WORKERS: 0", GREY, (W / 2, 420), size=64)
+    stamp(img, t, 50.4, 51.8, "EST. 2019", CONE, y=760, size=130, rot=-4)
+    tag(img, t, 52.0, 55.3, "LANES CLOSED: 2", RED, (W / 2, 420), size=64)
+    tag(img, t, 59.6, 62.5, "45 MPH  ·  FAST LANE", (160, 165, 175), (W / 2, 420))
+    dmg(img, t, 62.8, "HONK!", (W / 2, 640), GOLD, 110)
+    tag(img, t, 64.0, 65.3, "IT'S NOT VERY EFFECTIVE...", GREY, (W / 2, 420))
+    dmg(img, t, 65.5, "BRIGHTS!", (W / 2, 640), GOLD, 110)
+    dmg(img, t, 66.9, "-0", (W / 2 + 150, 560))
+    tag(img, t, 68.4, 72.2, "BLINKER: ON  ·  6 MILES", CONE, (W / 2, 420))
+    stamp(img, t, 72.4, 73.5, "CRITICAL HIT!", RED, y=760, size=140, rot=-7)
+    stamp(img, t, 73.6, 76.5, "K.O.", RED, y=760, size=230, rot=4)
+    tag(img, t, 79.4, 80.5, "PIT STAINS: CRITICAL", (90, 95, 110), (W / 2, 420))
+    phone_card(img, t, 80.6, 83.2)
     game_over(img, t)
 
 

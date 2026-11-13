@@ -204,7 +204,7 @@ def build_street(seed=4):
 def set_signal(state, lanes=(FAST, MID, SLOW)):
     for x in lanes:
         for k, m in WD.SIG[x].items():
-            set_glow(m, 9.0 if state == k else 0.05)
+            set_glow(m, 2.2 if state == k else 0.12)
 
 
 # ---------------------------------------------------------------- cars
@@ -257,6 +257,8 @@ class Car:
                 wl = cyl(WR, 0.32, (sx * W * 0.46, sy * Ln * 0.31, WR), trim, r, verts=12); wl.rotation_euler = (0, math.pi / 2, 0)
                 hub = cyl(WR * 0.5, 0.34, (sx * W * 0.46, sy * Ln * 0.31, WR), chrome, r, verts=8); hub.rotation_euler = (0, math.pi / 2, 0)
                 hub.parent = wl; hub.location = (0, 0, 0); hub.rotation_euler = (0, 0, 0)
+                sp = cube((WR * 1.5, 0.08, 0.36), (0, 0, 0), chrome, wl)   # spoke so the roll reads
+                wl.rotation_mode = "ZYX"
                 self.wheels.append(wl)
         # lights
         self.m_head = glow(name + "_head", (1.0, 0.95, 0.8), 1.5)
@@ -286,7 +288,7 @@ class Car:
         self.root.location = (x, y, 0); self.root.rotation_euler = (0, 0, -math.radians(face))
         d = y if dist is None else dist
         for wl in self.wheels:
-            wl.rotation_euler = (d / self.WR, math.pi / 2, 0)
+            wl.rotation_euler = (-d / self.WR, math.pi / 2, 0)   # rolls forward with travel
 
     def brights(self, on):
         for c in self.beams:

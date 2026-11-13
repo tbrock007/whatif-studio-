@@ -404,7 +404,8 @@ class Person:
 
     def pose(self, x, y, face=0.0, z=0.0, legL=0, legR=0, knL=0, knR=0, armL=(0, 0), armR=(0, 0), elL=0, elR=0,
              lean=0, head=0, crouch=0.0, twL=0, twR=0):
-        """angles in degrees. arm=(forward, sideways-out). face in degrees, 0 = +Y"""
+        """angles in degrees. arm=(forward, sideways-out). face in degrees, 0 = +Y
+        ARMS UP: raise them SIDEWAYS (out 120-160, forward ~0). forward > ~100 tucks the arm behind the big dome head."""
         r = math.radians
         self.root.location = (x, y, 0)
         self.root.rotation_euler = (0, 0, r(-face))
@@ -602,7 +603,7 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
 
 
 def _render_range(S, d, ext, f0, f1):
-    for f in range(f0, f1):
+    for f in range(f0, f1, int(os.environ.get("STRIDE", "1"))):   # STRIDE>1: cheap motion preview
         tf = _time.time()
         S.frame_set(f); bpy.context.view_layer.update(); ts = _time.time() - tf
         S.render.filepath = f"{d}/{f:04d}.{ext}"
