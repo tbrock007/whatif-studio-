@@ -415,18 +415,35 @@ class Person:
         L["sh"].rotation_euler = (r(armL[0]), r(armL[1]), 0)
         R["sh"].rotation_euler = (r(armR[0]), r(-armR[1]), 0)
         L["el"].rotation_euler = (r(elL), 0, 0); R["el"].rotation_euler = (r(elR), 0, 0)
-        # keep the shoes on the court: planted pose -> lowest sole exactly on the floor; jumping -> never below it
-        from mathutils import Vector as _V
-        bpy.context.view_layer.update()
-        fo = getattr(self, "foot_off", (0.03, -0.43))
-        lo = min((self.limbs[k]["kn"].matrix_world @ _V((0, fo[0] * self.s, fo[1] * self.s))).z for k in ("L", "R"))
-        corr = -lo if z <= 0.001 else max(0.0, -lo)
-        if abs(corr) > 1e-4:
-            self.hips.location.z += corr
+        # ground snap is deferred: settle() does ONE depsgraph update for everybody posed this frame
+        self._z = z
+        _PENDING[id(self)] = self
 
     def hand_world(self, side="R"):
-        bpy.context.view_layer.update()
+        settle()
         return self.limbs[side]["hand"].matrix_world.translation.copy()
+
+
+_PENDING = {}
+
+
+def settle():
+    """keep shoes on the floor for everyone posed since the last call: planted -> lowest sole exactly on the floor,
+    jumping -> never below it. Two depsgraph updates total instead of one per character."""
+    from mathutils import Vector as _V
+    bpy.context.view_layer.update()
+    if not _PENDING:
+        return
+    moved = False
+    for p in list(_PENDING.values()):
+        fo = getattr(p, "foot_off", (0.03, -0.43))
+        lo = min((p.limbs[k]["kn"].matrix_world @ _V((0, fo[0] * p.s, fo[1] * p.s))).z - p.root.location.z for k in ("L", "R"))
+        corr = -lo if p._z <= 0.001 else max(0.0, -lo)
+        if abs(corr) > 1e-4:
+            p.hips.location.z += corr; moved = True
+    _PENDING.clear()
+    if moved:
+        bpy.context.view_layer.update()
 
 
 ball = sphere(0.12, (0, 0, 0.12), M_BALL, seg=24)
@@ -514,6 +531,7 @@ def run(SHOTS, DUR, on_chunk=None):
             return
         f = scene.frame_current + scene.frame_subframe
         FN[n][2](FN[n][0] + f / FPS)
+        settle()
     bpy.app.handlers.frame_change_pre.append(on_frame)
     build_crowd()
     args = sys.argv[1:]
@@ -535,7 +553,7 @@ def run(SHOTS, DUR, on_chunk=None):
         for tt in [float(v) for v in args[1].split(",")]:
             for n, a, b, fn, st in SHOTS:
                 if a <= tt < (b if n != SHOTS[-1][0] else 1e9):
-                    fn(tt); bpy.context.view_layer.update()
+                    fn(tt); settle()
                     S.render.filepath = f"{OUT}/times/t{tt:06.2f}.jpg"; S.render.image_settings.file_format = "JPEG"
                     bpy.ops.render.render(write_still=True); break
         return
@@ -551,7 +569,7 @@ def run(SHOTS, DUR, on_chunk=None):
         a, b, fn, st = FN[name]
         t = float(args[2]) if len(args) > 3 else a + 0.4
         S.render.use_motion_blur = False
-        fn(t); bpy.context.view_layer.update()
+        fn(t); settle()
         S.render.filepath = f"{d}/still.{ext}" if len(args) <= 3 else f"{d}/t{t:06.2f}.{ext}"
         bpy.ops.render.render(write_still=True)
     elif mode == "chunk":

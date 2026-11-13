@@ -85,15 +85,50 @@ def build_field(endzone=(0.0, 0.13, 0.32), crowd_cols=None):
     sun = bpy.context.object; sun.data.energy = 3.2; sun.data.angle = math.radians(3); sun.rotation_euler = (math.radians(38), 0, math.radians(30))
 
 
+def merge_instances(name, items):
+    """items: [(template_obj, Matrix)] -> ONE mesh object (keeps per-face materials). Thousands of crowd objects
+    make every depsgraph update crawl; one merged mesh renders the same and costs nothing per frame."""
+    bm = bmesh.new(); mats = []; slot = {}
+    for tmpl, M in items:
+        tb = bmesh.new(); tb.from_mesh(tmpl.data); bmesh.ops.transform(tb, matrix=M, verts=tb.verts)
+        remap = []
+        for m in tmpl.data.materials:
+            if m.name not in slot:
+                slot[m.name] = len(mats); mats.append(m)
+            remap.append(slot[m.name])
+        vmap = {}
+        for v in tb.verts:
+            vmap[v.index] = bm.verts.new(v.co)
+        bm.verts.index_update()
+        for f in tb.faces:
+            try:
+                nf = bm.faces.new([vmap[v.index] for v in f.verts])
+                nf.material_index = remap[f.material_index] if remap else 0
+            except ValueError:
+                pass
+        tb.free()
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); S.collection.objects.link(o)
+    for m in mats:
+        o.data.materials.append(m)
+    return o
+
+
 def build_crowd_field(rows=14, density=0.8):
-    """call last (slow): fans on every row of all four stands"""
+    """fans on every row of all four stands, merged into one mesh"""
+    items = []
+    def fan(x, y, z):
+        rz = -math.atan2(0 - x, 0 - y)
+        R = Matrix.Rotation(rz, 4, "Z")
+        items.append((random.choice(WD._fan_body), Matrix.Translation((x, y, z)) @ R))
+        items.append((random.choice(WD._fan_head), Matrix.Translation((x, y, z + 0.44 + random.uniform(-0.02, 0.04))) @ R))
     for sgn in (-1, 1):
         for r in range(rows):
             x = sgn * (HW + 6 + r * 0.9)
-            k = 0; y = -(GL + EZ) - 4
+            y = -(GL + EZ) - 4
             while y < GL + EZ + 4:
                 if random.random() < density:
-                    WD._fan(x + random.uniform(-0.1, 0.1), y + random.uniform(-0.1, 0.1), 0.5 + r * 0.5)
+                    fan(x + random.uniform(-0.1, 0.1), y + random.uniform(-0.1, 0.1), 0.5 + r * 0.5)
                 y += 0.8
     for sgn in (-1, 1):
         for r in range(rows):
@@ -101,8 +136,9 @@ def build_crowd_field(rows=14, density=0.8):
             x = -HW - 12
             while x < HW + 12:
                 if random.random() < density:
-                    WD._fan(x + random.uniform(-0.1, 0.1), y, 0.5 + r * 0.5)
+                    fan(x + random.uniform(-0.1, 0.1), y, 0.5 + r * 0.5)
                 x += 0.8
+    return merge_instances("crowd", items)
 
 
 def make_football():
@@ -197,5 +233,6 @@ def paper_bag(person):
 
 def nozzle(lb):
     """world position + blowing direction of the leaf blower"""
+    WD.settle()
     m = lb["nozzle"].matrix_world
     return m.translation.copy(), (m.to_quaternion() @ Vector((0, 0, -1))).normalized()
