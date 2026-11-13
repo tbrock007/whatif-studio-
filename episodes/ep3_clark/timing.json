@@ -1,0 +1,140 @@
+[
+ {
+  "id": "00_hook",
+  "text": "Caitlin Clark hits logo threes for fun. But gravity on the Moon is one-sixth of Earth's. So what happens when she shoots from the logo... on the MOON?",
+  "start": 0.2,
+  "end": 10.532,
+  "pauses": [
+   [
+    3.12,
+    3.56
+   ],
+   [
+    9.08,
+    9.35
+   ]
+  ]
+ },
+ {
+  "id": "01_setup",
+  "text": "We built a regulation court right on the lunar surface. Same ball. Same ten-foot rim. One small problem: no air, and almost no gravity to bring that ball back down.",
+  "start": 10.782,
+  "end": 21.085,
+  "pauses": [
+   [
+    13.53,
+    13.77
+   ],
+   [
+    14.39,
+    14.59
+   ],
+   [
+    17.24,
+    17.44
+   ]
+  ]
+ },
+ {
+  "id": "02_shot1",
+  "text": "Shot one. Her normal logo three. She lets it fly... it's on line... it's on line... AND IT'S OVER THE BACKBOARD! It is not coming back. That ball is in orbit now.",
+  "start": 21.335,
+  "end": 33.491,
+  "pauses": [
+   [
+    22.0,
+    22.23
+   ],
+   [
+    23.65,
+    23.9
+   ],
+   [
+    24.9,
+    25.13
+   ],
+   [
+    25.87,
+    26.16
+   ],
+   [
+    27.25,
+    27.53
+   ],
+   [
+    31.21,
+    31.42
+   ]
+  ]
+ },
+ {
+  "id": "03_shot2",
+  "text": "Okay. Adjustment. She aims way, way lower. Basically a chest pass at the rim... and it lands in a crater four hundred feet away. Bounces. Bounces again. Still bouncing.",
+  "start": 33.741,
+  "end": 46.619,
+  "pauses": [
+   [
+    37.23,
+    37.43
+   ]
+  ]
+ },
+ {
+  "id": "04_shot3",
+  "text": "So she backs up. To half court. Then past half court. Then... to the next crater over. That's a quarter mile from the rim.",
+  "start": 46.869,
+  "end": 56.3,
+  "pauses": [
+   [
+    47.89,
+    48.42
+   ],
+   [
+    49.18,
+    49.58
+   ],
+   [
+    50.97,
+    51.35
+   ],
+   [
+    51.84,
+    52.16
+   ],
+   [
+    53.91,
+    54.17
+   ]
+  ]
+ },
+ {
+  "id": "05_final",
+  "text": "Deep breath. Here's the release... Ten seconds of hang time. Twenty seconds. The astronauts are checking their watches. Thirty seconds...",
+  "start": 56.55,
+  "end": 65.161,
+  "pauses": [
+   [
+    58.81,
+    59.33
+   ],
+   [
+    60.73,
+    60.94
+   ]
+  ]
+ },
+ {
+  "id": "06_swish",
+  "text": "SPLASH! FROM A QUARTER MILE! ON THE MOON!",
+  "start": 65.411,
+  "end": 68.755,
+  "pauses": []
+ },
+ {
+  "id": "07_end",
+  "text": "Final stat line. Shots: three. Balls lost to space: one. Longest three in the history of the universe. Caitlin Clark, ladies and gentlemen.",
+  "start": 69.005,
+  "end": 78.587,
+  "pauses": []
+ }
+]
