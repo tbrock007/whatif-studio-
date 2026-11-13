@@ -3,6 +3,7 @@ import json, os, subprocess, sys, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "kit"))
 from overlays import *
 import overlays as OV
+from PIL import ImageEnhance
 
 
 def lerp(a, b, u):
@@ -46,7 +47,9 @@ def base_frame(t, T=None):
     n = len([f for f in os.listdir(d) if f[0].isdigit()])
     i = max(0, min(int(round((T - E.old_to_new(a)) * FPS)), n - 1))
     ext = "jpg" if os.path.exists(f"{d}/0000.jpg") else "png"
-    return load(f"{d}/{i:04d}.{ext}").resize((W, H), Image.LANCZOS)
+    im = load(f"{d}/{i:04d}.{ext}").resize((W, H), Image.LANCZOS)
+    im = ImageEnhance.Contrast(im).enhance(1.2); im = ImageEnhance.Color(im).enhance(1.22)   # EEVEE daylight reads washed out
+    return ImageEnhance.Brightness(im).enhance(0.93)
 
 
 def layer():
@@ -152,13 +155,13 @@ def phone_card(img, t, t0, t1):
 
 
 def game_over(img, t):
-    if t < 82.0:
+    if t < 82.6:
         return
     L, d = layer()
-    p = pop(t, 82.0, 0.35)
+    p = pop(t, 82.6, 0.35)
     d.rectangle((0, 0, W, H), fill=(0, 0, 0, int(120 * p)))
     d.text((W / 2, 560), "GAME OVER", font=F(int(150 * (0.5 + 0.5 * p))), fill=RED, anchor="mm", stroke_width=14, stroke_fill=(0, 0, 0))
-    if t > 82.8 and (t * 2) % 1 < 0.65:
+    if t > 83.3 and (t * 2) % 1 < 0.65:
         d.text((W / 2, 700), "CONTINUE?  10... 9...", font=F(54), fill=WHITE, anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0))
     img.alpha_composite(L)
 
@@ -188,7 +191,7 @@ def overlays(img, t):
     tag(img, t, 69.2, 72.3, "BLINKER: ON  ·  6 MILES", CONE, (W / 2, 420))
     stamp(img, t, 72.6, 74.2, "CRITICAL HIT!", RED, y=760, size=140, rot=-7)
     stamp(img, t, 74.4, 76.4, "K.O.", RED, y=760, size=230, rot=4)
-    phone_card(img, t, 80.1, 82.6)
+    phone_card(img, t, 80.1, 82.5)
     game_over(img, t)
 
 
