@@ -1,0 +1,173 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if your morning commute was a video game? Every red light, every merge, every dumbass in the left lane... is a fucking BOSS FIGHT. Meet Kevin. Kevin is already late.",
+  "start": 0.2,
+  "end": 11.493,
+  "pauses": []
+ },
+ {
+  "id": "01_redlight",
+  "text": "Boss one. The Red Light. Health bar? Infinite. Kevin honks. Nothing. Kevin flashes his brights. Nothing. Kevin is screaming COME ON at a piece of metal on a pole! It turns green... for one car. Not Kevin.",
+  "start": 11.743,
+  "end": 29.234,
+  "pauses": [
+   [
+    12.7,
+    13.01
+   ],
+   [
+    13.83,
+    14.23
+   ],
+   [
+    14.77,
+    15.01
+   ],
+   [
+    15.65,
+    16.01
+   ],
+   [
+    16.78,
+    17.13
+   ],
+   [
+    17.59,
+    17.99
+   ],
+   [
+    19.54,
+    19.87
+   ],
+   [
+    20.31,
+    20.53
+   ],
+   [
+    24.97,
+    25.25
+   ],
+   [
+    26.36,
+    26.79
+   ],
+   [
+    28.1,
+    28.5
+   ]
+  ]
+ },
+ {
+  "id": "02_merge",
+  "text": "Boss two. The Merge. Some asshole in a pickup is matching Kevin's speed. Exactly. On purpose. Kevin speeds up. He speeds up. Kevin slows down. HE SLOWS DOWN. THIS IS A HOSTAGE SITUATION!",
+  "start": 29.484,
+  "end": 44.854,
+  "pauses": [
+   [
+    30.3,
+    30.49
+   ],
+   [
+    31.13,
+    31.33
+   ],
+   [
+    35.57,
+    35.9
+   ],
+   [
+    38.27,
+    38.55
+   ]
+  ]
+ },
+ {
+  "id": "03_cone",
+  "text": "Mini boss. One orange cone. Just one. Nobody's working. There's no construction. It's been there since twenty nineteen. And it closes TWO WHOLE LANES!",
+  "start": 45.104,
+  "end": 56.546,
+  "pauses": [
+   [
+    45.82,
+    46.38
+   ],
+   [
+    47.76,
+    48.28
+   ],
+   [
+    48.92,
+    49.45
+   ],
+   [
+    50.31,
+    50.58
+   ],
+   [
+    51.67,
+    52.11
+   ],
+   [
+    53.86,
+    54.18
+   ]
+  ]
+ },
+ {
+  "id": "04_prius",
+  "text": "And then... the final boss. A silver Prius... doing forty-five... in the fast lane. Kevin uses HONK! It's not very effective! Kevin uses BRIGHTS! The Prius uses... blinker on for six miles. Critical hit. Kevin's soul just left his body.",
+  "start": 56.796,
+  "end": 76.383,
+  "pauses": [
+   [
+    57.47,
+    57.81
+   ],
+   [
+    59.21,
+    59.57
+   ],
+   [
+    60.78,
+    61.01
+   ],
+   [
+    62.35,
+    62.62
+   ],
+   [
+    63.65,
+    63.84
+   ],
+   [
+    65.3,
+    65.48
+   ],
+   [
+    68.84,
+    69.07
+   ],
+   [
+    72.37,
+    72.57
+   ]
+  ]
+ },
+ {
+  "id": "05_end",
+  "text": "Kevin finally makes it to work. Forty minutes late. The meeting got cancelled. It was an email. It could've been an email.",
+  "start": 76.633,
+  "end": 84.87,
+  "pauses": [
+   [
+    79.69,
+    80.11
+   ],
+   [
+    81.49,
+    81.77
+   ]
+  ]
+ }
+]
