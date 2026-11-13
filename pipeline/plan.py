@@ -1,15 +1,18 @@
 """Chunks an episode's SHOTS into 40-frame render jobs -> plan.json.   python pipeline/plan.py episodes/<ep> [shot ...]"""
-import json, re, sys
+import json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kit"))
+from edl import EDL
 EP = sys.argv[1]; ONLY = sys.argv[2:]
 src = open(f"{EP}/scene.py").read()
 TM = json.load(open(f"{EP}/timing.json")); DUR = TM[-1]["end"] + 0.35
+E = EDL(EP, DUR)
 shots = re.findall(r'\("(s\d\d\w*)", ([\d.]+), (DUR|[\d.]+)', src)
 plan = []
 for n, a, b in shots:
     if ONLY and n not in ONLY:
         continue
     a = float(a); b = DUR if b == "DUR" else float(b)
-    nf = int(round((b - a) * 24))
+    nf = int(round((E.old_to_new(b) - E.old_to_new(a)) * 24))
     for f0 in range(0, nf, 40):
         plan.append([n, f0, min(nf, f0 + 40)])
 json.dump(plan, open(f"{EP}/plan.json", "w"))

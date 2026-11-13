@@ -16,6 +16,8 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 FR = os.environ.get("FRAMES", f"{BASE}/frames")
 TM = json.load(open(f"{BASE}/timing.json"))
 DUR = TM[-1]["end"] + 0.35
+from edl import EDL
+E = EDL(BASE, DUR)
 SHOTS = [("s01_hook", 0.0), ("s02_setup", 12.2), ("s03_play1", 22.65), ("s04_play2", 35.8), ("s05_play3", 51.05), ("s06_fg", 65.48), ("s07_end", 81.9)]
 OV.CAP["start"] = 3.59
 CHUNKS = caption_chunks(TM)
@@ -31,14 +33,16 @@ def load(p):
     return _cache[p]
 
 
-def base_frame(t):
+def base_frame(t, T=None):
+    """t: original-timeline time (picks the shot); T: edited-timeline time (picks the frame)"""
     name, a = SHOTS[0]
     for n, s in SHOTS:
         if t >= s:
             name, a = n, s
+    T = E.old_to_new(t) if T is None else T
     d = f"{FR}/{name}"
     n = len([f for f in os.listdir(d) if f[0].isdigit()])
-    i = max(0, min(int(round((t - a) * FPS)), n - 1))
+    i = max(0, min(int(round((T - E.old_to_new(a)) * FPS)), n - 1))
     ext = "jpg" if os.path.exists(f"{d}/0000.jpg") else "png"
     return load(f"{d}/{i:04d}.{ext}").resize((W, H), Image.LANCZOS)
 
@@ -104,8 +108,9 @@ def overlays(img, t):
         img.alpha_composite(layer)
 
 
-def frame(t):
-    img = base_frame(t).convert("RGBA")
+def frame(T):
+    t = E.new_to_old(T)
+    img = base_frame(t, T).convert("RGBA")
     overlays(img, t)
     draw_captions(img, t, CHUNKS)
     return img.convert("RGB")
@@ -114,9 +119,9 @@ def frame(t):
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         for x in sys.argv[1:]:
-            frame(float(x)).resize((540, 960)).save(f"/tmp/prev_{float(x):05.1f}.jpg", quality=85)
+            frame(E.old_to_new(float(x))).resize((540, 960)).save(f"/tmp/prev_{float(x):05.1f}.jpg", quality=85)
         sys.exit()
-    n = int(DUR * FPS)
+    n = int(E.new_dur() * FPS)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-vf", "unsharp=5:5:0.4", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", f"{BASE}/video_silent.mp4"]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

@@ -168,7 +168,7 @@ def s02_setup(t):  # 12.2 - 22.65
         look((0.2, LOS - 6.0, 17), (0, LOS + 4, 0), 24)
 
 
-SNAP1, THROW1, BLOW1 = 23.0, 27.3, 28.4
+SNAP1, THROW1, BLOW1 = 24.0, 27.3, 28.4
 
 
 def s03_play1(t):  # 22.65 - 35.8

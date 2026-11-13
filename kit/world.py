@@ -515,22 +515,29 @@ def place_ball(p, visible=True):
 
 
 # ---------------------------------------------------------------- render runner (shots are on the voice timeline)
-def run(SHOTS, DUR, on_chunk=None):
+def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
     """SHOTS: [(name, start, end, fn, still)] in seconds of the final voiceover.
     python3 scene.py chunk <shot> <f0> <f1> <scale>  |  still <shot> <t> <scale>  |  plan"""
+    from edl import EDL
+    E = EDL(ep_dir or os.path.dirname(os.path.abspath(sys.argv[0])), DUR)
     FN = {n: (a, b, fn, st) for n, a, b, fn, st in SHOTS}
     cur = {"shot": None}
 
     def nframes(n):
         a, b, fn, st = FN[n]
-        return int(round(((DUR if n == SHOTS[-1][0] else b) - a) * FPS))
+        b = DUR if n == SHOTS[-1][0] else b
+        return int(round((E.old_to_new(b) - E.old_to_new(a)) * FPS))
+
+    def at_frame(n, f):
+        """old-timeline time for frame f of shot n (frames live on the edited timeline)"""
+        return E.new_to_old(E.old_to_new(FN[n][0]) + f / FPS)
 
     def on_frame(scene, depsgraph=None):
         n = cur["shot"]
         if n is None:
             return
         f = scene.frame_current + scene.frame_subframe
-        FN[n][2](FN[n][0] + f / FPS)
+        FN[n][2](at_frame(n, f))
         settle()
     bpy.app.handlers.frame_change_pre.append(on_frame)
     build_crowd()
