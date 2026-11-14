@@ -1,0 +1,79 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Victor Wembanyama had to play a full game against one hundred toddlers? Seven foot four! Versus a hundred tiny psychopaths in diapers! Tip off.",
+  "start": 0.2,
+  "end": 11.279,
+  "pauses": []
+ },
+ {
+  "id": "01_tip",
+  "text": "Jump ball. Wemby doesn't even jump. He just holds the ball up. And they start climbing. Thirty toddlers are climbing him like a goddamn tree!",
+  "start": 11.529,
+  "end": 20.983,
+  "pauses": [
+   [
+    12.21,
+    12.57
+   ],
+   [
+    15.57,
+    15.82
+   ]
+  ]
+ },
+ {
+  "id": "02_dunk",
+  "text": "Doesn't matter. He walks it in and dunks with a toddler hanging off every limb. He posterized an entire daycare!",
+  "start": 21.233,
+  "end": 29.167,
+  "pauses": []
+ },
+ {
+  "id": "03_ankles",
+  "text": "Other end. A toddler with a pacifier crosses him up... and goes right through his legs! Wemby's on the floor! Ankles broken by a three year old!",
+  "start": 29.417,
+  "end": 38.175,
+  "pauses": []
+ },
+ {
+  "id": "04_goose",
+  "text": "Whistle. No. No way. It's the goose ref. It's at every game now. Technical foul on Wemby. For being too fucking tall.",
+  "start": 38.425,
+  "end": 47.989,
+  "pauses": [
+   [
+    38.92,
+    39.46
+   ],
+   [
+    45.9,
+    46.17
+   ]
+  ]
+ },
+ {
+  "id": "05_end",
+  "text": "Final. Wemby one twelve, toddlers four. He won. But it's nap time, and none of them will let go of his legs.",
+  "start": 48.239,
+  "end": 56.918,
+  "pauses": [
+   [
+    48.75,
+    49.03
+   ],
+   [
+    50.2,
+    50.46
+   ],
+   [
+    51.42,
+    51.96
+   ],
+   [
+    53.2,
+    53.62
+   ]
+  ]
+ }
+]
