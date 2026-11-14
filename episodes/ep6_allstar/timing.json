@@ -1,0 +1,110 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Gary... the leaf blower dad... crashed the NBA All-Star Game? Security's asleep. Gary's got a visor, a blower and zero fucks. Five All-Stars. One Gary. Let's fucking go.",
+  "start": 0.2,
+  "end": 13.091,
+  "pauses": [
+   [
+    4.68,
+    4.88
+   ],
+   [
+    11.66,
+    11.85
+   ]
+  ]
+ },
+ {
+  "id": "01_luka",
+  "text": "Luka pulls up from the logo. Big step-back... AND GARY BLOWS IT RIGHT BACK INTO HIS FACE! Luka's on the floor screaming at the ref. There is no ref. He's screaming at nothing.",
+  "start": 13.341,
+  "end": 26.679,
+  "pauses": [
+   [
+    15.1,
+    15.29
+   ],
+   [
+    23.4,
+    23.71
+   ],
+   [
+    24.68,
+    24.88
+   ]
+  ]
+ },
+ {
+  "id": "02_wemby",
+  "text": "Okay. Wemby. Eight-foot wingspan. He rises up for the dunk... Gary hits him at full throttle! Wemby is flapping off the rim like a goddamn car dealership tube man!",
+  "start": 26.929,
+  "end": 38.257,
+  "pauses": [
+   [
+    27.46,
+    27.65
+   ],
+   [
+    28.12,
+    28.32
+   ],
+   [
+    29.54,
+    29.78
+   ],
+   [
+    31.18,
+    31.4
+   ]
+  ]
+ },
+ {
+  "id": "03_jokic",
+  "text": "Then Jokic walks in. Jokic doesn't care. Wind is not real to him. He strolls through two hundred mile per hour air like it's a fucking breeze and lays it in. Gary is shook.",
+  "start": 38.507,
+  "end": 50.177,
+  "pauses": [
+   [
+    39.8,
+    40.19
+   ],
+   [
+    41.46,
+    41.67
+   ]
+  ]
+ },
+ {
+  "id": "04_dual",
+  "text": "So Gary pulls out... a SECOND leaf blower. DUAL WIELDING! He blows Shai, Ant and the whole damn West team into the upper deck!",
+  "start": 50.427,
+  "end": 60.108,
+  "pauses": [
+   [
+    51.56,
+    52.05
+   ],
+   [
+    53.64,
+    53.89
+   ],
+   [
+    55.25,
+    55.67
+   ]
+  ]
+ },
+ {
+  "id": "05_end",
+  "text": "Final. Gary wins All-Star MVP. They gave him the trophy just to make him leave. He blew it off the stage anyway.",
+  "start": 60.358,
+  "end": 68.305,
+  "pauses": [
+   [
+    66.52,
+    66.7
+   ]
+  ]
+ }
+]
