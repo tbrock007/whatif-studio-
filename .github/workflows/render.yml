@@ -8,6 +8,7 @@ on:
       shots: {description: "redo only these shots (comma list) and reuse the last run's frames for the rest", required: false, default: ""}
       env: {description: "scene settings for every chunk, e.g. BLUR=1 TAA=8", required: false, default: ""}
       variants: {description: "probe only: compare settings, e.g. BLUR=1|TAA=8", required: false, default: ""}
+      containers: {description: "max GPUs at once (fewer = fewer scene builds; use 2-3 for small redos)", required: false, default: "10"}
       max_cost: {description: "refuse to render if the projected cost (USD) is above this", required: false, default: "5"}
 permissions:
   contents: write
@@ -43,6 +44,8 @@ jobs:
           elif [ -n "${{ inputs.shots }}" ]; then for s in $(echo "${{ inputs.shots }}" | tr ',' ' '); do rm -rf "$F/$s"; done; fi
           ls "$F" 2>/dev/null | while read d; do echo "$d $(ls $F/$d | wc -l) frames kept"; done
       - name: render on Modal GPUs
+        env:
+          CONTAINERS: ${{ inputs.containers }}
         run: modal run pipeline/render_modal.py --scale ${{ inputs.scale }} --max-cost ${{ inputs.max_cost }} --env "${{ inputs.env }}" --variants "${{ inputs.variants }}" $([ "${{ inputs.probe }}" = "true" ] && echo --probe)
         env:
           EP: episodes/${{ inputs.episode }}
