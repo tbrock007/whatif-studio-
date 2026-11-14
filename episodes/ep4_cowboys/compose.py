@@ -41,9 +41,11 @@ def base_frame(t, T=None):
             name, a = n, s
     T = E.old_to_new(t) if T is None else T
     d = f"{FR}/{name}"
-    n = len([f for f in os.listdir(d) if f[0].isdigit()])
+    n = 1 + max(int(f[:4]) for f in os.listdir(d) if f[:4].isdigit())   # highest frame index (works on twos too)
     i = max(0, min(int(round((T - E.old_to_new(a)) * FPS)), n - 1))
     ext = "jpg" if os.path.exists(f"{d}/0000.jpg") else "png"
+    while i > 0 and not os.path.exists(f"{d}/{i:04d}.{ext}"):   # rendered on twos: hold the previous frame
+        i -= 1
     return load(f"{d}/{i:04d}.{ext}").resize((W, H), Image.LANCZOS)
 
 

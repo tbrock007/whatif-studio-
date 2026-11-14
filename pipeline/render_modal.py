@@ -65,8 +65,9 @@ def main(scale: float = 0.75, probe: bool = False, max_cost: float = 5.0, env: s
     plan = json.load(open(EPD / "plan.json"))
     if probe:
         plan = [plan[len(plan) // 2][:2] + [plan[len(plan) // 2][1] + 6]]
+    STEP = int(next((e.split("=")[1] for e in env.split() if e.startswith("STRIDE=")), "1"))
     def have(n, f0, f1):  # frames restored from an earlier, interrupted run
-        return all((EPD / "frames" / n / f"{f:04d}.jpg").exists() for f in range(f0, f1))
+        return all((EPD / "frames" / n / f"{f:04d}.jpg").exists() for f in range(f0, f1, STEP))
     todo = plan if probe else [c for c in plan if not have(*c)]
     if len(todo) < len(plan):
         print(f"Resuming: {len(plan) - len(todo)} of {len(plan)} chunks already rendered")
@@ -100,11 +101,12 @@ def main(scale: float = 0.75, probe: bool = False, max_cost: float = 5.0, env: s
         hw = next((l.split(None, 1)[1] for l in L if l.startswith("HW")), "")
         gpu_rate = max(RATE.values()) if not any(k in hw for k in RATE) else next(v for k, v in RATE.items() if k in hw)
         rate = max(gpu_rate, max(RATE[g] for g in GPUS)) + CPU_MEM_RATE   # price it as the dearest GPU we might get
-        secs = total * per + len(bundles) * (build + warm + 30)
+        stride = int(next((e.split("=")[1] for e in E if e.startswith("STRIDE=")), "1"))   # STRIDE=2: animate on twos
+        secs = total / stride * per + len(bundles) * (build + warm + 30)
         est = secs / 3600 * rate; worst = est * 1.25
         print(f"COST GATE: {hw.strip()} build {build:.0f}s, {per:.2f}s/frame, {total} frames in {len(bundles)} containers "
               f"-> ~{secs / 3600:.2f} container-hours, ~${est:.2f}, worst case ${worst:.2f} (cap ${max_cost:.2f})", flush=True)
-        longest = max(sum(c[2] - c[1] for c in b) for b in bundles) * per + build + warm
+        longest = max(sum(c[2] - c[1] for c in b) for b in bundles) / stride * per + build + warm
         if longest > 0.7 * TIMEOUT:
             raise SystemExit(f"Refusing to render: one container would need ~{longest / 60:.0f} min, too close to the {TIMEOUT // 60} min limit.")
         if worst > max_cost:
