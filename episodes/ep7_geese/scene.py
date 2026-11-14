@@ -245,7 +245,7 @@ def s04_bite(t):
         Q2, _ = scramble_path(min(t, bite) - lag + 0.05)
         f = facing(Q.x, Q.y, Q2.x, Q2.y) if (Q2 - Q).length > 1e-4 else 0
         if i == 0 and t > bite - 0.25:
-            back = P - Vector((math.sin(math.radians(face)), math.cos(math.radians(face)), 0)) * 0.7
+            back = P - Vector((math.sin(math.radians(face)), math.cos(math.radians(face)), 0)) * 1.0   # beak at his butt, not inside him
             waddle(g, t, back.x, back.y, face, speed=2.5, s=1.1, honk=True)
         else:
             waddle(g, t, Q.x + 0.6 * math.sin(i), Q.y, f, speed=2.2, s=1.0, honk=(i % 3 == 0))
@@ -297,11 +297,16 @@ def s06_end(t):
     MX, MY = 0.0, 0.0
     hop = abs(math.sin(t * 5))
     mahomes.set_face("shocked" if t > B["still_bit"] else "sad")
-    if t > B["still_bit"]:
-        ang = (t - B["still_bit"]) * 160
-        mahomes.pose(MX, MY, ang, z=0.4 * hop, armL=(-55, 25), armR=(-55, 25), elL=40, elR=40, legL=-25, knL=40)
-        bk = Vector((MX, MY, 0)) - Vector((math.sin(math.radians(ang)), math.cos(math.radians(ang)), 0)) * 0.7
-        waddle(CHASE[0], t, bk.x, bk.y, ang, speed=2.0, s=1.1, z=0.4 * hop, honk=True)
+    if t > B["still_bit"]:      # running laps around midfield, a goose one step behind with its beak on his ass
+        v = t - B["still_bit"]; R_ = 1.8
+        def on_circle(a):
+            p = Vector((R_ * math.sin(a), R_ * math.cos(a), 0)); tg = Vector((math.cos(a), -math.sin(a), 0))
+            return p, facing(p.x, p.y, p.x + tg.x, p.y + tg.y)
+        am = v * 2.6
+        P, fm = on_circle(am)
+        mahomes.pose(P.x, P.y, fm, z=0.35 * hop, lean=15, armL=(-55, 25), armR=(-55, 25), elL=40, elR=40, **run_cycle(t, 12, 35))
+        G, fg = on_circle(am - 1.0 / R_)
+        waddle(CHASE[0], t, G.x, G.y, fg, speed=2.4, s=1.1, honk=True)
     else:
         mahomes.pose(MX, MY, 180, armL=(-8, 12), armR=(-8, 12), elL=25, elR=25, head=10)
     place_ball((0, 0, -50), False)
@@ -310,7 +315,7 @@ def s06_end(t):
     elif t < B["still_bit"]:      # 300 geese lift off together, flying south
         look((-6, LOS + 2, 2.0), (0, LOS + 20, 8.0), 22)
     else:                         # ...still getting bit
-        look((3.0, MY - 4.5, 1.8), (MX, MY, 1.0), 28)
+        look((3.2, -5.2, 2.2), (0, 0, 0.9), 26)
 
 
 SHOTS = [

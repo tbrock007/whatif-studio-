@@ -195,16 +195,18 @@ class Goof(Person):
             hr_ = [(z, rx * 1.13, ry * 1.13) for z, rx, ry in rings[1:]]
             hel = loft(name + "_helmet", [(-0.02 * s, hw * 1.08, hd * 1.1)] + hr_, HS, HC_, self.neck, False)
             cut_mesh(hel, lambda x, y, z: not (y > hd * 0.25 and 0.03 * s < z < 0.47 * s and abs(x) < hw * 0.78))
-            if kit.get("helmet_stripe"):
-                loft(name + "_hstripe", [(z, rx * 1.005 * 0.12 / 0.12, ry * 1.005) for z, rx, ry in hr_[2:]], HS, smat("hs" + str(kit["helmet_stripe"]), kit["helmet_stripe"], st), self.neck, False, cap=False) if False else None
-                box(name + "_hstripe", (0.05 * s, hd * 2.3, 0.02 * s), (0, -0.02 * s, 0.70 * s), smat("hs" + str(kit["helmet_stripe"]), kit["helmet_stripe"], st), self.neck)
+            if kit.get("helmet_stripe"):   # narrow band that hugs the shell from brow to the back of the neck
+                hsr = [(z, rx * 1.018, ry * 1.018) for z, rx, ry in hr_]
+                hs_ = loft(name + "_hstripe", hsr, HS * 2, smat("hs" + str(kit["helmet_stripe"]), kit["helmet_stripe"], st), self.neck, False)
+                cut_mesh(hs_, lambda x, y, z: abs(x) < hw * 0.17 and not (y > hd * 0.25 and z < 0.47 * s))
             FM = smat("mask", kit.get("facemask", (0.85, 0.85, 0.88)), st)
-            yb = hd * 1.18
+            yb = hd * 1.1
             for zb in (0.1 * s, 0.22 * s):
-                box(name + "_bar", (hw * 1.5, 0.018 * s, 0.018 * s), (0, yb, zb), FM, self.neck)
-            box(name + "_vbar", (0.018 * s, 0.018 * s, 0.14 * s), (0, yb, 0.16 * s), FM, self.neck)
-            for sx in (-1, 1):
-                box(name + "_mside", (0.018 * s, hd * 0.35, 0.018 * s), (sx * hw * 0.76, yb - hd * 0.17, 0.16 * s), FM, self.neck)
+                box(name + "_bar", (hw * 1.45, 0.024 * s, 0.024 * s), (0, yb, zb), FM, self.neck)
+            box(name + "_vbar", (0.024 * s, 0.024 * s, 0.15 * s), (0, yb, 0.16 * s), FM, self.neck)
+            for sx in (-1, 1):   # cage sides run back into the shell
+                box(name + "_mside", (0.024 * s, hd * 0.3, 0.024 * s), (sx * hw * 0.72, yb - hd * 0.15, 0.16 * s), FM, self.neck)
+                box(name + "_mside2", (0.024 * s, hd * 0.3, 0.024 * s), (sx * hw * 0.72, yb - hd * 0.15, 0.22 * s), FM, self.neck)
         if look.get("visor"):
             VC = smat("visor" + str(look["visor"]), look["visor"], st)
             loft(name + "_vband", [(0.47 * s, hw * 1.03, hd * 1.03), (0.53 * s, hw * 1.02, hd * 1.02)], HS, VC, self.neck, False, cap=False)

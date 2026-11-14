@@ -5,7 +5,7 @@ flock(tpl, spots) -> ONE merged mesh of many geese (static, cheap); move the who
 from world import *
 import world as WD
 from brand import smat
-from goof import disc
+from goof import disc, stripes_mat
 import bpy
 
 
@@ -15,6 +15,8 @@ def goose_template(name="goose", ref=False):
     CR = smat("g_cream", (0.88, 0.84, 0.74), st); BK = smat("g_black", (0.04, 0.04, 0.05), st)
     WH = smat("g_white", (0.97, 0.97, 0.97), st); OR = smat("g_beak", (0.12, 0.12, 0.12), st)
     parts = []
+    if ref:   # referee shirt: vertical black-and-white stripes on the body, breast and wings
+        BR = BRD = CR = stripes_mat("g_ref_stripes", period=0.09)
     def add(o):
         parts.append(o); return o
     b = add(sphere(1.0, (0, 0, 0.58), BR, None, seg=10)); b.scale = (0.26, 0.44, 0.24)
@@ -32,10 +34,10 @@ def goose_template(name="goose", ref=False):
         br = add(cube((0.012, 0.06, 0.016), (sx * 0.08, 0.5, 1.235), WH, None)); br.rotation_euler = (math.radians(25 * sx), 0, 0)  # angry brows
         add(cyl(0.02, 0.36, (sx * 0.08, 0.02, 0.18), BK, None, verts=6))                       # legs
         add(cube((0.09, 0.12, 0.02), (sx * 0.08, 0.06, 0.01), BK, None))                       # feet
-    if ref:   # referee: striped vest + whistle
-        for k in range(5):   # stripe rings around the body
-            r_ = add(cyl(0.28, 0.055, (0, 0.0, 0.48 + k * 0.055), WH if k % 2 else BK, None, verts=12)); r_.scale = (1, 1.65, 1)
-        add(cyl(0.02, 0.1, (0.06, 0.62, 1.1), smat("whistle", (0.75, 0.75, 0.78), st), None, verts=6))
+    if ref:   # whistle on a lanyard + a little black ref cap
+        add(cyl(0.022, 0.1, (0.05, 0.6, 1.1), smat("whistle", (0.75, 0.75, 0.78), st), None, verts=6)).rotation_euler = (math.radians(90), 0, 0)
+        cap = add(sphere(1.0, (0, 0.42, 1.24), BK, None, seg=8)); cap.scale = (0.105, 0.12, 0.05)
+        add(cube((0.16, 0.1, 0.012), (0, 0.55, 1.225), BK, None))
     bpy.ops.object.select_all(action="DESELECT")
     for o in parts:
         o.select_set(True)
