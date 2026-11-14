@@ -258,7 +258,7 @@ def s04_bite(t):
 
 
 def s05_flag(t):
-    reset(t)
+    reset(t); kelce.set_face("shocked"); kelce.pose(HW + 3.0, 2.0, -90)      # off on the sideline
     for i, o in enumerate(OL):
         lay(o, -2.4 + 1.2 * i, LOS - 1.4, 0)
     P, _ = scramble_path(B["bite"])
@@ -286,7 +286,7 @@ def s05_flag(t):
 
 
 def s06_end(t):
-    reset(t)
+    reset(t); kelce.set_face("shocked"); kelce.pose(HW + 3.0, 2.0, -90)
     for i, o in enumerate(OL):
         lay(o, -2.4 + 1.2 * i, LOS - 1.4, 0)
     fly = B["fly"]
