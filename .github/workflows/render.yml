@@ -44,13 +44,12 @@ jobs:
           elif [ -n "${{ inputs.shots }}" ]; then for s in $(echo "${{ inputs.shots }}" | tr ',' ' '); do rm -rf "$F/$s"; done; fi
           ls "$F" 2>/dev/null | while read d; do echo "$d $(ls $F/$d | wc -l) frames kept"; done
       - name: render on Modal GPUs
-        env:
-          CONTAINERS: ${{ inputs.containers }}
         run: modal run pipeline/render_modal.py --scale ${{ inputs.scale }} --max-cost ${{ inputs.max_cost }} --env "${{ inputs.env }}" --variants "${{ inputs.variants }}" $([ "${{ inputs.probe }}" = "true" ] && echo --probe)
         env:
           EP: episodes/${{ inputs.episode }}
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          CONTAINERS: ${{ inputs.containers }}
       - name: save frames so a rerun picks up where this one stopped
         if: always() && inputs.probe != 'true'
         uses: actions/cache/save@v4
