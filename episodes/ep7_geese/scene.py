@@ -37,7 +37,9 @@ random.seed(7)
 spots = []
 while len(spots) < 300:
     x = random.uniform(-HW * 0.92, HW * 0.92); y = random.uniform(LOS + 1.5, LOS + 34)
-    if abs(x - 4.5) < 2.5 and LOS + 7 < y < LOS + 13:       # leave room for the hero picker
+    if 2.0 < x < 8.0 and y < LOS + 14:                     # Kelce's route + the hero picker's spot
+        continue
+    if x * x + y * y < 3.2 ** 2:                           # Mahomes ends up alone at midfield
         continue
     if all((x - a) ** 2 + (y - b) ** 2 > 1.0 for a, b, _, _ in spots[-40:]):
         spots.append((x, y, 180 + random.uniform(-25, 25), random.uniform(0.9, 1.1)))
@@ -196,16 +198,16 @@ def s03_pick(t):
     else:
         v = t - catch
         run = max(0.0, v - 0.6)
-        y = gy0 - 8.5 * run
+        y = max(own(0) - 4.0, gy0 - 8.5 * run)               # stops in the end zone to celebrate
         waddle(PICK, t, lerp(4.6, 3.0, clamp(run / 3)), y, 180, speed=2.0, s=1.1)
         place_ball(ball_at_neck(PICK)); spiral(0, (1, 0, 0.2))
     if t < rel + 0.2:
         look((MX - 2.6, MY + 2.8, 1.7), (MX + 0.5, MY, 1.5), 28)                    # front of Mahomes: the throw
     elif t < catch + 0.7:
-        look((7.2, LOS + 7.2, 1.6), (4.6, gy0, 1.3), 30)                            # the pick
+        look((8.6, LOS + 6.4, 1.8), (4.6, gy0, 1.3), 30)                            # the pick
     else:                                                                       # chase-cam on the goose waddling it back
         g = PICK.location
-        look((g.x + 2.4, g.y - 3.6, 1.4), (g.x, g.y, 0.8), 28)
+        look((g.x + 2.4, max(g.y - 3.6, own(0) - 7.5), 1.4), (g.x, g.y, 0.8), 28)
 
 
 def scramble_path(t):
@@ -248,7 +250,7 @@ def s04_bite(t):
         else:
             waddle(g, t, Q.x + 0.6 * math.sin(i), Q.y, f, speed=2.2, s=1.0, honk=(i % 3 == 0))
     if t < wiz:                    # wide: the scramble with the geese in tow
-        look((P.x + 1.5, P.y - 13, 6.5), (P.x, P.y + 1, 0.8), 26)
+        look((P.x + 1.5, P.y - 8.5, 4.0), (P.x, P.y + 1, 0.8), 26)
     elif t < bite - 0.2:           # tight on the wizard shit
         look((P.x + 3.2, P.y + 3.0, 1.6), (P.x, P.y, 1.4), 30)
     else:                          # side-on for the bite
@@ -280,7 +282,7 @@ def s05_flag(t):
         u = ease((t - B["ref_reveal"]) / 2.0)
         look(vlerp((R[0] + 1.2, R[1] - 3.8, 1.3), (R[0] + 0.8, R[1] - 2.6, 1.35), u), (R[0], R[1], 1.3), 30)
     else:                         # ref + Mahomes two-shot for the call
-        look(((R[0] + P.x) / 2 + 0.5, (R[1] + P.y) / 2 - 6.0, 1.8), ((R[0] + P.x) / 2, (R[1] + P.y) / 2, 1.2), 28)
+        look(((R[0] + P.x) / 2 + 0.5, (R[1] + P.y) / 2 - 5.2, 1.5), ((R[0] + P.x) / 2, (R[1] + P.y) / 2, 1.1), 20)
 
 
 def s06_end(t):
