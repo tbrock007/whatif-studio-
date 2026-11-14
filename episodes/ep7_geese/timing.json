@@ -1,0 +1,109 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Patrick Mahomes had to play a full game against three hundred Canada geese? Not people. Geese. The most hateful motherfuckers on God's green earth. Chiefs ball.",
+  "start": 0.2,
+  "end": 11.498,
+  "pauses": [
+   [
+    5.06,
+    5.33
+   ],
+   [
+    6.9,
+    7.15
+   ]
+  ]
+ },
+ {
+  "id": "01_snap",
+  "text": "First snap. Mahomes drops back... and the whole flock just... stares at him. Three hundred geese. Dead silent. Then they ALL honk at once and his entire O-line passes the fuck out!",
+  "start": 11.748,
+  "end": 25.787,
+  "pauses": [
+   [
+    12.39,
+    12.64
+   ],
+   [
+    13.66,
+    14.11
+   ],
+   [
+    15.77,
+    16.29
+   ],
+   [
+    17.31,
+    17.63
+   ],
+   [
+    19.11,
+    19.63
+   ],
+   [
+    20.73,
+    21.19
+   ]
+  ]
+ },
+ {
+  "id": "02_pick",
+  "text": "Mahomes fires a dime to Kelce... PICKED OFF BY A GOOSE! It caught it with its fucking neck! And it's waddling it back for six!",
+  "start": 26.037,
+  "end": 34.204,
+  "pauses": [
+   [
+    27.88,
+    28.21
+   ],
+   [
+    29.67,
+    29.89
+   ]
+  ]
+ },
+ {
+  "id": "03_bite",
+  "text": "Mahomes scrambles. The geese chase him. He's going sidearm, no-look, all that wizard shit... and a goose bites him DIRECTLY in the ass!",
+  "start": 34.454,
+  "end": 43.063,
+  "pauses": []
+ },
+ {
+  "id": "04_flag",
+  "text": "Flag on the play. The ref is also a goose. Fifteen yards. Unsportsmanlike honking. On Mahomes.",
+  "start": 43.313,
+  "end": 51.169,
+  "pauses": [
+   [
+    44.42,
+    44.83
+   ],
+   [
+    49.89,
+    50.2
+   ]
+  ]
+ },
+ {
+  "id": "05_end",
+  "text": "Final. Geese fourteen, Chiefs zero. The flock flies south for the winter. Mahomes is still getting bit at midfield.",
+  "start": 51.419,
+  "end": 60.307,
+  "pauses": [
+   [
+    53.08,
+    53.31
+   ],
+   [
+    54.48,
+    55.01
+   ],
+   [
+    57.39,
+    57.65
+   ]
+  ]
+ }
+]
