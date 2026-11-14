@@ -170,7 +170,7 @@ GARY_IN = (7.0, -2.0)
 
 
 def s01_hook(t):
-    hide_extras(); place_ball((0, 0, 0.12), False)
+    hide_extras(); place_ball((0, 0, -50), False)
     # the five line up across the logo; Gary walks out from the far sideline
     for i, p in enumerate(STARS):
         stand(p, -3.2 + i * 1.6, 1.5, 135 if i < 2 else 180 - 20 * (i - 2), "shocked" if t > B["gary_in"] else "neutral")
@@ -181,7 +181,7 @@ def s01_hook(t):
     else:
         gary_blow(t, gx, gy, facing(gx, gy, 0, 1.5), "hyped", on=False)
     if t < B["gary_in"]:            # All-Star Game crowd, wide
-        look(vlerp((7.0, -13, 7.0), (5.5, -11, 5.5), ease(t / B["gary_in"])), (0, 2, 1.0), 22)
+        look(vlerp((6.0, -11, 5.5), (4.5, -9, 4.0), ease(t / B["gary_in"])), (0, 1.5, 1.2), 28)
     elif t < B["visor"]:            # Gary strolls on, blower on his back
         look((gx - 2.0, gy - 4.5, 1.5), (gx, gy, 1.2), 30)
     elif t < B["five"]:             # hero close-up: visor, shades, zero fucks
@@ -193,8 +193,8 @@ def s01_hook(t):
 def s02_luka(t):
     hide_extras(); bench(skip=(luka,))
     LX, LY = 0.0, 0.6
-    GX, GY = 4.2, 9.6
-    gface = facing(GX, GY, 0.0, 5.0)
+    GX, GY = 1.3, 11.3
+    gface = facing(GX, GY, 0.0, 7.0)
     rel = B["luka_shot"]; blw = B["luka_blow"]; hit = blw + 0.8
     top = Vector((0, 6.2, 6.6))
     if t < rel - 0.5:                       # sizing it up at the logo
@@ -226,8 +226,8 @@ def s02_luka(t):
         gary_idle(t, GX, GY, gface, "smug")
     if t < rel:                             # behind Luka at the logo looking at the rim
         look((LX + 1.2, LY - 3.4, 2.2), (LX, LY + 4, 2.0), 28)
-    elif t < hit + 0.3:                     # wide side: the ball goes up, Gary turns it around
-        look((8.8, 2.5, 3.5), (2.2, 7.0, 3.2), 22)
+    elif t < hit + 0.3:                     # high behind Luka: ball goes up, Gary under the rim sends it straight back at him
+        look((1.6, -4.6, 3.6), (0.5, 6.5, 3.0), 24)
     else:                                   # Luka flat on the floor, close
         look((LX + 2.2, LY - 3.4, 1.4), (LX, LY - 1.6, 0.4), 28)
 
@@ -261,7 +261,7 @@ def s03_wemby(t):
     elif t < gb:
         look((3.0, 7.0, 2.2), (0.2, RIM.y, 2.8), 24)
     else:                                   # side-on: Gary right, Wemby flapping left off the rim
-        look((0.4, RIM.y - 5.8, 2.9), (-0.9, RIM.y, 3.0), 26)
+        look((-0.6, RIM.y - 4.2, 3.0), (-1.1, RIM.y, 3.0), 24)
 
 
 def s04_jokic(t):
@@ -291,7 +291,7 @@ def s04_jokic(t):
     if t < w0 + 1.6:                        # low in front of Jokic: wind howling past, he just walks
         look((jx + 0.4, jy + 3.2, 1.5), (jx, jy, 1.6), 30)
     elif t < lay_t:
-        look((5.0, jy - 1.0, 2.0), (0.3, jy + 1.5, 1.7), 26)
+        look((5.0, jy - 1.0, 2.0), (0.2, jy + 0.6, 1.6), 26)
     else:
         look((4.2, RIM.y - 5.5, 2.2), (0.3, RIM.y - 1.0, 2.2), 26)
 
@@ -300,7 +300,7 @@ SEATS = [(-5.0, 19.8, 1.6), (-2.0, 21.6, 2.6), (1.0, 23.4, 3.6), (4.0, 22.5, 3.1
 
 
 def s05_dual(t):
-    hide_extras(); place_ball((0, 0, 0.12), False)
+    hide_extras(); place_ball((0, 0, -50), False)
     GX, GY = 0.0, 3.0
     pull = B["dual_pull"]; go = B["dual_blow"]
     TUBE2.scale = (1, 1, 1) if t > pull else (0, 0, 0)
@@ -317,14 +317,16 @@ def s05_dual(t):
         gary_blow(t, GX, GY, 0, "hyped", aim_up=12 if t > go else 0, on=t > go, dual=True, length=26)
     if t < pull + 0.6:                          # tight: the second blower comes out
         look((GX + 1.6, GY + 2.2, 1.6), (GX, GY, 1.3), 30)
-    elif t < go:
-        look((GX - 1.2, GY - 3.0, 1.0), (GX, GY + 4, 1.8), 24)   # low hero: DUAL WIELDING
-    else:                                       # wide from the side: five All-Stars sailing into the upper deck
+    elif t < go:                                # low in front: both tubes pointed down the barrel. DUAL WIELDING
+        look((GX + 1.1, GY + 3.2, 0.9), (GX, GY, 1.4), 26)
+    elif t < go + 2.6:                          # wide from the side: five All-Stars sailing into the upper deck
         look((8.8, 1.5, 5.0), (0, 15, 3.0), 22)
+    else:                                       # ...and there they sit, in the cheap seats
+        look((3.0, 9.0, 3.2), (0.5, 22.0, 3.0), 26)
 
 
 def s06_end(t):
-    hide_extras(); place_ball((0, 0, 0.12), False)
+    hide_extras(); place_ball((0, 0, -50), False)
     for p, st in zip((sga, ant, luka, wemby, jokic), SEATS):
         fly(p, 999, 0, st, st, dur=1, ex="shocked")
     GX, GY = 0.0, 1.0
@@ -336,15 +338,15 @@ def s06_end(t):
         h = gary.hand_world("L"); trophy.location = (h.x, h.y, h.z - 0.05)
         winds_off(t)
     else:
-        gary_blow(t, GX, GY, 180, "smug", aim_up=20, length=14)
+        gary_blow(t, GX, GY, 0, "smug", aim_up=20, length=14)
         u = clamp((t - off) / 1.6)
-        trophy.location = (GX + 0.4 - 1.5 * u, GY - 2.0 - 12 * u, 1.4 + 7 * math.sin(math.pi * u * 0.7))
+        trophy.location = (GX + 0.4 - 1.5 * u, GY + 2.0 + 14 * u, 1.4 + 7 * math.sin(math.pi * u * 0.7))
         trophy.rotation_euler = (u * 9, u * 5, 0)
     if t < off:
         u = ease(clamp((t - B["final"]) / 3.0))
-        look(vlerp((0.4, GY - 3.0, 1.5), (0.6, GY - 4.5, 1.8), u), (GX, GY, 1.6), 30)
-    else:
-        look((1.2, GY + 3.2, 2.0), (GX - 0.6, GY - 4.0, 2.8), 26)
+        look(vlerp((0.4, GY - 2.8, 1.5), (0.5, GY - 3.6, 1.7), u), (GX, GY, 1.6), 34)
+    else:                                   # from behind Gary: the trophy sails off into the crowd
+        look((1.2, GY - 3.2, 2.0), (GX - 0.6, GY + 5.0, 3.0), 26)
 
 
 SHOTS = [
