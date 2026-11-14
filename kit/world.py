@@ -602,7 +602,22 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
     print("SECONDS", round(time.time() - t0, 1), flush=True)
 
 
+def _apply_quality(S):
+    """env knobs for cheaper renders: SHADOWQ=low (1 ray/step, half-res maps) or off (no area-light shadows)"""
+    q = os.environ.get("SHADOWQ")
+    if q in ("low", "off"):
+        for k, v in (("shadow_ray_count", 1), ("shadow_step_count", 1), ("shadow_resolution_scale", 0.5)):
+            if hasattr(S.eevee, k):
+                setattr(S.eevee, k, v)
+    if q == "off":
+        for o in bpy.data.objects:
+            if o.type == "LIGHT" and o.data.type == "AREA":
+                o.data.use_shadow = False
+
+
 def _render_range(S, d, ext, f0, f1):
+    if not globals().get("_QSET"):
+        globals()["_QSET"] = 1; _apply_quality(S)
     for f in range(f0, f1, int(os.environ.get("STRIDE", "1"))):   # STRIDE>1: cheap motion preview
         tf = _time.time()
         S.frame_set(f); bpy.context.view_layer.update(); ts = _time.time() - tf
