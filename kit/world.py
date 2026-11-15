@@ -220,10 +220,15 @@ def _fan(x, y, z):
     h = random.choice(_fan_head).copy(); h.location = (x, y, z + 0.62 + random.uniform(-0.03, 0.05)); S.collection.objects.link(h)
 
 
+_CROWD = {"built": False}
+
+
 def build_crowd():
-    """built last: every bpy.ops call gets slower with each object in the scene"""
-    if not ARENA:
+    """built last: every bpy.ops call gets slower with each object in the scene.
+    Builds once: scenes that build + merge their own crowd must not get a second, unmerged one from run()."""
+    if not ARENA or _CROWD["built"]:
         return
+    _CROWD["built"] = True
     for side in (-1, 1):
         for row in range(9):
             x = side * (10 + row * 0.9)

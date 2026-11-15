@@ -59,13 +59,24 @@ SEATS = [h.matrix_world.translation.copy() for h in _heads]
 EYE = Vector((6.0, 0.5, 2.3))            # where "you" are: the camera that the crowd turns to look at
 
 
+# every fan gets a jersey torso (no more peg-people bodies poking through the LeBron heads)
+TORSO = []
+for i, col in enumerate([GLD, PUR, WINE, WHT]):
+    o = cube((0.42, 0.27, 0.46), (0, 0, -60), smat(f"fanjersey{i}", col, "slab"), None, bevel=0.04); TORSO.append(o)
+random.seed(12)
+SEAT_COL = [random.randrange(4) for _ in SEATS]
+
+
 def crowd_mesh(name, toward=None, away=False):
-    items = [(o, o.matrix_world.copy()) for o in _bodies]
-    for p in SEATS:
+    items = []
+    for p, ci in zip(SEATS, SEAT_COL):
         tx, ty = (toward.x, toward.y) if toward is not None else (0.0, 4.0)
         f = math.atan2(tx - p.x, ty - p.y) + (math.pi if away else 0.0)
-        M = Matrix.Translation((p.x, p.y, p.z - 0.17)) @ Matrix.Rotation(-f, 4, "Z") @ Matrix.Scale(0.72, 4)
+        R_ = Matrix.Rotation(-f, 4, "Z")
+        M = Matrix.Translation((p.x, p.y, p.z - 0.17)) @ R_ @ Matrix.Scale(0.72, 4)
         items += [(o, M @ rel) for o, rel in HP_STARE]
+        Sz = Matrix.Diagonal((0.42, 0.27, 0.46, 1.0))
+        items.append((TORSO[ci], Matrix.Translation((p.x, p.y, p.z - 0.17 - 0.21)) @ R_ @ Sz))
     return FD.merge_instances(name, items)
 
 
@@ -219,24 +230,25 @@ def s03_block(t):
     if t < ch - 0.3:
         stand(CHAIN[0], -0.4, dy, 0, "determined", lean=12, armR=(25, 15), elR=60, **run_cycle(t, 11, 32))
         h = CHAIN[0].hand_world("R"); place_ball(WD.dribble_ball(h, t, 3.0))
-    else:                                 # goes up for the layup
+    else:                                 # goes up for the layup right under the rim
         z = 0.75 * math.sin(math.pi * clamp((t - (ch - 0.3)) / 1.2))
-        stand(CHAIN[0], -0.3, rim_y - 1.6, 0, "determined", z=z, armR=(20, 165), elR=5, armL=(20, 30), elL=30, legL=-30, knL=50)
+        stand(CHAIN[0], -0.45, rim_y - 1.45, 0, "determined", z=z, armR=(20, 165), elR=5, armL=(20, 30), elL=30, legL=-30, knL=50)
     # the chain: each LeBron leaps up behind the one before, higher, arm swinging down onto the ball / the guy in front
     starts = [None, ch - 0.35, b2 - 0.3, b2 + 0.55, b2 + 1.1, b2 + 1.6, b2 + 2.1, b2 + 2.6]
     for k in range(1, len(CHAIN)):
         p = CHAIN[k]
         t0 = starts[k]
-        y_air = rim_y - 1.6 - 0.95 * k
-        z_air = 0.75 + 0.62 * k
+        y_air = rim_y - 0.95 - 0.95 * (k - 1)        # #1 pins it on the glass; everyone else stacks up behind him
+        z_air = 1.15 + 0.62 * (k - 1)
         if t < t0 - 1.2:                  # trailing the play
             stand(p, 0.3 * (-1) ** k, lerp(-2.0, y_air - 1.2, ease(clamp((t - dv) / 2.5))), 0, "determined", lean=10, **run_cycle(t + k, 10, 30))
         else:
             v = clamp((t - (t0 - 0.35)) / 0.35)
-            stand(p, 0.3 * (-1) ** k, y_air, 0, "stare", z=z_air * ease(v), lean=lerp(10, 25, v), armR=(lerp(20, 150, v), 20), elR=5,
+            stand(p, 0.35 if k == 1 else 0.3 * (-1) ** k, y_air, 0, "stare", z=z_air * ease(v), lean=lerp(10, 25, v), armR=(lerp(20, 150, v), 20), elR=5,
                   armL=(10, 30), elL=20, legL=-30 * v, knL=50 * v, legR=20 * v, knR=40 * v)
-    if t >= ch:                           # pinned against the glass
-        place_ball((0, 12.62, 3.55))
+    if t >= ch:                           # pinned against the glass by the first LeBron's hand
+        h = CHAIN[1].hand_world("R")
+        place_ball((h.x, min(h.y + 0.14, 12.62), h.z + 0.1))
     if t < ch - 0.3:                      # the drive: tracking from the side
         look((5.0, dy - 2.5, 2.0), (-0.4, dy + 1.5, 1.3), 24)
     elif t < b2:                          # CHASE DOWN BLOCK
