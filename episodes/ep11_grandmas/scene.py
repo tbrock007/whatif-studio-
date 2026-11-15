@@ -490,9 +490,9 @@ def s06_end(t):
         if t < hit - 0.4:                # grandma versus goose at midfield
             look((7.0, gy - 1.0, 1.0), (0, gy - 0.8, 1.0), 24)
         elif t < hk:                     # the purse
-            look((2.6, gy - 1.2, 1.2), (gx - 0.1, gy - 0.6, 1.1), 26)
+            look((gx + 3.6, gy - 1.2, 1.4), (gx - 0.1, gy - 0.8, 1.15), 26)
         elif t < fl:                     # the goose honks
-            look((gx + 2.0, gy - 2.4, 1.3), (gx + 0.2, gy - 0.3, 1.3), 26)
+            look((gx + 3.6, gy - 1.2, 1.4), (gx - 0.1, gy - 0.8, 1.15), 26)
         else:                            # every grandma throws a flag at once
             look((5.0, gy - 6.0, 3.6), (gx, gy, 1.2), 24)
         return
