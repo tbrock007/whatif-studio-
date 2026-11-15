@@ -1,0 +1,79 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Steph Curry had to play against fifty inflatable tube men? The flailing car dealership guys! Fifty of them! Full court press! This is about to get so fucking weird.",
+  "start": 0.2,
+  "end": 11.249,
+  "pauses": []
+ },
+ {
+  "id": "01_press",
+  "text": "Steph brings it up and the tube men just start flailing. He can't see shit! It's just arms! Arms everywhere!",
+  "start": 11.499,
+  "end": 19.367,
+  "pauses": []
+ },
+ {
+  "id": "02_tall",
+  "text": "So he pulls up from the logo... blocked. By a tube. Then somebody cranks the air and they grow to twenty feet tall! He's shooting into a forest of noodles!",
+  "start": 19.617,
+  "end": 30.234,
+  "pauses": [
+   [
+    21.02,
+    21.56
+   ],
+   [
+    22.1,
+    22.63
+   ],
+   [
+    23.62,
+    23.9
+   ]
+  ]
+ },
+ {
+  "id": "03_feral",
+  "text": "Now the fans are on max and the tube men have gone feral. One wraps around Steph like a goddamn python! Another one flies off and gets stuck in the jumbotron!",
+  "start": 30.484,
+  "end": 40.15,
+  "pauses": []
+ },
+ {
+  "id": "04_goose",
+  "text": "Whistle. Oh my God. The goose ref is riding a tube man. Like a bull. Flagrant foul on Steph. For being in the way.",
+  "start": 40.4,
+  "end": 50.43,
+  "pauses": [
+   [
+    40.93,
+    41.44
+   ],
+   [
+    42.21,
+    42.4
+   ],
+   [
+    45.47,
+    45.75
+   ],
+   [
+    46.73,
+    46.92
+   ]
+  ]
+ },
+ {
+  "id": "05_end",
+  "text": "So Steph does the only thing he can do. He walks over and unplugs all fifty. Then drains it from half court over a pile of deflated noodles! The goose is still riding one.",
+  "start": 50.68,
+  "end": 63.631,
+  "pauses": [
+   [
+    52.69,
+    53.06
+   ]
+  ]
+ }
+]
