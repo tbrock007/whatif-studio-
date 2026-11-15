@@ -1,0 +1,85 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Shaquille O'Neal woke up fifty feet tall? Size four thousand shoes! A head the size of a bus! And he's late for tip off.",
+  "start": 0.2,
+  "end": 10.109,
+  "pauses": []
+ },
+ {
+  "id": "01_city",
+  "text": "He stomps through downtown at rush hour. He punts a minivan into the sky! He steps on a Prius... and doesn't even notice.",
+  "start": 10.359,
+  "end": 19.785,
+  "pauses": [
+   [
+    15.75,
+    16.3
+   ],
+   [
+    17.73,
+    18.14
+   ]
+  ]
+ },
+ {
+  "id": "02_arena",
+  "text": "He gets to the arena and he doesn't fit. So he rips the roof off. Twenty thousand fans staring up at a giant fucking nostril!",
+  "start": 20.035,
+  "end": 30.898,
+  "pauses": [
+   [
+    21.15,
+    21.58
+   ],
+   [
+    23.0,
+    23.54
+   ],
+   [
+    25.81,
+    26.32
+   ]
+  ]
+ },
+ {
+  "id": "03_dunk",
+  "text": "Tip off. Shaq picks up a city bus... and dunks the whole goddamn bus! The rim is gone! The backboard is gone! The building is shaking!",
+  "start": 31.148,
+  "end": 40.353,
+  "pauses": [
+   [
+    35.86,
+    36.05
+   ]
+  ]
+ },
+ {
+  "id": "04_goose",
+  "text": "Then the ground starts rumbling. Oh no. The goose ref is fifty feet tall too. Flagrant foul on Shaq. For destroying the city.",
+  "start": 40.603,
+  "end": 50.314,
+  "pauses": [
+   [
+    42.18,
+    42.67
+   ]
+  ]
+ },
+ {
+  "id": "05_end",
+  "text": "Shaq versus the giant goose. He swats it! It honks so hard every window downtown explodes! Final score? The city lost.",
+  "start": 50.564,
+  "end": 60.9,
+  "pauses": [
+   [
+    52.52,
+    52.83
+   ],
+   [
+    59.56,
+    60.0
+   ]
+  ]
+ }
+]
