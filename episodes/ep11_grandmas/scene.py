@@ -312,16 +312,15 @@ AY = LOS - 5.0                         # Allen's sack spot
 
 
 def allen_fall(t, t0, sit_t=None, ex="shocked"):
-    """knocked flat on his back (head toward +y, he was facing -y), then props himself up on his elbows"""
-    a = ease(clamp((t - t0) / 0.4))
-    sit_ = ease(clamp((t - sit_t) / 0.5)) if sit_t is not None else 0.0
+    """knocked back onto his butt and flat on his back, then sits up and stays sitting on the turf (facing -y)"""
+    a = ease(clamp((t - t0) / 0.45))
+    up = ease(clamp((t - sit_t) / 0.6)) if sit_t is not None else 0.0
+    allen.root.rotation_euler = (0, 0, 0)
     allen.set_face(ex)
-    allen.pose(0, AY, 180, z=0.0015, armL=(lerp(40, lerp(0, -40, sit_), a), lerp(30, lerp(120, 25, sit_), a)),
-               armR=(lerp(40, lerp(0, -40, sit_), a), lerp(30, lerp(120, 25, sit_), a)), elL=20, elR=20,
-               legL=lerp(0, -10, a), legR=lerp(0, 8, a), knL=15 * a, knR=10 * a)
-    ang = lerp(90 * a, 55, sit_) if a >= 1 else 90 * a
-    allen.root.rotation_euler = (math.radians(ang), 0, -math.radians(180))
-    allen.root.location = (0, AY, 0.16 * math.sin(math.radians(ang)))
+    allen.pose(0, AY + 0.55 * a, 180, z=lerp(0, -allen.base_h + 0.18, a), lean=lerp(lerp(0, -82, a), -6, up),
+               legL=lerp(0, -86, a), legR=lerp(0, -80, a), knL=lerp(0, 8, a), knR=lerp(0, 14, a),
+               armL=(lerp(lerp(30, 0, a), -25, up), lerp(lerp(20, 110, a), 30, up)), armR=(lerp(lerp(30, 0, a), -25, up), lerp(lerp(20, 110, a), 30, up)),
+               elL=lerp(20, 10, up), elR=lerp(20, 10, up), head=lerp(lerp(0, -20, a), 0, up))
 
 
 def s03_potty(t):
@@ -347,7 +346,7 @@ def s03_potty(t):
     WD.settle()
     mouth = allen.neck.matrix_world @ Vector((0, allen.fy + 0.03 * allen.s, 0.12 * allen.s))
     gx, gy = 2.4, AY - 3.2
-    sx, sy = mouth.x + 0.62, mouth.y - 0.15          # kneeling-height spot beside his face
+    sx, sy = mouth.x + 0.82, mouth.y                 # standing beside him, her face level with his mouth
     walk = ease(clamp((t - (B["fifteen"] + 0.8)) / 0.8))
     x, y = lerp(gx, sx, walk), lerp(gy, sy, walk)
     if t < B["fifteen"]:
@@ -356,8 +355,8 @@ def s03_potty(t):
         granny_signal(G0, x, y, facing(x, y, mouth.x, mouth.y), t, "yards" if walk < 0.05 else "stand", "stern")
     else:                                # bent over him, facing his mouth, scrubbing
         G0.set_face("stern")
-        G0.pose(sx, sy, facing(sx, sy, mouth.x, mouth.y), armR=(lerp(60, 85, 0.5 + 0.5 * math.sin(t * 16)), 8), elR=25, armL=(30, 20), elL=60,
-                lean=35, crouch=0.12, head=20)
+        G0.pose(sx, sy, facing(sx, sy, mouth.x, mouth.y), armR=(lerp(68, 86, 0.5 + 0.5 * math.sin(t * 16)), 4), elR=10, armL=(20, 20), elL=60,
+                lean=8, head=8)
         soap.location = mouth + Vector((0.05 * math.sin(t * 16), 0, 0.02)); soap.rotation_euler = (0, 0, t * 3)
         for k, b_ in enumerate(bubbles):
             ph = ((t * 0.9) + k / len(bubbles)) % 1.0
@@ -366,11 +365,11 @@ def s03_potty(t):
     if t < sk + 0.6:                     # the sack: side-on
         look((5.0, AY - 1.0, 1.6), (0, AY - 0.3, 1.0), 26)
     elif t < B["flag2"]:                 # one bad word: in his face
-        look((0.5, AY - 1.4, 1.15), (mouth.x, mouth.y, mouth.z), 30)
+        look((0.4, AY - 1.6, 1.0), (mouth.x, mouth.y, mouth.z - 0.05), 30)
     elif t < B["soap"]:                  # flag, potty mouth, fifteen yards
         look((gx - 1.4, gy - 2.6, 1.4), (gx, gy, 1.3), 28)
     elif t < B["fifty"]:                 # washing his mouth out with soap: side-on, both faces
-        look((mouth.x - 0.3, mouth.y - 2.4, 1.15), ((mouth.x + sx) / 2, (mouth.y + sy) / 2, mouth.z + 0.15), 28)
+        look((mouth.x + 0.35, mouth.y - 2.6, 1.05), ((mouth.x + sx) / 2, mouth.y, mouth.z), 28)
     else:                                # on the fifty yard line: wide
         look((7.0, AY - 4.0, 4.5), (0, AY, 0.5), 24)
 
