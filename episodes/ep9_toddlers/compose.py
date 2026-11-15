@@ -72,7 +72,7 @@ def hud(img, t):
     rrect(d, (60, y, 330, y + 140), 24, SPUR + (255,)); d.rectangle((300, y, 330, y + 140), fill=SPUR + (255,))
     d.text((90, y + 45), "WEMBY", font=F(40), fill=SILV, anchor="lm"); d.text((310, y + 75), wem, font=F(92), fill=WHITE, anchor="rm")
     d.rectangle((330, y, 600, y + 140), fill=KID + (255,))
-    d.text((350, y + 45), "TODDLERS", font=F(36), fill=WHITE, anchor="lm"); d.text((580, y + 75), "0", font=F(92), fill=WHITE, anchor="rm")
+    d.text((345, y + 45), "TODDLERS", font=F(27), fill=WHITE, anchor="lm"); d.text((580, y + 75), "0", font=F(92), fill=WHITE, anchor="rm")
     st = [(B["s02"], "1ST QTR"), (B["s03"], "1ST QTR"), (B["s04"], "2ND QTR"), (B["fall"], "ANKLES: GONE"), (B["s05"], "TECHNICAL")]
     d.text((630, y + 45), [s for a_, s in st if t >= a_][-1], font=F(40), fill=GOLD, anchor="lm")
     d.text((630, y + 100), "SNACK TIME IN 4:00", font=F(26, False), fill=(190, 195, 215), anchor="lm")

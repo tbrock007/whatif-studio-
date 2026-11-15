@@ -174,7 +174,7 @@ def s01_hook(t):
         u = ease(t / B["tall_shot"])
         look(vlerp((-6.5, -13.5, 11.5), (-3.2, -7.5, 4.0), u), (0, 0, 1.0), 24)
     elif t < B["diapers"]:               # seven foot four: from the floor up
-        look((0.45, 0.95, 0.3), (0, 0, 2.0), 16)
+        look((-0.55, 0.95, 0.3), (0, 0, 2.0), 16)
     elif t < B["tipoff"]:                # tiny psychopaths in diapers: pan across the ring at their eye level
         u = (t - B["diapers"]) / (B["tipoff"] - B["diapers"])
         a = math.radians(lerp(-150, -30, u))
