@@ -661,7 +661,14 @@ def s02_pose(t):
     if TP <= t < TP + PAUSE:
         P(0, y, 180, "hyped", **kickpose(t - TP))
     else:
-        P(0, y, 180, "smug" if t > B["notice"] else "determined", **walkpose(phi))
+        wp = walkpose(phi)
+        if TPR - 0.95 < t < TPR:                # high step: lift the left boot over the Prius, then stomp straight down on the roof
+            u = (t - (TPR - 0.95)) / 0.95
+            h = math.sin(math.pi * min(1.0, u / 0.72)) if u < 0.72 else 0.0
+            d = 1 - ease(clamp((u - 0.72) / 0.28)) if u >= 0.72 else 1.0
+            lift = h if u < 0.36 else (1.0 if u < 0.72 else d)
+            wp["knL"] += 85 * lift; wp["legL"] -= 58 * lift
+        P(0, y, 180, "smug" if t > B["notice"] else "determined", **wp)
     return y, phi
 
 
@@ -692,7 +699,7 @@ def s02_city(t):
         if t > TPR - 0.6:
             lb = shoe("L")
             over = lb[0].x - 0.3 < PRIUS_AT.x + 0.93 and lb[1].x + 0.3 > PRIUS_AT.x - 0.93 and lb[0].y < PRIUS_AT.y + 2.25 and lb[1].y > PRIUS_AT.y - 2.25
-            k = clamp(lb[0].z / 1.5) if over else 1.0
+            k = clamp(lb[0].z / 1.52) if over else 1.0
             k = max(0.07, k)
             prius.root.scale = (1 + 0.25 * (1 - k), 1 + 0.06 * (1 - k), k)
     amp = 0.06 * stomp(phi) if not (TP <= t < TP + PAUSE) else 0.0
@@ -730,7 +737,23 @@ def roof_state(t, hz):
     ROOF.matrix_world = M
 
 
-LEANIN = dict(STAND, lean=30, head=46, armL=(70, 30), armR=(70, 30), elL=30, elR=30, legL=-4, legR=12, knL=6, knR=16)
+def lean_pose(a, el=12):
+    return dict(STAND, z=1.0, lean=24, head=40, armL=(a, 26), armR=(a, 26), elL=el, elR=el, legL=-4, legR=12, knL=6, knR=16)
+
+
+Y_LEAN = Y_RIP - 1.4                            # far enough in that his face clears the wall
+_best = None
+for _el in range(0, 130, 4):                    # bend the elbows until the palms land on the wall top (not through it)
+    _a = solve(lambda a: hands_mid(lean_pose(a, _el), Y_LEAN).z, 40, 160, AWH + 0.95)
+    _h = hands_mid(lean_pose(_a, _el), Y_LEAN)
+    _e = shaq.limbs["L"]["el"].matrix_world.translation
+    _clip = max(0.0, (WALL_OUT + 0.5) - _e.y) * max(0.0, (AWH + 0.85) - _e.z)     # elbow/forearm through the wall
+    _err = abs(_h.y - (WALL_IN - 0.15)) + 3 * abs(_h.z - (AWH + 0.95)) + 20 * _clip
+    if _best is None or _err < _best[0]:
+        _best = (_err, _a, _el)
+A_LEAN, EL_LEAN = _best[1], _best[2]
+LEANIN = lean_pose(A_LEAN, EL_LEAN)
+print(f"[ep14] A_LEAN={A_LEAN:.1f} EL={EL_LEAN} Y_LEAN={Y_LEAN:.2f} hands={tuple(round(v, 2) for v in hands_mid(LEANIN, Y_LEAN))}", flush=True)
 
 
 def s03_arena(t):
@@ -762,7 +785,7 @@ def s03_arena(t):
             roof_state(t, max(ROOF_REST.z, hz))
     else:                                       # leans in over the open arena and stares down
         u = ease(clamp((t - B["inside"]) / 0.8))
-        P(0, Y_RIP - 1.4 * u, 180, "stare", **mix(STAND, LEANIN, u))
+        P(0, lerp(Y_RIP, Y_LEAN, u), 180, "stare", **mix(STAND, LEANIN, u))
     crowd(up=t > B["inside"] - 0.1)
     if t < tf:                                  # he gets to the arena
         cam((22.0, -88.0, 16.0), (0, -108.0, 7.0), 22)
@@ -775,7 +798,7 @@ def s03_arena(t):
     else:                                       # at a giant nostril
         u = ease((t - B["nostril"]) / (B["s04"] - B["nostril"]))
         n_ = nose()
-        cam((n_.x + 0.4, n_.y - 3.6, n_.z - 0.7), (n_.x, n_.y + 0.4, n_.z + 1.5), lerp(19, 27, u))
+        cam((n_.x + 0.4, n_.y - 3.4, max(n_.z - 0.5, AWH + 0.75)), (n_.x, n_.y + 0.4, n_.z + 1.2), lerp(19, 27, u))
 
 
 # ---------------------------------------------------------------- s04: the dunk
