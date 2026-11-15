@@ -38,41 +38,49 @@
  },
  {
   "id": "04_goose",
-  "text": "Whistle. No. No way. It's the goose ref. It's at every game now. Technical foul on Wemby. For being too fucking tall.",
+  "text": "Whistle. No. No way. It's the goose ref. Technical foul on Wemby. For being too fucking tall.",
   "start": 38.425,
-  "end": 47.989,
+  "end": 46.559,
   "pauses": [
    [
     38.92,
     39.46
    ],
    [
-    45.9,
-    46.17
+    43.01,
+    43.21
+   ],
+   [
+    44.47,
+    44.74
    ]
   ]
  },
  {
   "id": "05_end",
-  "text": "Final. Wemby one twelve, toddlers four. He won. But it's nap time, and none of them will let go of his legs.",
-  "start": 48.239,
-  "end": 56.918,
+  "text": "Final. Wemby one twelve, toddlers four. He won. But it's nap time.",
+  "start": 46.809,
+  "end": 54.709,
   "pauses": [
    [
-    48.75,
+    47.32,
+    47.6
+   ],
+   [
+    48.77,
     49.03
    ],
    [
-    50.2,
-    50.46
+    49.99,
+    50.53
    ],
    [
-    51.42,
-    51.96
+    51.77,
+    52.19
    ],
    [
-    53.2,
-    53.62
+    53.1,
+    54.71
    ]
   ]
  }

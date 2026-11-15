@@ -72,10 +72,25 @@ def build_swarm():
         for o in parts[j % 5]:
             groups[j % 2].append((o, M @ o.matrix_world))
     A = FD.merge_instances("swarmA", groups[0]); Bm = FD.merge_instances("swarmB", groups[1])
+    # nap time: the same kids flat on their backs, asleep all over the court
+    for i, k in enumerate(tpls):
+        k.set_face("flop")
+        k.pose(0, 0, 0, z=0.0015, armL=(0, 150 - 20 * i), armR=(0, 40 + 15 * i), elL=20, elR=30, legL=-10 + 6 * i, legR=8, knL=15, knR=25)
+        k.root.rotation_euler = (math.pi / 2, 0, 0); k.root.location = (0, 0, 0.16 * k.s)
+    WD.settle()
+    parts = [[o for o in k.root.children_recursive if o.type == "MESH" and not o.hide_render] for k in tpls]
+    nap = []
+    for j, (x, y) in enumerate(spots + [(random.uniform(-1.9, 1.9), random.uniform(-9, 9)) for _ in range(14)]):
+        if x * x + y * y < 2.0 ** 2:
+            continue
+        M = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(random.uniform(0, TAU), 4, "Z")
+        for o in parts[j % 5]:
+            nap.append((o, M @ o.matrix_world))
+    Z = FD.merge_instances("swarmNap", nap); Z.location = (0, 0, -50)
     for k in tpls:
         for o in list(k.root.children_recursive) + [k.root]:
             bpy.data.objects.remove(o)
-    return A, Bm
+    return A, Bm, Z
 
 
 build_crowd()
@@ -84,10 +99,13 @@ _fans = [o for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith(
 FD.merge_instances("crowd", [(o, o.matrix_world.copy()) for o in _fans])
 for o in _fans:
     bpy.data.objects.remove(o)
-SWA, SWB = build_swarm()
+SWA, SWB, SWZ = build_swarm()
 
 
-def swarm(t, hype=1.0):
+def swarm(t, hype=1.0, asleep=False):
+    SWZ.location = (0, 0, 0 if asleep else -50)
+    if asleep:
+        SWA.location = SWB.location = (0, 0, -50); return
     SWA.location = (0, 0, 0.05 * hype * abs(math.sin(t * 7)))
     SWB.location = (0, 0, 0.05 * hype * abs(math.sin(t * 7 + 1.6)))
 
@@ -218,30 +236,47 @@ def s02_tip(t):
 RY = RIM.y - 0.42
 
 
+_DD = {}
+DUNK_POSE = dict(lean=14, armR=(30, 155), elR=5, armL=(0, 150), elL=10, legL=-25, knL=35, legR=10, knR=20)
+
+
+def dunk_delta():
+    """how far (x, y, z) his body has to travel so the dunking hand ends up right on the rim"""
+    if "d" not in _DD:
+        wemby.pose(0, RY, 0, z=0.6, **DUNK_POSE)
+        h = wemby.hand_world("R")
+        _DD["d"] = Vector((RIM.x - h.x, RIM.y - 0.1 - h.y, RIM.z + 0.2 - h.z))
+    return _DD["d"]
+
+
 def wemby_dunk(T, t):
-    """walk the aisle to the rim with 10 toddlers attached, dunk, land"""
+    """walk the aisle to the rim with 10 toddlers attached, rise until the hand is at the rim, slam it through"""
     w0, dk = B["walk"], B["dunk"]
-    y0, y1 = 0.0, RY
+    D = dunk_delta()
     if T < dk - 0.55:
         u = clamp((T - w0) / (dk - 0.55 - w0))
-        y = lerp(y0, y1, u)
+        y = lerp(0.0, RY, u)
         wemby.set_face("determined")
         wemby.pose(0, y, 0, lean=8, armR=(0, 172), elR=4, armL=(25 + 20 * math.sin(T * 6), 20), elL=40, **(run_cycle(T, 6, 22) if 0 < u < 1 else {}))
         h = wemby.hand_world("R"); place_ball((h.x, h.y, h.z + 0.16))
     else:
-        v = T - (dk - 0.55)
-        z = 0.6 * math.sin(math.pi * clamp(v / 1.1))
+        v = T - (dk - 0.55)                      # 0 takeoff, 0.55 hand at the rim, 1.2 landed
+        k = ease(clamp(v / 0.55))
+        arc = math.sin(0.5 * math.pi * clamp(v / 0.55)) if v < 0.55 else math.cos(0.5 * math.pi * clamp((v - 0.55) / 0.65))
         wemby.set_face("determined" if v < 0.55 else "smug")
-        wemby.pose(0, y1, 0, z=z, lean=14 if v < 0.8 else 4, armR=(25, 165) if v < 0.75 else (20, 30), elR=5, armL=(0, 150) if v < 0.75 else (20, 30), elL=10,
-                   legL=-25 if z > 0.05 else 0, knL=35 if z > 0.05 else 0, legR=10, knR=20 if z > 0.05 else 0)
+        up = v < 0.85
+        wemby.pose(D.x * k, RY + D.y * k, 0, z=(0.6 + D.z) * arc, **(DUNK_POSE if up else dict(lean=4, armR=(20, 30), elR=5, armL=(20, 30), elL=10)))
         h = wemby.hand_world("R")
-        if v < 0.55:
-            place_ball((h.x, h.y, h.z + 0.14))
-        else:                            # through the net
-            d = v - 0.55
-            place_ball((RIM.x, RIM.y, max(0.12, RIM.z + 0.1 - 6 * d * d - 0.5 * d)))
-    for i, k in enumerate(KIDS):
-        cling(k, i, T, 1.0)
+        if v < 0.5:                              # ball rides up in his hand
+            place_ball((h.x, h.y + 0.04, h.z + 0.14))
+        elif v < 0.62:                           # hand at the rim: jam it down into the cylinder
+            u = (v - 0.5) / 0.12
+            place_ball(vlerp((h.x, h.y + 0.04, h.z + 0.14), (RIM.x, RIM.y, RIM.z + 0.02), u))
+        else:                                    # through the net to the floor
+            d = v - 0.62
+            place_ball((RIM.x, RIM.y, max(0.12, RIM.z + 0.02 - 5 * d * d - 1.2 * d)))
+    for i, k_ in enumerate(KIDS):
+        cling(k_, i, T, 1.0)
     return wemby.root.location
 
 
@@ -280,8 +315,8 @@ def fallen(t, t0=None, ex="shocked"):
 def paci_path(t):
     """dribbles up, crossover, between the legs, stops behind him and turns around"""
     keys = [(B["s04"], (0.0, WY - 7.0)), (B["cross"] - 0.7, (0.0, WY - 1.9)), (B["cross"] - 0.3, (-0.55, WY - 1.7)),
-            (B["cross"] + 0.1, (0.55, WY - 1.55)), (B["legs"] - 0.6, (0.1, WY - 1.3)), (B["legs"] + 0.5, (0.0, WY + 1.6)),
-            (B["legs"] + 1.0, (0.0, WY + 2.6))]
+            (B["cross"] + 0.1, (0.55, WY - 1.55)), (B["legs"] - 0.6, (WX, WY - 1.3)), (B["legs"] + 0.5, (WX, WY + 1.6)),
+            (B["legs"] + 1.0, (WX, WY + 2.6))]
     for (a, pa), (b, pb) in zip(keys, keys[1:]):
         if t <= b:
             u = clamp((t - a) / (b - a)); return Vector((lerp(pa[0], pb[0], u), lerp(pa[1], pb[1], u), 0)), t < keys[-1][0]
@@ -294,15 +329,18 @@ def s04_ankles(t):
     lunge = ease(clamp((t - (B["cross"] - 0.1)) / 0.35))
     if t < B["fall"]:
         wemby.set_face("determined" if t < B["cross"] else "shocked")
-        wemby.pose(WX - 0.25 * lunge, WY, 180, crouch=0.04, lean=lerp(10, 30, lunge), armL=(lerp(15, 60, lunge), 75), armR=(lerp(15, 40, lunge), 75), elL=20, elR=20)
-        spread(wemby, 21)
+        wemby.pose(WX, WY, 180, crouch=0.04, lean=lerp(10, 30, lunge), armL=(lerp(15, 60, lunge), 75), armR=(lerp(15, 40, lunge), 75), elL=20, elR=20)
+        spread(wemby, 31)
     else:
         fallen(t, B["fall"])
     handed = "R" if t < B["cross"] - 0.3 or t > B["cross"] + 0.1 else "L"
     paci.set_face("smug" if t > B["cross"] else "determined")
     turned = t > B["legs"] + 1.0
-    paci.pose(P.x, P.y, 0, lean=0 if turned else 15, armR=(30, 15), elR=50, armL=(30, 15), elL=50,
-              **(run_cycle(t, 14, 30) if moving else {}))
+    duck = clamp(1 - abs(t - (B["legs"] - 0.05)) / 0.45) if not turned else 0.0      # ducks under the crotch
+    rc = run_cycle(t, 14, 30) if moving else {}
+    if duck > 0:
+        rc = dict(rc, knL=rc.get("knL", 0) + 50 * duck, knR=rc.get("knR", 0) + 50 * duck)
+    paci.pose(P.x, P.y, 0, crouch=0.28 * duck, lean=0 if turned else 15 + 30 * duck, armR=(30, 8), elR=50, armL=(30, 8), elL=50, **rc)
     if turned:
         place_ball((P.x + 0.25, P.y + 0.2, 0.12))
     else:
@@ -325,7 +363,7 @@ def s05_goose(t):
     paci.set_face("smug"); paci.pose(P.x, P.y, 0, armR=(20, 15), elR=40, armL=(80, 10), elL=120)
     place_ball((P.x + 0.25, P.y + 0.2, 0.12))
     tall = B["tall"]
-    gx, gy = 0.95, WY + 1.2
+    gx, gy = 1.5, WY + 1.2
     u = ease(clamp((t - B["s05"]) / 2.2))
     rx, ry = lerp(6.5, gx, u), lerp(WY + 2.5, gy, u)
     honk = B["tech"] <= t < B["tech"] + 1.4 and (t * 3) % 1 < 0.5
@@ -334,7 +372,7 @@ def s05_goose(t):
         waddle(REF, t, rx, ry, facing(rx, ry, WX, WY + 1.5), speed=0.5 if u < 1 else 0.25, s=1.4, honk=honk)
     else:                                # he gets up. the goose looks up at him. for being too tall.
         wemby.set_face("sad"); wemby.pose(WX, WY + 1.0, 90, armL=(0, 12), armR=(0, 12), elL=10, elR=10, head=20)
-        waddle(REF, t, gx + 0.5, gy, -90, speed=0.25, s=1.4, honk=(t * 2.5) % 1 < 0.4)
+        waddle(REF, t, 2.05, gy, -90, speed=0.25, s=1.3, honk=(t * 2.5) % 1 < 0.4)
     if t < B["reveal"]:                  # whistle... no. no way.
         look((1.2, WY - 4.0, 2.6), (rx, ry, 0.7), 24)
     elif t < B["tech"]:                  # it's the goose ref: push in
@@ -347,35 +385,38 @@ def s05_goose(t):
         look((1.5, gy - 2.6, 0.45), (gx * 0.5, gy, lerp(1.0, 2.4, v)), 20)
 
 
-SLEEPERS = [0, 1, 2, 3, 8, 5]
+def nap_kid(p, i):
+    a = math.radians(i * 36 + 10); r = 1.5 + 0.35 * (i % 3)
+    x, y = r * math.cos(a), r * math.sin(a)
+    p.set_face("flop")
+    p.pose(0, 0, 0, z=0.0015, armL=(0, 150), armR=(0, 30 + 10 * i), elL=20, elR=30, legL=-10, legR=8, knL=15, knR=25)
+    p.root.rotation_euler = (math.pi / 2, 0, math.radians(i * 71))
+    p.root.location = (x, y, 0.16 * p.s)
 
 
 def s06_end(t):
     reset(t)
-    swarm(t, 0.0)
-    u = clamp((t - B["s06"]) / (DUR - B["s06"]))
-    wy = lerp(4.0, -3.0, u)
-    wemby.set_face("bored" if t < B["won"] else "sad")
-    wemby.pose(0, wy, 180, lean=6, head=10, armL=(5, 15), armR=(5, 15), elL=15, elR=15, **run_cycle(t, 3.2, 14))
-    WD.settle()
-    for j, i in enumerate(SLEEPERS):
-        cling(KIDS[i], i, t, 1.0, asleep=True)
-    place_ball((2.0, 6.0, 0.12))
+    swarm(t, asleep=True)
+    for i, k in enumerate(KIDS):
+        nap_kid(k, i)
+    v = t - B["s06"]
+    look_dir = 55 * math.sin(v * 1.3) + 20 * math.sin(v * 3.1)       # turning around: where did everybody go
+    wemby.set_face("shocked" if (v * 0.7) % 2 < 1 else "scared")
+    wemby.pose(0, 0, 180 + look_dir, head=-5 + 10 * math.sin(v * 2), armL=(15, 35), armR=(15, 35), elL=70, elR=70, lean=-3)
+    place_ball((0.6, -1.1, 0.12))
     WD.settle()
     for j, z in enumerate(ZS):          # Z's floating up off the sleepers
-        k = KIDS[SLEEPERS[j * 2]]
-        hd = k.neck.matrix_world.translation
+        hd = KIDS[j * 3].neck.matrix_world.translation
         ph = ((t * 0.6) + j / 3) % 1.0
-        z.location = (hd.x + 0.25 + 0.2 * ph, hd.y - 0.1, hd.z + 0.3 + 0.9 * ph); z.scale = [0.6 + 0.6 * ph] * 3
-    W = wemby.root.location
-    if t < B["won"]:                     # final: wide, high
-        look((5.0, -9.5, 5.2), (0, 1.0, 1.0), 24)
-    elif t < B["nap"]:
-        look((1.6, W.y - 4.2, 1.8), (0, W.y, 1.5), 24)
-    elif t < B["legs_wide"]:             # nap time: the sleepers on his legs
-        look((W.x + 0.9, W.y - 1.7, 0.75), (W.x, W.y, 0.65), 26)
-    else:                                # none of them will let go
-        look((1.0, W.y - 6.0, 1.1), (0, W.y, 1.3), 26)
+        z.location = (hd.x + 0.2 * ph, hd.y - 0.1, hd.z + 0.25 + 0.9 * ph); z.scale = [0.5 + 0.6 * ph] * 3
+    if t < B["won"]:                     # final: wide, high, a whole court of sleeping toddlers
+        u = ease(v / (B["won"] - B["s06"]))
+        look(vlerp((4.5, -10.5, 6.5), (3.0, -8.0, 5.0), u), (0, 0, 0.6), 24)
+    elif t < B["nap"]:                   # he won
+        look((1.0, -4.2, 1.8), (0, 0, 1.6), 26)
+    else:                                # nap time: low across the sleepers, Wemby confused in the middle
+        u = ease(clamp((t - B["nap"]) / (DUR - B["nap"])))
+        look(vlerp((1.6, -3.4, 0.45), (1.2, -4.6, 0.9), u), (0, 0, 1.3), 22)
 
 
 SHOTS = [
