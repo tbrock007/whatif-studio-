@@ -25,6 +25,8 @@ kelce = Goof("kelce", 1.95, dict(CHIEFS, number=87), dict(skin=(0.95, 0.8, 0.68)
 allen = Goof("allen", 1.98, dict(BILLS, number=17), dict(skin=(0.93, 0.77, 0.64), build=1.3), faces=PF + ("stern",))
 OL = [Goof(f"ol{i}", 1.95, dict(CHIEFS, number=n), dict(skin=s, build=1.6), faces=PF)
       for i, (n, s) in enumerate([(62, (0.4, 0.27, 0.18)), (65, (0.92, 0.75, 0.62)), (52, (0.5, 0.33, 0.22))])]
+BD = [Goof(f"bd{i}", 1.95, dict(BILLS, number=n), dict(skin=s, build=1.5), faces=PF)
+      for i, (n, s) in enumerate([(91, (0.45, 0.3, 0.2)), (95, (0.9, 0.73, 0.6)), (58, (0.36, 0.24, 0.16)), (23, (0.6, 0.42, 0.3))])]
 PLAYERS = [mahomes, kelce, allen] + OL
 
 # ---------------------------------------------------------------- the crew: seven grandmas
@@ -88,9 +90,11 @@ REFT = goose_template("refgoose_tpl", ref=True)
 REF = hero_goose(REFT, "ref_goose")
 TAN = smat("trench", (0.62, 0.5, 0.33), "slab"); HAT = smat("fedora", (0.18, 0.15, 0.12), "slab")
 coat = empty("coat", (0, 0, 0), REF)
-bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.38, radius2=0.2, depth=0.62, location=(0, 0, 0))
-c = bpy.context.object; c.data.materials.append(TAN); c.parent = coat; c.location = (0, -0.02, 0.55)
-bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.17, radius2=0.12, depth=0.16, location=(0, 0, 0))
+bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.47, radius2=0.25, depth=0.74, location=(0, 0, 0))
+c = bpy.context.object; c.data.materials.append(TAN); c.parent = coat; c.location = (0, -0.02, 0.5)
+for sx in (-1, 1):   # popped lapels
+    l_ = cube((0.05, 0.16, 0.2), (sx * 0.17, 0.2, 0.78), TAN, coat); l_.rotation_euler = (math.radians(-20), 0, math.radians(sx * 25))
+bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.21, radius2=0.14, depth=0.2, location=(0, 0, 0))
 c = bpy.context.object; c.data.materials.append(TAN); c.parent = coat; c.location = (0, 0.22, 0.9); c.rotation_euler = (math.radians(-18), 0, 0)
 cyl(0.2, 0.025, (0, 0.42, 1.27), HAT, coat); cyl(0.11, 0.14, (0, 0.42, 1.34), HAT, coat)
 fired_box = cube((0.36, 0.28, 0.22), (0, -300, -50), smat("cardbox", (0.72, 0.58, 0.4), "slab"))
@@ -136,7 +140,7 @@ def park(*objs):
 
 def reset(t):
     lights(1.0)
-    park(*PLAYERS, *GR, REF, soap, *bubbles, *FLAGS, fired_box)
+    park(*PLAYERS, *BD, *GR, REF, soap, *bubbles, *FLAGS, fired_box)
     picnic.location = (0, -300, 0)
     coat.scale = (0, 0, 0); wear_jacket(False)
     for o in COOKIES:
@@ -203,6 +207,26 @@ def crew(t, spots, face_to=None, ex="stern", skip=()):
 
 
 LINEUP = [(-4.5 + 1.5 * i, LOS + 9.0) for i in range(7)]
+REFSPOTS = [(-2.0, LOS + 6.5), (6.5, LOS + 11.0), (-HW + 1.2, LOS + 3.0), (HW - 1.2, LOS - 2.0), (4.2, LOS - 9.0), (-6.0, LOS - 6.5), (-7.0, LOS + 13.0)]
+
+
+def defense(t, engaged=False):
+    """Bills D across the line from the Chiefs"""
+    for i, d in enumerate(BD[:3]):
+        x = -1.3 + 1.3 * i
+        if engaged:
+            d.set_face("determined")
+            d.pose(x + 0.05, LOS + 0.55, 180, crouch=0.15, lean=40, armL=(80, 10), armR=(80, 10), elL=30, elR=30, legL=-20, legR=25, knL=30, knR=20)
+        else:
+            stance(d, x, LOS + 0.7, 180)
+    stand(BD[3], 2.6, LOS + 5.0, 180, "determined", crouch=0.12, lean=15, armL=(20, 30), armR=(20, 30), elL=40, elR=40)
+
+
+def refs(t, skip=(0,), face_to=(0, LOS)):
+    for i, (g, (x, y)) in enumerate(zip(GR, REFSPOTS)):
+        if i in skip:
+            continue
+        stand(g, x, y, facing(x, y, *face_to), "stern", armL=(10, 15), armR=(10, 15), elL=40 + 8 * math.sin(t * 2 + i), elR=40)
 
 
 # ---------------------------------------------------------------- shots
@@ -216,15 +240,17 @@ def s01_hook(t):
         return
     walk = clamp((t - B["grandmas"]) / 3.0)
     spots = [(x, lerp(LOS + 22, y, ease(walk))) for x, y in LINEUP]
-    for i, (g, (x, y)) in enumerate(zip(GR, spots)):
-        g.set_face("stern" if i % 2 else "smug")
-        g.pose(x, y, 180, armL=(15, 12), armR=(15, 12), elL=30, elR=30, **(run_cycle(t + i, 7, 18) if walk < 1 else {}))
-    if t >= B["teams"]:                  # Chiefs vs Bills lined up behind them
+    if t < B["teams"]:
+        for i, (g, (x, y)) in enumerate(zip(GR, spots)):
+            g.set_face("stern" if i % 2 else "smug")
+            g.pose(x, y, 180, armL=(15, 12), armR=(15, 12), elL=30, elR=30, **(run_cycle(t + i, 7, 18) if walk < 1 else {}))
+    else:                                # Chiefs vs Bills, the crew spread out at their ref spots
+        refs(t, skip=())
         for i, o in enumerate(OL):
             stance(o, -1.3 + 1.3 * i, LOS - 0.7, 0)
         stand(mahomes, 0, LOS - 4.5, 0, "determined", armR=(25, 15), elR=100)
         stand(kelce, 3.6, LOS - 0.9, 0, "determined", crouch=0.15, lean=20)
-        stance(allen, -3.0, LOS + 1.5, 180, "stern")
+        defense(t)
     if t < B["seven"]:                   # a crew of grandmas walks out: wide
         look((7.0, LOS - 1.0, 3.0), (0, LOS + 12, 1.0), 24)
     elif t < B["zero"]:                  # seven of them: dolly across the faces
@@ -236,7 +262,7 @@ def s01_hook(t):
         look((LINEUP[3][0] + 0.5, LINEUP[3][1] - 2.2, 1.3), (LINEUP[3][0], LINEUP[3][1], 1.1), 30)
         FLAGS[0].location = (LINEUP[3][0] - 0.25, LINEUP[3][1] - 0.45, 0.95)
     else:                                # Chiefs versus Bills. let's go.
-        look((0.8, LOS - 12, 3.4), (0, LOS + 3, 1.0), 24)
+        look((0.8, LOS - 15, 5.0), (0, LOS + 2, 1.0), 24)
 
 
 def chiefs_play(t, snap):
@@ -260,7 +286,7 @@ def s02_jacket(t):
     h = mahomes.hand_world("R"); place_ball((h.x, h.y + 0.08, h.z + 0.04)); spiral(0, (0, 1, 0.3))
     stand(kelce, 3.6, LOS + (2.0 if t > B["snap"] else -0.9), 0, "determined")
     # grandma: throws the flag, marches over, puts the coat on him, signals ten yards
-    gx, gy = -2.0, my + 3.4
+    gx, gy = -3.2, my + 2.6
     walk = ease(clamp((t - B["jacket"]) / 1.0))
     x, y = lerp(gx, -0.6, walk), lerp(gy, my + 0.9, walk)
     if t < B["flag1"] + 0.6:
@@ -270,8 +296,8 @@ def s02_jacket(t):
     else:
         granny_signal(G0, x, y, 90, t, "yards", "smug")
     throw_flag(FLAGS[0], t, B["flag1"], (gx, gy, 1.7), (0.4, my + 1.0))
-    for i, g in enumerate(GR[1:3]):
-        stand(g, -6 + 9 * i, LOS + 6, facing(-6 + 9 * i, LOS + 6, 0, my), "stern", armL=(10, 15), armR=(10, 15), elL=40, elR=40)
+    refs(t, skip=(0,), face_to=(0, my))
+    defense(t, engaged=B["snap"] < t < B["flag1"] + 0.4)
     if t < B["flag1"]:                   # the snap: behind the line
         look((0.6, LOS - 11, 2.4), (0, LOS + 3, 1.3), 26)
     elif t < B["jacket"]:                # flag: on grandma
@@ -285,49 +311,66 @@ def s02_jacket(t):
 AY = LOS - 5.0                         # Allen's sack spot
 
 
+def allen_fall(t, t0, sit_t=None, ex="shocked"):
+    """knocked flat on his back (head toward +y, he was facing -y), then props himself up on his elbows"""
+    a = ease(clamp((t - t0) / 0.4))
+    sit_ = ease(clamp((t - sit_t) / 0.5)) if sit_t is not None else 0.0
+    allen.set_face(ex)
+    allen.pose(0, AY, 180, z=0.0015, armL=(lerp(40, lerp(0, -40, sit_), a), lerp(30, lerp(120, 25, sit_), a)),
+               armR=(lerp(40, lerp(0, -40, sit_), a), lerp(30, lerp(120, 25, sit_), a)), elL=20, elR=20,
+               legL=lerp(0, -10, a), legR=lerp(0, 8, a), knL=15 * a, knR=10 * a)
+    ang = lerp(90 * a, 55, sit_) if a >= 1 else 90 * a
+    allen.root.rotation_euler = (math.radians(ang), 0, -math.radians(180))
+    allen.root.location = (0, AY, 0.16 * math.sin(math.radians(ang)))
+
+
 def s03_potty(t):
     reset(t)
     sk = B["sack"]
-    # Allen drops back, two Chiefs bury him
-    if t < sk:
+    for i, d in enumerate(BD[:3]):       # Allen's line, beaten
+        stance(d, -1.3 + 1.3 * i, AY - 2.6, 180, "scared" if t > sk else "determined")
+    if t < sk:                           # drops back (toward +y), two Chiefs come through clean
         d = ease(clamp((t - B["s03"]) / 0.9))
-        stand(allen, 0, AY + 2.0 - 2.0 * d, 180, "determined", armR=(25, 15), elR=100, **(run_cycle(t, 9, 25) if d < 1 else {}))
+        stand(allen, 0, AY - 2.0 + 2.0 * d, 180, "determined" if t < sk - 0.4 else "scared", armR=(25, 15), elR=100, **(run_cycle(t, 9, 25) if d < 1 else {}))
         h = allen.hand_world("R"); place_ball((h.x, h.y - 0.08, h.z + 0.04)); spiral(0, (0, 1, 0.3))
         for i, o in enumerate(OL[:2]):
             u = clamp((t - B["s03"]) / (sk - B["s03"]))
-            stand(o, lerp(-2.5 + 5 * i, -0.5 + 1.0 * i, u), lerp(AY - 5.0, AY - 0.6, u), facing(-2.5 + 5 * i, AY - 5, 0, AY), "determined",
-                  lean=20, **run_cycle(t, 10, 30))
+            x0 = -3.0 + 6.0 * i
+            stand(o, lerp(x0, -0.35 + 0.7 * i, u), lerp(AY - 6.0, AY - 0.7, u), facing(x0, AY - 6.0, 0, AY), "determined",
+                  lean=25, armL=(70, 10), armR=(70, 10), elL=20, elR=20, **run_cycle(t, 10, 30))
     else:
-        sat = ease(clamp((t - B["badword"] + 0.4) / 0.5))
-        lay(allen, 0, AY, 0, "stern" if t < B["flag2"] else ("shocked" if t < B["soap"] else "sad"), sit=sat)
+        allen_fall(t, sk, B["badword"] - 0.5, "stern" if t < B["flag2"] else ("shocked" if t < B["soap"] else "sad"))
         for i, o in enumerate(OL[:2]):
-            stand(o, -1.4 + 2.8 * i, AY + 1.2, facing(-1.4 + 2.8 * i, AY + 1.2, 0, AY), "hyped", armL=(0, 150), armR=(0, 150), elL=10, elR=10)
-        place_ball((0.9, AY + 0.6, 0.15), True)
-    gx, gy = 2.2, AY - 3.4
+            x = -1.0 + 2.0 * i
+            stand(o, x, AY - 1.4, facing(x, AY - 1.4, 0, AY) + 180, "hyped", armL=(0, 150), armR=(0, 150), elL=10, elR=10)
+        place_ball((0.9, AY + 0.4, 0.15), True)
+    WD.settle()
+    mouth = allen.neck.matrix_world @ Vector((0, allen.fy + 0.03 * allen.s, 0.12 * allen.s))
+    gx, gy = 2.4, AY - 3.2
+    sx, sy = mouth.x + 0.62, mouth.y - 0.15          # kneeling-height spot beside his face
     walk = ease(clamp((t - (B["fifteen"] + 0.8)) / 0.8))
-    x, y = lerp(gx, 0.45, walk), lerp(gy, AY - 2.15, walk)
+    x, y = lerp(gx, sx, walk), lerp(gy, sy, walk)
     if t < B["fifteen"]:
         granny_signal(G0, gx, gy, facing(gx, gy, 0, AY), t, "flag" if t > B["flag2"] - 0.3 else "stand", "stern")
     elif t < B["soap"]:
-        granny_signal(G0, x, y, facing(x, y, 0, AY - 1.2), t, "yards" if walk < 0.05 else "stand", "stern")
-    else:                                # soap in his mouth, bubbles everywhere
+        granny_signal(G0, x, y, facing(x, y, mouth.x, mouth.y), t, "yards" if walk < 0.05 else "stand", "stern")
+    else:                                # bent over him, facing his mouth, scrubbing
         G0.set_face("stern")
-        G0.pose(x, y, facing(x, y, 0, AY - 1.2), armR=(75, 10), elR=35 + 10 * math.sin(t * 16), armL=(30, 20), elL=60, lean=20, crouch=0.1)
-        WD.settle()
-        m = allen.neck.matrix_world; mouth = m @ Vector((0, allen.fy + 0.03 * allen.s, 0.12 * allen.s))
-        soap.location = mouth + Vector((0.04 * math.sin(t * 16), 0, 0)); soap.rotation_euler = (0, 0, t * 3)
-        for k, b in enumerate(bubbles):
+        G0.pose(sx, sy, facing(sx, sy, mouth.x, mouth.y), armR=(lerp(60, 85, 0.5 + 0.5 * math.sin(t * 16)), 8), elR=25, armL=(30, 20), elL=60,
+                lean=35, crouch=0.12, head=20)
+        soap.location = mouth + Vector((0.05 * math.sin(t * 16), 0, 0.02)); soap.rotation_euler = (0, 0, t * 3)
+        for k, b_ in enumerate(bubbles):
             ph = ((t * 0.9) + k / len(bubbles)) % 1.0
-            b.location = (mouth.x + 0.3 * math.sin(k * 2.3 + t), mouth.y + 0.2 * math.cos(k * 1.7), mouth.z + 1.2 * ph)
-    throw_flag(FLAGS[1], t, B["flag2"], (gx, gy, 1.7), (0.9, AY - 1.6))
-    if t < sk + 0.6:                     # the sack
-        look((4.5, AY - 3.5, 1.7), (0, AY, 1.0), 26)
-    elif t < B["flag2"]:                 # one bad word
-        look((0.7, AY - 3.4, 1.0), (0, AY - 1.2, 0.8), 30)
+            b_.location = (mouth.x + 0.3 * math.sin(k * 2.3 + t), mouth.y + 0.2 * math.cos(k * 1.7), mouth.z + 1.2 * ph)
+    throw_flag(FLAGS[1], t, B["flag2"], (gx, gy, 1.7), (1.0, AY - 0.8))
+    if t < sk + 0.6:                     # the sack: side-on
+        look((5.0, AY - 1.0, 1.6), (0, AY - 0.3, 1.0), 26)
+    elif t < B["flag2"]:                 # one bad word: in his face
+        look((0.5, AY - 1.4, 1.15), (mouth.x, mouth.y, mouth.z), 30)
     elif t < B["soap"]:                  # flag, potty mouth, fifteen yards
-        look((gx - 1.4, gy + 2.6, 1.4), (gx, gy, 1.3), 28)
-    elif t < B["fifty"]:                 # washing his mouth out with soap
-        look((2.3, AY - 1.0, 1.1), (0.2, AY - 1.6, 0.95), 28)
+        look((gx - 1.4, gy - 2.6, 1.4), (gx, gy, 1.3), 28)
+    elif t < B["fifty"]:                 # washing his mouth out with soap: side-on, both faces
+        look((mouth.x - 0.3, mouth.y - 2.4, 1.15), ((mouth.x + sx) / 2, (mouth.y + sy) / 2, mouth.z + 0.15), 28)
     else:                                # on the fifty yard line: wide
         look((7.0, AY - 4.0, 4.5), (0, AY, 0.5), 24)
 
@@ -419,9 +462,15 @@ def s06_end(t):
     gx, gy = 0.0, LOS + 1.6
     # the standoff
     v = t - hit
-    spin = ease(clamp(v / 0.5)) * 2.4 if v > 0 else 0.0
+    if v <= 0:
+        spin = 0.0
+    elif v < 0.45:                       # BONK: spun halfway round
+        spin = 2.6 * ease(v / 0.45)
+    else:                                # shakes it off and turns back to face her for the honk
+        spin = 2.6 * (1 - ease(clamp((v - 0.6) / max(0.2, hk - 0.15 - hit - 0.6))))
     if t < B["final"]:
-        waddle(REF, t, gx + 0.6 * clamp(v / 0.4) if v > 0 else gx, gy, 180 + math.degrees(spin), speed=0.2, s=1.45,
+        lunge = 0.35 * ease(clamp((t - hk) / 0.2)) * (1 - clamp((t - hk - 1.0) / 0.3))
+        waddle(REF, t, gx + 0.6 * clamp(v / 0.4) if v > 0 else gx, gy - lunge, 180 + math.degrees(spin), speed=0.2 if not (0 < v < 0.45) else 0.0, s=1.45,
                honk=hk < t < hk + 1.2 and (t * 3) % 1 < 0.5)
         G0.set_face("stern" if v < 0 else "smug")
         sw = clamp((t - (hit - 0.35)) / 0.35)
@@ -443,7 +492,7 @@ def s06_end(t):
         elif t < hk:                     # the purse
             look((2.6, gy - 1.2, 1.2), (gx - 0.1, gy - 0.6, 1.1), 26)
         elif t < fl:                     # the goose honks
-            look((gx + 0.8, gy + 3.4, 1.3), (gx, gy, 1.3), 28)
+            look((gx + 2.0, gy - 2.4, 1.3), (gx + 0.2, gy - 0.3, 1.3), 26)
         else:                            # every grandma throws a flag at once
             look((5.0, gy - 6.0, 3.6), (gx, gy, 1.2), 24)
         return
