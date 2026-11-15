@@ -1,0 +1,138 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if every single person in the arena was LeBron James? Both teams. The refs. All twenty thousand fans. LeBron. This is so fucking freaky.",
+  "start": 0.2,
+  "end": 11.26,
+  "pauses": [
+   [
+    3.44,
+    3.77
+   ],
+   [
+    4.67,
+    4.92
+   ],
+   [
+    7.63,
+    8.1
+   ],
+   [
+    8.76,
+    9.13
+   ]
+  ]
+ },
+ {
+  "id": "01_tip",
+  "text": "Tip off. LeBron jumps against LeBron. They both know exactly what the other one is gonna do. So they just stand there. Staring. Nobody blinks.",
+  "start": 11.51,
+  "end": 21.593,
+  "pauses": [
+   [
+    14.35,
+    14.71
+   ],
+   [
+    17.41,
+    17.93
+   ],
+   [
+    19.06,
+    19.27
+   ],
+   [
+    20.04,
+    20.43
+   ]
+  ]
+ },
+ {
+  "id": "02_block",
+  "text": "Finally LeBron drives on LeBron... chase down block! By LeBron! Then a LeBron blocks the LeBron who blocked LeBron! It's LeBrons all the way down!",
+  "start": 21.843,
+  "end": 32.571,
+  "pauses": [
+   [
+    24.06,
+    24.25
+   ],
+   [
+    26.73,
+    26.99
+   ]
+  ]
+ },
+ {
+  "id": "03_crowd",
+  "text": "Then the whole crowd stands up at once. Twenty thousand LeBrons. And every single one of them turns around... and looks directly at you.",
+  "start": 32.821,
+  "end": 43.319,
+  "pauses": [
+   [
+    34.94,
+    35.47
+   ],
+   [
+    37.34,
+    37.88
+   ],
+   [
+    40.41,
+    40.96
+   ]
+  ]
+ },
+ {
+  "id": "04_goose",
+  "text": "Whistle. Oh no. The goose ref... has LeBron's face. Technical foul on LeBron. For flopping. Onto LeBron.",
+  "start": 43.569,
+  "end": 52.559,
+  "pauses": [
+   [
+    44.04,
+    44.57
+   ],
+   [
+    50.26,
+    50.46
+   ],
+   [
+    51.31,
+    51.58
+   ]
+  ]
+ },
+ {
+  "id": "05_end",
+  "text": "Final score, LeBron one forty, LeBron one forty. He looks up at the jumbotron... and it's just LeBron. Watching him. Smiling.",
+  "start": 52.809,
+  "end": 63.522,
+  "pauses": [
+   [
+    53.75,
+    54.0
+   ],
+   [
+    55.17,
+    55.53
+   ],
+   [
+    57.1,
+    57.63
+   ],
+   [
+    59.46,
+    60.0
+   ],
+   [
+    61.2,
+    61.72
+   ],
+   [
+    62.34,
+    62.88
+   ]
+  ]
+ }
+]
