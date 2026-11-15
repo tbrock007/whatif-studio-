@@ -147,9 +147,27 @@ def overlays(img, t):
     tag(img, t, B["cookie"], DUR, "EVERYBODY GOT A COOKIE", (180, 120, 60), (W / 2, 560), size=56)
 
 
+_VIG = {}
+
+
+def blackout(img, t):
+    """lights out: crush the frame down and leave a pool of light in the middle (the spotlight)"""
+    k = clamp((t - B["dark"]) / 0.5) if t < B["s06"] else 0.0
+    if k <= 0:
+        return img
+    if "m" not in _VIG:
+        from PIL import ImageFilter
+        m = Image.new("L", (W, H), 0); d = ImageDraw.Draw(m)
+        d.ellipse((W * 0.05, H * 0.28, W * 0.95, H * 0.88), fill=255)
+        _VIG["m"] = m.filter(ImageFilter.GaussianBlur(160))
+    dark = ImageEnhance.Brightness(img).enhance(1.0 - 0.72 * k)
+    lit = ImageEnhance.Brightness(img).enhance(1.0 - 0.25 * k)
+    return Image.composite(lit, dark, _VIG["m"])
+
+
 def frame(T):
     t = E.new_to_old(T)
-    img = base_frame(t, T).convert("RGBA")
+    img = blackout(base_frame(t, T), t).convert("RGBA")
     overlays(img, t)
     draw_captions(img, t, CHUNKS)
     return img.convert("RGB")
