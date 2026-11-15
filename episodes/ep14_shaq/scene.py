@@ -35,6 +35,30 @@ shaq = Goof("shaq", 15.2, dict(jersey=GLD, trim=PUR, number=34, team="LAKERS", s
             dict(skin=(0.36, 0.24, 0.16), build=1.6, beard=(0.05, 0.04, 0.03), beard_style="goatee"), faces=SF)
 s_ = shaq.s
 INK = smat("ink", (0.02, 0.02, 0.025), ST)
+
+
+def seat_lettering(g):
+    """the 34 and LAKERS sit flat; on a 1.6-build chest they sink in (34) or float with a shadow (LAKERS). Snug each onto the jersey."""
+    g.pose(0, 0, 0); WD.settle()
+    T = g.torso; Ti = T.matrix_world.inverted()
+    meshes = [o for o in T.children_recursive if o.type == "MESH"] + ([T] if T.type == "MESH" else [])
+    for f in [o for o in T.children if o.type == "FONT"]:
+        hw_ = 0.5 * f.dimensions.x; hh = 0.5 * f.dimensions.y
+        best = -1e9
+        for fx in (-1, -0.5, 0, 0.5, 1):
+            for fz in (-1, 0, 1):
+                lp = Vector((f.location.x + fx * hw_, 50.0, f.location.z + fz * hh))
+                for o in meshes:
+                    Mi = o.matrix_world.inverted()
+                    org = Mi @ (T.matrix_world @ lp); dv = (Mi.to_3x3() @ (T.matrix_world.to_3x3() @ Vector((0, -1, 0)))).normalized()
+                    ok, loc, n_, i_ = o.ray_cast(org, dv)
+                    if ok:
+                        best = max(best, (Ti @ (o.matrix_world @ loc)).y)
+        if best > -1e8:
+            f.location.y = best + 0.012
+
+
+seat_lettering(shaq)
 for sx in (-1, 1):                              # nostrils, for the money shot
     box("nostril", (0.011 * s_, 0.004 * s_, 0.009 * s_), (sx * 0.009 * s_, shaq.fy + 0.0305 * s_, 0.2225 * s_), INK, shaq.neck, rot=(math.radians(8), 0, 0))
 watch = empty("watch", (0, 0, 0), shaq.limbs["L"]["hand"])
@@ -402,6 +426,8 @@ TCE = [Goof(f"tc{i}", 1.95, dict(jersey=CEL, trim=WHT, number=n, team="CELTICS",
                                                                                 (42, (0.95, 0.8, 0.68)), (8, (0.5, 0.33, 0.22))])]
 REFP = Goof("refp", 1.85, dict(stripes=True, sleeves=True, pants=BLK, shoes=BLK), dict(skin=(0.9, 0.72, 0.6), hair=(0.3, 0.2, 0.1)), faces=PF)
 TINY = TL + TCE + [REFP]
+for _p in TL + TCE:
+    seat_lettering(_p)
 ped = Goof("ped", 1.75, dict(jersey=(0.96, 0.96, 0.98), sleeves=True, pants=(0.12, 0.14, 0.22), shoes=(0.25, 0.15, 0.08)),
            dict(skin=(0.93, 0.76, 0.62), hair=(0.35, 0.22, 0.12), hair_style="short", glasses=True), faces=("scared", "shocked"))
 TIP_SPOTS = [(-3.4, -1.8), (3.2, -2.2), (-4.6, 2.4), (4.2, 2.8), (0.0, -4.2), (-1.8, 4.4), (2.0, 4.6), (-5.2, -0.2), (5.4, 0.4)]
