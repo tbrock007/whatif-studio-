@@ -128,7 +128,7 @@ def overlays(img, t):
     tag(img, t, B["zero"] + 0.2, B["teams"], "RULES KNOWLEDGE: 0", GREY, (W / 2, 470), size=64)
     stamp(img, t, B["flag1"], B["jacket"] - 0.1, "FLAG", GOLD, y=760, size=180, rot=-6)
     call(img, t, B["ten"], B["s03"], "NO JACKET", "#15, OFFENSE  ·  10 YARDS  ·  IT'S NOVEMBER")
-    bubble(img, t, B["badword"], B["flag2"] - 0.1, "#@%&!", (W / 2, 820))
+    bubble(img, t, B["badword"], B["flag2"] - 0.1, "#@%&!", (W / 2 + 230, 560))
     stamp(img, t, B["flag2"], B["fifteen"], "FLAG", GOLD, y=760, size=180, rot=6)
     call(img, t, B["fifteen"], B["s04"], "POTTY MOUTH", "#17, OFFENSE  ·  15 YARDS  ·  SOAP")
     tag(img, t, B["thin"], B["picnic"], "DIAGNOSIS: TOO THIN", LAV, (W / 2, 470), size=60)
