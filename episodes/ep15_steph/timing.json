@@ -1,0 +1,93 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if every shot Steph Curry took never came down? He shoots. It goes up. And it just... stays up there.",
+  "start": 0.2,
+  "end": 7.683,
+  "pauses": [
+   [
+    3.41,
+    3.6
+   ],
+   [
+    6.49,
+    6.72
+   ]
+  ]
+ },
+ {
+  "id": "01_first",
+  "text": "First quarter. Steph pulls up from thirty feet. Bang! Straight into the clouds! The ref is still looking up. Nobody knows what the fuck to do.",
+  "start": 7.933,
+  "end": 18.223,
+  "pauses": [
+   [
+    10.9,
+    11.11
+   ],
+   [
+    13.93,
+    14.16
+   ],
+   [
+    16.08,
+    16.37
+   ]
+  ]
+ },
+ {
+  "id": "02_pile",
+  "text": "So he keeps shooting. Ten threes. Fifty threes. There's a whole goddamn cloud of basketballs over the arena! A plane has to fly around it.",
+  "start": 18.473,
+  "end": 27.767,
+  "pauses": [
+   [
+    19.36,
+    19.83
+   ],
+   [
+    20.66,
+    21.0
+   ],
+   [
+    22.05,
+    22.28
+   ]
+  ]
+ },
+ {
+  "id": "03_lebron",
+  "text": "LeBron tries to block one. He jumps so high he gets stuck up there too! Somebody get a ladder.",
+  "start": 28.017,
+  "end": 34.261,
+  "pauses": [
+   [
+    29.39,
+    29.73
+   ]
+  ]
+ },
+ {
+  "id": "04_goose",
+  "text": "Then the goose ref waddles out. He blows the whistle. Every single ball comes down at once!",
+  "start": 34.511,
+  "end": 40.532,
+  "pauses": [
+   [
+    36.08,
+    36.56
+   ],
+   [
+    37.56,
+    37.91
+   ]
+  ]
+ },
+ {
+  "id": "05_end",
+  "text": "Six hundred basketballs rain on the city. Cars! Roofs! The goose! Final score? Steph six hundred. Gravity zero.",
+  "start": 40.782,
+  "end": 49.459,
+  "pauses": []
+ }
+]
