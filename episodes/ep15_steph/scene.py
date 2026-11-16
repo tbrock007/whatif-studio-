@@ -480,7 +480,7 @@ def ball_pos(i, t, lb_hand=None):
     tau -= tf
     v = G_ * tf
     for k in range(3):
-        v *= E_
+        v = min(v * E_, 5.2 * E_ ** k)
         tb = 2 * v / G_
         if tau < tb:
             return Vector((tg.x, tg.y, tg.z + v * tau - 0.5 * G_ * tau * tau))
@@ -835,7 +835,7 @@ def s06_end(t):
         else:
             cam((10.0, -92.0, 2.2), (-2.0, -60.0, 14.0), 18)
     elif t < B["roofs"]:                        # cars!
-        cam((c.x - 1.8, c.y - 6.5, 3.4), (c.x, c.y, 1.2), 26)
+        cam((c.x - 0.9, c.y - 3.4, 3.8), (c.x, c.y, 1.7), 26)
     elif t < B["goose"]:                        # roofs!
         rx, ry, rz = ROOF_HEROES[0] if ROOF_HEROES else (20, -60, 20)
         cam((rx * 0.6, ry - 8.0, rz + 7.0), (rx, ry + 1.5, rz), 24)
