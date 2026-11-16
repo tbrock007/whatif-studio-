@@ -213,17 +213,27 @@ def crowd(up=False):
     CROWD_UP.location = (0, 0, 0) if up else (0, 0, -80)
 
 
-POLEM = smat("hooppole", (0.15, 0.15, 0.18), ST); ORM = smat("rimorange", (0.95, 0.35, 0.05), ST)
+POLEM = smat("hooppole", (0.06, 0.12, 0.3), ST); ORM = smat("rimorange", (1.0, 0.32, 0.02), ST)
+BOARDW = smat("boardwhite", (0.98, 0.98, 0.98), ST); PADM = smat("hooppad", (0.05, 0.3, 0.7), ST)
 hb = STR.Batch("hoops")
 for R_, sgn in ((RIM_N, 1), (RIM_S, -1)):
     by = R_.y + sgn * 1.6
-    hb.box((1.2, 1.6, 0.9), (R_.x, by + sgn * 1.6, 0.45), POLEM)
     hb.cyl(0.16, 3.6, (R_.x, by + sgn * 1.6, 2.6), POLEM, seg=10)
     hb.box((0.22, 1.7, 0.22), (R_.x, by + sgn * 0.7, 4.3), POLEM)
-    hb.box((1.83, 0.06, 1.07), (R_.x, R_.y + sgn * 0.38, 3.5), smat("boardglass", (0.85, 0.92, 1.0), ST, gloss=True))
-    for i in range(16):
-        a = TAU * i / 16
-        hb.box((0.05, 0.1, 0.03), (R_.x + 0.23 * math.cos(a), R_.y + 0.23 * math.sin(a), 3.05), ORM, rz=a)
+    byb = R_.y + sgn * 0.38
+    hb.box((1.83, 0.06, 1.07), (R_.x, byb, 3.5), BOARDW)
+    for dz, w_, h_ in ((0.5, 1.83, 0.08), (-0.5, 1.83, 0.08)):     # orange frame
+        hb.box((w_, 0.075, h_), (R_.x, byb, 3.5 + dz), ORM)
+    for dx in (-0.88, 0.88):
+        hb.box((0.08, 0.075, 1.07), (R_.x + dx, byb, 3.5), ORM)
+    for dz in (-0.33, 0.12):                                         # the shooter's square
+        hb.box((0.6, 0.075, 0.05), (R_.x, byb, 3.4 + dz), ORM)
+    for dx in (-0.28, 0.28):
+        hb.box((0.05, 0.075, 0.45), (R_.x + dx, byb, 3.295), ORM)
+    hb.box((1.3, 1.3, 1.0), (R_.x, by + sgn * 1.6, 0.5), PADM)        # padded base
+    for i in range(20):
+        a = TAU * i / 20
+        hb.box((0.06, 0.09, 0.05), (R_.x + 0.23 * math.cos(a), R_.y + 0.23 * math.sin(a), 3.05), ORM, rz=a)
     for i in range(10):
         a = TAU * i / 10
         hb.box((0.012, 0.012, 0.42), (R_.x + 0.2 * math.cos(a), R_.y + 0.2 * math.sin(a), 2.84), smat("net", WHT, ST), rz=a)
@@ -273,6 +283,30 @@ WHISTLE = whb.done(); WHISTLE.location = (0, -3000, -200)
 # goose ref (normal size)
 REFT = goose_template("refgoose_tpl", ref=True)
 GOOSE = hero_goose(REFT, "ref_goose")
+_GV = np.array([v.co[:] for v in GOOSE.data.vertices], dtype=np.float64)
+# KO birds: three little yellow birds that circle his head once he's down
+KOB = []
+for k in range(3):
+    kb = STR.Batch(f"ko{k}")
+    YEL = smat("kobird", (1.0, 0.85, 0.1), ST); BEAKM = smat("kobeak", (1.0, 0.45, 0.05), ST)
+    kb.ico(0.045, (0, 0, 0), YEL)
+    kb.ico(0.032, (0, 0.04, 0.035), YEL)
+    kb.box((0.02, 0.03, 0.012), (0, 0.075, 0.035), BEAKM)
+    kb.box((0.07, 0.025, 0.008), (0.045, -0.005, 0.01), YEL, rz=0.3)
+    kb.box((0.07, 0.025, 0.008), (-0.045, -0.005, 0.01), YEL, rz=-0.3)
+    kb.box((0.012, 0.012, 0.012), (0.012, 0.062, 0.05), INK); kb.box((0.012, 0.012, 0.012), (-0.012, 0.062, 0.05), INK)
+    o = kb.done(); o.location = (0, -3000, -200); KOB.append(o)
+
+
+def ko_birds(t, t0):
+    if t < t0:
+        return
+    WD.settle()
+    hd = GOOSE.matrix_world @ Vector((0, 0.43, 1.16))
+    for k, o in enumerate(KOB):
+        a = (t - t0) * 7.0 + k * TAU / 3
+        o.location = (hd.x + 0.32 * math.cos(a), hd.y + 0.32 * math.sin(a), hd.z + 0.34 + 0.04 * math.sin(t * 14 + k)); o.scale = (1.9, 1.9, 1.9)
+        o.rotation_euler = (0, 0, a + math.pi)
 RINGS = STR.honk_rings("whistlerings", 3)
 
 _stamp('cars')
@@ -307,27 +341,37 @@ STUCK = Vector((SPOT.x + 0.2, SPOT.y + 1.4, 56.0))   # where LeBron ends up (fee
 
 # ---------------------------------------------------------------- the 600 balls: one mesh, every ball moved each frame
 NB = 600
-bpy.ops.mesh.primitive_uv_sphere_add(segments=14, radius=0.12, ring_count=8, location=(0, 0, -50))
-_bt = bpy.context.object
-BALLM = smat("ballorange", (0.92, 0.38, 0.08), ST); SEAM = smat("ballseam", (0.05, 0.03, 0.02), ST)
-_bt.data.materials.append(BALLM); _bt.data.materials.append(SEAM)
-for poly in _bt.data.polygons:
-    c = poly.center
-    poly.material_index = 1 if (abs(c.x) < 0.022 or abs(c.z) < 0.022) else 0
-_TV = np.array([v.co[:] for v in _bt.data.vertices], dtype=np.float32)
+import bmesh
+_bm = bmesh.new()
+_Bi = WD.ball.matrix_world.inverted()
+_mats = []
+for o in [WD.ball] + list(WD.ball.children):
+    tb = bmesh.new(); tb.from_mesh(o.data)
+    bmesh.ops.transform(tb, matrix=_Bi @ o.matrix_world, verts=tb.verts)
+    m = o.data.materials[0] if o.data.materials else WD.ball.data.materials[0]
+    if m not in _mats:
+        _mats.append(m)
+    mi = _mats.index(m)
+    for f in tb.faces:
+        f.material_index = mi
+    _tmp = bpy.data.meshes.new("tmpball"); tb.to_mesh(_tmp); tb.free()
+    _bm.from_mesh(_tmp); bpy.data.meshes.remove(_tmp)
+_TV = np.array([v.co[:] for v in _bm.verts], dtype=np.float32)
 _nv = len(_TV)
-_faces = [list(p.vertices) for p in _bt.data.polygons]
-_mi = [p.material_index for p in _bt.data.polygons]
+_bm.faces.ensure_lookup_table()
+_faces = [[v.index for v in f.verts] for f in _bm.faces]
+_mi = [f.material_index for f in _bm.faces]
+_sm = [f.smooth for f in _bm.faces]
+_bm.free()
 _allv = np.tile(_TV, (NB, 1))
 _allf = [[v + k * _nv for v in f] for k in range(NB) for f in _faces]
 BM = bpy.data.meshes.new("balls")
 BM.from_pydata(_allv.tolist(), [], _allf)
-BM.materials.append(BALLM); BM.materials.append(SEAM)
+for m in _mats:
+    BM.materials.append(m)
 BM.polygons.foreach_set("material_index", _mi * NB)
-for p in BM.polygons:
-    p.use_smooth = True
+BM.polygons.foreach_set("use_smooth", _sm * NB)
 BALLS = bpy.data.objects.new("balls", BM); bpy.context.collection.objects.link(BALLS)
-bpy.data.objects.remove(_bt)
 
 # launch times: #0 the hook, #1 first quarter, #2-9 by "ten", #10-49 by "fifty", #50-598 the barrage, #599 LeBron's
 L = np.zeros(NB)
@@ -510,6 +554,8 @@ def reset(t):
         r.scale = (0, 0, 0)
     LADDER.location = (0, -3000, -200); LADDER.rotation_euler = (0, 0, 0)
     PLANE.location = (0, -3000, -200)
+    for o in KOB:
+        o.location = (0, -3000, -200)
     MACHINE.location = (0, 0, -60)
     place_ball((0, 0, -50), False)
     crowd(t > B["clouds"])
@@ -815,12 +861,17 @@ def s06_end(t):
     tg = B["goose"] + 0.1
     if t < tg:
         waddle(GOOSE, t, GOOSE_SPOT.x, GOOSE_SPOT.y, -20, speed=0.0)
-    else:                                       # bonk: tips over onto his back, feet up
+    else:                                       # bonk: keels over onto his side, sitting on the floor (not in it)
         u = ease(clamp((t - tg) / 0.45))
         waddle(GOOSE, t, GOOSE_SPOT.x, GOOSE_SPOT.y, -20, speed=0.0)
-        GOOSE.rotation_euler = (math.radians(-95 * u), 0, -math.radians(-20))
-        GOOSE.location.z = 0.26 * math.sin(math.pi * 0.5 * u)
+        GOOSE.rotation_euler = (0, math.radians(88 * u), -math.radians(-20))
+        GOOSE.location.z = 0.0
+        WD.settle()
+        Mw = np.array(GOOSE.matrix_world)
+        zs = _GV @ Mw[2, :3] + Mw[2, 3]
+        GOOSE.location.z = -float(zs.min()) + 0.005
     WD.settle()
+    ko_birds(t, tg + 0.45)
     WHISTLE.matrix_world = GOOSE.matrix_world @ Matrix.Translation((0, 0.66, 1.12))
     sh = ease(clamp((t - B["final"]) / 0.6))
     lookup(steph, STEPH_END.x, STEPH_END.y, -30, "smug" if t > B["final"] else "shocked", sh, head=lerp(-25, 0, sh))
