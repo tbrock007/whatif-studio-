@@ -1,0 +1,89 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Shaq was a jockey at the Kentucky Derby? Seven foot one. Three hundred and twenty five pounds. On a horse the size of a golden retriever.",
+  "start": 0.2,
+  "end": 10.227,
+  "pauses": [
+   [
+    3.23,
+    3.48
+   ]
+  ]
+ },
+ {
+  "id": "01_gate",
+  "text": "The gates open. Every horse takes off! Shaq's horse takes one step and lies down.",
+  "start": 10.477,
+  "end": 19.276,
+  "pauses": [
+   [
+    11.67,
+    11.91
+   ],
+   [
+    14.5,
+    14.76
+   ],
+   [
+    15.37,
+    15.88
+   ],
+   [
+    17.74,
+    18.21
+   ]
+  ]
+ },
+ {
+  "id": "02_carry",
+  "text": "So Shaq gets off... picks up the horse... and starts running with it! He's passing horses! He's in fourth! He's in second!",
+  "start": 19.526,
+  "end": 27.786,
+  "pauses": [
+   [
+    20.85,
+    21.13
+   ]
+  ]
+ },
+ {
+  "id": "03_ride",
+  "text": "He puts the horse back down for the final stretch. And that little horse is giving it everything it's got! The finish line is right there!",
+  "start": 28.036,
+  "end": 36.915,
+  "pauses": [
+   [
+    30.39,
+    30.77
+   ],
+   [
+    34.28,
+    34.46
+   ]
+  ]
+ },
+ {
+  "id": "04_out",
+  "text": "And the horse gives out. Ten feet from the line! Shaq is just sitting there in the dirt.",
+  "start": 37.165,
+  "end": 43.895,
+  "pauses": [
+   [
+    38.6,
+    38.91
+   ],
+   [
+    41.24,
+    41.48
+   ]
+  ]
+ },
+ {
+  "id": "05_goose",
+  "text": "Then out of nowhere, the goose ref, riding a goose, flies right over him! And wins the whole fucking Derby! Shaq finishes last.",
+  "start": 44.145,
+  "end": 54.432,
+  "pauses": []
+ }
+]
