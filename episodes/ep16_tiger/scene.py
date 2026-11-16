@@ -158,7 +158,7 @@ def precip(t, anchor, on=True):
 # ---------------------------------------------------------------- people
 FX = ("determined", "shocked", "scared", "smug", "hyped", "stare", "sad")
 tiger = Goof("tiger", 1.85, dict(jersey=(0.8, 0.05, 0.08), sleeves=True, pants=(0.05, 0.05, 0.06), shoes=(0.05, 0.05, 0.06)),
-             dict(skin=(0.45, 0.3, 0.2), build=1.05, beard=(0.06, 0.04, 0.03), beard_style="stubble"), faces=FX)
+             dict(skin=(0.45, 0.3, 0.2), build=1.05), faces=FX)
 caddie = Goof("caddie", 1.8, dict(jersey=(0.97, 0.97, 0.97), team="WOODS", pants=(0.72, 0.62, 0.45), shoes=(0.95, 0.95, 0.95)),
               dict(skin=(0.93, 0.76, 0.62), hair=(0.35, 0.22, 0.12), hair_style="short"), faces=FX)
 
@@ -306,6 +306,12 @@ for j in range(500):
     stb.ico(gr.uniform(0.6, 1.4), tuple(d * 900), STR.glow("star", (1, 1, 1), 3.0))
 STARS = stb.done(); STARS.location = GL
 SPECK = STR.Batch("speck"); SPECK.box((2.2, 2.2, 2.2), (0, 0, 0), RED); SPECK = SPECK.done()
+SPACE_OBJS = [GLOBE, OCEAN, STARS]
+
+
+def space_on(on):
+    for o in SPACE_OBJS:
+        o.location = GL if on else (0, -90000, -90000)
 
 
 def park(*os_):
@@ -321,7 +327,7 @@ def swing_pose(th, ex="determined", lean=18, x=None, y=None):
     """th: -1 top of backswing, 0 address/impact, +1 finish"""
     x = TEE.x if x is None else x; y = TEE.y if y is None else y
     lift = max(0.0, abs(th) - 0.25) / 0.75
-    arm = (40 + 60 * lift, -35 + 10 * lift)
+    arm = (40 + 60 * lift, -39 + 10 * lift)
     tiger.set_face(ex)
     tiger.pose(x, y, 90, armL=arm, armR=arm, elL=5 + 30 * lift * (th < 0), elR=5 + 30 * lift * (th > 0), lean=lean,
                crouch=0.04, knL=12, knR=12)
@@ -334,11 +340,12 @@ def club_from_hands(club, length=1.05, back=0.0):
     L, R = tiger.hand_world("L"), tiger.hand_world("R")
     m = (L + R) / 2
     sh = (tiger.limbs["L"]["sh"].matrix_world.translation + tiger.limbs["R"]["sh"].matrix_world.translation) / 2
-    d = (m - sh).normalized()
-    club.location = m - d * 0.08
+    el = (tiger.limbs["L"]["el"].matrix_world.translation + tiger.limbs["R"]["el"].matrix_world.translation) / 2
+    d = ((m - sh).normalized() * 0.5 + (m - el).normalized() * 0.5).normalized()
+    club.location = m - d * 0.11
     club.rotation_mode = "QUATERNION"
     club.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d)
-    return m + d * (length - 0.08)
+    return m + d * (length - 0.11)
 
 
 swing_pose(0.0)
@@ -372,6 +379,7 @@ def reset(t):
     DRIVER.rotation_mode = "XYZ"; BRANCH.rotation_mode = "XYZ"
     tornado(t, TOR, False)
     weather(t)
+    space_on(False)
     trees(t)
     FLAGO.location = (GC.x, GC.y, 0.04); FLAGO.rotation_euler = (0, 0, 0)
     PINFLAG.location = FLAGO.location + Vector((CUP.x, CUP.y, 2.15)); PINFLAG.rotation_euler = (0, 0, -math.pi / 2 + 0.15 * math.sin(t * 13))
@@ -442,6 +450,7 @@ def s02_drive(t):
     reset(t)
     space = B["planet"] <= t < B["later"]
     weather(t, space)
+    space_on(space)
     th = swing_th(t)
     if t < B["later"]:
         swing_pose(th, "hyped" if t > B["impact"] + 0.3 else "determined", lean=18 - 10 * max(0.0, th))
@@ -518,6 +527,7 @@ def s03_caddie(t):
     space = t >= B["florida"]
     reset(t)
     weather(t, space)
+    space_on(space)
     tiger.set_face("stare" if t < B["lift"] + 0.3 else "shocked")
     tiger.pose(TEE.x, TEE.y, 200 if t > B["lift"] else 120, head=-20 if t > B["lift"] + 0.4 else 0, armL=(10, 15), armR=(10, 15), elL=20, elR=20)
     WD.settle(); h = tiger.hand_world("R"); DRIVER.location = (h.x, h.y, h.z - 1.0)
@@ -619,9 +629,10 @@ def goose_in(t):
     u = clamp((t - t0) / (tl - t0))
     x = lerp(GS_LAND.x - 22, GS_LAND.x, ease(u))
     z = (1 - ease(u)) * 3.0 + 0.4 * math.sin(math.pi * u) * abs(math.sin(t * 8))
-    waddle(GOOSE, t, x, GS_LAND.y, -90, speed=0.0, honk=t > B["penalty"] - 0.2 and t < B["penalty"] + 0.8)
+    waddle(GOOSE, t, x, GS_LAND.y, 90, speed=0.0 if u < 1 else 0.0, honk=t > B["penalty"] - 0.2 and t < B["penalty"] + 0.8)
     GOOSE.location.z = z
-    GOOSE.rotation_euler.y += math.radians(12 * math.sin(t * 9) * (1 - u))
+    GOOSE.rotation_euler.x += math.radians(-14 * (1 - ease(u)))           # nose down into the glide
+    GOOSE.rotation_euler.y += math.radians(10 * math.sin(t * 7) * (1 - u))  # buffeted by the gusts
 
 
 def s05_goose(t):
@@ -669,8 +680,21 @@ def s06_end(t):
     tr = B["rip"]
     if t > tr:
         u = t - tr
-        FLAGO.location = Vector((GC.x, GC.y, 0.04)) + Vector((9 * u * u + 16 * max(0.0, u - 1.2) ** 2, 2 * u, 1.5 * u + 4 * u * u + 8 * max(0.0, u - 1.2) ** 2))
-        FLAGO.rotation_euler = (u * 1.2, u * 0.8, u * 4)
+        g0 = Vector((GC.x, GC.y, 0.04))
+        if u < 0.35:                             # tablecloth yank: slides out toward the tornado, flat, under his feet
+            k = ease(u / 0.35)
+            loc = g0 + Vector((15.0 * k, 0, 0.0)); rot = Matrix.Identity(4)
+        else:                                    # then it peels up and spirals up the funnel, spinning
+            v = u - 0.35
+            k = 1 - math.exp(-v * 1.2)
+            ang = v * 2.2
+            r_ = lerp(15.0, 9.0, k) + v * 1.5
+            loc = Vector((base.x, base.y, 0)) + Vector((-r_ * math.cos(ang), -r_ * math.sin(ang) * 0.6, 0.04 + 7.0 * v * v + 2.0 * v))
+            loc = Vector((lerp(g0.x + 15.0, loc.x, min(1.0, v * 2.0)), lerp(g0.y, loc.y, min(1.0, v * 2.0)), loc.z))
+            tilt = min(1.2, v * 1.6)
+            rot = Matrix.Rotation(-tilt, 4, "Y") @ Matrix.Rotation(v * 3.0, 4, "Z")   # near edge peels UP, then it spins
+            loc.z = max(loc.z, GR_R * math.sin(tilt) + 0.15)                          # never dips an edge into the ground
+        FLAGO.matrix_world = Matrix.Translation(loc) @ rot
         bpy.context.view_layer.update()
         PINFLAG.location = FLAGO.matrix_world @ Vector((CUP.x, CUP.y, 2.15))
         GBALL.location = (0, -3000, -500)
