@@ -150,7 +150,8 @@ def tag(img, t, t0, t1, txt, col, xy, size=46):
     tw = d.textlength(txt, font=font)
     x, y = xy
     rrect(d, (x - tw / 2 - 30, y - 45, x + tw / 2 + 30, y + 45), 45, col + (240,))
-    d.text((x, y), txt, font=font, fill=WHITE, anchor="mm")
+    lum = 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2]          # light bubble -> dark text, never white on white
+    d.text((x, y), txt, font=font, fill=(15, 15, 20) if lum > 170 else WHITE, anchor="mm")
     if a < 1:
         layer.putalpha(layer.getchannel("A").point(lambda v: int(v * a)))
     img.alpha_composite(layer)
