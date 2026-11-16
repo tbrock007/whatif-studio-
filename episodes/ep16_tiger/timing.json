@@ -1,0 +1,94 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Tiger Woods played golf in a hurricane? A hundred and fifty mile an hour winds! And he refuses to cancel his tee time.",
+  "start": 0.2,
+  "end": 7.833,
+  "pauses": [
+   [
+    2.89,
+    3.16
+   ],
+   [
+    5.13,
+    5.36
+   ]
+  ]
+ },
+ {
+  "id": "01_drive",
+  "text": "First hole. Tiger rips a drive. The wind grabs it and it goes around the entire planet! Twenty seconds later... it hits him in the back of the fucking head.",
+  "start": 8.083,
+  "end": 16.85,
+  "pauses": [
+   [
+    8.69,
+    8.94
+   ],
+   [
+    13.31,
+    13.66
+   ]
+  ]
+ },
+ {
+  "id": "02_caddie",
+  "text": "His caddie opens an umbrella. Bad idea! He's gone! Last seen over Florida with the whole damn bag.",
+  "start": 17.1,
+  "end": 24.649,
+  "pauses": [
+   [
+    18.7,
+    19.04
+   ]
+  ]
+ },
+ {
+  "id": "03_putt",
+  "text": "So Tiger putts with a tree branch. A golf cart flies by! A cow flies by! The ball rolls sideways... straight into a tornado.",
+  "start": 24.899,
+  "end": 33.812,
+  "pauses": [
+   [
+    31.82,
+    32.05
+   ]
+  ]
+ },
+ {
+  "id": "04_goose",
+  "text": "Then the goose ref blows in, flying backwards. Two stroke penalty for playing in a goddamn hurricane!",
+  "start": 34.062,
+  "end": 40.872,
+  "pauses": [
+   [
+    37.09,
+    37.32
+   ]
+  ]
+ },
+ {
+  "id": "05_end",
+  "text": "Tiger finishes anyway. Final score? Tiger, three under. The golf course? Missing.",
+  "start": 41.122,
+  "end": 49.818,
+  "pauses": [
+   [
+    42.83,
+    43.2
+   ],
+   [
+    44.67,
+    45.11
+   ],
+   [
+    47.38,
+    47.59
+   ],
+   [
+    48.83,
+    49.35
+   ]
+  ]
+ }
+]
