@@ -413,7 +413,7 @@ for i in range(NB - 1):
 for j, (cx, cy) in enumerate(car_tops[:5]):
     i = 100 + j * 7
     z, nm = surface_z(cx, cy)
-    TGT[i] = (cx, cy, z + 0.12); DELAY[i] = B["cars"] - 0.05 - TW - math.sqrt(2 * (62 - z) / 9.8) + j * 0.05
+    TGT[i] = (cx, cy, z + 0.12); DELAY[i] = B["cars"] - 0.12 - TW - math.sqrt(2 * (62 - z) / 9.8) + j * 0.05
 for j, (xx, yy, zz) in enumerate(roof_spots[:6]):
     i = 200 + j * 7
     TGT[i] = (xx, yy, zz + 0.12); DELAY[i] = B["roofs"] - 0.05 - TW - math.sqrt(2 * (62 - zz) / 9.8) + j * 0.04
@@ -829,7 +829,7 @@ def s06_end(t):
     team_stand(t, B["s05"] - 5, None)
     balls(t, lb_ball())
     c = Vector((CAR_HEROES[0][0], CAR_HEROES[0][1], 0)) if CAR_HEROES else Vector((5.9, -60, 0))
-    if t < B["cars"]:                           # six hundred basketballs rain on the city
+    if t < B["cars"] - 0.6:                     # six hundred basketballs rain on the city
         if t < B["s06"] + 1.4:
             cam((0.0, -58.0, 2.4), (0, -112.0, 26.0), 18)
         else:
