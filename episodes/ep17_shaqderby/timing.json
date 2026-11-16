@@ -36,54 +36,66 @@
   ]
  },
  {
-  "id": "02_carry",
-  "text": "So Shaq gets off... picks up the horse... and starts running with it! He's passing horses! He's in fourth! He's in second!",
+  "id": "01b_fat",
+  "text": "Because Shaq is so fucking FAT!",
   "start": 19.526,
-  "end": 27.786,
+  "end": 23.008,
   "pauses": [
    [
-    20.85,
-    21.13
+    22.57,
+    22.95
+   ]
+  ]
+ },
+ {
+  "id": "02_carry",
+  "text": "So Shaq gets off... picks up the horse... and starts running with it! He's passing horses! He's in fourth! He's in second!",
+  "start": 23.258,
+  "end": 31.518,
+  "pauses": [
+   [
+    24.58,
+    24.86
    ]
   ]
  },
  {
   "id": "03_ride",
   "text": "He puts the horse back down for the final stretch. And that little horse is giving it everything it's got! The finish line is right there!",
-  "start": 28.036,
-  "end": 36.915,
+  "start": 31.768,
+  "end": 40.647,
   "pauses": [
    [
-    30.39,
-    30.77
+    34.12,
+    34.5
    ],
    [
-    34.28,
-    34.46
+    38.01,
+    38.19
    ]
   ]
  },
  {
   "id": "04_out",
   "text": "And the horse gives out. Ten feet from the line! Shaq is just sitting there in the dirt.",
-  "start": 37.165,
-  "end": 43.895,
+  "start": 40.897,
+  "end": 47.626,
   "pauses": [
    [
-    38.6,
-    38.91
+    42.33,
+    42.64
    ],
    [
-    41.24,
-    41.48
+    44.97,
+    45.21
    ]
   ]
  },
  {
   "id": "05_goose",
   "text": "Then out of nowhere, the goose ref, riding a goose, flies right over him! And wins the whole fucking Derby! Shaq finishes last.",
-  "start": 44.145,
-  "end": 54.432,
+  "start": 47.876,
+  "end": 58.163,
   "pauses": []
  }
 ]
