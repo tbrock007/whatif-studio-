@@ -101,7 +101,7 @@ def pop_(t0, gain=0.22):
 
 
 # the storm: wind howl bed with gusts, rain hiss, thunder on each flash
-FL = [2.5, 10.62, 19.3, 30.9, 42.5]
+FL = [2.5, 10.62, 19.3, 30.9, 41.4]
 howl = bandpass(rng.normal(0, 1, n), 150, 900); howl /= np.abs(howl).max()
 gust = 0.6 + 0.4 * np.sin(2 * np.pi * 0.23 * T) * np.sin(2 * np.pi * 0.11 * T + 1)
 space = ((T >= B["planet"]) & (T < B["later"])) | ((T >= B["florida"]) & (T < B["s04"]))

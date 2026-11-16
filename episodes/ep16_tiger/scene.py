@@ -29,7 +29,7 @@ bpy.ops.object.light_add(type="SUN", location=(0, 0, 60))
 SUN = bpy.context.object; SUN.data.energy = 2.2; SUN.data.angle = math.radians(12)
 SUN.rotation_euler = (math.radians(40), 0, math.radians(-30))
 WD.ball.hide_render = True
-FLASHES = [2.5, 10.62, 19.3, 30.9, 42.5]
+FLASHES = [2.5, 10.62, 19.3, 30.9, 41.4]
 
 
 def weather(t, space=False):
@@ -52,7 +52,7 @@ g = STR.Batch("course")
 g.box((900, 900, 0.2), (0, 100, -0.11), G1)
 for k in range(16):                             # mowed stripes down the fairway
     g.box((34, 10.0, 0.02), (0, 10 + k * 10, 0.0), G2 if k % 2 else G3)
-g.box((7, 7, 0.3), (0, 0, 0.0), G3)             # tee box
+g.box((7, 7, 0.3), (0, 0, -0.13), G3)           # tee box (top flush with the turf, so feet and club sit on it)
 for x, y, rx, ry in [(-15, 120, 5, 3), (14, 150, 6, 3.5)]:
     for k in range(12):                          # sand traps
         a = TAU * k / 12
@@ -179,7 +179,9 @@ cap(caddie, (0.1, 0.35, 0.18), "caddiecap")
 # props: driver, branch, bag, umbrella, ball
 cl = STR.Batch("driver")
 cl.cyl(0.012, 1.05, (0, 0, 0.525), smat("shaft", (0.75, 0.76, 0.8), ST, gloss=True), seg=6)
-cl.box((0.06, 0.13, 0.07), (0, 0.04, 1.06), INK)
+cl.box((0.09, 0.15, 0.085), (0, 0.035, 1.06), INK)
+cl.box((0.092, 0.01, 0.07), (0, 0.11, 1.06), smat("clubface", (0.75, 0.76, 0.8), ST, gloss=True))
+cl.cyl(0.017, 0.26, (0, 0, 0.13), smat("grip", (0.05, 0.05, 0.06), ST), seg=6)
 DRIVER = cl.done()
 brb = STR.Batch("branch")
 brb.cyl(0.03, 1.15, (0, 0, 0.575), TRUNK, seg=6)
@@ -345,13 +347,18 @@ def club_from_hands(club, length=1.05, back=0.0):
     club.location = m - d * 0.11
     club.rotation_mode = "QUATERNION"
     club.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d)
-    return m + d * (length - 0.11)
+    # never into the turf: if the head would go below the ground, the club is just choked down a touch
+    reach = length - 0.11
+    if d.z < -0.05 and m.z + d.z * reach < 0.05:
+        reach = (m.z - 0.05) / -d.z
+    club.scale = (1, 1, (reach + 0.11) / length)
+    return m + d * reach
 
 
 swing_pose(0.0)
 _head = club_from_hands(DRIVER)
-BALL0 = Vector((_head.x, _head.y, 0.32))         # the ball sits on a tee right where the clubhead bottoms out
-TEEPEG = STR.Batch("teepeg"); TEEPEG.cyl(0.012, 0.3, (0, 0, 0.15), WHT, seg=6); TEEPEG = TEEPEG.done(); TEEPEG.location = (BALL0.x, BALL0.y, 0.0)
+BALL0 = Vector((_head.x, _head.y + 0.13, 0.085))  # ball on a short tee, just in front of the clubface
+TEEPEG = STR.Batch("teepeg"); TEEPEG.cyl(0.012, 0.05, (0, 0, 0.012), WHT, seg=6); TEEPEG = TEEPEG.done(); TEEPEG.location = (BALL0.x, BALL0.y, 0.0)
 print(f"[ep16] BALL0={tuple(round(v, 2) for v in BALL0)}", flush=True)
 
 

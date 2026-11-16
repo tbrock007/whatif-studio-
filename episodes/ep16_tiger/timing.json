@@ -57,37 +57,37 @@
  },
  {
   "id": "04_goose",
-  "text": "Then the goose ref blows in, flying backwards. Two stroke penalty for playing in a goddamn hurricane!",
+  "text": "Then the goose ref blows in. Two stroke penalty for playing in a goddamn hurricane!",
   "start": 34.062,
-  "end": 40.872,
+  "end": 39.752,
   "pauses": [
    [
-    37.09,
-    37.32
+    35.970000000000006,
+    36.2
    ]
   ]
  },
  {
   "id": "05_end",
   "text": "Tiger finishes anyway. Final score? Tiger, three under. The golf course? Missing.",
-  "start": 41.122,
-  "end": 49.818,
+  "start": 40.002,
+  "end": 48.698,
   "pauses": [
    [
-    42.83,
-    43.2
+    41.71,
+    42.080000000000005
    ],
    [
-    44.67,
-    45.11
+    43.550000000000004,
+    43.99
    ],
    [
-    47.38,
-    47.59
+    46.260000000000005,
+    46.470000000000006
    ],
    [
-    48.83,
-    49.35
+    47.71,
+    48.230000000000004
    ]
   ]
  }
