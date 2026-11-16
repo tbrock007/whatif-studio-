@@ -194,7 +194,7 @@ MANES = [(0.1, 0.07, 0.05), (0.05, 0.05, 0.05), (0.3, 0.16, 0.08), (0.9, 0.9, 0.
 SILKS = [(0.9, 0.15, 0.15), (0.15, 0.4, 0.9), (0.95, 0.8, 0.1), (0.2, 0.7, 0.3), (0.95, 0.5, 0.1), (0.55, 0.2, 0.75), (0.1, 0.65, 0.7)]
 OTHER_LANES = [k for k in range(8) if k != SHAQ_LANE]
 HORSES = [make_horse(f"horse{k}", 1.0, COATS[i], MANES[i], SILKS[i], k + 1) for i, k in enumerate(OTHER_LANES)]
-PONY = make_horse("pony", 0.5, (0.72, 0.42, 0.2), (0.95, 0.88, 0.7), (0.95, 0.3, 0.6), SHAQ_LANE + 1)
+PONY = make_horse("pony", 0.68, (0.72, 0.42, 0.2), (0.95, 0.88, 0.7), (0.95, 0.3, 0.6), SHAQ_LANE + 1)
 
 # ---------------------------------------------------------------- jockeys + Shaq
 FX = ("determined", "shocked", "scared", "smug", "hyped", "stare", "sad")
@@ -257,16 +257,25 @@ def park(*os_):
 
 
 # ---------------------------------------------------------------- poses for Shaq
-def shaq_ride(x, y, t, ex="determined", pump=0.0, feet_up=0.0):
-    """on the pony: legs straddle it, knees bent, hands on the reins"""
-    PONY_S = PONY["s"]
-    shaq.set_face(ex)
-    shaq.pose(x, y, 0, lean=8 + 8 * pump, legL=lerp(-15, -55, feet_up), legR=lerp(-15, -55, feet_up), knL=lerp(35, 95, feet_up), knR=lerp(35, 95, feet_up),
-              armL=(55 + 20 * pump * math.sin(t * 12), 12), armR=(55 - 20 * pump * math.sin(t * 12), 12), elL=50, elR=50,
-              z=lerp(0.0, 0.42, feet_up))
-    shaq.limbs["L"]["hp"].rotation_euler[1] += math.radians(24)
-    shaq.limbs["R"]["hp"].rotation_euler[1] -= math.radians(24)
+def seat_hips(x, y, z):
+    """move Shaq so his hips land exactly at (x, y, z)"""
     bpy.context.view_layer.update()
+    h = shaq.hips.matrix_world.translation
+    shaq.root.location += Vector((x, y, z)) - h
+    bpy.context.view_layer.update()
+
+
+def shaq_ride(x, y, t, ex="determined", pump=0.0, feet_up=0.0, gait=0.0, rate=9.0):
+    """sitting in the saddle: hips on the pony's back, thighs out around its sides, feet hanging near the dirt"""
+    s_ = PONY["s"]
+    shaq.set_face(ex)
+    sw = math.sin(t * 12)
+    shaq.pose(x, y, 0, lean=6 + 8 * pump, legL=-34, legR=-34, knL=44, knR=44,
+              armL=(62 + 18 * pump * sw, 10), armR=(62 - 18 * pump * sw, 10), elL=55, elR=55)
+    shaq.limbs["L"]["hp"].rotation_euler[1] += math.radians(32)
+    shaq.limbs["R"]["hp"].rotation_euler[1] -= math.radians(32)
+    bob = 0.07 * s_ * gait * abs(math.sin(t * rate))
+    seat_hips(x, y, 1.69 * s_ + bob + 0.04)
 
 
 def jock_ride(j, x, y, t, rate=9.0, gait=1.0, ex="determined"):
@@ -326,7 +335,8 @@ def cam(pos, tgt, lens, amp=0.0, t=0.0):
 
 
 SX = LANES[SHAQ_LANE]
-PONY_Y_OFF = 0.38                                # pony sits forward so its head is out in front of his chest
+SIT_AHEAD = 1.8                                  # where Shaq lands in the dirt, in front of the dead pony
+PONY_Y_OFF = 0.40                                # pony sits forward so its head is out in front of his chest
 
 
 # ---------------------------------------------------------------- s01: the hook (in the stall, gate closed)
@@ -347,17 +357,14 @@ def s01_hook(t):
 
 # ---------------------------------------------------------------- s02: the gates open
 def sit_astride(x, py, lie):
-    """Shaq sitting on the pony's back as it goes down: hips ride its back down, legs spread wide around it, feet to the dirt"""
+    """Shaq stays seated as the pony goes down: hips ride its back down, legs splay out, feet to the dirt"""
+    s_ = PONY["s"]
     shaq.set_face("sad")
-    pc = py + PONY_Y_OFF                          # pony body centre
-    shaq.pose(x, pc - 0.05, 0, lean=lerp(8, -4, lie), legL=lerp(-15, -72, lie), legR=lerp(-15, -72, lie), knL=lerp(35, 22, lie), knR=lerp(35, 22, lie),
-              armL=(lerp(55, 15, lie), 25), armR=(lerp(55, 15, lie), 25), elL=30, elR=30)
-    shaq.limbs["L"]["hp"].rotation_euler[1] += math.radians(lerp(24, 36, lie))
-    shaq.limbs["R"]["hp"].rotation_euler[1] -= math.radians(lerp(24, 36, lie))
-    bpy.context.view_layer.update()
-    back = lerp(0.84, 0.36, lie)                   # top of the pony's back, standing -> lying
-    shaq.root.location.z += back - shaq.hips.matrix_world.translation.z + 0.02
-    bpy.context.view_layer.update()
+    shaq.pose(x, py, 0, lean=lerp(6, -4, lie), legL=lerp(-34, -72, lie), legR=lerp(-34, -72, lie), knL=lerp(44, 22, lie), knR=lerp(44, 22, lie),
+              armL=(lerp(62, 15, lie), 25), armR=(lerp(62, 15, lie), 25), elL=30, elR=30)
+    shaq.limbs["L"]["hp"].rotation_euler[1] += math.radians(lerp(32, 40, lie))
+    shaq.limbs["R"]["hp"].rotation_euler[1] -= math.radians(lerp(32, 40, lie))
+    seat_hips(x, py, (1.69 - 0.98 * lie) * s_ + 0.04)
 
 
 def s02_gate(t):
@@ -377,8 +384,11 @@ def s02_gate(t):
     elif t < B["shaqs"]:                         # every horse takes off
         ly = max(pack_from_gate(i, t)[0] for i in range(7))
         cam((13.6, max(ly - 6.0, 4.5), 2.6), (0.0, max(ly - 2.0, 1.0), 1.3), 18)
-    else:                                        # Shaq's horse takes one step... and lies down
+    elif t < B["fat"]:                           # Shaq's horse takes one step... and lies down
         cam((SX + 3.2, 6.0, 1.2), (SX, 1.0, 0.7), 24)
+    else:                                        # because Shaq is so fat: slow push in on him flattening it
+        u = ease(clamp((t - B["fat"]) / (B["s03"] - B["fat"])))
+        cam(vlerp((SX + 2.6, 4.9, 1.1), (SX + 1.5, 3.7, 0.95), u), (SX, 1.45, 0.75), 26)
 
 
 # ---------------------------------------------------------------- s03: he carries the horse
@@ -390,7 +400,7 @@ def carry_pose(t, x, y, running=0.0, ex="hyped"):
     L, R = shaq.hand_world("L"), shaq.hand_world("R")
     m = (L + R) / 2
     PS = PONY["s"]
-    horse_pose(PONY, m.x, m.y + 0.42, 0, t, 0.0, dangle=1.0)
+    horse_pose(PONY, m.x, m.y + 0.85 * PS, 0, t, 0.0, dangle=1.0)
     PONY["root"].location.z = m.z - 0.98 * PS
 
 
@@ -415,11 +425,11 @@ def s03_carry(t):
         if u < 0.02:
             sit_astride(SX, 1.4, 1.0)
         else:
-            shaq.set_face("determined"); shaq.pose(SX - 0.9 * u, lerp(1.4 + PONY_Y_OFF - 0.05, 1.2, u), 0, lean=lerp(-4, 10, u), legL=lerp(-72, 0, u), legR=lerp(-72, 0, u), knL=lerp(22, 4, u), knR=lerp(22, 4, u))
+            shaq.set_face("determined"); shaq.pose(SX - 0.9 * u, lerp(1.4, 1.2, u), 0, lean=lerp(-4, 10, u), legL=lerp(-72, 0, u), legR=lerp(-72, 0, u), knL=lerp(22, 4, u), knR=lerp(22, 4, u))
     elif t < tr:                                 # scoops it up
         u = ease(clamp((t - tp) / 0.55))
         if u < 1:
-            horse_pose(PONY, lerp(SX, SX - 0.9, u), lerp(PONY_Y_OFF + 1.4, 1.2 + 0.35, u), 0, t, 0.0, lie=1 - u)
+            horse_pose(PONY, lerp(SX, SX - 0.9, u), lerp(PONY_Y_OFF + 1.4, 1.2 + 0.5, u), 0, t, 0.0, lie=1 - u)
             PONY["root"].location.z = 0.9 * u * u
             shaq.set_face("determined"); shaq.pose(SX - 0.9, 1.2, 0, lean=lerp(40, 8, u), crouch=0.15 * (1 - u), armL=(68, 4), armR=(68, 4), elL=40, elR=40)
         else:
@@ -475,7 +485,7 @@ def s04_ride(t):
     y = ride_y(t)
     st = clamp((t - B["everything"]) / 0.4)
     horse_pose(PONY, SX, y + PONY_Y_OFF, 0, t, 1.0, rate=16.0 + 6 * st, strain=st)
-    shaq_ride(SX, y, t, "hyped" if t < B["everything"] else "determined", pump=1.0, feet_up=1.0)
+    shaq_ride(SX, y, t, "hyped" if t < B["everything"] else "determined", pump=1.0, gait=1.0, rate=16.0 + 6 * st)
     if t < B["everything"]:                      # the final stretch
         cam((SX + 4.2, y + 3.0, 1.2), (SX, y, 1.0), 22)
     elif t < B["line"]:                          # giving it everything it's got
@@ -509,9 +519,9 @@ def s05_out(t):
         y = Y_OUT - 1.6 - 11.0 * (B["gives"] - t)
     horse_pose(PONY, SX, y + PONY_Y_OFF, 0, t, 1.0 - u, rate=20.0, strain=1.0 - u, lie=u)
     if u <= 0:
-        shaq_ride(SX, y, t, "determined", pump=1.0, feet_up=1.0)
+        shaq_ride(SX, y, t, "determined", pump=1.0, gait=1.0, rate=20.0)
     else:
-        sit_in_dirt(SX, y + 1.15 * u, u, "shocked" if t < B["dirt"] else "sad")
+        sit_in_dirt(SX, y + SIT_AHEAD * u, u, "shocked" if t < B["dirt"] else "sad")
     if t < B["tenft"]:                           # and the horse gives out
         cam((SX + 5.5, Y_OUT + 0.6, 1.4), (SX, Y_OUT - 0.2, 0.7), 22)
     elif t < B["dirt"]:                          # ten feet from the line (from above: Shaq, the gap, the line)
@@ -528,7 +538,7 @@ def goose_path(t):
     if t < t0:
         return None
     # y: piecewise, crossing Shaq (Y_OUT - 1.6) at ~over+0.6 and the line at wins
-    ys = Y_OUT + 1.15
+    ys = Y_OUT + SIT_AHEAD
     if t < to + 0.6:
         u = (t - t0) / (to + 0.6 - t0)
         y = lerp(ys - 160.0, ys, 1 - (1 - u) ** 1.6)
@@ -543,7 +553,7 @@ def goose_path(t):
 def s06_goose(t):
     reset(t)
     PONY_REST = Y_OUT - 1.6 + 1.6                # where it slid to (same as the end of s05)
-    sit_in_dirt(SX, PONY_REST + 1.15, 1.0, "stare" if t < B["over"] else ("shocked" if t < B["laugh"] else "sad"))
+    sit_in_dirt(SX, PONY_REST + SIT_AHEAD, 1.0, "stare" if t < B["over"] else ("shocked" if t < B["laugh"] else "sad"))
     horse_pose(PONY, SX, PONY_REST + PONY_Y_OFF, 0, t, 0.0, lie=1.0)
     gp = goose_path(t)
     if gp is not None:

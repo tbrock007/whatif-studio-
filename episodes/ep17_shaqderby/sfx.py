@@ -130,6 +130,7 @@ def whinny(t0, gain=0.15, f0=700):
 at(B["step"] + 0.3, thump(160, 0.05), 0.3)
 whinny(B["lie"] - 0.2, 0.12, 520)
 at(B["lie"] + 0.3, thump(80, 0.15), 0.5)
+whinny(B["fat"] + 2.4, 0.11, 380)                # the pony, flattened
 # Shaq running with it: big footsteps
 s = B["run"]
 while s < B["s04"]:
