@@ -107,21 +107,29 @@ for x in (2.0, 4.0, 6.0, 8.0, 10.0):
 SV.box((8.0, 0.06, 0.06), (6.0, 7.0, 0.85), smat("velvet", (0.55, 0.05, 0.1), ST))
 # petting zoo pen (only the back/side rails; the front pickets are their own pieces so they can bust)
 PEN = (9.0, 15.5)
-for k in range(13):
-    SV.box((0.14, 0.08, 1.1), (PEN[0] - 3 + k * 0.5, PEN[1] + 2.5, 0.55), WHT)
-SV.box((6.2, 0.08, 0.12), (PEN[0], PEN[1] + 2.5, 0.9), WHT)
 SV.box((6.6, 5.4, 0.04), (PEN[0], PEN[1], 0.02), smat("hay", (0.85, 0.72, 0.35), ST))
 SV.done()
 STR.sign_text("SANTA'S VILLAGE", 0.7, (0.82, 0.08, 0.1), (0, THR[1] + 0.72, 3.2), rz=0)
-STR.sign_text("PETTING ZOO", 0.45, (0.08, 0.5, 0.2), (PEN[0], PEN[1] - 2.6, 1.55), rz=0)
-psg = STR.Batch("pensign"); psg.box((3.4, 0.08, 0.7), (PEN[0], PEN[1] - 2.55, 1.5), WHT); psg.done()
+PSIGN = empty("pensign_root", (PEN[0], PEN[1] - 2.55, 1.5))
+psg = STR.Batch("pensign"); psg.box((3.4, 0.08, 0.7), (0, 0, 0), WHT); psg.cyl(0.05, 1.5, (-1.5, 0.05, -0.75), WHT, seg=6); psg.cyl(0.05, 1.5, (1.5, 0.05, -0.75), WHT, seg=6)
+_ps = psg.done(); _ps.parent = PSIGN
+_pt = STR.sign_text("PETTING ZOO", 0.45, (0.08, 0.5, 0.2), (0, -0.05, 0.05), rz=0); _pt.parent = PSIGN
 PICKETS = []
+def _fence(home, rz, v):
+    pb = STR.Batch(f"picket{len(PICKETS)}"); pb.box((0.14, 0.08, 1.1), (0, 0, 0.55), WHT); pb.box((0.5, 0.06, 0.1), (0.25, 0, 0.85), WHT)
+    o = pb.done(); o.rotation_euler = (0, 0, rz)
+    PICKETS.append(dict(o=o, home=home, rz=rz, v=v, spin=Vector((_R.uniform(-7, 7), _R.uniform(-7, 7), _R.uniform(-7, 7)))))
+for k in range(12):                                                                      # back fence: shoved over
+    _fence(Vector((PEN[0] - 3 + k * 0.5, PEN[1] + 2.5, 0)), 0.0, Vector((_R.uniform(-1.5, 1.5), _R.uniform(1.0, 3.0), _R.uniform(1.5, 3.0))))
+for sx in (-1, 1):                                                                       # side fences: knocked outward
+    for k in range(10):
+        _fence(Vector((PEN[0] + sx * 3.1, PEN[1] - 2.3 + k * 0.5, 0)), math.pi / 2, Vector((sx * _R.uniform(1.5, 3.5), _R.uniform(-2, 1), _R.uniform(1.5, 3.5))))
 for k in range(13):                                                                      # front fence: busts open
     pb = STR.Batch(f"picket{k}"); pb.box((0.14, 0.08, 1.1), (0, 0, 0.55), WHT)
     if k % 2 == 0:
         pb.box((0.5, 0.06, 0.1), (0.25, 0, 0.85), WHT)
     o = pb.done(); home = Vector((PEN[0] - 3 + k * 0.5, PEN[1] - 2.5, 0))
-    PICKETS.append(dict(o=o, home=home, v=Vector((_R.uniform(-3, 3), _R.uniform(-7, -3), _R.uniform(3, 6))),
+    PICKETS.append(dict(o=o, home=home, rz=0.0, v=Vector((_R.uniform(-3, 3), _R.uniform(-7, -3), _R.uniform(3, 6))),
                         spin=Vector((_R.uniform(-8, 8), _R.uniform(-8, 8), _R.uniform(-8, 8)))))
 
 # ---------------------------------------------------------------- the gingerbread house: built from tiles so it can explode
@@ -287,7 +295,7 @@ DEER_FACE = [200, 160, 250, 120]
 SL = empty("sleigh")
 SLB = STR.Batch("sleighbody")
 SLB.box((1.6, 2.6, 0.7), (0, 0, 0.75), REDM)
-SLB.box((1.6, 0.5, 1.3), (0, -1.05, 1.1), REDM); SLB.box((1.7, 0.12, 0.14), (0, -1.3, 1.78), GOLDM)
+SLB.box((1.6, 0.12, 1.0), (0, -1.24, 1.2), REDM); SLB.box((1.7, 0.14, 0.14), (0, -1.24, 1.72), GOLDM)
 SLB.box((1.66, 2.66, 0.1), (0, 0, 1.12), GOLDM)
 SLB.box((1.4, 1.0, 0.14), (0, -0.4, 0.95), smat("sleighseat", (0.12, 0.35, 0.18), ST))
 for sx in (-1, 1):
@@ -420,7 +428,9 @@ def reset(t):
     impact(t, -99, None)
     gh_explode(t, 1e9); skylight(t, 1e9, 0, 0)
     for pk in PICKETS:
-        pk["o"].location = pk["home"]; pk["o"].rotation_euler = (0, 0, 0)
+        pk["o"].location = pk["home"]; pk["o"].rotation_euler = (0, 0, pk["rz"])
+    PSIGN.location = (PEN[0], PEN[1] - 2.55, 1.5); PSIGN.rotation_euler = (0, 0, 0)
+    SACKO.parent = SL; SACKO.matrix_parent_inverse.identity(); SACKO.location = (0, 0, 0); SACKO.rotation_euler = (0, 0, 0)
     SHAT.parent = santa.neck; SHAT.location = (0, 0, 0); SHAT.rotation_euler = (0, 0, 0); SHAT.scale = (1, 1, 1)
 
 
@@ -463,7 +473,8 @@ def lie(g, x, y, face, z=0.0, ex="sad", arms=(10, 70), legs=(0, 0)):
     g.pose(0, 0, 0, armL=arms, armR=arms, elL=10, elR=10, legL=legs[0], legR=legs[1], knL=10, knR=10)
     g._z = 1.0
     r = g.root
-    r.rotation_euler = Euler((-math.pi / 2 * 0.98, 0, -math.radians(face)), "ZYX")
+    r.rotation_mode = "XYZ"
+    r.rotation_euler = Euler((math.pi / 2 * 0.985, 0, -math.radians(face)), "XYZ")   # on his back, head toward -face
     WD.settle()
     lo = min((ob.matrix_world @ Vector(c)).z for ob in g.root.children_recursive if ob.type == "MESH" for c in ob.bound_box)
     r.location = (x, y, r.location.z - lo + z)
@@ -631,11 +642,14 @@ def s02_naughty(t):
         p, u = santa_flight(t)
         if u < 1:
             santa.set_face("shocked")
-            santa.pose(0, 0, 90, armL=(20, 120), armR=(20, 120), elL=20, elR=20, legL=-40, legR=-10)
+            santa.pose(0, 0, 0, armL=(20, 120), armR=(20, 120), elL=20, elR=20, legL=-35, legR=-15, knL=20, knR=20)
             santa._z = 1.0
-            santa.root.location = p; santa.root.rotation_euler = Euler((0, -0.9 * u * TAU * 0.5, -math.radians(90)), "ZYX")
-        else:                                     # in the rubble, on his back, feet in the air
-            lie(santa, GH.x + 0.2, GH.y, 90, ex="sad", arms=(10, 60), legs=(-60, -45))
+            tilt = math.pi / 2 * 0.985 * ease(u) + 0.35 * math.sin(math.pi * u)      # tips over backwards, overshoots a touch
+            santa.root.rotation_mode = "XYZ"
+            santa.root.rotation_euler = Euler((tilt, 0, -math.radians(90)), "XYZ")
+            santa.root.location = p + Vector((0, 0, 0.55 * (1 - u)))
+        else:                                     # in the rubble, flat on his back
+            lie(santa, GH.x + 0.2, GH.y, 90, ex="sad", arms=(10, 75), legs=(-12, -6))
     impact(t, T_HIT, glove("R") if t >= T_HIT else None)
     # cameras
     if t < ts0 + 0.5:                             # "naughty." (Tyson's face)
@@ -692,7 +706,7 @@ def elf_state(k, t):
 def s03_elves(t):
     reset(t)
     gh_explode(t, T_HOUSE)
-    lie(santa, GH.x + 0.2, GH.y, 90, ex="sad", arms=(10, 60), legs=(-60, -45))
+    lie(santa, GH.x + 0.2, GH.y, 90, ex="sad", arms=(10, 75), legs=(-12, -6))
     SL.location = SLEIGH_HOME; SL.rotation_euler = (0, 0, -math.pi / 2)
     for k, h in enumerate(DEER):
         deer_pose(h, DEER_HOME[k], (0, 0, -math.radians(DEER_FACE[k])), t, 0.0)
@@ -720,7 +734,9 @@ def s03_elves(t):
             e.set_face("shocked")
             e.pose(0, 0, 90 if sd < 0 else 270, armL=(20, 130), armR=(20, 130), elL=20, elR=20, legL=-30, legR=20)
             e._z = 1.0
-            e.root.location = p; e.root.rotation_euler = Euler((0, sd * u * TAU * 0.75, -math.radians(90 if sd < 0 else 270)), "ZYX")
+            e.root.rotation_mode = "XYZ"
+            e.root.rotation_euler = Euler((math.pi / 2 * 0.985 * ease(u) + 0.8 * math.sin(math.pi * u), 0, -math.radians(90 if sd < 0 else 270)), "XYZ")
+            e.root.location = p
         else:
             if k == 5:                            # stuck in the tree like an ornament
                 e.set_face("sad")
@@ -754,12 +770,13 @@ def sleigh_path(t):
     if t < tb:
         return SLEIGH_HOME.copy(), Euler((0, 0, -math.pi / 2), "XYZ")
     u = clamp((t - tb) / (tsk + 0.6 - tb))
-    p0 = SLEIGH_HOME; p1 = Vector((-2.0, 9.0, 5.5)); p2 = Vector((0.0, 10.0, RZ + 4.0))
+    p0 = SLEIGH_HOME; p1 = Vector((-0.6, 10.6, 1.2)); p2 = Vector((0.0, 10.0, RZ + 6.0))
     p = (1 - u) ** 2 * p0 + 2 * (1 - u) * u * p1 + u * u * p2
     d = 2 * (1 - u) * (p1 - p0) + 2 * u * (p2 - p1)
-    yaw = math.atan2(d.y, d.x) - math.pi / 2
-    pitch = math.atan2(d.z, Vector((d.x, d.y)).length)
-    return p, Euler((pitch, 0, yaw), "ZXY")
+    hd = Vector((d.x, d.y))
+    yaw = math.atan2(d.y, d.x) - math.pi / 2 if hd.length > 0.3 else math.atan2(p1.y - p0.y, p1.x - p0.x) - math.pi / 2
+    pitch = math.atan2(d.z, hd.length)
+    return p, Euler((pitch, 0, yaw), "XYZ")
 
 
 T_SKY = B["skylight"] + 0.1
@@ -794,7 +811,7 @@ def s04_reindeer(t):
     tg, tw, tb = B["getsup"], B["whistle"], B["bust"]
     # Santa: up out of the rubble, whistle, run to the sleigh, jump in
     if t < tg:
-        lie(santa, GH.x + 0.2, GH.y, 90, ex="sad", arms=(10, 60), legs=(-60, -45))
+        lie(santa, GH.x + 0.2, GH.y, 90, ex="sad", arms=(10, 75), legs=(-12, -6))
     elif t < tw + 0.9:
         u = ease(clamp((t - tg) / 0.6))
         whist = t >= tw - 0.1
@@ -815,12 +832,12 @@ def s04_reindeer(t):
             santa._z = 1.0
     # sleigh + team
     p, rot = sleigh_path(t)
-    SL.location = p; SL.rotation_mode = "ZXY"; SL.rotation_euler = rot
+    SL.location = p; SL.rotation_mode = "XYZ"; SL.rotation_euler = rot
     if t >= B["jumps"] + 0.5:                     # Santa seated in the sleigh, reins up
         WD.settle(); sp = SL.matrix_world @ Vector((0, -0.4, 1.05))
         santa.set_face("hyped" if t < tb else "smug")
         santa.pose(sp.x, sp.y, 0, legL=-85, legR=-85, knL=80, knR=80, armL=(70, 10), armR=(70, 10), elL=30, elR=30)
-        santa.root.rotation_mode = "ZXY"; santa.root.rotation_euler = rot
+        santa.root.rotation_mode = "XYZ"; santa.root.rotation_euler = rot
         seat_hips(santa, sp.x, sp.y, sp.z)
     # reindeer: idle -> bust the fence -> gallop to the harness -> fly
     tr = B["reindeer"]
@@ -829,7 +846,14 @@ def s04_reindeer(t):
         if a > 0:
             tl = min(a, 1.4)
             q = pk["home"] + pk["v"] * tl + Vector((0, 0, -4.9 * tl * tl))
-            q.z = max(0.06, q.z); pk["o"].location = q; pk["o"].rotation_euler = tuple(pk["spin"] * min(tl, 0.9))
+            q.z = max(0.06, q.z); pk["o"].location = q
+            sp_ = pk["spin"] * min(tl, 0.9)
+            pk["o"].rotation_euler = (sp_.x, sp_.y, pk["rz"] + sp_.z)
+    a = t - (tb + 0.05)                            # the sign gets launched too
+    if a > 0:
+        tl = min(a, 1.5)
+        q = Vector((PEN[0], PEN[1] - 2.55, 1.5)) + Vector((1.2, -6.0, 5.0)) * tl + Vector((0, 0, -4.9 * tl * tl))
+        q.z = max(0.4, q.z); PSIGN.location = q; PSIGN.rotation_euler = (min(tl, 1.0) * 4.0, min(tl, 1.0) * 1.5, min(tl, 1.0) * 2.5)
     if t < tb - 0.4:
         for k, h in enumerate(DEER):
             deer_pose(h, DEER_HOME[k] + Vector((0, 0, 0.15 * abs(math.sin(t * 6 + k))) if t > tr else (0, 0, 0)), (0, 0, -math.radians(DEER_FACE[k])), t, 0.0)
@@ -892,17 +916,18 @@ def tyson_roof(t):
         return Vector((0.0, 12.0 + (roof_sleigh(T_LEAP).y - 3.0 - 12.0) * u, RZ)), "run", u
     if t < T_LEAP + 0.55:
         u = (t - T_LEAP) / 0.55
-        sp = roof_sleigh(T_LEAP + 0.55) + Vector((0, -0.6, 0.95))
+        sp = roof_sleigh(T_LEAP + 0.55) + Vector((0, -0.95, 0.95))
         a = Vector((0.0, roof_sleigh(T_LEAP).y - 3.0, RZ))
         return a.lerp(sp, u) + Vector((0, 0, 1.4 * math.sin(math.pi * u))), "leap", u
-    return roof_sleigh(t) + Vector((0, -0.6, 0.95)), "in", 1
+    step = ease(clamp((t - (T_UP - 0.45)) / 0.4))     # steps in behind the uppercut
+    return roof_sleigh(t) + Vector((0, lerp(-0.95, -0.28, step), 0.95)), "in", 1
 
 
 def santa_ko_path(t):
     """launched straight up out of the sleigh by the uppercut, flips, lands flat on the roof"""
     a = t - T_UP
     fl = B["cold"] - 0.05 - T_UP
-    p0 = roof_sleigh(T_UP) + Vector((0, 0.22, 1.05)); p1 = Vector((1.9, roof_sleigh(T_UP).y - 2.2, RZ + 0.06))
+    p0 = roof_sleigh(T_UP) + Vector((0, 0.35, 1.05)); p1 = Vector((1.9, roof_sleigh(T_UP).y - 2.2, RZ + 0.06))
     u = clamp(a / fl)
     return p0.lerp(p1, u) + Vector((0, 0, 4.6 * math.sin(math.pi * u))), u
 
@@ -917,17 +942,37 @@ def bt_roof(t):
     return a + (b - a) * 0.3 + (t - b)
 
 
+T_SACK = T_LEAP + 0.5
+
+
+def sack_off(t):
+    """Tyson lands in the back of the sleigh and boots the sack + presents off onto the roof"""
+    a = t - T_SACK
+    if a < 0:
+        return
+    base = roof_sleigh(T_SACK)
+    tl = min(a, 1.2)
+    q = base + Vector((0.9 * tl, -3.0 * tl, 1.55 + 3.0 * tl - 4.9 * tl * tl))
+    q.z = max(RZ + 0.45 - 1.55, q.z) if False else q.z
+    if q.z < RZ + 0.05:
+        q.z = RZ + 0.05
+    WD.settle()
+    SACKO.parent = None
+    SACKO.matrix_world = Matrix.Translation(q) @ Euler((min(tl, 0.8) * 3.0, 0, min(tl, 0.8) * 2.0)).to_matrix().to_4x4() @ Matrix.Translation(-Vector((0, -0.85, 1.55)))
+
+
 def s05_roof(t):
     reset(t)
     skylight(t, T_SKY - 0.25, 0.0, 10.0)
     tt = bt_roof(t)
     sp = roof_sleigh(tt)
-    SL.location = sp; SL.rotation_mode = "ZXY"; SL.rotation_euler = Euler((0.0, 0, 0), "ZXY")
+    SL.location = sp; SL.rotation_mode = "XYZ"; SL.rotation_euler = Euler((0.0, 0, 0), "XYZ")
     place_team(tt, fly=tt < T_UP + 1.0)
     if tt >= T_UP + 1.0:                          # team settles on the roof
         for k, h in enumerate(DEER):
             WD.settle(); p = SL.matrix_world @ TEAM[k]
             deer_pose(h, Vector((p.x, p.y, RZ)), (0, 0, 0), tt, 0.0)
+    sack_off(tt)
     # Santa
     if tt < T_UP:
         WD.settle(); seat = SL.matrix_world @ Vector((0, -0.4, 1.05))
@@ -937,7 +982,7 @@ def s05_roof(t):
         seat_hips(santa, seat.x, seat.y, seat.z)
         if T_LEAP + 0.6 <= tt:                    # he stands up in the sleigh to face Tyson
             santa.set_face("scared")
-            santa.pose(seat.x, seat.y + 0.62, 180, z=seat.z, armL=(60, 30), armR=(60, 30), elL=60, elR=60)
+            santa.pose(seat.x, seat.y + 0.75, 180, z=seat.z, armL=(60, 30), armR=(60, 30), elL=60, elR=60)
             santa._z = 1.0
     else:
         p, u = santa_ko_path(tt)
@@ -986,6 +1031,7 @@ KO_SPOT = None
 def s06_goose(t):
     reset(t)
     skylight(t, T_SKY - 0.25, 0.0, 10.0)
+    sack_off(B["s06"])
     ks = Vector((1.9, roof_sleigh(T_UP).y - 2.2, RZ))
     lie(santa, ks.x, ks.y, 180, z=RZ, ex="sad", arms=(10, 75), legs=(-10, 10))
     ko_birds(t, B["cold"] + 0.15, head_of(santa) + Vector((0, 0, -0.1)))
@@ -993,7 +1039,7 @@ def s06_goose(t):
     tf = B["flies"]
     # sleigh: parked on the roof until the goose takes it, then up and away
     if t < tf:
-        SL.location = slp; SL.rotation_mode = "ZXY"; SL.rotation_euler = Euler((0, 0, 0), "ZXY")
+        SL.location = slp; SL.rotation_mode = "XYZ"; SL.rotation_euler = Euler((0, 0, 0), "XYZ")
         WD.settle()
         for k, h in enumerate(DEER):
             p = SL.matrix_world @ TEAM[k]
@@ -1004,7 +1050,7 @@ def s06_goose(t):
             d = b - a; rn.location = a; rn.rotation_mode = "QUATERNION"; rn.rotation_quaternion = Vector((0, 1, 0)).rotation_difference(d); rn.scale = (1, d.length, 1)
     else:
         a = t - tf
-        SL.location = slp + Vector((0.6 * a, 9.0 * a, 1.6 * a + 1.4 * a * a)); SL.rotation_mode = "ZXY"; SL.rotation_euler = Euler((math.radians(14), 0, 0), "ZXY")
+        SL.location = slp + Vector((0.6 * a, 9.0 * a, 1.6 * a + 1.4 * a * a)); SL.rotation_mode = "XYZ"; SL.rotation_euler = Euler((math.radians(14), 0, 0), "XYZ")
         place_team(t, fly=True)
     # Tyson: on the roof, gloves on hips, watching
     tyson.set_face("smug" if t < B["steals"] else "stare")
