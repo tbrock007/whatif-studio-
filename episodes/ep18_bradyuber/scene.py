@@ -197,7 +197,7 @@ STAIRS = STR.Batch("stairs")
 for k in range(12):
     STAIRS.box((1.6, 0.42, 0.24), (0, -k * 0.42, 3.0 - k * 0.27), smat("stairwhite", (0.9, 0.9, 0.9), ST))
 STAIRS.box((1.8, 5.2, 0.15), (0, -2.4, 1.6), STEEL, rx=0.57)
-STAIRS.box((2.0, 3.0, 0.6), (0, -4.0, 0.3), smat("stairtruck", (0.95, 0.75, 0.1), ST))
+STAIRS.box((1.9, 1.2, 0.04), (0, -4.9, 0.02), STEEL)
 STAIRS = STAIRS.done()
 STAIRS.location = (14.0, PLANE_Y - 2.4, 0)
 PX0 = FAST - 14.0
@@ -396,7 +396,7 @@ LAND_P = Vector((MID, PICK_Y + 58.0, 1.4))       # where the truck bed is at LAN
 BT_A, BT_B, BT_K = B["launch"] - 0.1, B["launch"] + 1.0, 0.25   # bullet time window (real) and its speed
 T_HIKE = 0.3                                      # bag in the air between his legs
 THROW_DUR = 0.25                                  # arm motion, animation clock
-REL_U = 0.55                                      # bag leaves the hand this far into the throw
+REL_U = 0.56                                      # bag leaves the hand this far into the throw
 
 
 def truck_y(t):
@@ -444,6 +444,27 @@ def bag_between_hands(g, z_off=0.0):
     return h + Vector((0, 0, z_off))
 
 
+def throw_pose(u):
+    """the keyed throw (u 0..1 on the throw clock)"""
+    K = [  # u, armR, elR, armL, elL, lean, legL, legR, knL, knR, twist
+        (0.00, (52, 14), 78, (52, 14), 78, 6, 0, 0, 8, 8, 0),
+        (0.18, (-40, 130), 70, (85, 10), 15, -8, -22, 12, 10, 14, -32),
+        (0.42, (-40, 130), 70, (85, 10), 15, -8, -22, 12, 10, 14, -36),
+        (0.60, (120, 10), 20, (40, 35), 30, 12, -18, -4, 14, 22, 6),
+        (1.00, (40, -30), 10, (10, 40), 20, 26, 20, -14, 12, 30, 32),
+    ]
+    for i in range(len(K) - 1):
+        if K[i][0] <= u <= K[i + 1][0]:
+            k0, k1 = K[i], K[i + 1]; break
+    else:
+        k0 = k1 = K[-1]
+    f = ease((u - k0[0]) / max(1e-6, k1[0] - k0[0])) if k1 is not k0 else 1.0
+    L_ = lambda i: lerp(k0[i], k1[i], f)
+    L2 = lambda i: (lerp(k0[i][0], k1[i][0], f), lerp(k0[i][1], k1[i][1], f))
+    brady.pose(QB.x, QB.y - 2.6, 0, armR=L2(1), elR=L_(2), armL=L2(3), elL=L_(4), lean=L_(5), legL=L_(6), legR=L_(7), knL=L_(8), knR=L_(9))
+    brady.torso.rotation_euler.z = math.radians(L_(10))
+
+
 def s02_bag(t):
     reset(t)
     car_at(CX, PICK_Y)
@@ -473,12 +494,9 @@ def s02_bag(t):
         brady.set_face("determined")
         kw = run_cycle(tt, 11, 22 * (1 - u * 0.6))
         brady.pose(QB.x, QB.y - 2.6 * u, 0, lean=6, armL=(52, 14), armR=(52, 14), elL=78, elR=78, **kw)
-    else:                                        # the throw: cocked -> release -> follow through
-        u = clamp((tt - tl) / THROW_DUR)
-        e = ease(u)
+    else:                                        # the throw: tuck -> cock it back by his ear -> whip -> follow through
         brady.set_face("hyped")
-        brady.pose(QB.x, QB.y - 2.6, 0, lean=lerp(-6, 26, e), legL=lerp(-22, 22, e), legR=lerp(12, -14, e), knL=12, knR=lerp(10, 28, e),
-                   armL=(lerp(70, 25, e), lerp(30, 45, e)), armR=(lerp(0, 75, e), lerp(150, 15, e)), elL=35, elR=lerp(70, 5, e))
+        throw_pose(clamp((tt - tl) / THROW_DUR))
     # ---- the bag: under you -> snapped back between your legs -> his chest -> his throwing hand -> 60 yards -> truck bed
     if B["trunk"] + 0.4 <= t < ts:
         p = bag_between_hands(you, -0.2); SUIT.location = p; SUIT.rotation_euler = football
@@ -489,9 +507,16 @@ def s02_bag(t):
     elif t >= ts + T_HIKE and tt < tl:
         SUIT.location = bag_between_hands(brady, 0.02); SUIT.rotation_euler = football
     elif tt >= tl and t < T_REL:
-        WD.settle(); SUIT.location = brady.hand_world("R") + Vector((0, 0.02, 0.06)); SUIT.rotation_euler = football
+        WD.settle()
+        u = clamp((tt - tl) / THROW_DUR)
+        hr = brady.hand_world("R") + Vector((0, 0.02, 0.06))
+        if u < 0.18:                             # the bag moves from the two-handed tuck into his throwing hand
+            hc = (brady.hand_world("L") + brady.hand_world("R")) / 2
+            hr = hc.lerp(hr, ease(u / 0.18))
+        SUIT.location = hr; SUIT.rotation_euler = football
     elif t >= T_REL:
-        P0 = Vector((QB.x + 0.3, QB.y - 2.6 + 0.6, 2.2))
+        throw_pose(REL_U); WD.settle(); P0 = brady.hand_world("R") + Vector((0, 0.02, 0.06))   # exactly where it left his hand
+        throw_pose(clamp((tt - tl) / THROW_DUR)); WD.settle()
         if t < LAND_T:
             u = (t - T_REL) / (LAND_T - T_REL)
             SUIT.location = P0.lerp(LAND_P, u) + Vector((0, 0, 15.0 * math.sin(math.pi * u)))
@@ -575,7 +600,7 @@ def s03_drive(t):
         u = (t - (T_JUKE - 0.6)) / 1.25
         orbit((x - 1.0, y, 1.0), 9.5, lerp(70, -35, ease(u)), 2.2, 22)
     else:                                        # pulls away, bus driver losing it
-        cam((x - 6.0, y - 9.0, 2.0), (x, y + 2.0, 1.0), 24)
+        cam((x + 6.5, y - 8.0, 2.0), (x, y + 2.0, 1.0), 24)
 
 
 # ---------------------------------------------------------------- s04: one stop? phone spiked
@@ -596,18 +621,20 @@ def s04_stop(t):
     DASH_L = Vector((-0.12, 0.88, 0.95))          # dashboard, in the car's frame (in front of the wheel, passenger side of it)
     t_grab = tg + 0.3
     if t < tg:                                   # you hold your phone up between the seats
-        ride_you(t, "hyped", armR=(115, -12), elR=25, armL=(20, 10))
+        r = ease(clamp((t - (B["s04"] + 0.3)) / 0.5))       # you lean in and hold the phone out between the seats
+        ride_you(t, "hyped", armR=(lerp(20, 78, r), lerp(10, -22, r)), elR=lerp(40, 12, r), armL=(20, 10))
         drive_brady(t, "determined")
         WD.settle(); h = you.hand_world("R")
-        PHONE.location = h + Vector((0.05, 0.05, 0.12)); PHONE.rotation_euler = (0, 0, math.pi / 2); PHONE.scale = (2.4, 2.4, 2.4)
+        wig = 0.03 * math.sin(t * 9) * r
+        PHONE.location = h + Vector((0.0, 0.08, 0.1 + wig)); PHONE.rotation_euler = (0, 0, math.pi / 2); PHONE.scale = (2.0, 2.0, 2.0)
     else:
-        ride_you(t, "shocked" if t < tsp else "scared", armR=(115, -12) if t < t_grab else (40, 40), elR=25, armL=(20, 10) if t < tsp else (40, 40))
+        ride_you(t, "shocked" if t < tsp else "scared", armR=(78, -22) if t < t_grab else (40, 40), elR=12, armL=(20, 10) if t < tsp else (40, 40))
         if t < t_grab:                           # reaches back and snatches it
             u = ease((t - tg) / (t_grab - tg))
             drive_brady(t, "stern", armR=(lerp(60, 95, u), lerp(10, -35, u)), elR=lerp(40, 10, u))
             WD.settle()
             hb, hy = brady.hand_world("R"), you.hand_world("R")
-            PHONE.location = hy.lerp(hb, ease(clamp((u - 0.6) / 0.4))) + Vector((0.05, 0.05, 0.12)); PHONE.rotation_euler = (0, 0, math.pi / 2)
+            PHONE.location = hy.lerp(hb, ease(clamp((u - 0.6) / 0.4))) + Vector((0.0, 0.08, 0.1)); PHONE.rotation_euler = (0, 0, math.pi / 2); PHONE.scale = (2.0, 2.0, 2.0)
         elif t < tsp:                            # winds it up over his head... and SPIKES it
             u = (t - t_grab) / (tsp - t_grab)
             if u < 0.6:
@@ -621,7 +648,7 @@ def s04_stop(t):
             drive_brady(t, "smug", armR=(55, 12), elR=5) if t < tsp + 0.5 else drive_brady(t, "smug")
             PHONE.location = car_pt(tuple(DASH_L + Vector((0, 0, -0.04))))
             PHONE.rotation_euler = Euler((math.radians(-35), math.radians(12), UBER.root.rotation_euler.z), "XYZ")
-            PHONE.scale = (2.4, 2.4, 2.4 * 0.75)
+            PHONE.scale = (2.0, 2.0, 2.0 * 0.75)
     a = t - tsp
     for o, v in PSHARDS:                         # shards burst out of the dash and ride along with the car
         if a < 0 or a > 1.3:
@@ -630,7 +657,7 @@ def s04_stop(t):
         lp.z = max(0.95 if abs(lp.x) < 0.95 and lp.y > -2.3 else 0.05, lp.z)
         o.location = car_pt(tuple(lp)); o.rotation_euler = (a * 14, a * 9, 0)
     if t < tg:                                   # you ask (from beside the back seat)
-        cam(tuple(car_pt((2.2, -0.4, 1.4))), tuple(car_pt((-0.1, -0.7, 1.1))), 26)
+        cam(tuple(car_pt((2.6, -0.3, 1.6))), tuple(car_pt((-0.1, -0.5, 1.15))), 28)
     elif t < tsp + 0.9:                          # he spikes it (close, slightly above, shaking at impact)
         sh = 0.06 * max(0.0, 1 - abs(t - tsp) / 0.4)
         cam(tuple(car_pt((1.5, 0.05, 2.1))), tuple(car_pt((-0.3, 0.45, 1.2))), 24, amp=sh + 0.005, t=t)
