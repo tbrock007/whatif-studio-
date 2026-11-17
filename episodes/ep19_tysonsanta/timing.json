@@ -1,0 +1,80 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Mike Tyson fought a mall Santa? He just wanted a picture with Santa. Then Santa asks him if he's been naughty or nice.",
+  "start": 0.2,
+  "end": 8.13,
+  "pauses": [
+   [
+    2.73,
+    3.0
+   ],
+   [
+    4.82,
+    5.1
+   ]
+  ]
+ },
+ {
+  "id": "01_naughty",
+  "text": "Tyson says naughty. And knocks Santa straight through the gingerbread house! Kids are screaming! There's gingerbread everywhere!",
+  "start": 8.38,
+  "end": 18.411,
+  "pauses": [
+   [
+    9.92,
+    10.12
+   ]
+  ]
+ },
+ {
+  "id": "02_elves",
+  "text": "Then the elves jump in. Six of them! Tyson is knocking out elves like it's a fucking video game! Bing! Bang! Boom!",
+  "start": 18.661,
+  "end": 26.61,
+  "pauses": []
+ },
+ {
+  "id": "03_reindeer",
+  "text": "Santa gets back up and whistles. The reindeer bust out of the petting zoo! Santa jumps in the sleigh and they blast up through the skylight!",
+  "start": 26.86,
+  "end": 35.083,
+  "pauses": [
+   [
+    28.9,
+    29.32
+   ]
+  ]
+ },
+ {
+  "id": "04_roof",
+  "text": "Tyson chases him across the roof. He jumps onto the sleigh and lands one massive uppercut! Santa is out cold!",
+  "start": 35.333,
+  "end": 43.643,
+  "pauses": []
+ },
+ {
+  "id": "05_goose",
+  "text": "Then the goose ref waddles out. Eight! Nine! Ten! Santa's done! And the goose steals the sleigh and flies off honking Jingle Bells. Merry fucking Christmas.",
+  "start": 43.893,
+  "end": 57.873,
+  "pauses": [
+   [
+    45.38,
+    45.91
+   ],
+   [
+    47.55,
+    47.81
+   ],
+   [
+    48.63,
+    48.92
+   ],
+   [
+    55.51,
+    56.05
+   ]
+  ]
+ }
+]
