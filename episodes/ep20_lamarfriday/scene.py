@@ -569,12 +569,12 @@ def lamar_dive(t):
     lamar.set_face("hyped")
     if t < tsp - 0.55:
         hop = 0.25 * abs(math.sin((t - tu) * 7))
-        lamar.pose(p.x, p.y, 180, z=hop, armL=(0, 165), armR=(0, 165), elL=10, elR=10, lean=-6, head=-12)
+        lamar.pose(p.x, p.y, 180, z=hop, armL=(62, 24), armR=(62, 24), elL=8, elR=8, lean=-8, head=-10)     # shows it off to the crowd
         lamar._z = 1.0
         WD.settle()
         hl, hr = lamar.hand_world("L"), lamar.hand_world("R")
-        c = (hl + hr) / 2 + Vector((0, 0, 0.2))
-        TV.matrix_world = Matrix.Translation(c) @ Euler((0, 0, math.pi), "XYZ").to_matrix().to_4x4() @ Matrix.Diagonal((0.62, 0.62, 0.62, 1))
+        c = (hl + hr) / 2 + Vector((0, -0.08, 0.0))
+        TV.matrix_world = Matrix.Translation(c) @ Matrix.Diagonal((0.85, 0.85, 0.85, 1))
         return p
     # spike: TV back under the arm, receipt up in the left hand then slammed down
     a = t - tsp
@@ -700,7 +700,7 @@ def s02_doors(t):
     elif t < B["tucks"]:                          # lifts it off the stand, holds it up to look at it
         u = ease(clamp((t - (T_GRAB + 0.15)) / 0.6))
         lamar.set_face("hyped")
-        lamar.pose(0.0, GRAB_P.y - 0.15 * u, 0, lean=lerp(22, 2, u), armL=(lerp(72, 62, u), 12), armR=(lerp(72, 62, u), 12), elL=lerp(18, 40, u), elR=lerp(18, 40, u), head=-6 * u)
+        lamar.pose(0.0, GRAB_P.y - 0.15 * u, 0, lean=lerp(22, 0, u), armL=(lerp(72, 88, u), 12), armR=(lerp(72, 88, u), 12), elL=lerp(18, 35, u), elR=lerp(18, 35, u), head=-8 * u)
     elif t < T0R:                                 # tucks it, side-steps clear of the display, checks over his shoulder
         u = ease(clamp((t - B["tucks"]) / 0.35))
         lamar.set_face("smug")
