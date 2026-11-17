@@ -26,6 +26,42 @@ INK = smat("ink", (0.02, 0.02, 0.025), ST)
 FAST, MID, SLOW = STR.FAST, STR.MID, STR.SLOW
 
 
+# ---------------------------------------------------------------- the street keeps going south (the pickup shot looks that way)
+def extend_south(y0=-330.0, y1=-89.0):
+    A = smat("asphalt", (0.09, 0.09, 0.1), ST); WH = smat("line_w", (0.92, 0.92, 0.9), ST); YE = smat("line_y", (0.95, 0.75, 0.1), ST)
+    SW = smat("sidewalk", (0.62, 0.6, 0.57), ST); CU = smat("curb", (0.75, 0.74, 0.72), ST); GR = smat("grass", (0.2, 0.45, 0.14), ST)
+    WIN = smat("window", (0.45, 0.62, 0.78), ST, gloss=True)
+    BLD = [smat(f"bld{i}", c, ST) for i, c in enumerate([(0.78, 0.5, 0.36), (0.85, 0.8, 0.68), (0.55, 0.6, 0.66), (0.75, 0.68, 0.5),
+                                                         (0.6, 0.36, 0.3), (0.88, 0.86, 0.82), (0.4, 0.45, 0.52)])]
+    L = y1 - y0; yc = (y0 + y1) / 2
+    g = STR.Batch("road_south")
+    g.box((400, L + 40, 0.2), (0, yc - 20, -0.12), GR)
+    g.box((24.0, L, 0.02), (0, yc, 0.0), A)
+    for sx in (-1, 1):
+        g.box((3.0, L, 0.18), (sx * 12.8, yc, 0.09), SW)
+        g.box((0.25, L, 0.2), (sx * 11.4, yc, 0.1), CU)
+        g.box((0.15, L, 0.005), (sx * 11.2, yc, 0.012), WH)
+        for xl in (4.1, 7.7):
+            y = y0
+            while y < y1:
+                g.box((0.13, 3.0, 0.005), (sx * xl, y, 0.012), WH); y += 9
+    g.box((0.12, L, 0.005), (-0.12, yc, 0.012), YE); g.box((0.12, L, 0.005), (0.12, yc, 0.012), YE)
+    rr = _rnd.Random(7)
+    for sx in (-1, 1):
+        y = y0
+        while y < y1:
+            w = rr.uniform(10, 20); h = rr.choice([8, 11, 14, 18, 24, 30]); d = rr.uniform(10, 16)
+            x = sx * (15.5 + d / 2)
+            g.box((d, w - 0.8, h), (x, y + w / 2, h / 2), rr.choice(BLD))
+            for k in range(int(h / 3.2)):
+                g.box((0.08, w - 2.4, 1.3), (x - sx * (d / 2 + 0.02), y + w / 2, 1.9 + k * 3.2), WIN)
+            y += w
+    g.done()
+
+
+extend_south()
+
+
 def park(*os_):
     for o in os_:
         o.location = (0, -3000, -500)
@@ -152,7 +188,7 @@ for k in range(22):
     PL.box((0.45, 4.48, 0.55), (-14 + k * 1.3, 0, 4.25), PWIN)                          # cabin windows (both sides)
 PL.box((1.2, 4.0, 0.7), (19.4, 0, 4.25), PWIN)                                           # cockpit windscreen band
 PL.box((1.2, 0.3, 2.2), (14.0, -2.2, 3.3), PB)                                           # door
-PL.box((1.4, 0.3, 0.9), (15.6, -2.12, 4.6), PWIN)                                         # open cockpit side window
+PL.box((1.4, 0.06, 0.95), (15.6, -1.86, 4.6), PWIN)                                         # open cockpit side window
 for g in ((-2, -1.6), (17.5, -0.9)):                                                     # gear
     PL.cyl(0.45, 0.4, (g[0], -1.2, 0.45), BLK and smat("tyre", BLK, ST), seg=10, rot=(math.pi / 2, 0, 0))
     PL.cyl(0.45, 0.4, (g[0], 1.2, 0.45), smat("tyre", BLK, ST), seg=10, rot=(math.pi / 2, 0, 0))
@@ -160,7 +196,7 @@ PLANE = PL.done()
 STAIRS = STR.Batch("stairs")
 for k in range(12):
     STAIRS.box((1.6, 0.42, 0.24), (0, -k * 0.42, 3.0 - k * 0.27), smat("stairwhite", (0.9, 0.9, 0.9), ST))
-STAIRS.box((1.8, 5.2, 0.15), (0, -2.4, 1.6), STEEL, rx=-0.57)
+STAIRS.box((1.8, 5.2, 0.15), (0, -2.4, 1.6), STEEL, rx=0.57)
 STAIRS.box((2.0, 3.0, 0.6), (0, -4.0, 0.3), smat("stairtruck", (0.95, 0.75, 0.1), ST))
 STAIRS = STAIRS.done()
 STAIRS.location = (14.0, PLANE_Y - 2.4, 0)
@@ -199,7 +235,7 @@ TRAFFIC = [STR.Car(f"traf{k}", kind, col, tint=True) for k, (kind, col) in enume
     [("suv", (0.55, 0.12, 0.12)), ("sedan", (0.25, 0.4, 0.6)), ("hybrid", (0.8, 0.8, 0.82)), ("sedan", (0.2, 0.5, 0.3)), ("suv", (0.3, 0.3, 0.32))])]
 
 # props
-SUIT = STR.Batch("suitcase"); SUIT.box((0.45, 0.22, 0.65), (0, 0, 0), smat("suitc", (0.85, 0.15, 0.2), ST)); SUIT.box((0.2, 0.05, 0.04), (0, 0, 0.36), BLK and smat("handle", BLK, ST))
+SUIT = STR.Batch("suitcase"); SUIT.box((0.3, 0.17, 0.46), (0, 0, 0), smat("suitc", (0.85, 0.15, 0.2), ST)); SUIT.box((0.16, 0.04, 0.04), (0, 0, 0.25), BLK and smat("handle", BLK, ST))
 SUIT = SUIT.done()
 PHONE = STR.Batch("phone"); PHONE.box((0.08, 0.012, 0.16), (0, 0, 0), smat("phoneblk", BLK, ST)); PHONE.box((0.07, 0.013, 0.14), (0, -0.001, 0), STR.glow("phonescr", (0.45, 0.75, 1.0), 1.5))
 PHONE = PHONE.done(); PHONE.scale = (2.4, 2.4, 2.4)
@@ -351,10 +387,16 @@ def s01_hook(t):
 
 
 # ---------------------------------------------------------------- s02: the snap, the 60-yard bag
-QB = Vector((CURB_X - 0.2, PICK_Y - 3.6, 0))     # Brady under centre, behind the trunk
+CX = CURB_X - 0.2
+CENTER = Vector((CX, PICK_Y - 3.1, 0))           # you, bent over the bag behind the trunk, facing the car like a center
+QB = Vector((CX, PICK_Y - 4.25, 0))              # Brady under center, behind you
 LAND_T = B["truck"] + 0.1
 TRUCK_V = 9.0
-LAND_P = Vector((MID, PICK_Y + 58.0, 1.45))      # where the truck bed is at LAND_T
+LAND_P = Vector((MID, PICK_Y + 58.0, 1.4))       # where the truck bed is at LAND_T
+BT_A, BT_B, BT_K = B["launch"] - 0.1, B["launch"] + 1.0, 0.25   # bullet time window (real) and its speed
+T_HIKE = 0.3                                      # bag in the air between his legs
+THROW_DUR = 0.25                                  # arm motion, animation clock
+REL_U = 0.55                                      # bag leaves the hand this far into the throw
 
 
 def truck_y(t):
@@ -362,79 +404,109 @@ def truck_y(t):
 
 
 def throw_slow(t):
-    """bullet time: animation clock runs at 25% through the release"""
-    a, b = B["launch"] - 0.1, B["launch"] + 0.7
-    if t < a:
+    """bullet time: the animation clock runs at BT_K through the throw"""
+    if t < BT_A:
         return t
-    if t < b:
-        return a + (t - a) * 0.25
-    return a + (b - a) * 0.25 + (t - b)
+    if t < BT_B:
+        return BT_A + (t - BT_A) * BT_K
+    return BT_A + (BT_B - BT_A) * BT_K + (t - BT_B)
 
 
-def suitcase_path(t):
-    tr = B["launch"] + 0.15
-    rel = brady.hand_world("R") if t < tr else None
-    return rel
+def real_from_anim(ta):
+    if ta < BT_A:
+        return ta
+    if ta < BT_A + (BT_B - BT_A) * BT_K:
+        return BT_A + (ta - BT_A) / BT_K
+    return BT_B + (ta - (BT_A + (BT_B - BT_A) * BT_K))
+
+
+T_REL = real_from_anim(B["launch"] + REL_U * THROW_DUR)
+
+
+def center_pose(ex="hyped"):
+    """bent over the bag, feet wide, arms straight down between the legs"""
+    you.set_face(ex)
+    you.pose(CENTER.x, CENTER.y, 0, lean=72, crouch=0.08, knL=30, knR=30, legL=18, legR=18, armL=(72, 4), armR=(72, 4), elL=4, elR=4, head=-40)
+    you.limbs["L"]["hp"].rotation_euler[1] += math.radians(16)
+    you.limbs["R"]["hp"].rotation_euler[1] -= math.radians(16)
+
+
+def qb_stance():
+    brady.set_face("determined")
+    brady.pose(QB.x, QB.y, 0, lean=14, crouch=0.05, knL=22, knR=22, legL=10, legR=10, armL=(48, 6), armR=(48, 6), elL=28, elR=28, head=-10)
+    brady.limbs["L"]["hp"].rotation_euler[1] += math.radians(10)
+    brady.limbs["R"]["hp"].rotation_euler[1] -= math.radians(10)
+
+
+def bag_between_hands(g, z_off=0.0):
+    WD.settle()
+    h = (g.hand_world("L") + g.hand_world("R")) / 2
+    return h + Vector((0, 0, z_off))
 
 
 def s02_bag(t):
     reset(t)
-    car_at(CURB_X - 0.2, PICK_Y)
+    car_at(CX, PICK_Y)
     ts, tl = B["snap"], B["launch"]
     tt = throw_slow(t)
     TRUCK.drive(MID, truck_y(t), 0)
     TRAFFIC[0].drive(FAST, PICK_Y - 30 + 11 * t, 0)
-    # you walk the bag to the trunk, then hike it between your legs
-    if t < B["trunk"] + 0.6:
-        u = ease(clamp((t - B["s02"]) / 1.4))
+    football = (math.radians(90), 0, 0)          # carry-on lying long-ways, like a football
+    # ---- you: walk the bag round to the back, set up over it like a center, snap it
+    if t < B["trunk"] + 0.4:
+        u = ease(clamp((t - B["s02"]) / 1.3))
         you.set_face("hyped")
         kw = run_cycle(t, 7, 18) if u < 1 else {}
-        you.pose(lerp(12.3, CURB_X - 0.2, u), lerp(PICK_Y - 1.0, PICK_Y - 2.9, u), lerp(250, 180, u), armL=(5, 12), armR=(8, 12), elL=10, elR=10, **kw)
-        WD.settle(); h = you.hand_world("L"); SUIT.location = (h.x, h.y, max(0.33, h.z - 0.3))
-    elif t < ts:                                 # bends over the bag like a center
-        you.set_face("hyped")
-        you.pose(CURB_X - 0.2, PICK_Y - 2.9, 180, lean=70, knL=30, knR=30, legL=20, legR=20, armL=(60, 8), armR=(60, 8), elL=20, elR=20, crouch=0.1)
-        WD.settle(); h = (you.hand_world("L") + you.hand_world("R")) / 2; SUIT.location = (h.x, h.y, max(0.33, h.z - 0.1))
-    else:                                        # snapped: you stand there confused
+        you.pose(lerp(12.3, CENTER.x, u), lerp(PICK_Y - 1.0, CENTER.y, u), lerp(220, 0, u), armL=(5, 12), armR=(8, 12), elL=10, elR=10, **kw)
+        WD.settle(); h = you.hand_world("L"); SUIT.location = (h.x, h.y, max(0.25, h.z - 0.24)); SUIT.rotation_euler = (0, 0, 0)
+    elif t < ts + T_HIKE + 0.6:
+        center_pose("hyped" if t < ts else "shocked")
+    else:                                        # he stands up and turns round to watch it go
+        u = ease(clamp((t - (ts + T_HIKE + 0.6)) / 0.5))
         you.set_face("shocked")
-        you.pose(CURB_X - 0.2, PICK_Y - 2.9, 180 if t < tl + 1.2 else 0, armL=(30, 40), armR=(30, 40), elL=30, elR=30)
-    # Brady
-    if t < ts:
+        you.pose(CENTER.x + 0.5 * u, CENTER.y, lerp(0, 160, u), lean=lerp(72, 0, u), armL=(30 * u, 40 * u), armR=(30 * u, 40 * u), elL=30, elR=30)
+    # ---- Brady
+    if t < ts + T_HIKE:
+        qb_stance()
+    elif tt < tl:                                # drop back three steps, bag tucked at the chest
+        u = ease(clamp((tt - (ts + T_HIKE)) / (tl - (ts + T_HIKE))))
         brady.set_face("determined")
-        brady.pose(QB.x, QB.y, 0, lean=35, crouch=0.12, knL=35, knR=35, legL=15, legR=15, armL=(70, 5), armR=(70, 5), elL=30, elR=30, head=-25)
-    elif tt < tl:                                # drop back
-        u = ease(clamp((tt - ts) / (tl - ts)))
-        brady.set_face("determined")
-        kw = run_cycle(tt, 11, 25)
-        brady.pose(QB.x, QB.y - 3.0 * u, 0, lean=8, armL=(60, 10), armR=(lerp(60, 140, u), 20), elL=60, elR=lerp(40, 100, u), **kw)
-        WD.settle(); h = brady.hand_world("R"); SUIT.location = h + Vector((0, 0, 0.1)); SUIT.rotation_euler = (0, 0, 0)
-    else:                                        # the throw + follow through
-        u = clamp((tt - tl) / 0.35)
+        kw = run_cycle(tt, 11, 22 * (1 - u * 0.6))
+        brady.pose(QB.x, QB.y - 2.6 * u, 0, lean=6, armL=(52, 14), armR=(52, 14), elL=78, elR=78, **kw)
+    else:                                        # the throw: cocked -> release -> follow through
+        u = clamp((tt - tl) / THROW_DUR)
+        e = ease(u)
         brady.set_face("hyped")
-        brady.pose(QB.x, QB.y - 3.0, 0, lean=lerp(-5, 30, u), legL=lerp(-20, 25, u), legR=lerp(10, -15, u), knL=10, knR=25,
-                   armL=(lerp(60, 20, u), 30), armR=(lerp(140, 60, u), 15), elL=40, elR=lerp(100, 10, u))
-    # the bag: in his hand until release, then a spiral 60 yards into the truck bed
-    t_rel_a = tl + 0.05                           # release, animation clock
-    t_rel = (B["launch"] - 0.1) + (t_rel_a - (B["launch"] - 0.1)) / 0.25   # release, real clock (inside bullet time)
-    P0 = Vector((QB.x + 0.25, QB.y - 3.0 + 0.3, 2.35))
-    if tt >= tl and t < t_rel:
-        WD.settle(); h = brady.hand_world("R"); SUIT.location = h + Vector((0, 0, 0.12)); SUIT.rotation_euler = (math.radians(80), 0, 0)
-    elif t >= t_rel:
+        brady.pose(QB.x, QB.y - 2.6, 0, lean=lerp(-6, 26, e), legL=lerp(-22, 22, e), legR=lerp(12, -14, e), knL=12, knR=lerp(10, 28, e),
+                   armL=(lerp(70, 25, e), lerp(30, 45, e)), armR=(lerp(0, 75, e), lerp(150, 15, e)), elL=35, elR=lerp(70, 5, e))
+    # ---- the bag: under you -> snapped back between your legs -> his chest -> his throwing hand -> 60 yards -> truck bed
+    if B["trunk"] + 0.4 <= t < ts:
+        p = bag_between_hands(you, -0.2); SUIT.location = p; SUIT.rotation_euler = football
+    elif ts <= t < ts + T_HIKE:
+        u = (t - ts) / T_HIKE
+        WD.settle(); a_ = bag_between_hands(you, -0.2); b_ = bag_between_hands(brady)
+        SUIT.location = a_.lerp(b_, u) + Vector((0, 0, 0.25 * math.sin(math.pi * u))); SUIT.rotation_euler = (math.radians(90) + 6 * u, 0, 0)
+    elif t >= ts + T_HIKE and tt < tl:
+        SUIT.location = bag_between_hands(brady, 0.02); SUIT.rotation_euler = football
+    elif tt >= tl and t < T_REL:
+        WD.settle(); SUIT.location = brady.hand_world("R") + Vector((0, 0.02, 0.06)); SUIT.rotation_euler = football
+    elif t >= T_REL:
+        P0 = Vector((QB.x + 0.3, QB.y - 2.6 + 0.6, 2.2))
         if t < LAND_T:
-            u = (t - t_rel) / (LAND_T - t_rel)
+            u = (t - T_REL) / (LAND_T - T_REL)
             SUIT.location = P0.lerp(LAND_P, u) + Vector((0, 0, 15.0 * math.sin(math.pi * u)))
-            SUIT.rotation_euler = Euler((math.radians(80), (t - t_rel) * 22.0, 0), "XYZ")
+            SUIT.rotation_euler = Euler((math.radians(90), (t - T_REL) * 22.0, 0), "XYZ")
         else:
             WD.settle()
-            SUIT.location = TRUCK.root.matrix_world @ Vector((0, -1.55, 1.45)); SUIT.rotation_euler = (math.radians(90), 0, 0.3)
-    # cameras
-    if t < ts:                                   # walking the bag to the trunk / the snap
-        cam((CURB_X + 3.6, PICK_Y - 6.5, 1.3), (CURB_X - 0.2, PICK_Y - 3.0, 0.9), 26)
-    elif t < B["launch"] - 0.1:                  # takes the snap, drops back
-        cam((CURB_X + 4.5, PICK_Y - 3.0, 1.2), (QB.x, QB.y - 2.0, 1.2), 24)
-    elif t < B["launch"] + 0.7:                  # BULLET TIME: orbit the release
-        u = (t - (B["launch"] - 0.1)) / 0.8
-        orbit((QB.x, QB.y - 3.0, 1.5), 3.4, lerp(-40, 70, ease(u)), 0.2, 30)
+            SUIT.location = TRUCK.root.matrix_world @ Vector((0, -1.55, 1.3)); SUIT.rotation_euler = (math.radians(90), 0, 0.3)
+    # ---- cameras
+    if t < ts:                                   # walking the bag round, lining up over it
+        cam((CX + 4.2, PICK_Y - 6.0, 1.3), (CX, PICK_Y - 3.6, 0.8), 26)
+    elif t < BT_A:                               # takes the snap, drops back
+        cam((CX + 5.6, PICK_Y - 5.6, 1.4), (CX, PICK_Y - 5.0, 1.0), 24)
+    elif t < BT_B:                               # BULLET TIME: orbit the throw
+        u = (t - BT_A) / (BT_B - BT_A)
+        orbit((QB.x, QB.y - 2.6, 1.5), 3.6, lerp(-40, 80, ease(u)), 0.25, 30)
     elif t < LAND_T - 0.4:                       # chase the bag down the street
         p = SUIT.location
         cam((p.x + 1.6, p.y - 3.6, p.z + 0.7), tuple(p), 30)
@@ -521,36 +593,47 @@ def s04_stop(t):
     car_at(FAST, y, 0)
     TRAFFIC[1].drive(MID, y + 14 - 4 * (t - B["s04"]), 0); TRAFFIC[1].root.location.y = y + 18 - 5 * (t - B["s04"])
     tg, tsp = B["spikes"] - 0.15, B["dash"] - 0.05
-    WD.settle()
+    DASH_L = Vector((-0.12, 0.88, 0.95))          # dashboard, in the car's frame (in front of the wheel, passenger side of it)
+    t_grab = tg + 0.3
     if t < tg:                                   # you hold your phone up between the seats
         ride_you(t, "hyped", armR=(115, -12), elR=25, armL=(20, 10))
         drive_brady(t, "determined")
         WD.settle(); h = you.hand_world("R")
-        PHONE.location = h + Vector((0.05, 0.05, 0.12)); PHONE.rotation_euler = (0, 0, math.pi / 2)
+        PHONE.location = h + Vector((0.05, 0.05, 0.12)); PHONE.rotation_euler = (0, 0, math.pi / 2); PHONE.scale = (2.4, 2.4, 2.4)
     else:
-        ride_you(t, "shocked", armR=(80, -10) if t < tsp else (30, 40), elR=40, armL=(30, 40) if t >= tsp else (20, 10))
-        u = clamp((t - tg) / (tsp - tg))
-        # grabs it, winds up over his head, spikes it down into the dash
-        up = math.sin(math.pi * min(1.0, u / 0.7)) if u < 0.7 else 0.0
-        fwd = lerp(150, 40, clamp((u - 0.6) / 0.4))
-        drive_brady(t, "hyped" if t < tsp else "smug", armR=(fwd if u > 0.15 else lerp(60, 120, u / 0.15), 15), elR=10)
-        WD.settle(); h = brady.hand_world("R")
-        if t < tsp:
-            PHONE.location = h + Vector((0, 0.05, 0.05)); PHONE.rotation_euler = (math.radians(40), 0, 0)
-        else:
-            park(PHONE)
+        ride_you(t, "shocked" if t < tsp else "scared", armR=(115, -12) if t < t_grab else (40, 40), elR=25, armL=(20, 10) if t < tsp else (40, 40))
+        if t < t_grab:                           # reaches back and snatches it
+            u = ease((t - tg) / (t_grab - tg))
+            drive_brady(t, "stern", armR=(lerp(60, 95, u), lerp(10, -35, u)), elR=lerp(40, 10, u))
+            WD.settle()
+            hb, hy = brady.hand_world("R"), you.hand_world("R")
+            PHONE.location = hy.lerp(hb, ease(clamp((u - 0.6) / 0.4))) + Vector((0.05, 0.05, 0.12)); PHONE.rotation_euler = (0, 0, math.pi / 2)
+        elif t < tsp:                            # winds it up over his head... and SPIKES it
+            u = (t - t_grab) / (tsp - t_grab)
+            if u < 0.6:
+                k = ease(u / 0.6); fwd, el = lerp(95, 165, k), lerp(10, 25, k)
+            else:
+                k = ((u - 0.6) / 0.4) ** 2; fwd, el = lerp(165, 55, k), lerp(25, 5, k)
+            drive_brady(t, "hyped", armR=(fwd, 12), elR=el)
+            WD.settle(); h = brady.hand_world("R")
+            PHONE.location = h + Vector((0, 0.04, 0.05)); PHONE.rotation_euler = Euler((math.radians(fwd - 90), 0, 0), "XYZ")
+        else:                                    # stuck in the dash, cracked, smoking a little
+            drive_brady(t, "smug", armR=(55, 12), elR=5) if t < tsp + 0.5 else drive_brady(t, "smug")
+            PHONE.location = car_pt(tuple(DASH_L + Vector((0, 0, -0.04))))
+            PHONE.rotation_euler = Euler((math.radians(-35), math.radians(12), UBER.root.rotation_euler.z), "XYZ")
+            PHONE.scale = (2.4, 2.4, 2.4 * 0.75)
     a = t - tsp
-    dash = car_pt((-UBER.W * 0.15, 0.75, 1.0))
-    for o, v in PSHARDS:
-        if a < 0 or a > 1.6:
+    for o, v in PSHARDS:                         # shards burst out of the dash and ride along with the car
+        if a < 0 or a > 1.3:
             o.location = (0, -3000, -500); continue
-        p = dash + v * a + Vector((0, HWY_V * 0.0 + 0.0, -4.9 * a * a)) + Vector((0, HWY_V * a * 0.0, 0))
-        o.location = (p.x, p.y + HWY_V * a * 0.85, max(0.05, p.z)); o.rotation_euler = (a * 14, a * 9, 0)
+        lp = DASH_L + Vector((v.x * 0.5, v.y * 0.35 - 1.4 * a, 0)) * a + Vector((0, 0, v.z * a - 4.9 * a * a))
+        lp.z = max(0.95 if abs(lp.x) < 0.95 and lp.y > -2.3 else 0.05, lp.z)
+        o.location = car_pt(tuple(lp)); o.rotation_euler = (a * 14, a * 9, 0)
     if t < tg:                                   # you ask (from beside the back seat)
         cam(tuple(car_pt((2.2, -0.4, 1.4))), tuple(car_pt((-0.1, -0.7, 1.1))), 26)
     elif t < tsp + 0.9:                          # he spikes it (close, slightly above, shaking at impact)
         sh = 0.06 * max(0.0, 1 - abs(t - tsp) / 0.4)
-        cam(tuple(car_pt((2.3, -0.9, 1.9))), tuple(car_pt((-0.35, 0.45, 1.05))), 26, amp=sh + 0.005, t=t)
+        cam(tuple(car_pt((1.5, 0.05, 2.1))), tuple(car_pt((-0.3, 0.45, 1.2))), 24, amp=sh + 0.005, t=t)
     elif t < B["drill"]:                         # NO STOPS: his face, front-on through the windshield
         cam(tuple(car_pt((-0.4, 4.2, 1.5))), tuple(car_pt((-0.42, -0.2, 1.4))), 34, amp=0.01, t=t)
     else:                                        # two minute drill: wide, he floors it down the highway
@@ -636,6 +719,11 @@ STOP_Y = PLANE_Y - 11.0
 PILOT_P = Vector((PX0 + 15.6, PLANE_Y - 1.45, 3.35))  # inside, by the cockpit side window (-y side)
 
 
+def ease_out_back_(u):
+    c = 1.7
+    return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2
+
+
 def s06_goose(t):
     reset(t)
     tl, td, tc, tg, t1 = B["left"], B["td"], B["cockpit"], B["goose"], B["onestar"]
@@ -674,17 +762,21 @@ def s06_goose(t):
         brady.set_face("sad")
         brady.pose(p.x, p.y, 0, knL=90, knR=90, legL=0, legR=0, lean=25, armL=(10, 10), armR=(10, 10), elL=5, elR=5, crouch=0.42, head=20)
     confetti(t, td, (FAST, STOP_Y + 2.0))
-    # the pilot: pops his head out of the cockpit window
-    pp = Vector(PLANE.location) + (PILOT_P - Vector((PX0, PLANE_Y, 0)))
+    # the pilot: sits upright in the cockpit, pops his head out of the side window
+    PS = 1.5
+    base = Vector(PLANE.location) + Vector((15.6, -1.95 + 0.45 * PS, 4.65 - 1.15 * PS))
     if t >= tc + 0.6:
-        pop = ease(clamp((t - (tc + 0.6)) / 0.3))
+        pop = ease_out_back_(clamp((t - (tc + 0.6)) / 0.35))
         honk = tg <= t < tg + 0.5 or t1 <= t < t1 + 0.6
-        PILOT.location = pp + Vector((0, -0.25 * pop, -0.6 + 0.6 * pop)); PILOT.rotation_euler = Euler((math.radians(LEAN_X * pop), 0, math.radians(180 + 8 * math.sin(t * 3))), "ZXY")
-        PILOT.scale = (1.4, 1.4, 1.4 * (1.25 if honk else 1.0))
+        look_ = 14 * math.sin((t - tc) * 2.2) if t < tg else 0.0
+        PILOT.location = base + Vector((0, 0, -0.7 * (1 - pop)))
+        PILOT.rotation_euler = (math.radians(-10 if honk else 0), 0, math.radians(180 + look_))
+        PILOT.scale = (PS, PS, PS * (1.12 if honk else 1.0))
         WD.settle()
-        HAT.location = PILOT.matrix_world @ Vector((0, 0.04, 0.97)); HAT.rotation_euler = PILOT.rotation_euler; HAT.scale = (1.4, 1.4, 1.4)
+        HAT.location = PILOT.matrix_world @ Vector((0, 0.42, 1.26)); HAT.rotation_euler = PILOT.rotation_euler; HAT.scale = (PS * 1.05,) * 3
         if honk:
-            STR.honk(RINGS, t, tg if t < tg + 0.5 else t1, PILOT.matrix_world @ Vector((0, 0.35, 0.9)), (0, -1, 0.2))
+            STR.honk(RINGS, t, tg if t < tg + 0.5 else t1, PILOT.matrix_world @ Vector((0, 0.66, 1.15)), (0, -1, 0.15))
+    pp = base + Vector((0, -0.45 * PS, 1.15 * PS))  # his head
     # cameras
     if t < tl:                                   # one second left: he slides in sideways
         WD.settle(); cp = UBER.root.location
@@ -701,7 +793,7 @@ def s06_goose(t):
     elif t < t1 - 0.2:                           # the pilot is the goose ref: snap zoom
         u = ease(clamp((t - (tg - 0.3)) / 0.25))
         hp = Vector(HAT.location) - Vector((0, 0, 0.3))
-        cam(tuple(hp + Vector((0.9, -5.0, 0.2))), tuple(hp), lerp(30, 48, u), amp=0.01, t=t)
+        cam(tuple(hp + Vector((2.0, -2.4, 0.25))), tuple(hp), lerp(28, 40, u), amp=0.01, t=t)
     elif t < B["rings"]:                         # one fucking star: Brady's face
         WD.settle(); hd = brady.neck.matrix_world.translation + Vector((0, 0, 0.25 * bs))
         fw = (brady.root.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()

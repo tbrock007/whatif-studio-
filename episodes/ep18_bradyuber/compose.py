@@ -95,7 +95,7 @@ def hud(img, t):
     """the ride card, which turns into a scoreboard at the two minute drill"""
     if not (B["s02"] <= t < B["rings"]) or B["goose"] - 0.35 <= t < B["onestar"]:
         return
-    for a_, b_ in ((B["launch"] - 0.15, B["launch"] + 0.9), (T_JUKE - 0.65, T_JUKE + 0.85), (T_FRONT - 0.1, T_FRONT + 0.95)):
+    for a_, b_ in ((B["launch"] - 0.15, B["launch"] + 1.2), (T_JUKE - 0.65, T_JUKE + 0.85), (T_FRONT - 0.1, T_FRONT + 0.95)):
         if a_ <= t < b_:
             return
     L, d = layer()
@@ -194,7 +194,7 @@ def overlays(img, t):
     tag(img, t, B["pulls"], B["eyeblack"], "DRIVER: TOM B.  4.97", NAVYC, (W / 2, 560), size=56)
     tag(img, t, B["eyeblack"] + 0.1, B["s02"], "EYE BLACK: ON", (20, 20, 26), (W / 2, 560), size=60)
     stamp(img, t, B["snap"], B["snap"] + 0.7, "HIKE!", GOLDY, y=760, size=170, rot=-6)
-    bullet_time(img, t, B["launch"] - 0.1, B["launch"] + 0.7)
+    bullet_time(img, t, B["launch"] - 0.1, B["launch"] + 1.0)
     stamp(img, t, B["yards"] + 0.4, B["yards"] + 1.6, "60 YARDS", BRED, y=760, size=150, rot=5)
     stamp(img, t, B["truck"] + 0.15, B["s03"], "COMPLETE", (30, 150, 70), y=760, size=150, rot=-5)
     stamp(img, t, B["omaha"], B["omaha"] + 0.65, "OMAHA!", GOLDY, y=700, size=170, rot=-8)
