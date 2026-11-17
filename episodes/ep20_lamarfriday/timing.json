@@ -47,38 +47,38 @@
   "id": "03_cop",
   "text": "Then the mall cop comes in hot on a Segway. Stiff arm! Mall cop is in the fountain! He's at the forty! The twenty! The ten!",
   "start": 28.523,
-  "end": 36.831,
+  "end": 37.571,
   "pauses": []
  },
  {
   "id": "04_dive",
   "text": "He dives over the checkout counter! Touchdown, baby! Lamar spikes the receipt!",
-  "start": 37.081,
-  "end": 42.579,
+  "start": 37.821,
+  "end": 43.319,
   "pauses": [
    [
-    38.98,
-    39.17
+    39.72,
+    39.91
    ]
   ]
  },
  {
   "id": "05_goose",
   "text": "Then the cashier scans it... and it's the goose ref. He looks at the coupon. Honk! Coupon expired! Full price, Lamar. Nine thousand dollars.",
-  "start": 42.829,
-  "end": 54.263,
+  "start": 43.569,
+  "end": 55.003,
   "pauses": [
    [
-    44.39,
-    44.84
+    45.13,
+    45.58
    ],
    [
-    46.25,
-    46.8
+    46.99,
+    47.54
    ],
    [
-    47.98,
-    48.51
+    48.72,
+    49.25
    ]
   ]
  }
