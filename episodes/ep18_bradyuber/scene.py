@@ -196,7 +196,11 @@ PLANE = PL.done()
 STAIRS = STR.Batch("stairs")
 for k in range(12):
     STAIRS.box((1.6, 0.42, 0.24), (0, -k * 0.42, 3.0 - k * 0.27), smat("stairwhite", (0.9, 0.9, 0.9), ST))
-STAIRS.box((1.8, 5.2, 0.15), (0, -2.4, 1.6), STEEL, rx=0.57)
+for sx in (-1, 1):                               # side stringers + handrails (the treads stay visible)
+    STAIRS.box((0.1, 5.4, 0.3), (sx * 0.85, -2.35, 1.55), STEEL, rx=0.53)
+    STAIRS.box((0.06, 5.4, 0.06), (sx * 0.85, -2.35, 2.55), STEEL, rx=0.53)
+    for k in range(4):
+        STAIRS.box((0.05, 0.05, 1.0), (sx * 0.85, -0.5 - k * 1.3, 3.0 - (0.5 + k * 1.3) * 0.584 + 0.35), STEEL)
 STAIRS.box((1.9, 1.2, 0.04), (0, -4.9, 0.02), STEEL)
 STAIRS = STAIRS.done()
 STAIRS.location = (14.0, PLANE_Y - 2.4, 0)
@@ -622,13 +626,13 @@ def s04_stop(t):
     t_grab = tg + 0.3
     if t < tg:                                   # you hold your phone up between the seats
         r = ease(clamp((t - (B["s04"] + 0.3)) / 0.5))       # you lean in and hold the phone out between the seats
-        ride_you(t, "hyped", armR=(lerp(20, 78, r), lerp(10, -22, r)), elR=lerp(40, 12, r), armL=(20, 10))
+        ride_you(t, "hyped", armR=(lerp(20, 96, r), lerp(10, -24, r)), elR=lerp(40, 10, r), armL=(20, 10))
         drive_brady(t, "determined")
         WD.settle(); h = you.hand_world("R")
         wig = 0.03 * math.sin(t * 9) * r
         PHONE.location = h + Vector((0.0, 0.08, 0.1 + wig)); PHONE.rotation_euler = (0, 0, math.pi / 2); PHONE.scale = (2.0, 2.0, 2.0)
     else:
-        ride_you(t, "shocked" if t < tsp else "scared", armR=(78, -22) if t < t_grab else (40, 40), elR=12, armL=(20, 10) if t < tsp else (40, 40))
+        ride_you(t, "shocked" if t < tsp else "scared", armR=(96, -24) if t < t_grab else (40, 40), elR=10, armL=(20, 10) if t < tsp else (40, 40))
         if t < t_grab:                           # reaches back and snatches it
             u = ease((t - tg) / (t_grab - tg))
             drive_brady(t, "stern", armR=(lerp(60, 95, u), lerp(10, -35, u)), elR=lerp(40, 10, u))
@@ -657,7 +661,7 @@ def s04_stop(t):
         lp.z = max(0.95 if abs(lp.x) < 0.95 and lp.y > -2.3 else 0.05, lp.z)
         o.location = car_pt(tuple(lp)); o.rotation_euler = (a * 14, a * 9, 0)
     if t < tg:                                   # you ask (from beside the back seat)
-        cam(tuple(car_pt((2.6, -0.3, 1.6))), tuple(car_pt((-0.1, -0.5, 1.15))), 28)
+        cam(tuple(car_pt((2.9, -1.6, 2.1))), tuple(car_pt((-0.15, -0.35, 1.25))), 26)
     elif t < tsp + 0.9:                          # he spikes it (close, slightly above, shaking at impact)
         sh = 0.06 * max(0.0, 1 - abs(t - tsp) / 0.4)
         cam(tuple(car_pt((1.5, 0.05, 2.1))), tuple(car_pt((-0.3, 0.45, 1.2))), 24, amp=sh + 0.005, t=t)
