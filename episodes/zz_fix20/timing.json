@@ -1,0 +1,16 @@
+[
+ {
+  "id": "00_stiff",
+  "text": "Stiff arm!",
+  "start": 0.2,
+  "end": 1.441,
+  "pauses": []
+ },
+ {
+  "id": "01_honk",
+  "text": "HONK! Coupon expired!",
+  "start": 1.691,
+  "end": 3.655,
+  "pauses": []
+ }
+]
