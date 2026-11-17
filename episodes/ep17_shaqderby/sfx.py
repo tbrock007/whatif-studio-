@@ -151,6 +151,22 @@ honk1(B["wins"] + 0.05, 0.7, 0.5, 0.45)
 at(B["wins"], thump(1200, 0.01), 0.4); noise(B["wins"], 0.08, 2000, 9000, 0.25, 0.001, 0.02)
 roar = bandpass(rng.normal(0, 1, int(3 * SR)), 300, 3500); roar *= np.minimum(1, np.arange(len(roar)) / SR / 0.1) * np.exp(-np.arange(len(roar)) / SR / 1.6)
 at(B["wins"] + 0.1, roar / np.abs(roar).max(), 0.22)
+# STAR GOOSE: riser out of the sun, choir hit on his name, low whoosh over Shaq, fireworks
+n = int((B["goose"] - B["nowhere"]) * SR); tt = np.arange(n) / SR
+f = 200 + 900 * (tt / tt[-1]) ** 2
+riser = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + bandpass(rng.normal(0, 1, n), 800, 6000) * 0.6
+at(B["nowhere"], riser * (tt / tt[-1]) ** 1.5 * np.minimum(1, (tt[-1] - tt) / 0.05), 0.16)
+m = int(3.2 * SR); tt = np.arange(m) / SR
+chord = sum(np.sin(2 * np.pi * fr * tt) + 0.4 * np.sin(4 * np.pi * fr * tt) for fr in (130.8, 196.0, 261.6, 329.6, 392.0))
+at(B["goose"], chord / 6 * np.minimum(1, tt / 0.02) * np.exp(-tt / 1.4), 0.3)
+at(B["goose"], thump(55, 0.6), 0.9)
+T_PASS = B["over"] + 0.85
+at(T_PASS - 0.35, whoosh(0.8, 120, 1500), 0.7)
+at(T_PASS, thump(60, 0.3), 0.6)
+for dt in (0.15, 0.5, 0.85, 1.25, 1.7, 2.2):
+    tb = B["wins"] + dt
+    at(tb, thump(90, 0.12), 0.5); noise(tb, 0.05, 1500, 8000, 0.25, 0.001, 0.03)
+    noise(tb + 0.15, 0.9, 3000, 10000, 0.07, 0.01, 0.5)                    # crackle tail
 out = np.clip(out, -1, 1)
 sf.write(os.path.join(HERE, "sfx.wav"), out.astype(np.float32), SR)
 print("ok", len(out) / SR)

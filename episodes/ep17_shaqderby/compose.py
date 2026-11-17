@@ -128,6 +128,25 @@ def flash(img, t, t0, dur=0.25):
         L = Image.new("RGBA", img.size, (255, 255, 255, a)); img.alpha_composite(L)
 
 
+def star_goose(img, t):
+    """cinema bars + a gold fighter-intro name card while he hangs in the air"""
+    t0, t1 = B["goose"], B["over"]
+    if not (t0 - 0.05 <= t < t1 + 0.25):
+        return
+    k = ease_out_back(clamp((t - t0) / 0.3)) if t < t1 else 1 - clamp((t - t1) / 0.25)
+    L, d = layer()
+    bh = int(300 * min(1.0, k))
+    d.rectangle((0, 0, W, bh), fill=(0, 0, 0, 255)); d.rectangle((0, H - bh, W, H), fill=(0, 0, 0, 255))
+    p = pop(t, t0 + 0.25, 0.35)
+    if p > 0 and t < t1:
+        x = int(-700 * (1 - p)) + W // 2
+        a_ = int(255 * min(1.0, p))
+        rrect(d, (x - 470, 320, x + 470, 500), 24, (12, 12, 18, int(220 * min(1.0, p))), outline=WGOLD + (a_,), width=6)
+        text_outlined(d, (x, 390), "THE GOOSE REF", F(96), WGOLD + (a_,), stroke=8)
+        d.text((x, 465), "UNDEFEATED  -  0 LOSSES  -  ALL CALLS FINAL", font=F(30), fill=(235, 235, 240, a_), anchor="mm")
+    img.alpha_composite(L)
+
+
 def overlays(img, t):
     title(img, t)
     hud(img, t)
@@ -141,6 +160,9 @@ def overlays(img, t):
     tag(img, t, B["everything"], B["line"], "PONY: GIVING 110%", PINK, (W / 2, 560), size=58)
     tag(img, t, B["tenft"] + 0.2, B["dirt"], "10 FT TO GO", RED, (W / 2, 560), size=64)
     flash(img, t, B["wins"])
+    flash(img, t, B["nowhere"] + 0.05, 0.35)
+    flash(img, t, B["over"] + 0.85, 0.15)
+    star_goose(img, t)
     stamp(img, t, B["wins"] + 0.05, B["laugh"] + 0.4, "PHOTO FINISH", WGOLD, y=760, size=120, rot=-4)
     if t >= B["last"] - 0.3:
         L, d = layer()

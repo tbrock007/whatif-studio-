@@ -152,7 +152,10 @@ def make_horse(name, s, coat, mane, cloth, num):
         cube((0.02 * s, 0.09 * s, 0.09 * s), (sx * 0.142 * s, 0.12 * s, 0.05 * s), WHT, head)            # eyes
         cube((0.022 * s, 0.045 * s, 0.05 * s), (sx * 0.148 * s, 0.14 * s, 0.05 * s), INK, head)
     tail = empty(name + "_tail", (0, -0.85 * s, 1.55 * s), body); tail.rotation_euler = (0.5, 0, 0)
-    cube((0.13 * s, 0.13 * s, 0.75 * s), (0, 0, -0.35 * s), M, tail)
+    T = smat("tail" + str(mane), tuple(c * 0.45 for c in mane) if sum(mane) > 1.5 else mane, ST)
+    cube((0.14 * s, 0.14 * s, 0.22 * s), (0, -0.02 * s, -0.08 * s), T, tail)          # dock
+    cube((0.24 * s, 0.1 * s, 0.5 * s), (0, -0.05 * s, -0.42 * s), T, tail)           # bushy fan
+    cube((0.3 * s, 0.08 * s, 0.18 * s), (0, -0.06 * s, -0.7 * s), T, tail)
     legs = []
     for fy, sx in ((0.62, -1), (0.62, 1), (-0.62, -1), (-0.62, 1)):
         hip = empty(name + "_hip", (sx * 0.18 * s, fy * s, 1.05 * s), body)
@@ -186,7 +189,7 @@ def horse_pose(h, x, y, face=0.0, t=0.0, gait=0.0, rate=9.0, lie=0.0, dangle=0.0
         hip.rotation_euler = (sw, 0, 0)
         knee.rotation_euler = ((-kb if front else kb), 0, 0)
     h["neck"].rotation_euler = (-0.62 - 0.25 * gait * math.sin(t * rate) - 0.35 * strain + 0.5 * lie, 0, 0)
-    h["tail"].rotation_euler = (0.5 + 0.7 * gait + 0.3 * math.sin(t * 7), 0, 0)
+    h["tail"].rotation_euler = (-(0.22 + 0.95 * gait) - 0.12 * gait * math.sin(t * rate), 0.3 * math.sin(t * 2.6) * (1 - 0.6 * gait), 0)   # streams BACK, swishes side to side
 
 
 COATS = [(0.45, 0.28, 0.15), (0.12, 0.1, 0.09), (0.62, 0.36, 0.18), (0.6, 0.6, 0.6), (0.3, 0.18, 0.1), (0.9, 0.88, 0.84), (0.55, 0.32, 0.16)]
@@ -194,7 +197,7 @@ MANES = [(0.1, 0.07, 0.05), (0.05, 0.05, 0.05), (0.3, 0.16, 0.08), (0.9, 0.9, 0.
 SILKS = [(0.9, 0.15, 0.15), (0.15, 0.4, 0.9), (0.95, 0.8, 0.1), (0.2, 0.7, 0.3), (0.95, 0.5, 0.1), (0.55, 0.2, 0.75), (0.1, 0.65, 0.7)]
 OTHER_LANES = [k for k in range(8) if k != SHAQ_LANE]
 HORSES = [make_horse(f"horse{k}", 1.0, COATS[i], MANES[i], SILKS[i], k + 1) for i, k in enumerate(OTHER_LANES)]
-PONY = make_horse("pony", 0.68, (0.72, 0.42, 0.2), (0.95, 0.88, 0.7), (0.95, 0.3, 0.6), SHAQ_LANE + 1)
+PONY = make_horse("pony", 0.68, (0.72, 0.42, 0.2), (0.3, 0.17, 0.08), (0.95, 0.3, 0.6), SHAQ_LANE + 1)
 
 # ---------------------------------------------------------------- jockeys + Shaq
 FX = ("determined", "shocked", "scared", "smug", "hyped", "stare", "sad")
@@ -239,9 +242,9 @@ for sx in (-1, 1):
     o = wb.done(); o["sx"] = sx; WINGS.append(o)
 
 
-def goose_fly(t, x, y, z, face=0.0):
+def goose_fly(t, x, y, z, face=0.0, pitch=-6.0):
     f = math.radians(face)
-    MOUNT.location = (x, y, z); MOUNT.rotation_euler = (math.radians(-6), 0, -f); MOUNT.scale = (MS, MS, MS)
+    MOUNT.location = (x, y, z); MOUNT.rotation_euler = (math.radians(pitch), 0, -f); MOUNT.scale = (MS, MS, MS)
     WD.settle()
     M = MOUNT.matrix_world
     RIDER.matrix_world = M @ Matrix.Translation((0, -0.22, 0.6)) @ Matrix.Diagonal((0.55, 0.55, 0.55, 1))
@@ -270,10 +273,10 @@ def shaq_ride(x, y, t, ex="determined", pump=0.0, feet_up=0.0, gait=0.0, rate=9.
     s_ = PONY["s"]
     shaq.set_face(ex)
     sw = math.sin(t * 12)
-    shaq.pose(x, y, 0, lean=6 + 8 * pump, legL=-34, legR=-34, knL=44, knR=44,
+    shaq.pose(x, y, 0, lean=6 + 8 * pump, legL=-14 - 10 * gait * math.sin(t * rate), legR=-14 + 10 * gait * math.sin(t * rate), knL=20, knR=20,
               armL=(62 + 18 * pump * sw, 10), armR=(62 - 18 * pump * sw, 10), elL=55, elR=55)
-    shaq.limbs["L"]["hp"].rotation_euler[1] += math.radians(32)
-    shaq.limbs["R"]["hp"].rotation_euler[1] -= math.radians(32)
+    shaq.limbs["L"]["hp"].rotation_euler[1] += math.radians(24)
+    shaq.limbs["R"]["hp"].rotation_euler[1] -= math.radians(24)
     bob = 0.07 * s_ * gait * abs(math.sin(t * rate))
     seat_hips(x, y, 1.69 * s_ + bob + 0.04)
 
@@ -323,10 +326,15 @@ def reset(t):
     for h in HORSES + [PONY]:
         h["root"].location = (0, -3000, -500)
     park(MOUNT, RIDER, *WINGS)
+    if "FW" in globals():
+        park(*TRAIL, AURA, SUN, RAYS, *[o for o, _ in CONF], *[o for f in FW for o in f[2]])
     gate(t)
 
 
 def cam(pos, tgt, lens, amp=0.0, t=0.0):
+    if os.environ.get("CAMDBG"):
+        v = [float(x) for x in os.environ["CAMDBG"].split(",")]
+        pos, tgt, lens, amp = (SX + v[0], v[1], v[2]), (SX, v[3], v[4]), v[5], 0.0
     p, q = Vector(pos), Vector(tgt)
     if amp > 0:
         p += Vector((math.sin(t * 17.1), math.sin(t * 13.3 + 1.0), math.sin(t * 19.7 + 2.0))) * amp
@@ -360,10 +368,10 @@ def sit_astride(x, py, lie):
     """Shaq stays seated as the pony goes down: hips ride its back down, legs splay out, feet to the dirt"""
     s_ = PONY["s"]
     shaq.set_face("sad")
-    shaq.pose(x, py, 0, lean=lerp(6, -4, lie), legL=lerp(-34, -72, lie), legR=lerp(-34, -72, lie), knL=lerp(44, 22, lie), knR=lerp(44, 22, lie),
+    shaq.pose(x, py, 0, lean=lerp(6, -4, lie), legL=lerp(-14, -72, lie), legR=lerp(-14, -72, lie), knL=lerp(20, 22, lie), knR=lerp(20, 22, lie),
               armL=(lerp(62, 15, lie), 25), armR=(lerp(62, 15, lie), 25), elL=30, elR=30)
-    shaq.limbs["L"]["hp"].rotation_euler[1] += math.radians(lerp(32, 40, lie))
-    shaq.limbs["R"]["hp"].rotation_euler[1] -= math.radians(lerp(32, 40, lie))
+    shaq.limbs["L"]["hp"].rotation_euler[1] += math.radians(lerp(24, 40, lie))
+    shaq.limbs["R"]["hp"].rotation_euler[1] -= math.radians(lerp(24, 40, lie))
     seat_hips(x, py, (1.69 - 0.98 * lie) * s_ + 0.04)
 
 
@@ -530,47 +538,171 @@ def s05_out(t):
         cam((SX + 1.3, Y_OUT + 3.6, 1.0), (SX, Y_OUT + 0.6, 0.9), 28)
 
 
-# ---------------------------------------------------------------- s06: the goose ref, riding a goose
+# ---------------------------------------------------------------- s06: the goose ref, riding a goose (THE STAR)
+import random as _rnd
+_R = _rnd.Random(17)
+
+
+def _pool(name, n, r, col, strength=4.0, alpha=1.0, sub=1):
+    base = ico(name + "_0", r, (0, -3000, -500), STR.glow(name + "m", col, strength, alpha), None, sub)
+    out = [base]
+    for i in range(1, n):
+        o = bpy.data.objects.new(f"{name}_{i}", base.data); bpy.context.scene.collection.objects.link(o)
+        o.location = (0, -3000, -500); out.append(o)
+    for o in out:
+        o.visible_shadow = False
+    return out
+
+
+GOLDC = (1.0, 0.78, 0.2)
+TRAIL = _pool("trail", 36, 0.2, GOLDC, 2.2)
+AURA = _pool("aura", 1, 1.0, (1.0, 0.8, 0.3), 1.6, alpha=0.09, sub=3)[0]
+SUN = _pool("sun", 1, 1.0, (1.0, 0.88, 0.5), 3.5, sub=3)[0]
+RAYS = empty("rays")
+for k in range(14):
+    rb = STR.Batch(f"ray{k}")
+    rb.box((0.5 + 0.4 * (k % 3), 0.05, 26.0 + 6 * (k % 4)), (0, 0, 15.0), STR.glow(f"raym{k%2}", (1.0, 0.75, 0.3), 2.2, alpha=0.24))
+    ro = rb.done(); ro.parent = RAYS; ro.rotation_euler = (0, k * TAU / 14, 0); ro.visible_shadow = False
+FW_COLS = [GOLDC, (1.0, 0.35, 0.65), (0.95, 0.95, 1.0), (0.3, 0.85, 1.0), (0.6, 1.0, 0.4)]
+FW = []                                          # (time, centre, colour index, sparks)
+for i, (dt, c) in enumerate([(0.15, (9.0, 7.0, 11.0)), (0.5, (14.0, -3.0, 14.0)), (0.85, (6.0, 13.0, 13.0)), (1.25, (16.0, 6.0, 10.5)), (1.7, (10.0, 1.0, 16.0)), (2.2, (13.0, 10.0, 12.0))]):
+    sp = _pool(f"fw{i}", 30, 0.36, FW_COLS[i % 5], 2.6)
+    dirs = []
+    for _ in sp:
+        v = Vector((_R.gauss(0, 1), _R.gauss(0, 1), _R.gauss(0, 1))).normalized(); dirs.append(v)
+    FW.append((dt, Vector(c), sp, dirs))
+CONF = []
+CCOLS = [(0.95, 0.3, 0.6), (1.0, 0.8, 0.2), (0.2, 0.7, 1.0), (0.95, 0.95, 0.95), (0.3, 0.85, 0.4)]
+for ci, col in enumerate(CCOLS):
+    m = smat(f"conf{ci}", col, ST)
+    cb_ = STR.Batch(f"conf{ci}_0"); cb_.box((0.3, 0.2, 0.015), (0, 0, 0), m); base = cb_.done(); base.visible_shadow = False
+    CONF.append((base, [_R.uniform(0, 1) for _ in range(4)]))
+    for j in range(1, 22):
+        o = bpy.data.objects.new(f"conf{ci}_{j}", base.data); bpy.context.scene.collection.objects.link(o); o.visible_shadow = False
+        CONF.append((o, [_R.uniform(0, 1) for _ in range(4)]))
+
+SUNP = Vector((SX - 5.0, Y_OUT - 75.0, 24.0))     # where the sun bursts open, up over the backstretch
+HERO = Vector((SX + 0.8, Y_OUT - 16.0, 4.6))      # where he hangs in the air for his close-up
+YS = Y_OUT + SIT_AHEAD                            # Shaq
+T_PASS = B["over"] + 0.85                         # right over Shaq's head
+
+
 def goose_path(t):
-    """from far back down the stretch, low and fast, slowing over Shaq, across the line at 'wins'"""
-    tw, to = B["wins"], B["over"]
-    t0 = B["nowhere"]
+    """out of the sun -> slow-mo hero hang -> screaming low over Shaq -> across the line -> victory climb"""
+    t0, tg, to, tw = B["nowhere"] + 0.2, B["goose"], B["over"], B["wins"]
     if t < t0:
         return None
-    # y: piecewise, crossing Shaq (Y_OUT - 1.6) at ~over+0.6 and the line at wins
-    ys = Y_OUT + SIT_AHEAD
-    if t < to + 0.6:
-        u = (t - t0) / (to + 0.6 - t0)
-        y = lerp(ys - 160.0, ys, 1 - (1 - u) ** 1.6)
-        z = lerp(14.0, 4.2, u)
+    if t < tg:                                    # dives out of the sun
+        u = (t - t0) / (tg - t0); e = 1 - (1 - u) ** 2.2
+        return SUNP.lerp(HERO, e) + Vector((0, 0, 3.0 * math.sin(math.pi * e)))
+    if t < to:                                    # slow motion: barely drifting
+        u = (t - tg) / (to - tg)
+        return HERO + Vector((0, 3.2 * u, 0.35 * math.sin(math.pi * u)))
+    h2 = HERO + Vector((0, 3.2, 0))
+    if t < T_PASS:                                # accelerates down at Shaq
+        u = (t - to) / (T_PASS - to); e = u * u
+        return Vector((SX + 0.4, lerp(h2.y, YS, e), lerp(h2.z, 2.35, e)))
+    if t < tw:                                    # on to the line
+        u = (t - T_PASS) / (tw - T_PASS)
+        return Vector((SX + 0.4, lerp(YS, FIN, u), lerp(2.35, 3.0, u)))
+    d = t - tw                                    # victory climb
+    return Vector((SX + 0.4 + 0.8 * d, FIN + 10.0 * d, 3.0 + 1.6 * d * d + 2.0 * d))
+
+
+def flap_rate(t):
+    return 2.4 if B["goose"] <= t < B["over"] else 8.0
+
+
+def goose_star(t):
+    gp = goose_path(t)
+    if gp is None:
+        return None
+    slow = B["goose"] <= t < B["over"]
+    ft = (B["goose"] + (t - B["goose"]) * 2.4 / 7.5) if slow else t * 8.0 / 7.5
+    pitch = -22.0 if t < B["goose"] else (18.0 if t >= B["wins"] else (-12.0 if t >= B["over"] else -4.0))
+    goose_fly(ft, gp.x, gp.y, gp.z, 0.0, pitch)
+    # sparkle trail: where he was a moment ago
+    for k, o in enumerate(TRAIL):
+        tk = t - 0.03 * (k + 1)
+        pk = goose_path(tk)
+        if pk is None or (B["goose"] <= t < B["over"] and k > 22):
+            o.location = (0, -3000, -500); continue
+        j = Vector((math.sin(k * 2.3 + t * 9), math.cos(k * 1.7 + t * 7), math.sin(k * 3.1))) * 0.18 * (k / 12)
+        o.location = pk + Vector((0, -1.0, 1.4)) + j
+        sc = 1.25 * (1 - k / len(TRAIL)) * (0.7 + 0.3 * math.sin(t * 30 + k)); o.scale = (sc, sc, sc)
+    return gp
+
+
+def sun_fx(t):
+    t0 = B["nowhere"]
+    if not (t0 <= t < B["goose"] + 0.4):
+        SUN.location = (0, -3000, -500); RAYS.location = (0, -3000, -500); return
+    u = ease(clamp((t - t0) / 0.35)) * (1 - ease(clamp((t - B["goose"]) / 0.4)))
+    SUN.location = SUNP; SUN.scale = (6.0 * u,) * 3
+    RAYS.location = SUNP; RAYS.scale = (u, u, u)
+    RAYS.rotation_euler = (0, 0.55 * (t - t0), 0)    # fan faces down the track, slowly spinning
+
+
+def aura_fx(t, gp):
+    if gp is not None and B["goose"] - 0.2 <= t < B["over"] + 0.2:
+        AURA.location = gp + Vector((0, 0, 1.3)); sc = 2.3 + 0.15 * math.sin(t * 5); AURA.scale = (sc, sc * 1.1, sc)
     else:
-        u = (t - (to + 0.6)) / (tw - (to + 0.6))
-        y = lerp(ys, FIN, u) if u <= 1 else FIN + 9.0 * (t - tw)
-        z = 4.2 - 0.6 * min(1.0, u)
-    return Vector((SX + 0.8, y, z))
+        AURA.location = (0, -3000, -500)
+
+
+def fireworks(t):
+    for dt, c, sp, dirs in FW:
+        tb = B["wins"] + dt; a = t - tb
+        for o, d in zip(sp, dirs):
+            if a < 0 or a > 1.7:
+                o.location = (0, -3000, -500); continue
+            r = 10.0 * a * (1 - 0.32 * a)
+            o.location = Vector((c.x, FIN + c.y, c.z)) + d * r - Vector((0, 0, 1.4 * a * a))
+            sc = max(0.05, 1.0 - a / 1.7) * (1.3 if a < 0.12 else 1.0); o.scale = (sc, sc, sc)
+
+
+def confetti(t):
+    a0 = t - (B["wins"] + 0.1)
+    for i, (o, r) in enumerate(CONF):
+        if a0 < 0:
+            o.location = (0, -3000, -500); continue
+        a = a0 - 0.6 * r[3]
+        if a < 0:
+            o.location = (0, -3000, -500); continue
+        x = SX - 5.0 + 11.0 * r[0] + 0.35 * math.sin(a * 3 + i)
+        y = FIN - 5.0 + 9.0 * r[1] + 0.3 * math.cos(a * 2.5 + i)
+        z = max(0.02, 9.5 + 3.0 * r[2] - 1.1 * a)
+        o.location = (x, y, z)
+        o.rotation_euler = (a * 5 + i, a * 3.7 + i * 0.5, i) if z > 0.02 else (0, 0, i)
 
 
 def s06_goose(t):
     reset(t)
-    PONY_REST = Y_OUT - 1.6 + 1.6                # where it slid to (same as the end of s05)
-    sit_in_dirt(SX, PONY_REST + SIT_AHEAD, 1.0, "stare" if t < B["over"] else ("shocked" if t < B["laugh"] else "sad"))
+    PONY_REST = Y_OUT
+    sit_in_dirt(SX, PONY_REST + SIT_AHEAD, 1.0, "stare" if t < B["nowhere"] + 0.4 else ("shocked" if t < B["laugh"] else "sad"))
     horse_pose(PONY, SX, PONY_REST + PONY_Y_OFF, 0, t, 0.0, lie=1.0)
-    gp = goose_path(t)
-    if gp is not None:
-        goose_fly(t, gp.x, gp.y, gp.z, 0.0)
-    if t > B["laugh"] - 1.5:
+    gp = goose_star(t)
+    sun_fx(t); aura_fx(t, gp); fireworks(t); confetti(t)
+    if t > B["laugh"] - 0.4:
         field_at(t, pack_finish)
-    if t < B["goose"]:                           # then, out of nowhere...
-        cam((SX + 2.4, Y_OUT + 4.6, 1.4), (SX - 1.0, Y_OUT - 30.0, 6.0), 26)
-    elif t < B["over"]:                          # the goose ref, riding a goose
-        cam((SX + 9.5, gp.y + 3.0, gp.z + 1.8), (gp.x, gp.y, gp.z + 1.1), 26)
-    elif t < B["wins"]:                          # flies right over him
-        cam((SX + 2.6, Y_OUT + 2.4, 0.6), (SX, Y_OUT - 0.8, 3.0), 18)
-    elif t < B["laugh"]:                         # and wins the whole Derby
-        cam((-11.5, FIN - 4.0, 2.2), (SX, FIN + 2.0, 3.0), 18)
-    elif t < B["last"]:                          # the field comes past him
+    if t < B["nowhere"]:                          # then...
+        cam((SX + 1.3, Y_OUT + 3.6 + SIT_AHEAD - 1.15, 1.0), (SX, Y_OUT + SIT_AHEAD - 0.6, 0.9), 28)
+    elif t < B["goose"]:                          # out of nowhere: the sky splits open
+        u = ease(clamp((t - B["nowhere"]) / (B["goose"] - B["nowhere"])))
+        tgt = SUNP.lerp(gp if gp is not None else SUNP, 0.25 + 0.6 * u)
+        cam(vlerp((SX + 2.6, YS + 3.5, 0.7), (SX + 2.0, YS + 1.2, 0.9), u), tuple(tgt), lerp(22, 30, u), amp=0.03 + 0.08 * u, t=t)
+    elif t < B["over"]:                           # THE GOOSE REF, riding a goose: slow-mo hero orbit
+        u = (t - B["goose"]) / (B["over"] - B["goose"]); a = math.radians(lerp(-55, 115, ease(u)))
+        c = gp + Vector((0, 0, 1.0))
+        cam(tuple(c + Vector((7.2 * math.cos(a), 7.2 * math.sin(a), 0.4 + 1.2 * math.sin(math.pi * u)))), tuple(c), 30)
+    elif t < B["wins"]:                           # flies right over him: worm's-eye from his feet
+        sh = 0.1 * max(0.0, 1 - abs(t - T_PASS) / 0.5)
+        cam((SX + 1.0, YS + 2.4, 0.3), (SX - 0.2, YS - 4.0, 2.9), 16, amp=0.01 + sh, t=t)
+    elif t < B["laugh"]:                          # and wins the whole Derby: fireworks
+        cam((-11.5, FIN - 6.0, 2.0), (SX + 6.0, FIN + 4.0, 7.0), 17)
+    elif t < B["last"]:                           # the field comes past him
         cam((-6.0, Y_OUT - 9.0, 1.6), (SX, Y_OUT, 1.0), 20)
-    else:                                        # Shaq finishes last
+    else:                                         # Shaq finishes last
         cam((SX + 7.0, Y_OUT - 7.0, 4.0), (SX, Y_OUT + 1.0, 0.6), 22)
 
 
