@@ -12,5 +12,24 @@
   "start": 1.691,
   "end": 3.655,
   "pauses": []
+ },
+ {
+  "id": "02_stiffb",
+  "text": "STIFF... ARM!",
+  "start": 3.905,
+  "end": 5.77,
+  "pauses": [
+   [
+    4.61,
+    5.03
+   ]
+  ]
+ },
+ {
+  "id": "03_stiffc",
+  "text": "Big stiff arm!",
+  "start": 6.02,
+  "end": 7.104,
+  "pauses": []
  }
 ]
