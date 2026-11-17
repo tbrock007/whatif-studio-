@@ -1,0 +1,89 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Tom Brady was your Uber driver? You just need a ride to the airport. He pulls up wearing eye black.",
+  "start": 0.2,
+  "end": 6.669,
+  "pauses": [
+   [
+    4.16,
+    4.46
+   ],
+   [
+    6.31,
+    6.6
+   ]
+  ]
+ },
+ {
+  "id": "01_bag",
+  "text": "You go to put your bag in the trunk. He takes the snap and launches it sixty yards! Right into the back of a moving truck!",
+  "start": 6.919,
+  "end": 14.858,
+  "pauses": [
+   [
+    8.56,
+    8.75
+   ]
+  ]
+ },
+ {
+  "id": "02_drive",
+  "text": "Then he starts calling audibles. Omaha! Omaha! He runs the red light! He just juked a fucking bus!",
+  "start": 15.108,
+  "end": 22.201,
+  "pauses": [
+   [
+    16.65,
+    16.86
+   ]
+  ]
+ },
+ {
+  "id": "03_stop",
+  "text": "You ask if you can add one stop. He spikes your phone into the dashboard. No stops! Two minute drill!",
+  "start": 22.451,
+  "end": 29.46,
+  "pauses": [
+   [
+    24.31,
+    24.86
+   ],
+   [
+    27.0,
+    27.36
+   ]
+  ]
+ },
+ {
+  "id": "04_airport",
+  "text": "He doesn't use the drop off lane. He drives straight through the terminal! Through security! He's on the runway, baby!",
+  "start": 29.71,
+  "end": 36.299,
+  "pauses": []
+ },
+ {
+  "id": "05_goose",
+  "text": "You make the plane with one second left. Touchdown! Then you look in the cockpit... and the pilot is the goose ref. And the goose gives Brady one fucking star! Seven rings. One star.",
+  "start": 36.549,
+  "end": 50.881,
+  "pauses": [
+   [
+    40.73,
+    41.02
+   ],
+   [
+    42.31,
+    42.73
+   ],
+   [
+    44.67,
+    44.87
+   ],
+   [
+    49.58,
+    49.94
+   ]
+  ]
+ }
+]
