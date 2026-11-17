@@ -1,0 +1,85 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Lamar Jackson had to survive Black Friday? One TV left. Ninety nine percent off. And five hundred shoppers waiting at the doors.",
+  "start": 0.2,
+  "end": 9.667,
+  "pauses": [
+   [
+    3.28,
+    3.63
+   ],
+   [
+    6.55,
+    7.02
+   ]
+  ]
+ },
+ {
+  "id": "01_doors",
+  "text": "The doors open. It's a fucking stampede! Lamar grabs the last TV, tucks it like a football and takes off!",
+  "start": 9.917,
+  "end": 18.309,
+  "pauses": [
+   [
+    10.89,
+    11.13
+   ]
+  ]
+ },
+ {
+  "id": "02_juke",
+  "text": "He jukes a grandma! He hurdles a shopping cart! He spins out of a PS5 fight! Somebody's mom just got trucked into the pillows!",
+  "start": 18.559,
+  "end": 28.273,
+  "pauses": [
+   [
+    19.85,
+    20.12
+   ],
+   [
+    24.71,
+    25.17
+   ]
+  ]
+ },
+ {
+  "id": "03_cop",
+  "text": "Then the mall cop comes in hot on a Segway. Stiff arm! Mall cop is in the fountain! He's at the forty! The twenty! The ten!",
+  "start": 28.523,
+  "end": 36.831,
+  "pauses": []
+ },
+ {
+  "id": "04_dive",
+  "text": "He dives over the checkout counter! Touchdown, baby! Lamar spikes the receipt!",
+  "start": 37.081,
+  "end": 42.579,
+  "pauses": [
+   [
+    38.98,
+    39.17
+   ]
+  ]
+ },
+ {
+  "id": "05_goose",
+  "text": "Then the cashier scans it... and it's the goose ref. He looks at the coupon. Honk! Coupon expired! Full price, Lamar. Nine thousand dollars.",
+  "start": 42.829,
+  "end": 54.263,
+  "pauses": [
+   [
+    44.39,
+    44.84
+   ],
+   [
+    46.25,
+    46.8
+   ],
+   [
+    47.98,
+    48.51
+   ]
+  ]
+ }
+]
