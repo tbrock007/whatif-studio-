@@ -225,6 +225,29 @@ if _pm and _pm.use_nodes:
         if _n.type == "BSDF_PRINCIPLED":
             _n.inputs["Roughness"].default_value = 0.55
 STR.wheel(UBER)
+# open interior: drop the kit's tall seat blocks + the solid back bench, put in thin cushions, low backs, small headrests
+WD.settle()
+_W = UBER.W
+_zc = None
+for _o in list(UBER.root.children):
+    d = _o.dimensions
+    if _o.type == "MESH" and ((abs(d.x - _W * 0.32) < 0.02 and abs(d.y - 0.35) < 0.02 and abs(d.z - 0.5) < 0.02)
+                              or (abs(d.x - _W * 0.84) < 0.02 and abs(d.y - 0.9) < 0.02 and abs(d.z - 0.35) < 0.02)):
+        if abs(d.z - 0.35) < 0.02:
+            _zc = _o.location.z - 0.05; _bench_y = _o.location.y
+        else:
+            _seat_y = _o.location.y + 0.45
+        bpy.data.objects.remove(_o, do_unlink=True)
+SEATM = smat("seatblk", (0.05, 0.05, 0.06), ST)
+_int = STR.Batch("uber_interior")
+for _sy, _side in ((_seat_y - 0.05, (-1, 1)), (_bench_y + 0.05, (-1, 1))):
+    for _sx in _side:
+        _x = _sx * _W * 0.22
+        _int.box((_W * 0.3, 0.55, 0.05), (_x, _sy, _zc - 0.12), SEATM)                 # cushion, sunk into the tub
+        _int.box((_W * 0.28, 0.07, 0.22), (_x, _sy - 0.33, _zc - 0.02), SEATM)           # low seatback
+        _int.box((0.03, 0.03, 0.3), (_x, _sy - 0.33, _zc + 0.2), SEATM)                  # headrest post
+        _int.box((0.22, 0.08, 0.14), (_x, _sy - 0.33, _zc + 0.4), SEATM)                 # small headrest
+_INT = _int.done(); _INT.parent = UBER.root; _INT.location = (0, 0, 0)
 LIGHT = STR.Batch("uberlight"); LIGHT.box((0.5, 0.25, 0.12), (0, 0, 0), STR.glow("uberglow", (0.98, 0.98, 1.0), 2.0)); LIGHT = LIGHT.done()
 LIGHT.parent = UBER.root; LIGHT.location = (0.55, 1.6, 0.98)
 TRUCK = STR.Car("movetruck", "truck", (0.92, 0.92, 0.9))
