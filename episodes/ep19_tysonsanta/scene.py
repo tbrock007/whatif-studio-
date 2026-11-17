@@ -653,7 +653,7 @@ def s02_naughty(t):
     elif t < B["ginger"]:                         # kids screaming, scattering
         cam((7.8, 2.6, 1.3), (5.5, 6.6, 0.8), 26)
     else:                                         # gingerbread everywhere
-        cam((GH.x + 2.8, GH.y - 4.6, 1.7), (GH.x - 0.2, GH.y + 0.3, 0.45), 24)
+        cam((GH.x - 1.2, GH.y - 5.2, 1.9), (GH.x + 0.1, GH.y + 0.3, 0.45), 24)
 
 
 # ---------------------------------------------------------------- s03: the elves
@@ -1049,7 +1049,7 @@ def s06_goose(t):
     if t < tw + 1.1:                              # here comes the ref
         cam((ks.x - 3.5, ks.y - 4.5, RZ + 1.4), (ks.x + 2.5, ks.y + 2.0, RZ + 0.6), 24)
     elif t < B["done"]:                           # EIGHT. NINE. TEN. (low, goose big in the foreground)
-        cam((gk.x - 2.6, gk.y - 3.2, RZ + 0.55), (gk.x - 0.6, gk.y + 0.2, RZ + 0.8), 26)
+        cam((gk.x + 2.9, gk.y - 1.6, RZ + 1.15), (ks.x + 1.5, ks.y + 0.6, RZ + 0.5), 24)
     elif t < B["steals"]:                         # Santa's done
         hd = head_of(santa)
         cam((hd.x + 1.5, hd.y - 2.4, hd.z + 1.6), tuple(hd), 30)
