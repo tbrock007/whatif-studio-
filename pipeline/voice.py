@@ -20,6 +20,14 @@ if CFG.get("voice_name"):
     print("voices:", [v["name"] for v in vs][:40], flush=True)
     if hit:
         TTS = hit[0]["voice_id"]
+for cand in CFG.get("candidates", []):        # first candidate id that exists on this account / the premade set
+    try:
+        rr = requests.get(f"https://api.elevenlabs.io/v1/voices/{cand}", headers=H, timeout=30)
+        print("candidate", cand, rr.status_code, rr.json().get("name") if rr.ok else "", rr.json().get("labels") if rr.ok else "", flush=True)
+        if rr.ok:
+            TTS = cand; break
+    except Exception as e:
+        print("candidate", cand, e)
 print("tts voice", TTS, "sts", CFG.get("sts"), "tempo", CFG.get("tempo"), flush=True)
 os.makedirs(f"{EP}/voice/raw", exist_ok=True); os.makedirs(f"{EP}/voice/tight", exist_ok=True)
 
