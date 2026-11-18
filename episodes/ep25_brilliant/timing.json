@@ -35,127 +35,127 @@
   "id": "01_hfs",
   "text": "HOLY FUCKING SHIT!",
   "start": 12.895,
-  "end": 14.286,
+  "end": 13.845,
   "pauses": []
  },
  {
   "id": "02_lake",
   "text": "But the ball lands in the lake. So Gary grabs a straw, and drinks the whole fucking lake!",
-  "start": 14.536,
-  "end": 20.132,
+  "start": 14.095,
+  "end": 19.69,
   "pauses": [
    [
-    15.86,
-    16.31
+    15.42,
+    15.87
    ],
    [
-    19.91,
-    20.13
+    19.47,
+    19.69
    ]
   ]
  },
  {
   "id": "02_hfs",
   "text": "HOLY FUCKING SHIT!",
-  "start": 20.382,
-  "end": 21.713,
+  "start": 19.94,
+  "end": 20.851,
   "pauses": []
  },
  {
   "id": "03_cart",
   "text": "Now he has to piss like a racehorse. So he pisses straight into the golf cart's gas tank. Two hundred miles an hour!",
-  "start": 21.963,
-  "end": 27.824,
+  "start": 21.101,
+  "end": 26.962,
   "pauses": [
    [
-    23.42,
-    23.83
+    22.56,
+    22.97
    ],
    [
-    25.69,
-    26.02
+    24.83,
+    25.15
    ],
    [
-    27.54,
-    27.82
+    26.68,
+    26.96
    ]
   ]
  },
  {
   "id": "03_hfs",
   "text": "HOLY FUCKING SHIT!",
-  "start": 28.074,
-  "end": 29.343,
+  "start": 27.212,
+  "end": 28.083,
   "pauses": []
  },
  {
   "id": "04_picnic",
   "text": "Problem. Golf carts don't have real fucking brakes. He launches off a sand trap, and lands on a family of four having a picnic. Oh shit.",
-  "start": 29.593,
-  "end": 38.38,
+  "start": 28.333,
+  "end": 37.12,
   "pauses": [
    [
-    30.18,
-    30.7
+    28.92,
+    29.44
    ],
    [
-    32.93,
-    33.35
+    31.67,
+    32.09
    ],
    [
-    37.02,
-    37.46
+    35.76,
+    36.2
    ]
   ]
  },
  {
   "id": "05_ghosts",
   "text": "Four very pissed off ghosts float up. So Gary hires them as caddies. Ghosts work for free!",
-  "start": 38.63,
-  "end": 44.528,
+  "start": 37.37,
+  "end": 43.268,
   "pauses": [
    [
-    40.81,
-    41.23
+    39.55,
+    39.97
    ],
    [
-    42.77,
-    43.06
+    41.51,
+    41.8
    ],
    [
-    44.3,
-    44.52
+    43.04,
+    43.26
    ]
   ]
  },
  {
   "id": "05_hfs",
   "text": "HOLY FUCKING SHIT!",
-  "start": 44.778,
-  "end": 46.1,
+  "start": 43.518,
+  "end": 44.422,
   "pauses": []
  },
  {
   "id": "06_putt",
   "text": "Ghost dad reads the green. Gary drains a sixty footer! Then the goose wakes up, and beats the absolute shit out of him.",
-  "start": 46.35,
-  "end": 52.239,
+  "start": 44.672,
+  "end": 50.561,
   "pauses": [
    [
-    47.51,
-    47.76
+    45.84,
+    46.09
    ],
    [
-    49.33,
-    49.57
+    47.65,
+    47.89
    ]
   ]
  },
  {
   "id": "06_hfs",
   "text": "holy fucking shit.",
-  "start": 52.489,
-  "end": 53.748,
+  "start": 50.811,
+  "end": 51.705,
   "pauses": []
  }
 ]
