@@ -169,7 +169,7 @@ def _load_linda():
         cand = [f for f in fs if int(f[:4]) <= n]
         im = Image.open(f"{d}/{cand[-1]}").convert("RGB")
         w, h = im.size
-        LINDA_PHOTO = im.crop((int(w * 0.44), int(h * 0.1), int(w * 1.0), int(h * 0.1) + int(w * 0.56))).convert("RGBA")
+        LINDA_PHOTO = im.crop((int(w * 0.46), int(h * 0.29), int(w * 0.82), int(h * 0.29) + int(w * 0.36))).convert("RGBA")
     except Exception as e:
         print("no linda photo", e)
 
