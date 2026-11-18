@@ -74,13 +74,19 @@ for name, text in lines:
     print("recorded", name, flush=True)
 
 # tighten pauses, pace up 7%, then lay the lines end to end with 0.25s gaps
+def af(tempo):
+    return (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
+            "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
+            f"silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26,atempo={tempo}")
+
+
 AF = (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
       "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
       f"silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26,atempo={CFG.get('tempo', 1.07)}")
 t = 0.2; timing = []; parts = []
 for name, text in lines:
     w = f"{EP}/voice/tight/{name}.wav"
-    sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"{EP}/voice/{name}.mp3", "-af", AF, "-ar", "44100", "-ac", "1", w)
+    sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"{EP}/voice/{name}.mp3", "-af", af(CFG.get("line_tempo", {}).get(name, CFG.get("tempo", 1.07))), "-ar", "44100", "-ac", "1", w)
     d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", w).stdout)
     err = subprocess.run(["ffmpeg", "-i", w, "-af", "silencedetect=n=-35dB:d=0.18", "-f", "null", "-"], capture_output=True, text=True).stderr
     ss = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]; se = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
