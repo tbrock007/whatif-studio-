@@ -180,7 +180,7 @@ def overlays(img, t):
     title(img, t)
     tag(img, t, B["first"], B["swing"], "HOLE 1  ·  PAR 4", WHITE_, (W / 2, 300), size=56)
     flash(img, t, B["snap"], 0.12, 150)
-    stamp(img, t, B["snap"], B["s02"] - 0.1, "SNAP", XRED, y=600, size=210, rot=-7)
+    stamp(img, t, B["snap"], B["s02"] - 0.1, "SNAP", XRED, y=330, size=190, rot=-7)
     tag(img, t, B["grabs"] + 0.2, B["uses"], "NEW DRIVER", GOLDY, (W / 2, 300), size=58)
     flash(img, t, B["hit"], 0.12, 170)
     yardage(img, t)

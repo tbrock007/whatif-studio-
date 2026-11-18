@@ -637,7 +637,7 @@ def s04_cart(t):
             cam(p + V(-3.4, 2.4, 1.3), p + V(0, 0.4, 1.0), 24, amp=0.06, t=t)
     else:                                                               # BRILLIANT: one arm up, from the hood
         p, face, mode = place_cart(t, "hyped", armL=(70, 5), armR=(0, 150 + 8 * math.sin(t * 11)), elR=15)
-        cam(p + V(0.3, 4.2, 1.6), p + V(0.2, 0, 1.25), 26, amp=0.05, t=t)
+        cam(p + V(0.6, 3.6, 2.6), p + V(0.25, -0.2, 1.5), 26, amp=0.05, t=t)
 
 
 def s05_picnic(t):
@@ -650,13 +650,13 @@ def s05_picnic(t):
     if t < B["brakes"]:                                                 # Problem. (smug at 200 mph)
         p, face, mode = place_cart(t, "smug")
         hd = head_of(gary)
-        cam(p + V(0.9, 3.4, 1.6), hd + V(0, 0, -0.35), 26, amp=0.05, t=t)
+        cam(p + V(1.2, 3.2, 2.4), hd + V(0, 0, -0.3), 26, amp=0.05, t=t)
     elif t < B["launch"] - 0.55:                                        # no real brakes: stomping, nothing
         stomp = abs(math.sin(t * 12)) * 25
         p, face, mode = place_cart(t, "shocked", armL=(80, 5), armR=(80, 5), lean=-10)
         gary.limbs["R"]["hp"].rotation_euler.x += math.radians(stomp); WD.settle()
         hd = head_of(gary)
-        cam(p + V(-1.6, 3.0, 1.5), hd + V(0, 0, -0.4), 26, amp=0.05, t=t)
+        cam(p + V(-1.9, 2.6, 2.3), hd + V(0, 0, -0.4), 26, amp=0.05, t=t)
     elif t < B["launch"] + 0.15:                                        # the lip coming up (behind the cart)
         p, face, mode = place_cart(t, "scared", armL=(120, 30), armR=(120, 30), elL=20, elR=20)
         cam(V(LIP.x - 3.0, LIP.y - 32.0, 3.2), V(LIP.x, LIP.y + 1, 1.2), 26)
@@ -762,8 +762,8 @@ def s07_putt(t):
             cam(gp + V(-3.4, -3.8, 1.1), gp + V(0.2, -0.8, 0.5), 26)
         else:                                                           # drains it (behind the ball, following)
             ghost_place(0, gp + V(0.9, -2.5, 0.95), t, face=-30)
-            b = GBALL.location.copy()
-            cam(gp + V(-2.8, -3.6, 1.6), b.lerp(gp, 0.35) + V(0, 0, 0.3), 24)
+            b = GBALL.location.copy() if t < B["cup"] else V(CUP.x, CUP.y, 0)
+            cam(gp + V(-3.6, -4.6, 1.9), b.lerp(gp, 0.6) + V(0, 0, 0.5), 20)
         return
     if t < B["beats"]:                                                  # the goose wakes up (back on the tee)
         up = t >= B["wakes"]
