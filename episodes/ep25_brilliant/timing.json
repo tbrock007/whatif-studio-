@@ -1,0 +1,146 @@
+[
+ {
+  "id": "00_tee",
+  "text": "What if you had to finish eighteen holes, no matter what? First tee. Gary swings so hard his driver snaps clean in half.",
+  "start": 0.2,
+  "end": 6.861,
+  "pauses": [
+   [
+    2.59,
+    3.05
+   ],
+   [
+    3.65,
+    4.14
+   ]
+  ]
+ },
+ {
+  "id": "01_goose",
+  "text": "No problem. He grabs a goose by the neck and uses it as a club. Four hundred yards. FUCKING BRILLIANT!",
+  "start": 7.111,
+  "end": 13.3,
+  "pauses": [
+   [
+    7.61,
+    8.1
+   ],
+   [
+    9.32,
+    9.52
+   ],
+   [
+    10.61,
+    11.06
+   ],
+   [
+    11.92,
+    12.4
+   ]
+  ]
+ },
+ {
+  "id": "02_lake",
+  "text": "But the ball lands in the lake. So Gary gets a straw and drinks the entire fucking lake. FUCKING BRILLIANT!",
+  "start": 13.55,
+  "end": 19.667,
+  "pauses": [
+   [
+    14.82,
+    15.28
+   ],
+   [
+    16.38,
+    16.57
+   ],
+   [
+    18.22,
+    18.68
+   ]
+  ]
+ },
+ {
+  "id": "03_cart",
+  "text": "Now he has to piss like a racehorse. So he pisses straight into the golf cart's gas tank. Two hundred miles an hour. FUCKING BRILLIANT!",
+  "start": 19.917,
+  "end": 27.205,
+  "pauses": [
+   [
+    21.43,
+    21.91
+   ],
+   [
+    24.08,
+    24.56
+   ],
+   [
+    25.67,
+    26.15
+   ]
+  ]
+ },
+ {
+  "id": "04_picnic",
+  "text": "Problem. Golf carts don't have real brakes. He launches off a sand trap and lands on a family of four having a picnic. Oh shit.",
+  "start": 27.455,
+  "end": 34.844,
+  "pauses": [
+   [
+    27.84,
+    28.31
+   ],
+   [
+    29.95,
+    30.42
+   ],
+   [
+    33.73,
+    34.2
+   ]
+  ]
+ },
+ {
+  "id": "05_ghosts",
+  "text": "Four very pissed off ghosts float up. So Gary hires them as caddies. Ghosts work for free. FUCKING BRILLIANT!",
+  "start": 35.094,
+  "end": 42.055,
+  "pauses": [
+   [
+    37.05,
+    37.46
+   ],
+   [
+    38.87,
+    39.34
+   ],
+   [
+    40.4,
+    40.87
+   ]
+  ]
+ },
+ {
+  "id": "06_putt",
+  "text": "Ghost dad reads the green. Gary drains a sixty footer. Then the goose wakes up, and beats the absolute shit out of him. Fucking brilliant.",
+  "start": 42.305,
+  "end": 50.077,
+  "pauses": [
+   [
+    43.65,
+    44.14
+   ],
+   [
+    45.5,
+    45.97
+   ],
+   [
+    46.91,
+    47.16
+   ],
+   [
+    48.71,
+    49.2
+   ]
+  ]
+ }
+]
