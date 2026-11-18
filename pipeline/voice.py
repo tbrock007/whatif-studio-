@@ -12,7 +12,10 @@ lines = json.load(open(f"{EP}/lines.json"))
 CFG = json.load(open(f"{EP}/voice.json")) if os.path.exists(f"{EP}/voice.json") else {"voice": SAM, "sts": ATLAS, "tempo": 1.07}
 TTS = CFG.get("voice", SAM)
 if CFG.get("voice_name"):
-    vs = requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=60).json().get("voices", [])
+    try:
+        vs = requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=20).json().get("voices", [])
+    except Exception as e:
+        print("voice list unavailable, using the id", e); vs = []
     hit = [v for v in vs if v["name"].lower().startswith(CFG["voice_name"].lower())]
     print("voices:", [v["name"] for v in vs][:40], flush=True)
     if hit:
