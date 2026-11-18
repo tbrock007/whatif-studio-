@@ -20,6 +20,23 @@ if CFG.get("voice_name"):
     print("voices:", [v["name"] for v in vs][:40], flush=True)
     if hit:
         TTS = hit[0]["voice_id"]
+if CFG.get("search"):                         # discovery only: list matching voices from the shared library, record nothing
+    for q in CFG["search"]:
+        try:
+            rr = requests.get("https://api.elevenlabs.io/v1/shared-voices", headers=H, timeout=60,
+                              params={"search": q, "page_size": 12, "language": "en", "sort": "usage_character_count_1y"})
+            for v in rr.json().get("voices", []):
+                print("SHARED", q, "|", v.get("name"), "|", v.get("public_owner_id"), "|", v.get("voice_id"), "|", v.get("gender"), v.get("age"), v.get("accent"),
+                      v.get("use_case"), "|", (v.get("description") or "")[:140].replace("\n", " "), "| uses", v.get("cloned_by_count"), flush=True)
+        except Exception as e:
+            print("search failed", q, e)
+    sys.exit(0)
+if CFG.get("add_shared"):                     # add a shared-library voice to the account (once) and use it
+    a_ = CFG["add_shared"]
+    rr = requests.post(f"https://api.elevenlabs.io/v1/voices/add/{a_['owner']}/{a_['id']}", headers=H, json={"new_name": a_["name"]}, timeout=60)
+    print("add_shared", rr.status_code, rr.text[:300], flush=True)
+    if rr.ok:
+        CFG["candidates"] = [rr.json().get("voice_id", a_["id"])] + CFG.get("candidates", [])
 for cand in CFG.get("candidates", []):        # first candidate id that exists on this account / the premade set
     try:
         rr = requests.get(f"https://api.elevenlabs.io/v1/voices/{cand}", headers=H, timeout=30)
