@@ -70,8 +70,8 @@ def _outline_compositor(weight=1.0):
             n.inputs[1].default_value = v
         return n.outputs[0]
 
-    def sobel(sock):
-        f = N.new("CompositorNodeFilter"); f.inputs["Type"].default_value = "Sobel"
+    def sobel(sock, kind="Sobel"):
+        f = N.new("CompositorNodeFilter"); f.inputs["Type"].default_value = kind
         L.new(sock, f.inputs["Image"]); return f.outputs[0]
 
     def to_bw(sock):
@@ -83,8 +83,9 @@ def _outline_compositor(weight=1.0):
     # depth edges: sobel of log(depth) -> relative jumps, so far and near objects outline the same
     z = rl.outputs["Depth"]
     lz = math_("LOGARITHM", z, v=2.718)
-    ez = to_bw(sobel(lz))
-    ez = math_("GREATER_THAN", ez, v=0.09 / weight)
+    ez = to_bw(sobel(lz, "Laplace"))      # 2nd derivative: real depth jumps, not the slope of grazing ground
+    ez = math_("GREATER_THAN", ez, v=0.12 / weight)
+    ez = math_("MULTIPLY", ez, math_("LESS_THAN", z, v=float(os.environ.get("TOON_FAR", "90"))))   # grazing far ground smears
     # crease edges: sobel of the normal pass (catches box corners and limbs crossing the body)
     en = to_bw(sobel(rl.outputs["Normal"]))
     en = math_("GREATER_THAN", en, v=0.9 / weight)
