@@ -1,0 +1,106 @@
+[
+ {
+  "id": "00_text",
+  "text": "Tyler texts his situationship. Come over. I'm alone. His grandma is sitting close enough to read the fucking font. A red challenge flag lands in his cereal!",
+  "start": 0.2,
+  "end": 10.369,
+  "pauses": [
+   [
+    2.02,
+    2.56
+   ],
+   [
+    3.09,
+    3.29
+   ],
+   [
+    3.97,
+    4.46
+   ],
+   [
+    7.51,
+    7.92
+   ]
+  ]
+ },
+ {
+  "id": "01_ref",
+  "text": "The ref comes out of the pantry. The recipient is challenging, I'm alone. Then the kitchen wall folds down. There's a whole stadium out there!",
+  "start": 10.619,
+  "end": 19.204,
+  "pauses": [
+   [
+    11.98,
+    12.52
+   ],
+   [
+    13.94,
+    14.12
+   ],
+   [
+    14.78,
+    15.31
+   ]
+  ]
+ },
+ {
+  "id": "02_replay",
+  "text": "The Jumbotron shows Grandma reaching across Tyler to steal a tater tot while he hits send. Tyler says, she was outside the frame. The ref points at the screen. Her elbow was in bounds.",
+  "start": 19.454,
+  "end": 31.525,
+  "pauses": [
+   [
+    25.2,
+    25.42
+   ],
+   [
+    27.68,
+    28.13
+   ],
+   [
+    29.5,
+    29.82
+   ]
+  ]
+ },
+ {
+  "id": "03_linda",
+  "text": "Then Grandma grabs the phone. Why the hell are you using the same line I sent him? Cut to the ref. He's got her contact saved as Big Linda. He quietly takes off his headset. After further review, I'm staying for dinner.",
+  "start": 31.775,
+  "end": 45.245,
+  "pauses": [
+   [
+    33.16,
+    33.58
+   ],
+   [
+    36.07,
+    36.28
+   ],
+   [
+    39.98,
+    40.22
+   ],
+   [
+    42.14,
+    42.43
+   ]
+  ]
+ },
+ {
+  "id": "04_step",
+  "text": "Tyler gets up to leave. Grandma throws a second flag. Sit your ass down. You're about to meet your step grandpa.",
+  "start": 45.495,
+  "end": 53.535,
+  "pauses": [
+   [
+    48.84,
+    49.3
+   ],
+   [
+    50.84,
+    51.1
+   ]
+  ]
+ }
+]
