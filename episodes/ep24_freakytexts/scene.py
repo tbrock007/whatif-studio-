@@ -353,7 +353,7 @@ def s02_ref(t):
         cam(hd + V(-1.8, -1.2, -0.25), hd + V(0, 0, -0.35), 30)
     else:                                                 # THE WALL FOLDS DOWN: one wide shot, the whole stadium behind them
         u = ease(clamp((t - T_WALL) / 2.5))
-        cam(vlerp(V(K.x - 3.6, K.y - 0.2, 1.5), V(K.x - 4.6, K.y - 0.3, 1.8), u), V(K.x + 1.6, K.y, 1.6 + 1.2 * u), lerp(24, 20, u))
+        cam(vlerp(V(K.x - 3.2, K.y - 0.2, 1.05), V(K.x - 4.0, K.y - 0.3, 1.15), u), V(K.x + 2.5, K.y, 1.5 + 0.8 * u), lerp(24, 20, u))
 
 
 # ---- the replay: an overhead re-staging of the send, with a painted sideline down the middle of the table
@@ -365,26 +365,29 @@ REPLAY_SLOW = B["elbow"]                                  # the elbow crossing l
 
 def replay_clock(t):
     """voice time -> replay action (0 = start, 1 = grab done); slowed near the elbow"""
-    t_fr = B["elbow"] - 0.4                                 # slow push to the moment, then a freeze-frame on the elbow
+    t_fr = B["hitsend"] - 0.2                               # slow push to the moment, then a freeze-frame on the elbow
     return 0.5 * clamp((t - REPLAY_T0) / (t_fr - REPLAY_T0)) ** 0.8
 
 
 def granny_reach(r):
     """r 0..1: reaches across Tyler for a tater tot on his side; returns her hand"""
     k = math.sin(math.pi * r) if r < 1 else 0.0
-    sit(granny, GM_SEAT, FACE_CAM + lerp(22, -30, k), "smug", lean=lerp(10, 34, k), armR=(lerp(30, 85, k), lerp(10, -55, k)), elR=lerp(70, 10, k),
+    sit(granny, GM_SEAT, FACE_CAM + lerp(22, 10, k), "smug", lean=lerp(10, 14, k), armR=(lerp(30, 62, k), lerp(10, 78, k)), elR=lerp(70, 5, k),
         armL=(30, 10), elL=70, head=-10)
     WD.settle()
     return granny.hand_world("R")
 
 
-TOT_SIDE = V(K.x - 0.05, TY_SEAT.y + 0.32, 0.84)          # the tot she steals sits on Tyler's side of the line
+TOT_SIDE = granny_reach(0.5) + V(0, 0, -0.04)             # the tot she steals sits right where her fingers land, Tyler's side of the line
+TOT_SIDE.z = max(TOT_SIDE.z, 0.82)
+WD.settle()
+SIDELINE_P.y = granny.limbs["R"]["el"].matrix_world.translation.y - 0.07     # the painted sideline sits just under her elbow: it's over the line
 
 
 def s03_replay(t):
     reset(t)
     BACKWALL.rotation_euler = (0, math.radians(90), 0)
-    in_replay = t < B["tylersays"]
+    in_replay = t < B["tylersays"] or B["elbow"] - 0.1 <= t   # back to the frozen replay for "her elbow was in bounds"
     if in_replay:                                          # the overhead replay
         r = replay_clock(t)
         SIDELINE.location = SIDELINE_P
@@ -396,7 +399,7 @@ def s03_replay(t):
         else:
             TOT.location = h + V(0, 0, -0.03) if r < 0.98 else PLATE_P + V(0.03, 0.02, 0.04)
         BOWL.location = (0, -3000, -500)
-        cam(V(K.x - 0.35, K.y, 2.85), V(K.x + 0.05, K.y + 0.0, 0.8), 22)
+        cam(V(K.x - 0.15, K.y, 2.85), V(K.x + 0.45, K.y + 0.0, 0.9), 26)
         WD.CAM.rotation_mode = "XYZ"
         return
     SIDELINE.location = (0, -3000, -500)
@@ -416,7 +419,7 @@ def s03_replay(t):
         granny_peek(t, "smug", lean=4)
         ref.pose(REF_SPOT.x, REF_SPOT.y, 100, armR=(150, 5), elR=5, armL=(10, 10), elL=20)
         WD.settle()
-        cam(V(K.x - 3.2, K.y + 2.6, 1.3), V(K.x + 3.0, K.y - 1.5, 3.2), 22)
+        cam(V(K.x - 3.2, K.y + 2.6, 1.2), V(K.x + 3.0, K.y - 1.5, 2.2), 22)
     WD.settle()
     HEADSET.matrix_world = ref.neck.matrix_world @ HS_LOCAL
 
@@ -524,7 +527,7 @@ def s05_step(t):
             FLAG2.location = land2; FLAG2.rotation_euler = (0, 0, 0.6)
     PHONE.matrix_world = Matrix.Translation(V(K.x - 0.35, K.y - 0.25, 0.81)) @ Euler((math.radians(90), 0, 0.3)).to_matrix().to_4x4()
     if t < tf - 0.5:                                      # the ref sits down; Tyler gets up (wide two-shot from the front)
-        cam(V(K.x - 3.4, K.y - 0.6, 1.45), V(K.x + 0.4, K.y, 1.05), 26)
+        cam(V(K.x - 3.6, K.y - 1.0, 1.25), V(K.x + 0.3, K.y - 0.45, 1.1), 22)
     elif t < tf + 0.9:                                    # flag 2: release to landing (wide)
         cam(V(K.x - 2.9, K.y - 1.2, 1.7), V(K.x + 0.6, K.y + 0.3, 0.9), 26)
     elif t < B["step"] + 0.2:                             # "sit your ass down"

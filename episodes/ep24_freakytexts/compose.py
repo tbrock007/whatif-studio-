@@ -108,7 +108,7 @@ def bug(img, t, t0, t1, txt, col=XRED):
 
 
 def replay_fx(img, t):
-    if not (B["jumbo"] <= t < B["tylersays"]):
+    if not (B["jumbo"] <= t < B["tylersays"] or B["elbow"] - 0.1 <= t < B["s04"]):
         return
     L, d = layer()
     for y in range(0, H, 6):
@@ -116,9 +116,10 @@ def replay_fx(img, t):
     rrect(d, (60, 120, 520, 210), 20, XRED + (235,))
     d.text((290, 165), "INSTANT REPLAY", font=F(44), fill=WHITE, anchor="mm")
     d.text((W - 70, 165), "SLO-MO", font=F(40), fill=GOLDY, anchor="rm")
-    fr = B["elbow"] - 0.4 <= t < B["tylersays"]            # the freeze + the circle on the elbow
+    t_fr = B["hitsend"] - 0.2 if t < B["tylersays"] else B["elbow"] - 0.1
+    fr = t >= t_fr                                         # the freeze + the circle on the elbow
     if fr:
-        k = clamp((t - (B["elbow"] - 0.4)) / 0.4)
+        k = clamp((t - t_fr) / 0.4)
         r = 120
         d.arc((ELBOW_XY[0] - r, ELBOW_XY[1] - r, ELBOW_XY[0] + r, ELBOW_XY[1] + r), -90, -90 + 360 * k, fill=GOLDY + (255,), width=12)
         if k >= 1:
@@ -126,7 +127,7 @@ def replay_fx(img, t):
     img.alpha_composite(L)
 
 
-ELBOW_XY = (560, 640)
+ELBOW_XY = (537, 822)
 
 
 def linda_card(img, t):
@@ -162,13 +163,13 @@ def _load_linda():
     """crop Grandma's face out of one of our own rendered frames for her contact photo"""
     global LINDA_PHOTO
     try:
-        d = f"{FR}/s04_linda"
+        d = f"{FR}/s01_text"
         fs = sorted(f for f in os.listdir(d) if f[:4].isdigit())
-        n = int((B["sameline"] + 0.6 - B["s04"]) * FPS)
+        n = int(5.6 * FPS)
         cand = [f for f in fs if int(f[:4]) <= n]
         im = Image.open(f"{d}/{cand[-1]}").convert("RGB")
         w, h = im.size
-        LINDA_PHOTO = im.crop((int(w * 0.2), int(h * 0.12), int(w * 0.8), int(h * 0.12) + int(w * 0.6))).convert("RGBA")
+        LINDA_PHOTO = im.crop((int(w * 0.44), int(h * 0.1), int(w * 1.0), int(h * 0.1) + int(w * 0.56))).convert("RGBA")
     except Exception as e:
         print("no linda photo", e)
 
@@ -200,8 +201,8 @@ def overlays(img, t):
     linda_card(img, t)
     bug(img, t, B["review"] - 0.2, B["s05"], "AFTER FURTHER REVIEW...", GOLDY)
     flash(img, t, B["second"] + 0.95, 0.15, 160)
-    stamp(img, t, B["second"] + 0.95, B["sit"], "2ND CHALLENGE", XRED, y=760, size=140, rot=5)
-    stamp(img, t, B["step"], B["step"] + 1.1, "STEP-GRANDPA", GOLDY, y=760, size=140, rot=-5)
+    stamp(img, t, B["second"] + 0.95, B["sit"], "2ND CHALLENGE", XRED, y=760, size=118, rot=5)
+    stamp(img, t, B["step"], B["step"] + 1.1, "STEP-GRANDPA", GOLDY, y=760, size=112, rot=-5)
     blackout(img, t)
 
 
