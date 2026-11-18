@@ -30,7 +30,7 @@ def word_chunks(max_words=2):
             s, e = ln["start"] + s, ln["start"] + e
             if any(f - 0.2 <= s <= BRIL[f] + 0.3 for f in FB) and w.lower().strip("!.,") in ("sack", "zach", "magic", "nut", "worthy"):
                 continue
-            words.append(dict(w=w, s=s, e=e, line=ln["id"]))
+            words.append(dict(w=w.lstrip("-"), s=s, e=e, line=ln["id"]))
     chunks, cur = [], []
     for wd in words:
         if cur and (cur[-1]["line"] != wd["line"] or len(cur) == max_words or cur[-1]["w"][-1] in ".?!,"):
@@ -111,7 +111,7 @@ def brilliant(img, t, t0, t1, small=False):
     if t >= tb - 0.05:
         s2 = 2.0 - 1.0 * min(1, (t - tb + 0.05) / 0.14)
         jx2 = 7 * math.sin(t * 57) if t - tb < 0.4 else 0
-        d.text((W / 2 - jx2, y0 + 175 * sz), LOW[t0], font=F(int(170 * s2 * sz)), fill=GOLDY, anchor="mm", stroke_width=int(15 * s2 * sz), stroke_fill=(0, 0, 0))
+        d.text((W / 2 - jx2, y0 + 175 * sz), LOW[t0], font=F(int(min(170, 1500 / len(LOW[t0])) * s2 * sz)), fill=GOLDY, anchor="mm", stroke_width=int(15 * s2 * sz), stroke_fill=(0, 0, 0))
     L = L.rotate(-5 if not small else 3, center=(W / 2, y0 + 80))
     if a < 1:
         L.putalpha(L.getchannel("A").point(lambda v: int(v * a)))
