@@ -15,8 +15,10 @@ from edl import EDL
 E = EDL(BASE, DUR)
 SHOTS = [("s01_tee", 0.0), ("s02_goose", B["s02"]), ("s03_lake", B["s03"]), ("s04_cart", B["s04"]), ("s05_picnic", B["s05"]),
          ("s06_ghosts", B["s06"]), ("s07_putt", B["s07"])]
-FB = [B["fb1"], B["fb2"], B["fb3"], B["fb4"]]
-OV.CAP["start"] = 3.05; OV.CAP["y"] = 1240
+FB = [B["fb1"], B["fb2"], B["fb3"], B["fb4"], B["fb5"]]
+HOLY = {B["fb1"]: "HOLY FUCK,", B["fb2"]: "HOLY SHIT,", B["fb3"]: "HOLY FUCK,", B["fb4"]: "HOLY SHIT,", B["fb5"]: "HOLY FUCK..."}
+BRIL = {B["fb1"]: B["fb1b"], B["fb2"]: B["fb2b"], B["fb3"]: B["fb3b"], B["fb4"]: B["fb4b"], B["fb5"]: B["fb5b"]}
+OV.CAP["start"] = 3.05; OV.CAP["y"] = 1420
 
 
 def word_chunks(max_words=2):
@@ -25,7 +27,7 @@ def word_chunks(max_words=2):
     for ln in TM:
         for s, e, w in WJ[ln["id"]]:
             s, e = ln["start"] + s, ln["start"] + e
-            if any(f - 0.2 <= s <= f + 1.0 for f in FB) and w.lower().strip("!.,") in ("fucking", "brilliant"):
+            if any(f - 0.2 <= s <= BRIL[f] + 0.3 for f in FB) and w.lower().strip("!.,") in ("holy", "fuck", "shit", "brilliant"):
                 continue
             words.append(dict(w=w, s=s, e=e, line=ln["id"]))
     chunks, cur = [], []
@@ -94,7 +96,8 @@ def title(img, t):
 
 
 def brilliant(img, t, t0, t1, small=False):
-    """the catchphrase: FUCKING / BRILLIANT slammed in, gold with a black stroke, a little shake"""
+    """the catchphrase: HOLY FUCK, / BRILLIANT! slammed in on each word, gold with a black stroke, a little shake"""
+    tb = BRIL[t0]; top = HOLY[t0]
     a = fade(t, t0, t1, 0.12)
     if a <= 0:
         return
@@ -103,10 +106,11 @@ def brilliant(img, t, t0, t1, small=False):
     jx = 6 * math.sin(t * 61) if t - t0 < 0.4 else 0
     sz = 0.62 if small else 1.0
     y0 = 600 if not small else 520
-    d.text((W / 2 + jx, y0), "FUCKING", font=F(int(150 * s * sz)), fill=WHITE, anchor="mm", stroke_width=int(14 * s * sz), stroke_fill=(0, 0, 0))
-    if t - t0 > 0.22 or small:
-        s2 = 2.0 - 1.0 * min(1, (t - t0 - (0 if small else 0.22)) / 0.14)
-        d.text((W / 2 - jx, y0 + 175 * sz), "BRILLIANT", font=F(int(160 * s2 * sz)), fill=GOLDY, anchor="mm", stroke_width=int(15 * s2 * sz), stroke_fill=(0, 0, 0))
+    d.text((W / 2 + jx, y0), top, font=F(int(140 * s * sz)), fill=WHITE if "FUCK" in top else (255, 120, 60), anchor="mm", stroke_width=int(14 * s * sz), stroke_fill=(0, 0, 0))
+    if t >= tb - 0.05:
+        s2 = 2.0 - 1.0 * min(1, (t - tb + 0.05) / 0.14)
+        jx2 = 7 * math.sin(t * 57) if t - tb < 0.4 else 0
+        d.text((W / 2 - jx2, y0 + 175 * sz), "BRILLIANT!", font=F(int(160 * s2 * sz)), fill=GOLDY, anchor="mm", stroke_width=int(15 * s2 * sz), stroke_fill=(0, 0, 0))
     L = L.rotate(-5 if not small else 3, center=(W / 2, y0 + 80))
     if a < 1:
         L.putalpha(L.getchannel("A").point(lambda v: int(v * a)))

@@ -55,6 +55,13 @@ def _toon_material(m, shadow=0.62, mid=0.86):
 def _outline_compositor(weight=1.0):
     vl = S.view_layers[0]
     vl.use_pass_z = True; vl.use_pass_normal = True
+    noink = {m for o in bpy.data.objects if o.get("noink") and o.type == "MESH" for m in o.data.materials if m}
+    if noink:                                                 # AOV "noink" = 1 on those objects' materials
+        if "noink" not in [a.name for a in vl.aovs]:
+            a_ = vl.aovs.add(); a_.name = "noink"; a_.type = "VALUE"
+        for m in noink:
+            if m.use_nodes and not any(n.type == "OUTPUT_AOV" for n in m.node_tree.nodes):
+                ao = m.node_tree.nodes.new("ShaderNodeOutputAOV"); ao.aov_name = "noink"; ao.inputs["Value"].default_value = 1.0
     ng = bpy.data.node_groups.new("toon_ink", "CompositorNodeTree")
     ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     N = ng.nodes; L = ng.links
@@ -90,6 +97,12 @@ def _outline_compositor(weight=1.0):
     en = to_bw(sobel(rl.outputs["Normal"]))
     en = math_("GREATER_THAN", en, v=0.9 / weight)
     e = math_("MAXIMUM", ez, en)
+    if "noink" in [a.name for a in vl.aovs]:               # small props (golf ball, club shafts): no ink, or they turn to black specks
+        sock = [o for o in rl.outputs if o.name == "noink"][0]
+        idd = N.new("CompositorNodeDilateErode"); L.new(sock, idd.inputs["Mask"]); idd.inputs["Size"].default_value = 3
+        inv = N.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0
+        L.new(idd.outputs[0], inv.inputs[1])
+        e = math_("MULTIPLY", e, inv.outputs[0])
     dil = N.new("CompositorNodeDilateErode"); L.new(e, dil.inputs["Mask"])       # thicken to ~2 px per 1080 width
     bl = N.new("CompositorNodeBlur"); L.new(dil.outputs[0], bl.inputs["Image"])   # soften the binary mask (anti-alias)
     e = to_bw(bl.outputs[0])

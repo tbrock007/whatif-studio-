@@ -66,8 +66,6 @@ FW1, FW2 = M("fw1", (0.42, 0.74, 0.3)), M("fw2", (0.36, 0.67, 0.26))
 for k in range(int((GREEN.y + 40) / 10) + 3):        # mowing stripes down the fairway
     gb.box((34, 10.0, 0.02), (6, -20 + k * 10 + 5, 0.005), FW1 if k % 2 else FW2)
 gb.box((7, 7, 0.06), (0, 0.5, 0.03), M("teebox", (0.5, 0.82, 0.38)))
-for sx in (-1, 1):
-    gb.ico(0.12, (sx * 2.2, 1.6, 0.18), M("teemark", (0.9, 0.15, 0.15)))
 PATHM = M("path", (0.78, 0.76, 0.72))
 gb.box((2.6, LIP.y - CART0.y + 12, 0.03), (CART0.x, (LIP.y + CART0.y) / 2 - 4, 0.012), PATHM)
 gb.done()
@@ -118,22 +116,27 @@ grb.box((0.02, 0.75, 0.48), (CUP.x, CUP.y + 0.38, 2.05), M("flag", (0.95, 0.15, 
 grb.done()
 
 # ================================================================ props
-GBALL = sphere(0.07, (0, -3000, -500), WHT, None, seg=12)
+GBALL = sphere(0.06, (0, -3000, -500), STR.glow("ballm", (1.0, 1.0, 1.0), 1.0), None, seg=16)
+GBALL["noink"] = 1
 TEEPEG = cyl(0.012, 0.06, (TEE.x, TEE.y, 0.03), M("peg", (0.95, 0.8, 0.2)), None, verts=6)
-SHAFT = M("shaft", (0.75, 0.77, 0.8), gloss=True); HEADM = M("clubhead", (0.12, 0.12, 0.14), gloss=True)
+SHAFT = M("shaft", (0.55, 0.57, 0.62), gloss=True); HEADM = M("clubhead", (0.14, 0.14, 0.18), gloss=True)
+
+
+GRIPM = M("grip", (0.06, 0.06, 0.07))
 
 
 def club(name, L=0.86, head=(0.12, 0.06, 0.06)):
     """club along -z from the grip (origin), head at the end pointing +y"""
-    b = STR.Batch(name); b.cyl(0.012, L, (0, 0, -L / 2), SHAFT, seg=6)
-    b.cyl(0.02, 0.18, (0, 0, -0.09), INK, seg=6)
-    b.box(head, (0, 0.03, -L), HEADM)
-    return b.done()
+    b = STR.Batch(name); b.cyl(0.017, L, (0, 0, -L / 2), SHAFT, seg=8)
+    b.cyl(0.026, 0.22, (0, 0, -0.11), GRIPM, seg=8)
+    b.box(head, (0, 0.04, -L), HEADM)
+    o = b.done(); o["noink"] = 1
+    return o
 
 
-DRIVER = club("driver")
-STUB = STR.Batch("stub"); STUB.cyl(0.012, 0.4, (0, 0, -0.2), SHAFT, seg=6); STUB.cyl(0.02, 0.18, (0, 0, -0.09), INK, seg=6); STUB = STUB.done()
-SNAP = STR.Batch("snap"); SNAP.cyl(0.012, 0.46, (0, 0, 0.23), SHAFT, seg=6); SNAP.box((0.12, 0.06, 0.06), (0, 0.03, 0.0), HEADM); SNAP = SNAP.done()
+DRIVER = club("driver", 0.95, (0.15, 0.1, 0.09))
+STUB = STR.Batch("stub"); STUB.cyl(0.017, 0.4, (0, 0, -0.2), SHAFT, seg=8); STUB.cyl(0.026, 0.22, (0, 0, -0.11), GRIPM, seg=8); STUB = STUB.done(); STUB["noink"] = 1
+SNAP = STR.Batch("snap"); SNAP.cyl(0.017, 0.5, (0, 0, 0.25), SHAFT, seg=8); SNAP.box((0.15, 0.1, 0.09), (0, 0.04, 0.0), HEADM); SNAP = SNAP.done()
 PUTTER = club("putter", 0.78, (0.12, 0.03, 0.035))
 STRAW = STR.Batch("straw"); SR = M("straw_r", (0.95, 0.3, 0.45)); SW_ = M("straw_w", (0.98, 0.95, 0.95))
 for k in range(10):
@@ -274,12 +277,31 @@ def hold(o, g, side="R", off=(0, 0, -0.02), rot=(0, 0, 0)):
     o.matrix_world = g.limbs[side]["hand"].matrix_world @ Matrix.Translation(off) @ Euler(rot).to_matrix().to_4x4()
 
 
+def grip(o, g, k=0.0, hinge=0.55, goose=False):
+    """both hands on it: grip at the midpoint of the hands, shaft along the arms, plus a wrist hinge that tips the head
+    down to the ball at address (k=0) and fades out at the top / finish"""
+    WD.settle()
+    hL = g.limbs["L"]["hand"].matrix_world.translation; hR = g.limbs["R"]["hand"].matrix_world.translation
+    gp_ = (hL + hR) / 2
+    sh = (g.limbs["L"]["sh"].matrix_world.translation + g.limbs["R"]["sh"].matrix_world.translation) / 2
+    d = (gp_ - sh).normalized()
+    d = (d + V(0, 0, -hinge * (1 - abs(k)))).normalized()
+    fwd = g.root.matrix_world.to_3x3() @ V(0, 1, 0)
+    q = d.to_track_quat("-Z", "Y")
+    if goose:
+        o.matrix_world = Matrix.Translation(gp_) @ q.to_matrix().to_4x4() @ Matrix.Diagonal((0.72, 0.72, 0.72, 1)) @ \
+            Euler((math.atan2(0.36, 0.58), 0, 0)).to_matrix().to_4x4() @ Matrix.Translation(-GOOSE_NECK)
+    else:
+        o.matrix_world = Matrix.Translation(gp_ + d * 0.03) @ q.to_matrix().to_4x4()
+
+
 def swing(g, p, face, k, ex="determined", lean=18):
     """golf swing, right-handed, target to the golfer's LEFT. k: 0 address, -1 top of backswing, +1 finish"""
     if k <= 0:
-        u = -k; yaw = -85 * u; fwd = lerp(28, 115, u); side = lerp(-10, -25, u); elR = lerp(6, 70, u); elL = lerp(4, 10, u)
+        u = -k; yaw = -85 * u; fwd = lerp(28, 115, u); side = lerp(-24, -30, u); elR = lerp(6, 70, u); elL = lerp(4, 10, u)
     else:
-        u = k; yaw = 100 * u; fwd = lerp(28, 125, u); side = lerp(-10, -30, u); elR = lerp(6, 20, u); elL = lerp(4, 60, u)
+        u = k; yaw = 100 * u; fwd = lerp(28, 125, u); side = lerp(-24, -32, u); elR = lerp(6, 20, u); elL = lerp(4, 60, u)
+    g.swing_k = k
     g.set_face(ex)
     g.pose(p.x, p.y, face, legL=-6, legR=6, knL=14, knR=14, crouch=0.04, lean=lean * (1 - 0.6 * abs(k)),
            armL=(fwd, side), armR=(fwd, side), elL=elL, elR=elR, head=lerp(14, -5, abs(k)))
@@ -490,9 +512,9 @@ def s01_tee(t):
     else:
         swing(gary, GARY_TEE, 90, min(0.75, (t - tsn) / 0.25 * 0.75), "shocked" if t > tsn + 0.15 else "determined")
     if t < tsn:
-        hold(DRIVER, gary)
+        grip(DRIVER, gary, gary.swing_k)
     else:                                                               # snapped: the stub in his hands, the head end flying
-        hold(STUB, gary)
+        grip(STUB, gary, gary.swing_k, hinge=0.0)
         a = t - tsn
         SNAP.location = BALL_TEE + V(0.1, 0.6, 0.05) + V(-1.2 * a, 3.0 * a, 7.0 * a - 4.9 * a * a)
         SNAP.rotation_euler = (a * 14, a * 9, a * 5)
@@ -501,7 +523,7 @@ def s01_tee(t):
         u = ease(clamp(t / B["first"]))
         cam(vlerp(V(-14, -16, 10), V(4.2, -2.5, 1.6), u), vlerp(TEE + V(0, 22, 0), TEE + V(-0.6, 0, 0.9), u), lerp(22, 28, u))
     elif t < tsn + 0.4:                                                 # face-on
-        cam(TEE + V(3.4, -0.4, 1.15), TEE + V(-0.7, 0.2, 0.95), 28)
+        cam(TEE + V(3.3, -1.4, 1.2), TEE + V(-0.6, 0.2, 0.9), 28)
     else:                                                               # the stub (push in on him)
         u = ease(clamp((t - tsn - 0.4) / 0.6))
         hd = head_of(gary)
@@ -527,7 +549,7 @@ def s02_goose(t):
             gary.pose(GARY_TEE.x, GARY_TEE.y, lerp(20, 60, u), armR=(lerp(30, 95, u), 20), elR=lerp(40, 15, u), armL=(10, 10), elL=10)
         else:
             swing(gary, GARY_TEE, 90, 0.0, "determined")
-        goose_club(gary)
+        goose_club(gary) if t < tg + 0.9 else grip(GOOSE, gary, 0.0, hinge=0.3, goose=True)
     else:
         ts = B["uses"]
         if t < hit - 0.3:
@@ -537,10 +559,10 @@ def s02_goose(t):
         elif t < B["fb1"] - 0.25:
             swing(gary, GARY_TEE, 90, min(1.0, (t - hit) / 0.25), "hyped" if t > hit + 0.3 else "determined")
         if t < B["fb1"] - 0.25:
-            goose_club(gary)
+            grip(GOOSE, gary, gary.swing_k, hinge=0.3, goose=True)
         impact(t, hit, BALL_TEE + V(0, 0.15, 0.1), 0.9, 0.22)
     if t < B["uses"] or t < hit + 0.15:                                 # face-on, wider so the goose stays in
-        cam(TEE + V(4.2, -0.6, 1.25), TEE + V(-0.7, 0.3, 0.9), 26)
+        cam(TEE + V(4.0, -1.6, 1.3), TEE + V(-0.6, 0.3, 0.9), 26)
     elif t < B["fb1"] - 0.25:                                           # the drive: chase the ball out over the fairway
         q = ball_flight(t)
         GBALL.location = q
@@ -754,14 +776,14 @@ def s07_putt(t):
         if t < B["cup"] + 0.05:
             gary.set_face("determined")
             gary.pose(gp.x, gp.y, 90, lean=30, crouch=0.06, armL=(20 - 60 * k_, -12), armR=(20 - 60 * k_, -12), elL=5, elR=5, head=25, knL=12, knR=12)
-            hold(PUTTER, gary)
+            grip(PUTTER, gary, 0.0, hinge=0.15)
         else:
             arms_up(gary, gp, 30, t=t)
         if t < ts - 0.3:                                                # ghost dad reads the green (lying low behind the line)
             ghost_place(0, gp + V(0.6, -1.9, 0.22), t, 0.95, tilt=-55, face=0, bob=False)
             cam(gp + V(-3.4, -3.8, 1.1), gp + V(0.2, -0.8, 0.5), 26)
         else:                                                           # drains it (behind the ball, following)
-            ghost_place(0, gp + V(0.9, -2.5, 0.95), t, face=-30)
+            ghost_place(0, gp + V(-0.4, 1.7, 0.95), t, face=200)
             b = GBALL.location.copy() if t < B["cup"] else V(CUP.x, CUP.y, 0)
             cam(gp + V(-3.6, -4.6, 1.9), b.lerp(gp, 0.6) + V(0, 0, 0.5), 20)
         return

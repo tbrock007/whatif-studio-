@@ -163,8 +163,8 @@ punch(B["hit"], 1.1); honk1(B["hit"] + 0.02, 1.45, 0.35)
 m = int(1.4 * SR); tt = np.arange(m) / SR
 at(B["hit"] + 0.1, np.sin(2 * np.pi * np.cumsum(2400 - 900 * tt) / SR) * np.exp(-tt / 0.6), 0.04)
 # FUCKING BRILLIANT x4: sting + golf clap
-for f in [B["fb1"], B["fb2"], B["fb3"], B["fb4"]]:
-    sting(f); golf_clap(f + 0.1, 1.2, 0.16); at(f, thump(60, 0.15), 0.5)
+for f, fb_ in [(B["fb1"], B["fb1b"]), (B["fb2"], B["fb2b"]), (B["fb3"], B["fb3b"]), (B["fb4"], B["fb4b"])]:
+    at(f, thump(60, 0.15), 0.5); sting(fb_); golf_clap(fb_ + 0.1, 1.2, 0.16); at(fb_, thump(55, 0.2), 0.6)
 # s03: splash, slurp, gulp
 noise(B["splash"], 0.9, 200, 3000, 0.35, 0.005, 0.25); at(B["splash"], thump(70, 0.12), 0.5)
 at(B["straw"], pop_(0) if False else thump(300, 0.03), 0.2)
