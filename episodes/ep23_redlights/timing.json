@@ -1,0 +1,74 @@
+[
+ {
+  "id": "00_hook",
+  "text": "Why do you hit every single red light when you're running late? Because the lights are timed for people going exactly thirty five.",
+  "start": 0.2,
+  "end": 7.082,
+  "pauses": [
+   [
+    3.09,
+    3.47
+   ]
+  ]
+ },
+ {
+  "id": "01_floor",
+  "text": "But you, being a semi-genius, think: what if I just go faster than the lights? So you floor it.",
+  "start": 7.332,
+  "end": 13.493,
+  "pauses": [
+   [
+    9.78,
+    10.06
+   ]
+  ]
+ },
+ {
+  "id": "02_ninety",
+  "text": "Now you're doing ninety, and every light turns red right when you get there. Red. Red. Red. Because now you're early for every single damn one.",
+  "start": 13.743,
+  "end": 23.102,
+  "pauses": [
+   [
+    17.87,
+    18.08
+   ]
+  ]
+ },
+ {
+  "id": "03_cruise",
+  "text": "So you drop to exactly thirty five. And it's green. Green. Green. Smooth sailing. You've cracked the code.",
+  "start": 23.352,
+  "end": 31.585,
+  "pauses": [
+   [
+    25.89,
+    26.14
+   ],
+   [
+    26.84,
+    27.36
+   ],
+   [
+    27.87,
+    28.32
+   ],
+   [
+    30.14,
+    30.38
+   ]
+  ]
+ },
+ {
+  "id": "04_cop",
+  "text": "Until a cop pulls up behind you, lights flashing. You roll down the window... and it's the goose. He writes you a ticket. For going the speed limit. In the fast lane.",
+  "start": 31.835,
+  "end": 42.342,
+  "pauses": [
+   [
+    36.03,
+    36.29
+   ]
+  ]
+ }
+]
