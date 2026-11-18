@@ -1,0 +1,102 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Steph Curry could only shoot threes at random shit? Like, everything. All fucking day.",
+  "start": 0.2,
+  "end": 7.008,
+  "pauses": [
+   [
+    3.91,
+    4.15
+   ],
+   [
+    4.53,
+    4.75
+   ]
+  ]
+ },
+ {
+  "id": "01_truck",
+  "text": "He's pumping gas. A garbage truck drives by. SPLASH! Right in the back! The garbage man is like, what the fuck!",
+  "start": 7.258,
+  "end": 15.575,
+  "pauses": [
+   [
+    8.28,
+    8.69
+   ],
+   [
+    10.17,
+    10.5
+   ]
+  ]
+ },
+ {
+  "id": "02_potty",
+  "text": "Then he sees a porta potty. Somebody's in there. Swish! Through the roof vent! The dude busts out like, WHO THE FUCK DID THAT?",
+  "start": 15.825,
+  "end": 24.645,
+  "pauses": [
+   [
+    17.2,
+    17.74
+   ],
+   [
+    18.93,
+    19.44
+   ],
+   [
+    21.06,
+    21.29
+   ]
+  ]
+ },
+ {
+  "id": "03_granny",
+  "text": "Bus stop. Grandma's purse is wide open. Bang! Nothing but purse! And she beats the shit out of him with it!",
+  "start": 24.895,
+  "end": 32.526,
+  "pauses": [
+   [
+    25.5,
+    25.89
+   ],
+   [
+    27.62,
+    28.07
+   ]
+  ]
+ },
+ {
+  "id": "04_balloon",
+  "text": "Hot air balloon! Three hundred feet up! SPLASH! The pilot catches it and goes, fuck it, I'm keeping this!",
+  "start": 32.776,
+  "end": 39.691,
+  "pauses": [
+   [
+    35.16,
+    35.42
+   ]
+  ]
+ },
+ {
+  "id": "05_goose",
+  "text": "Then the goose ref shows up. He looks at Steph's feet. HONK! Foot on the line! That's a two! Every single fucking one of them was a two!",
+  "start": 39.941,
+  "end": 52.081,
+  "pauses": [
+   [
+    42.0,
+    42.53
+   ],
+   [
+    44.0,
+    44.53
+   ],
+   [
+    47.81,
+    48.34
+   ]
+  ]
+ }
+]
