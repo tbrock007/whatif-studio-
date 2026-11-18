@@ -549,6 +549,8 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
         settle()
     bpy.app.handlers.frame_change_pre.append(on_frame)
     build_crowd()
+    if os.environ.get("TOON") or CFG.get("style") == "toon":
+        import toon; toon.toonify()
     args = sys.argv[1:]
     mode = args[0]
     if mode == "plan":

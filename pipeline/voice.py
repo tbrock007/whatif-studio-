@@ -8,6 +8,16 @@ EP = sys.argv[1]; ONLY = sys.argv[2:]
 KEY = os.environ["ELEVENLABS_API_KEY"]
 H = {"xi-api-key": KEY}
 lines = json.load(open(f"{EP}/lines.json"))
+# per-episode voice: {"voice_name": "Daniel", "voice": "<id fallback>", "sts": "<id>|null", "tempo": 1.18, "stability": 0.0}
+CFG = json.load(open(f"{EP}/voice.json")) if os.path.exists(f"{EP}/voice.json") else {"voice": SAM, "sts": ATLAS, "tempo": 1.07}
+TTS = CFG.get("voice", SAM)
+if CFG.get("voice_name"):
+    vs = requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=60).json().get("voices", [])
+    hit = [v for v in vs if v["name"].lower().startswith(CFG["voice_name"].lower())]
+    print("voices:", [v["name"] for v in vs][:40], flush=True)
+    if hit:
+        TTS = hit[0]["voice_id"]
+print("tts voice", TTS, "sts", CFG.get("sts"), "tempo", CFG.get("tempo"), flush=True)
 os.makedirs(f"{EP}/voice/raw", exist_ok=True); os.makedirs(f"{EP}/voice/tight", exist_ok=True)
 
 
@@ -19,12 +29,14 @@ for name, text in lines:
     out = f"{EP}/voice/{name}.mp3"
     if os.path.exists(out) and not (ONLY and name in ONLY):
         continue
-    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{SAM}?output_format=mp3_44100_128", headers=H,
-                      json={"text": text, "model_id": "eleven_v3", "voice_settings": {"stability": 0.0}}, timeout=180)
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{TTS}?output_format=mp3_44100_128", headers=H,
+                      json={"text": text, "model_id": "eleven_v3", "voice_settings": {"stability": CFG.get("stability", 0.0)}}, timeout=180)
     if not r.ok:
         sys.exit(f"ElevenLabs text-to-speech failed {r.status_code}: {r.text[:400]}")
     open(f"{EP}/voice/raw/{name}.mp3", "wb").write(r.content)
-    r = requests.post(f"https://api.elevenlabs.io/v1/speech-to-speech/{ATLAS}?output_format=mp3_44100_128", headers=H,
+    if not CFG.get("sts"):
+        open(out, "wb").write(r.content); print("recorded", name, flush=True); continue
+    r = requests.post(f"https://api.elevenlabs.io/v1/speech-to-speech/{CFG['sts']}?output_format=mp3_44100_128", headers=H,
                       files={"audio": open(f"{EP}/voice/raw/{name}.mp3", "rb")},
                       data={"model_id": "eleven_multilingual_sts_v2", "remove_background_noise": "false",
                             "voice_settings": json.dumps({"stability": 0.4, "similarity_boost": 0.95, "style": 0.0})}, timeout=180)
@@ -34,9 +46,9 @@ for name, text in lines:
     print("recorded", name, flush=True)
 
 # tighten pauses, pace up 7%, then lay the lines end to end with 0.25s gaps
-AF = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
+AF = (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
       "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
-      "silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26,atempo=1.07")
+      f"silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26,atempo={CFG.get('tempo', 1.07)}")
 t = 0.2; timing = []; parts = []
 for name, text in lines:
     w = f"{EP}/voice/tight/{name}.wav"
