@@ -19,6 +19,9 @@ DUR = TM[-1]["end"] + 0.6
 B = json.load(open(os.path.join(HERE, "beats.json")))
 WD.CAM.data.clip_end = 3000
 WD.ball.hide_render = True
+for _c in WD.ball.children_recursive:                    # the kit basketball's seam rings sat on the tee as a "dome"
+    _c.hide_render = True; _c.hide_viewport = True
+WD.ball.location = (0, -3000, -500)
 ST = "slab"
 _R = _rnd.Random(25)
 SC = bpy.context.scene
