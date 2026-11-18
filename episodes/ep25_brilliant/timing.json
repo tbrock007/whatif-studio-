@@ -1,0 +1,150 @@
+[
+ {
+  "id": "00_tee",
+  "text": "What if you had to finish eighteen holes, no matter fucking what? First tee. Gary swings so hard, his driver snaps clean in half!",
+  "start": 0.2,
+  "end": 7.05,
+  "pauses": [
+   [
+    2.91,
+    3.42
+   ],
+   [
+    3.94,
+    4.3
+   ]
+  ]
+ },
+ {
+  "id": "01_goose",
+  "text": "No problem. He grabs a goose by the neck, and uses that motherfucker as a club. Four hundred yards! SACK MAGIC!",
+  "start": 7.3,
+  "end": 13.486,
+  "pauses": [
+   [
+    7.95,
+    8.28
+   ],
+   [
+    10.85,
+    11.08
+   ],
+   [
+    12.18,
+    12.4
+   ]
+  ]
+ },
+ {
+  "id": "02_lake",
+  "text": "But the ball lands in the lake. So Gary grabs a straw, and drinks the whole fucking lake! NUT WORTHY!",
+  "start": 13.736,
+  "end": 20.706,
+  "pauses": [
+   [
+    15.1,
+    15.52
+   ],
+   [
+    17.08,
+    17.28
+   ],
+   [
+    19.32,
+    19.67
+   ]
+  ]
+ },
+ {
+  "id": "03_cart",
+  "text": "Now he has to piss like a racehorse. So he pisses straight into the golf cart's gas tank. Two hundred miles an hour! SACK MAGIC!",
+  "start": 20.956,
+  "end": 28.887,
+  "pauses": [
+   [
+    22.68,
+    23.15
+   ],
+   [
+    25.03,
+    25.42
+   ],
+   [
+    26.93,
+    27.47
+   ]
+  ]
+ },
+ {
+  "id": "04_picnic",
+  "text": "Problem. Golf carts don't have real fucking brakes. He launches off a sand trap, and lands on a family of four having a picnic. Oh shit.",
+  "start": 29.137,
+  "end": 36.569,
+  "pauses": [
+   [
+    29.64,
+    30.09
+   ],
+   [
+    32.04,
+    32.31
+   ],
+   [
+    35.68,
+    36.15
+   ]
+  ]
+ },
+ {
+  "id": "05_ghosts",
+  "text": "Four very pissed off ghosts float up. So Gary hires them as caddies. Ghosts work for free! NUT WORTHY!",
+  "start": 36.819,
+  "end": 44.01,
+  "pauses": [
+   [
+    38.77,
+    39.16
+   ],
+   [
+    40.82,
+    41.15
+   ],
+   [
+    42.46,
+    42.83
+   ]
+  ]
+ },
+ {
+  "id": "06_putt",
+  "text": "Ghost dad reads the green. Gary drains a sixty footer! Then the goose wakes up, and beats the absolute shit out of him. Sack... magic.",
+  "start": 44.26,
+  "end": 52.581,
+  "pauses": [
+   [
+    45.58,
+    45.78
+   ],
+   [
+    47.5,
+    47.91
+   ],
+   [
+    48.83,
+    49.03
+   ],
+   [
+    50.73,
+    51.05
+   ],
+   [
+    51.57,
+    51.95
+   ],
+   [
+    52.3,
+    52.52
+   ]
+  ]
+ }
+]
