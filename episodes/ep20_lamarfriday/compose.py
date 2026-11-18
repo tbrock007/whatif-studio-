@@ -158,7 +158,7 @@ def overlays(img, t):
     bars(img, t, B["arm"] - 0.15, B["arm"] + 0.9)
     flash(img, t, B["arm"], 0.15, 220)
     stamp(img, t, B["arm"], B["fountain"] - 0.3, "STIFF ARM", GOLDY, y=760, size=180, rot=-6)
-    stamp(img, t, B["fountain"] - 0.3, B["y40"], "SPLASH", (90, 180, 255), y=760, size=200, rot=5)
+    stamp(img, t, B["fountain"] - 0.3, B["y40"], "SPLASH", (30, 110, 230), y=760, size=200, rot=5)
     big_num(img, t)
     flash(img, t, B["touchdown"], 0.2, 230)
     stamp(img, t, B["touchdown"], B["spikes"] - 0.1, "TOUCHDOWN", GOLDY, y=760, size=170, rot=-6)

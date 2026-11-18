@@ -29,9 +29,9 @@ PURM = smat("xpurple", (0.3, 0.12, 0.5), ST)
 GOLDM = smat("xgold", (0.98, 0.78, 0.2), ST, gloss=True)
 STEEL = smat("steel", (0.7, 0.72, 0.76), ST, gloss=True)
 WN = bpy.context.scene.world.node_tree.nodes["Background"]
-WN.inputs[0].default_value = (0.3, 0.38, 0.62, 1); WN.inputs[1].default_value = 1.0          # 5am, pre-dawn blue
+WN.inputs[0].default_value = (0.3, 0.38, 0.62, 1); WN.inputs[1].default_value = 0.75          # 5am, pre-dawn blue
 bpy.ops.object.light_add(type="SUN", location=(0, 0, 60))
-SUN = bpy.context.object; SUN.data.energy = 2.8; SUN.data.angle = math.radians(5); SUN.data.color = (1.0, 0.95, 0.88)
+SUN = bpy.context.object; SUN.data.energy = 2.0; SUN.data.angle = math.radians(5); SUN.data.color = (1.0, 0.95, 0.88)
 SUN.rotation_euler = (math.radians(34), 0, math.radians(-25))
 
 HZ = 7.5                                         # ceiling height
@@ -61,8 +61,8 @@ FOUNT = Vector((-5.2, SA_Y + 2.2, 0.0))
 
 # ---------------------------------------------------------------- the mall
 MB = STR.Batch("mall")
-TILE1 = smat("tile1", (0.84, 0.82, 0.78), ST); TILE2 = smat("tile2", (0.7, 0.68, 0.66), ST)
-WALLM = smat("mallwall", (0.86, 0.84, 0.8), ST); CEIL = smat("ceiling", (0.72, 0.72, 0.76), ST)
+TILE1 = smat("tile1", (0.56, 0.53, 0.5), ST); TILE2 = smat("tile2", (0.4, 0.38, 0.37), ST)
+WALLM = smat("mallwall", (0.6, 0.57, 0.62), ST); CEIL = smat("ceiling", (0.42, 0.42, 0.48), ST)
 GLASSF = smat("shopglass", (0.55, 0.72, 0.85), ST, gloss=True)
 MB.box((400, 400, 0.2), (0, -60, -0.12), smat("lot", (0.26, 0.27, 0.3), ST))             # parking lot outside
 for k in range(12):                                                                       # parking stripes
@@ -168,7 +168,7 @@ for y, n in YL:
 # the checkout: one long counter across the concourse, a register on it, the purple end zone behind it
 CB = STR.Batch("checkout")
 CB.box((7.0, 0.9, 1.0), (0.5, CTR_Y, 0.5), smat("counter", (0.2, 0.2, 0.24), ST))
-CB.box((7.1, 1.0, 0.06), (0.5, CTR_Y, 1.03), smat("countertop", (0.86, 0.86, 0.88), ST))
+CB.box((7.1, 1.0, 0.06), (0.5, CTR_Y, 1.03), smat("countertop", (0.6, 0.6, 0.64), ST))
 REG = Vector((2.6, CTR_Y, 1.06))
 CB.box((0.5, 0.4, 0.14), (REG.x, REG.y + 0.1, REG.z + 0.07), INK)                       # register base
 CB.box((0.06, 0.06, 0.3), (REG.x, REG.y + 0.2, REG.z + 0.29), INK)
@@ -188,7 +188,7 @@ LASER = STR.Batch("laser"); LASER.box((0.32, 0.01, 0.01), (0, 0, 0), SCANLASER);
 
 # the fountain
 FB = STR.Batch("fountain")
-STONE = smat("stone", (0.72, 0.7, 0.66), ST)
+STONE = smat("stone", (0.55, 0.52, 0.5), ST)
 FB.cyl(2.3, 0.62, (FOUNT.x, FOUNT.y, 0.31), STONE, seg=16)
 FB.cyl(2.05, 0.04, (FOUNT.x, FOUNT.y, 0.56), STR.glow("water", (0.35, 0.7, 0.95), 0.6, alpha=0.85), seg=16)
 FB.cyl(0.35, 1.6, (FOUNT.x, FOUNT.y, 0.8), STONE, seg=10)
