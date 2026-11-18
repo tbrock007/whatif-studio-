@@ -77,7 +77,8 @@ for name, text in lines:
 def af(tempo):
     return (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
             "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
-            f"silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26,atempo={tempo}")
+            f"silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26," +
+            (f"atempo=2.0,atempo={tempo / 2.0}" if tempo > 2.0 else f"atempo={tempo}"))
 
 
 AF = (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
