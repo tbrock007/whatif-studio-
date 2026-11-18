@@ -1,0 +1,83 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Shohei Ohtani hit a baseball so fucking hard it never came down? ",
+  "start": 0.2,
+  "end": 5.848,
+  "pauses": []
+ },
+ {
+  "id": "01_swing",
+  "text": "Two strikes. Here's the pitch. CRACK! Through the scoreboard! Out of the stadium! Holy shit!",
+  "start": 6.098,
+  "end": 12.87,
+  "pauses": [
+   [
+    6.79,
+    7.08
+   ],
+   [
+    7.77,
+    8.03
+   ]
+  ]
+ },
+ {
+  "id": "02_tacos",
+  "text": "It flies straight through a taco drive thru! Knocks the burrito right out of some dude's hand! He screams YOU SON OF A BITCH! ",
+  "start": 13.12,
+  "end": 21.717,
+  "pauses": []
+ },
+ {
+  "id": "03_street",
+  "text": "Now it's pinballing down the street! Off a stop sign! Off a cop car! Off a bald guy's head! BONK! That shit echoed!",
+  "start": 21.967,
+  "end": 30.723,
+  "pauses": [
+   [
+    28.29,
+    28.48
+   ]
+  ]
+ },
+ {
+  "id": "04_wedding",
+  "text": "Then it crashes a fucking wedding! Right through the cake! The bride is covered in frosting! And she's looking at the groom like it's HIS fault!",
+  "start": 30.973,
+  "end": 39.604,
+  "pauses": []
+ },
+ {
+  "id": "05_space",
+  "text": "And it's still going! It leaves the atmosphere! It laps the whole damn planet! An astronaut sees it go by and says... what the fuck.",
+  "start": 39.854,
+  "end": 48.904,
+  "pauses": [
+   [
+    44.6,
+    45.14
+   ],
+   [
+    47.38,
+    47.9
+   ]
+  ]
+ },
+ {
+  "id": "06_goose",
+  "text": "Then it comes all the way back to the stadium... and the goose ref catches it. HONK! Foul ball, bitch! Ohtani's just standing there like, what the shit.",
+  "start": 49.154,
+  "end": 59.896,
+  "pauses": [
+   [
+    51.34,
+    51.89
+   ],
+   [
+    53.61,
+    53.88
+   ]
+  ]
+ }
+]
