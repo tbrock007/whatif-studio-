@@ -68,7 +68,7 @@ for k in range(int((GREEN.y + 40) / 10) + 3):        # mowing stripes down the f
 gb.box((7, 7, 0.06), (0, 0.5, 0.03), M("teebox", (0.5, 0.82, 0.38)))
 PATHM = M("path", (0.78, 0.76, 0.72))
 gb.box((2.6, LIP.y - CART0.y + 12, 0.03), (CART0.x, (LIP.y + CART0.y) / 2 - 4, 0.012), PATHM)
-gb.done()
+GROUND = gb.done()
 # trees down both sides (cone + trunk), clouds
 tb = STR.Batch("trees")
 TRK = M("trunk", (0.45, 0.3, 0.18)); LV = [M("leaf1", (0.16, 0.45, 0.2)), M("leaf2", (0.2, 0.52, 0.22)), M("leaf3", (0.12, 0.38, 0.17))]
@@ -109,14 +109,42 @@ pb.box((0.5, 0.35, 0.3), (PICNIC.x + 0.8, PICNIC.y + 0.9, 0.17), M("basket", (0.
 pb.done()
 # the green, cup, flag
 grb = STR.Batch("green")
-grb.cyl(9.5, 0.03, (GREEN.x, GREEN.y, 0.02), M("green", (0.5, 0.86, 0.38)), seg=36)
-grb.cyl(0.11, 0.035, (CUP.x, CUP.y, 0.024), INK, seg=12)
-grb.cyl(0.025, 2.3, (CUP.x, CUP.y, 1.15), WHT, seg=6)
-grb.box((0.02, 0.75, 0.48), (CUP.x, CUP.y + 0.38, 2.05), M("flag", (0.95, 0.15, 0.15)))
-grb.done()
+grb.cyl(9.5, 0.03, (GREEN.x, GREEN.y, 0.02), M("green", (0.5, 0.86, 0.38)), seg=48)
+GREENO = grb.done()
+CUP_R, CUP_D = 0.11, 0.14
+
+
+def _cut_hole(o, c, r, depth=1.0):
+    """a real hole: boolean the cup out of the ground + green so the ball can actually drop in"""
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=depth, location=(c.x, c.y, 0), vertices=24)
+    cutter = bpy.context.object
+    md = o.modifiers.new("cup", "BOOLEAN"); md.object = cutter; md.solver = "EXACT"
+    try:
+        md.use_self = True
+    except Exception:
+        pass
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+    o.modifiers.remove(md); o.data = me
+    bpy.data.objects.remove(cutter, do_unlink=True)
+
+
+_cut_hole(GREENO, CUP, CUP_R)
+_cut_hole(GROUND, CUP, CUP_R)
+LINERM = M("cupliner", (0.16, 0.13, 0.1)); CUPDARK = M("cupdark", (0.06, 0.05, 0.04))
+bpy.ops.mesh.primitive_cylinder_add(radius=CUP_R, depth=CUP_D, location=(CUP.x, CUP.y, 0.035 - CUP_D / 2), vertices=24, end_fill_type="NOTHING")
+LINER = bpy.context.object; LINER.data.materials.append(LINERM)
+for poly in LINER.data.polygons:
+    poly.use_smooth = True
+fb_ = STR.Batch("cupbottom"); fb_.cyl(CUP_R, 0.02, (CUP.x, CUP.y, 0.035 - CUP_D), CUPDARK, seg=24)
+fb_.cyl(0.025, 2.4, (CUP.x, CUP.y, 0.035 - CUP_D + 1.2), WHT, seg=8)                       # the pin sits in the cup
+fb_.box((0.02, 0.75, 0.48), (CUP.x, CUP.y + 0.38, 2.05), M("flag", (0.95, 0.15, 0.15)))
+fb_.done()
 
 # ================================================================ props
-GBALL = sphere(0.06, (0, -3000, -500), STR.glow("ballm", (1.0, 1.0, 1.0), 1.0), None, seg=16)
+GBALL = sphere(0.06, (0, -3000, -500), M("ballw", (0.99, 0.99, 0.99)), None, seg=16)
+for _p in GBALL.data.polygons:
+    _p.use_smooth = True
 GBALL["noink"] = 1
 TEEPEG = cyl(0.012, 0.06, (TEE.x, TEE.y, 0.03), M("peg", (0.95, 0.8, 0.2)), None, verts=6)
 SHAFT = M("shaft", (0.55, 0.57, 0.62), gloss=True); HEADM = M("clubhead", (0.14, 0.14, 0.18), gloss=True)
@@ -277,22 +305,33 @@ def hold(o, g, side="R", off=(0, 0, -0.02), rot=(0, 0, 0)):
     o.matrix_world = g.limbs[side]["hand"].matrix_world @ Matrix.Translation(off) @ Euler(rot).to_matrix().to_4x4()
 
 
-def grip(o, g, k=0.0, hinge=0.55, goose=False):
-    """both hands on it: grip at the midpoint of the hands, shaft along the arms, plus a wrist hinge that tips the head
-    down to the ball at address (k=0) and fades out at the top / finish"""
+def grip(o, g, k=0.0, hinge=0.55, goose=False, aim=None, L=0.95, zmin=0.035):
+    """both hands on it: grip at the midpoint of the hands. Near address/impact (|k| small) the head is aimed at `aim`
+    (the ball); elsewhere it runs along the arms with a wrist hinge. The head never goes below the grass."""
     WD.settle()
     hL = g.limbs["L"]["hand"].matrix_world.translation; hR = g.limbs["R"]["hand"].matrix_world.translation
     gp_ = (hL + hR) / 2
     sh = (g.limbs["L"]["sh"].matrix_world.translation + g.limbs["R"]["sh"].matrix_world.translation) / 2
     d = (gp_ - sh).normalized()
     d = (d + V(0, 0, -hinge * (1 - abs(k)))).normalized()
-    fwd = g.root.matrix_world.to_3x3() @ V(0, 1, 0)
+    stretch = 1.0
+    if aim is not None:
+        da = (aim - gp_).normalized()
+        w = clamp(1 - abs(k) / 0.45); w = w * w * (3 - 2 * w)
+        d = (d * (1 - w) + da * w).normalized()
+        stretch = lerp(1.0, (aim - gp_).length / L, w)                    # the head lands exactly behind the ball
+    L = L * stretch
+    if gp_.z + d.z * L < zmin:                                           # clamp: the head skims the grass instead of sinking
+        h = V(d.x, d.y, 0)
+        h = h.normalized() if h.length > 1e-4 else V(0, 1, 0)
+        dz = max(-1.0, min(1.0, (zmin - gp_.z) / L))
+        d = h * math.sqrt(1 - dz * dz) + V(0, 0, dz)
     q = d.to_track_quat("-Z", "Y")
     if goose:
         o.matrix_world = Matrix.Translation(gp_) @ q.to_matrix().to_4x4() @ Matrix.Diagonal((0.72, 0.72, 0.72, 1)) @ \
             Euler((math.atan2(0.36, 0.58), 0, 0)).to_matrix().to_4x4() @ Matrix.Translation(-GOOSE_NECK)
     else:
-        o.matrix_world = Matrix.Translation(gp_ + d * 0.03) @ q.to_matrix().to_4x4()
+        o.matrix_world = Matrix.Translation(gp_ + d * 0.03) @ q.to_matrix().to_4x4() @ Matrix.Diagonal((1, 1, stretch, 1))
 
 
 def swing(g, p, face, k, ex="determined", lean=18):
@@ -385,12 +424,16 @@ def goose_club(g, side="R"):
 
 
 def goose_ko(p, face, t=None):
-    """the goose out cold on its side"""
-    GOOSE.rotation_mode = "XYZ"
-    GOOSE.matrix_world = Matrix.Translation(p + V(0, 0, 0.27)) @ Euler((0, 0, -math.radians(face))).to_matrix().to_4x4() @ Euler((0, math.radians(90), 0)).to_matrix().to_4x4()
+    """the goose out cold: on its back, feet up, neck flopped on the grass"""
+    GOOSE.rotation_mode = "XYZ"; GOOSE.scale = (1, 1, 1)
+    GOOSE.matrix_world = Matrix.Translation(p + V(0, 0, 0.27)) @ Euler((0, 0, -math.radians(face))).to_matrix().to_4x4() @ \
+        Euler((math.radians(-53), 0, 0)).to_matrix().to_4x4() @ Euler((math.pi, 0, 0)).to_matrix().to_4x4() @ Matrix.Translation(V(0, 0, -0.58))
     if t is not None:
         WD.settle()
-        ko_stars(t, GOOSE.matrix_world @ V(0, 0.43, 1.16), 0.25)
+        hd = GOOSE.matrix_world @ V(0, 0.43, 1.16)
+        ko_stars(t, hd + V(0, 0, 0.05), 0.22)
+        for k, o in enumerate(STARS):                                  # stars stay above the grass
+            o.location.z = max(o.location.z, 0.25)
 
 
 def ball_flight(t):
@@ -512,9 +555,9 @@ def s01_tee(t):
     else:
         swing(gary, GARY_TEE, 90, min(0.75, (t - tsn) / 0.25 * 0.75), "shocked" if t > tsn + 0.15 else "determined")
     if t < tsn:
-        grip(DRIVER, gary, gary.swing_k)
+        grip(DRIVER, gary, gary.swing_k, aim=BALL_TEE + V(-0.07, 0, -0.04), L=0.98)
     else:                                                               # snapped: the stub in his hands, the head end flying
-        grip(STUB, gary, gary.swing_k, hinge=0.0)
+        grip(STUB, gary, gary.swing_k, hinge=0.0, L=0.42)
         a = t - tsn
         SNAP.location = BALL_TEE + V(0.1, 0.6, 0.05) + V(-1.2 * a, 3.0 * a, 7.0 * a - 4.9 * a * a)
         SNAP.rotation_euler = (a * 14, a * 9, a * 5)
@@ -549,7 +592,7 @@ def s02_goose(t):
             gary.pose(GARY_TEE.x, GARY_TEE.y, lerp(20, 60, u), armR=(lerp(30, 95, u), 20), elR=lerp(40, 15, u), armL=(10, 10), elL=10)
         else:
             swing(gary, GARY_TEE, 90, 0.0, "determined")
-        goose_club(gary) if t < tg + 0.9 else grip(GOOSE, gary, 0.0, hinge=0.3, goose=True)
+        goose_club(gary) if t < tg + 0.9 else grip(GOOSE, gary, 0.0, hinge=0.3, goose=True, aim=BALL_TEE + V(-0.25, 0, -0.06), L=0.75, zmin=0.06)
     else:
         ts = B["uses"]
         if t < hit - 0.3:
@@ -559,7 +602,7 @@ def s02_goose(t):
         elif t < B["fb1"] - 0.25:
             swing(gary, GARY_TEE, 90, min(1.0, (t - hit) / 0.25), "hyped" if t > hit + 0.3 else "determined")
         if t < B["fb1"] - 0.25:
-            grip(GOOSE, gary, gary.swing_k, hinge=0.3, goose=True)
+            grip(GOOSE, gary, gary.swing_k, hinge=0.3, goose=True, aim=BALL_TEE + V(-0.25, 0, -0.06), L=0.75, zmin=0.06)
         impact(t, hit, BALL_TEE + V(0, 0.15, 0.1), 0.9, 0.22)
     if t < B["uses"] or t < hit + 0.15:                                 # face-on, wider so the goose stays in
         cam(TEE + V(4.0, -1.6, 1.3), TEE + V(-0.6, 0.3, 0.9), 26)
@@ -747,16 +790,16 @@ def heading_to(a, b):
 
 
 def putt_ball(t):
-    """sixty feet with a big right-to-left break, dropping at 'cup'"""
+    """sixty feet with a big right-to-left break, dropping into the cup at 'cup'"""
     t0, t1 = B["putt"] + 0.1, B["cup"]
+    zr = 0.035 + 0.06
+    p0 = V(G_PUTT.x + 0.35, G_PUTT.y, zr); p1 = V(CUP.x, CUP.y, zr)
     if t < t0:
-        return V(G_PUTT.x + 0.35, G_PUTT.y + 0.0, 0.045)
+        return p0
+    if t >= t1:
+        return V(CUP.x, CUP.y, lerp(zr - 0.03, 0.035 - CUP_D + 0.075, clamp((t - t1) / 0.1)))
     u = clamp((t - t0) / (t1 - t0)); u2 = 1 - (1 - u) ** 1.6
-    p0 = V(G_PUTT.x + 0.35, G_PUTT.y, 0.045); p1 = V(CUP.x, CUP.y, 0.045)
-    q = p0.lerp(p1, u2) + V(3.2 * math.sin(u2 * math.pi), 0, 0)
-    if u >= 1:
-        q = V(CUP.x, CUP.y, -0.05)
-    return q
+    return p0.lerp(p1, u2) + V(3.2 * math.sin(u2 * math.pi), 0, 0)
 
 
 def s07_putt(t):
@@ -776,7 +819,7 @@ def s07_putt(t):
         if t < B["cup"] + 0.05:
             gary.set_face("determined")
             gary.pose(gp.x, gp.y, 90, lean=30, crouch=0.06, armL=(20 - 60 * k_, -12), armR=(20 - 60 * k_, -12), elL=5, elR=5, head=25, knL=12, knR=12)
-            grip(PUTTER, gary, 0.0, hinge=0.15)
+            grip(PUTTER, gary, k_, hinge=0.15, aim=putt_ball(min(t, B["putt"])) + V(-0.08, 0, -0.03), L=0.8)
         else:
             arms_up(gary, gp, 30, t=t)
         if t < ts - 0.3:                                                # ghost dad reads the green (lying low behind the line)
@@ -827,5 +870,8 @@ SHOTS = [
     ("s06_ghosts", B["s06"], B["s07"], s06_ghosts, False),
     ("s07_putt", B["s07"], DUR, s07_putt, False),
 ]
+if os.environ.get("CAMOVR"):                                            # debug: force a camera (x,y,z,tx,ty,tz,lens)
+    _c = [float(v) for v in os.environ["CAMOVR"].split(",")]
+    SHOTS = [(n, a_, b_, (lambda f: (lambda t: (f(t), cam(V(*_c[:3]), V(*_c[3:6]), _c[6]))))(fn), st) for n, a_, b_, fn, st in SHOTS]
 if __name__ == "__main__":
     run(SHOTS, DUR)
