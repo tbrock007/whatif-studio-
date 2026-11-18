@@ -26,6 +26,9 @@ build_crowd_field(rows=14, density=float(os.environ.get("CROWD", "0.7")))
 for _o in bpy.data.objects:                                # tone the stadium sun down a touch (the farm renders bright)
     if _o.type == "LIGHT" and _o.data.type == "SUN":
         _o.data.energy = 2.4
+if bpy.context.scene.render.engine == "BLENDER_EEVEE":      # the render farm is EEVEE (+0.35 exposure by default): an
+    bpy.context.scene.view_settings.exposure = float(os.environ.get("EXPO", "0.0"))     # open-roofed sunny kitchen blows out
+    bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = float(os.environ.get("WSTR", "0.35"))   # no sky leaking through the ceiling
 INK = smat("ink", (0.02, 0.02, 0.025), ST)
 WHT = smat("white", (0.95, 0.95, 0.95), ST)
 FLAGR = smat("flagred", (0.9, 0.08, 0.1), ST)
