@@ -166,7 +166,7 @@ def overlays(img, t):
     tag(img, t, B["scans"] + 0.1, B["gref"], "*BEEP*", WHITE, (W / 2, 560), size=60)
     tag(img, t, B["coupon"], B["honk"], "COUPON: 99% OFF", GOLDY, (W / 2, 560), size=56)
     flash(img, t, B["honk"], 0.15, 200)
-    stamp(img, t, B["honk"], B["expired"] - 0.05, "HONK!", GOLDY, y=760, size=230, rot=6)
+    stamp(img, t, B["honk"], B["expired"] - 0.05, "HONK!", (235, 120, 20), y=760, size=230, rot=6)
     stamp(img, t, B["expired"] - 0.05, B["full"], "EXPIRED", XRED, y=760, size=210, rot=-7)
     tag(img, t, B["expired"] + 0.5, B["full"], "FLAG ON THE PLAY", GOLDY, (W / 2, 560), size=56)
     receipt(img, t)
