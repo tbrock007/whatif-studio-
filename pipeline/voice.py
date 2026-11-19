@@ -78,7 +78,19 @@ def af(tempo):
     return (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
             "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
             f"silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26," +
-            (f"atempo=2.0,atempo={tempo / 2.0}" if tempo > 2.0 else f"atempo={tempo}"))
+            _pitch_tempo(tempo))
+
+
+def _pitch_tempo(tempo):
+    """optional pitch drop (voice.json "pitch": 0.89 = ~2 semitones deeper) with the net speed still = tempo"""
+    p = float(CFG.get("pitch", 1.0))
+    pre = f"aresample=44100,asetrate={int(44100 * p)},aresample=44100," if p != 1.0 else ""
+    t = tempo / p
+    chain = []
+    while t > 2.0:
+        chain.append("atempo=2.0"); t /= 2.0
+    chain.append(f"atempo={t:.4f}")
+    return pre + ",".join(chain)
 
 
 AF = (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
