@@ -74,12 +74,14 @@ def base_frame(t, T=None):
     return pixelate(load(f"{d}/{i:04d}.{ext}"))
 
 
-PIX_W, PIX_COLORS = int(os.environ.get("PIX_W", "160")), int(os.environ.get("PIX_COLORS", "64"))
+PIX_W, PIX_COLORS = int(os.environ.get("PIX_W", "0")), int(os.environ.get("PIX_COLORS", "64"))
 
 
 def pixelate(im):
     """retro pixel-art look: punch the colours, shrink to ~160 px wide, snap to a 64-colour palette, blow back up with
     hard pixel edges"""
+    if not PIX_W:
+        return ImageEnhance.Color(ImageEnhance.Contrast(im.resize((W, H), Image.LANCZOS)).enhance(1.12)).enhance(1.35)
     im = ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.15)).enhance(1.35)
     sm = im.resize((PIX_W, int(PIX_W * 16 / 9)), Image.BOX)
     sm = sm.quantize(colors=PIX_COLORS, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")

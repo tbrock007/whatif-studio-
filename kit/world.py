@@ -553,6 +553,8 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
         import toon; toon.toonify()
     elif CFG.get("style") == "soft":
         import toon; toon.softify()
+    elif CFG.get("style") == "diorama":
+        import toon; toon.diorama()
     args = sys.argv[1:]
     mode = args[0]
     if mode == "plan":

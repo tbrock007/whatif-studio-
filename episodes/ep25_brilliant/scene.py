@@ -5,7 +5,7 @@ python3 scene.py chunk|multi|times|plan ..."""
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.environ.get("KIT_DIR", os.path.join(HERE, "..", "..", "kit"))); sys.path.insert(0, HERE)
-WORLD_CFG = dict(set="street", style=os.environ.get("STYLE_EP", "toon"))
+WORLD_CFG = dict(set="street", style=os.environ.get("STYLE_EP", "diorama"))
 from goof import *
 import street as STR
 from goose import goose_template, hero_goose, waddle
@@ -27,7 +27,7 @@ _R = _rnd.Random(25)
 SC = bpy.context.scene
 SC.view_settings.exposure = float(os.environ.get("EXPO", "0.0"))   # the farm defaults EEVEE to +0.35: pin it
 wn = SC.world.node_tree.nodes["Background"]
-wn.inputs[0].default_value = (0.42, 0.68, 0.95, 1); wn.inputs[1].default_value = float(os.environ.get("WSTR", "0.45"))
+wn.inputs[0].default_value = (0.42, 0.68, 0.95, 1); wn.inputs[1].default_value = float(os.environ.get("WSTR", "0.6"))
 _wt = SC.world.node_tree                                     # the sky the camera sees stays bright; the light it casts is soft
 _bg2 = _wt.nodes.new("ShaderNodeBackground"); _bg2.inputs[0].default_value = (0.45, 0.72, 1.0, 1); _bg2.inputs[1].default_value = 1.0
 _lp = _wt.nodes.new("ShaderNodeLightPath"); _mx = _wt.nodes.new("ShaderNodeMixShader")
@@ -48,11 +48,14 @@ def M(name, col, gloss=False):
 
 INK = M("ink", (0.02, 0.02, 0.025)); WHT = M("white", (0.96, 0.96, 0.96))
 bpy.ops.object.light_add(type="SUN", location=(0, 0, 60))
-SUN = bpy.context.object; SUN.data.energy = float(os.environ.get("SUNE", "2.8")); SUN.data.color = (1.0, 0.93, 0.82); SUN.data.angle = math.radians(4)
-SUN.rotation_euler = (math.radians(42), 0, math.radians(-30))
+SUN = bpy.context.object; SUN.data.energy = float(os.environ.get("SUNE", "3.0")); SUN.data.color = (1.0, 0.94, 0.84); SUN.data.angle = math.radians(3)
+SUN.rotation_euler = (math.radians(45), 0, math.radians(35))
 bpy.ops.object.light_add(type="SUN", location=(0, 0, 60))                       # shadowless fill: faces never go grey
-FILL = bpy.context.object; FILL.data.energy = float(os.environ.get("FILLE", "1.3")); FILL.data.color = (1.0, 0.95, 0.9)
+FILL = bpy.context.object; FILL.data.energy = float(os.environ.get("FILLE", "2.0")); FILL.data.color = (1.0, 0.95, 0.9)
 FILL.data.use_shadow = False; FILL.rotation_euler = (math.radians(55), 0, math.radians(150))
+bpy.ops.object.light_add(type="SUN", location=(0, 0, 60))                       # second fill from +x (the face-on tee camera)
+FILL2 = bpy.context.object; FILL2.data.energy = float(os.environ.get("FILL2E", "1.8")); FILL2.data.color = (1.0, 0.96, 0.92)
+FILL2.data.use_shadow = False; FILL2.rotation_euler = (math.radians(60), 0, math.radians(90))
 
 # ================================================================ the hole (target line = +y)
 TEE = V(0, 0)
@@ -83,19 +86,71 @@ gb.box((7, 7, 0.06), (0, 0.5, 0.03), M("teebox", (0.5, 0.82, 0.38)))
 PATHM = M("path", (0.78, 0.76, 0.72))
 gb.box((2.6, LIP.y - CART0.y + 12, 0.03), (CART0.x, (LIP.y + CART0.y) / 2 - 4, 0.012), PATHM)
 GROUND = gb.done()
-# trees down both sides (cone + trunk), clouds
+# the diorama: faceted round trees, layered pines, rocks, bushes, rolling hills behind
 tb = STR.Batch("trees")
-TRK = M("trunk", (0.45, 0.3, 0.18)); LV = [M("leaf1", (0.16, 0.45, 0.2)), M("leaf2", (0.2, 0.52, 0.22)), M("leaf3", (0.12, 0.38, 0.17))]
-for k in range(110):
+TRK = M("trunk", (0.48, 0.32, 0.2))
+LV = [M("leaf1", (0.42, 0.72, 0.22)), M("leaf2", (0.3, 0.6, 0.2)), M("leaf3", (0.55, 0.78, 0.25))]
+PN = [M("pine1", (0.12, 0.42, 0.24)), M("pine2", (0.16, 0.5, 0.28))]
+ROCK = [M("rock1", (0.62, 0.63, 0.66)), M("rock2", (0.52, 0.53, 0.57))]
+BUSH = [M("bush1", (0.3, 0.62, 0.22)), M("bush2", (0.4, 0.7, 0.25))]
+
+
+def round_tree(b, x, y, h):
+    b.cyl(0.32 * h / 6, h * 0.5, (x, y, h * 0.25), TRK, seg=6)
+    b.ico(h * 0.36, (x, y, h * 0.62), LV[int(x * 7 + y) % 3], sz=(1, 1, 0.9))
+
+
+def pine(b, x, y, h):
+    b.cyl(0.25 * h / 7, h * 0.25, (x, y, h * 0.12), TRK, seg=6)
+    for j in range(3):                                   # three stacked tiers like the reference
+        r = h * (0.3 - 0.07 * j); zc = h * (0.32 + 0.2 * j)
+        b.cyl(r, h * 0.3, (x, y, zc), PN[(j + int(y)) % 2], seg=7, r2=r * 0.25)
+
+
+for k in range(150):
     side = -1 if k % 2 else 1
-    x = 6 + side * _R.uniform(26, 60); y = _R.uniform(-30, GREEN.y + 60)
-    h = _R.uniform(5, 9)
-    tb.cyl(0.35, h * 0.35, (x, y, h * 0.17), TRK, seg=6)
-    tb.cyl(h * 0.32, h * 0.75, (x, y, h * 0.35 + h * 0.37), LV[k % 3], seg=8, r2=0.02)
+    x = 6 + side * _R.uniform(22, 70); y = _R.uniform(-40, GREEN.y + 80)
+    h = _R.uniform(5, 10)
+    (pine if _R.random() < 0.45 else round_tree)(tb, x, y, h)
 for k in range(int((LIP.y - CART0.y) / 9)):           # a row along the cart path: speed reads at 200 mph
-    y = CART0.y + 6 + k * 9 + _R.uniform(-1.5, 1.5); h = _R.uniform(4.5, 7)
-    tb.cyl(0.3, h * 0.35, (23.5, y, h * 0.17), TRK, seg=6); tb.cyl(h * 0.3, h * 0.75, (23.5, y, h * 0.35 + h * 0.37), LV[k % 3], seg=8, r2=0.02)
+    y = CART0.y + 6 + k * 9 + _R.uniform(-1.5, 1.5)
+    (pine if k % 3 == 0 else round_tree)(tb, 24.0, y, _R.uniform(4.5, 7))
+for k in range(26):                                   # trees framing the tee box
+    a = _R.uniform(0, TAU); r = _R.uniform(12, 22)
+    x, y = TEE.x + math.cos(a) * r, TEE.y - 6 + math.sin(a) * r * 0.6
+    if abs(x) < 9 and y > -6:
+        continue
+    (pine if k % 2 else round_tree)(tb, x, y, _R.uniform(5, 8))
 tb.done()
+rb = STR.Batch("rocks")
+for k in range(90):
+    side = -1 if k % 2 else 1
+    x = 6 + side * _R.uniform(16, 40); y = _R.uniform(-20, GREEN.y + 40)
+    if 20 < x < 27 and CART0.y - 5 < y < LIP.y + 5:
+        continue
+    r = _R.uniform(0.4, 1.3)
+    if k % 3:
+        rb.ico(r, (x, y, r * 0.35), ROCK[k % 2], sz=(1.2, 1.0, 0.75))
+    else:
+        rb.ico(r * 0.8, (x, y, r * 0.3), BUSH[k % 2], sz=(1.2, 1.1, 0.8))
+for k in range(14):                                   # rocks and bushes near the tee (the reference shot)
+    a = _R.uniform(0, TAU); r = _R.uniform(6, 11)
+    x, y = TEE.x + math.cos(a) * r, TEE.y + math.sin(a) * r
+    if abs(y) < 5 and abs(x) < 5:
+        continue
+    rr = _R.uniform(0.35, 0.8)
+    rb.ico(rr, (x, y, rr * 0.35), (ROCK if k % 2 else BUSH)[k % 2], sz=(1.2, 1.0, 0.75))
+rb.done()
+hb = STR.Batch("hills")
+HL = [M("hill1", (0.36, 0.62, 0.3)), M("hill2", (0.3, 0.55, 0.28)), M("hill3", (0.42, 0.68, 0.34))]
+for k in range(14):
+    x = -160 + k * 26 + _R.uniform(-8, 8); y = GREEN.y + _R.uniform(110, 170)
+    hb.ico(_R.uniform(40, 70), (x, y, -12), HL[k % 3], sz=(1.4, 1.0, 0.75))
+for side in (-1, 1):
+    for k in range(10):
+        y = -40 + k * 55; x = 6 + side * _R.uniform(120, 150)
+        hb.ico(_R.uniform(40, 60), (x, y, -14), HL[k % 3], sz=(1.0, 1.4, 0.7))
+hb.done()
 cb = STR.Batch("clouds"); CLOUDM = STR.glow("cloudm", (1.0, 1.0, 1.0), 1.0)
 for k in range(12):
     cx, cy, cz = _R.uniform(-120, 140), _R.uniform(40, GREEN.y + 160), _R.uniform(110, 140)
@@ -228,17 +283,27 @@ CAP_LOCAL = V(0.38, -1.25, 0.6)
 
 # ================================================================ cast
 FACES = ("determined", "shocked", "hyped", "smug", "flop", "sad", "scared", "stern", "bored")
-gary = Goof("gary", 1.8, dict(jersey=(0.96, 0.5, 0.72), sleeves=True, trim=(0.98, 0.98, 0.98), pants=(0.93, 0.9, 0.82), shoes=(0.98, 0.98, 0.98)),
-            dict(skin=(0.96, 0.78, 0.64), hair=(0.85, 0.65, 0.3), hair_style="short", visor=(0.98, 0.98, 0.98), build=1.15), faces=FACES)
+from blocky import blockify
+
+
+def BG(name, h, kit, look, faces):
+    g = Goof(name, h, kit, look, faces=faces)
+    if WORLD_CFG.get("style") == "diorama":
+        blockify(g, kit, look)
+    return g
+
+
+gary = BG("gary", 1.8, dict(jersey=(0.96, 0.5, 0.72), sleeves=True, trim=(0.98, 0.98, 0.98), pants=(0.93, 0.9, 0.82), shoes=(0.98, 0.98, 0.98)),
+            dict(skin=(0.96, 0.78, 0.64), hair=(0.85, 0.65, 0.3), hair_style="short", visor=(0.12, 0.42, 0.26), build=1.15), FACES)
 FAM = [
-    Goof("dad", 1.85, dict(jersey=(0.25, 0.5, 0.85), sleeves=True, shorts=(0.85, 0.75, 0.55), shoes=(0.4, 0.3, 0.2)),
-         dict(skin=(0.75, 0.55, 0.4), hair=(0.15, 0.1, 0.06), hair_style="short", beard=(0.15, 0.1, 0.06), beard_style="full", build=1.2), faces=("neutral", "shocked", "scared")),
-    Goof("mom", 1.72, dict(jersey=(0.98, 0.82, 0.25), sleeves=True, pants=(0.3, 0.35, 0.55), shoes=(0.95, 0.95, 0.95)),
-         dict(skin=(0.75, 0.55, 0.4), hair=(0.35, 0.18, 0.08), hair_style="ponytail", female=True), faces=("neutral", "shocked", "scared")),
-    Goof("kid1", 1.2, dict(jersey=(0.3, 0.75, 0.4), sleeves=False, shorts=(0.2, 0.25, 0.4), shoes=(0.95, 0.3, 0.3)),
-         dict(skin=(0.75, 0.55, 0.4), hair=(0.15, 0.1, 0.06), hair_style="afro"), faces=("neutral", "shocked", "scared")),
-    Goof("kid2", 1.1, dict(jersey=(0.75, 0.4, 0.85), sleeves=False, shorts=(0.95, 0.6, 0.7), shoes=(0.95, 0.95, 0.95)),
-         dict(skin=(0.75, 0.55, 0.4), hair=(0.35, 0.18, 0.08), hair_style="bun", female=True), faces=("neutral", "shocked", "scared")),
+    BG("dad", 1.85, dict(jersey=(0.25, 0.5, 0.85), sleeves=True, shorts=(0.85, 0.75, 0.55), shoes=(0.4, 0.3, 0.2)),
+         dict(skin=(0.75, 0.55, 0.4), hair=(0.15, 0.1, 0.06), hair_style="short", beard=(0.15, 0.1, 0.06), beard_style="full", build=1.2), ("neutral", "shocked", "scared")),
+    BG("mom", 1.72, dict(jersey=(0.98, 0.82, 0.25), sleeves=True, pants=(0.3, 0.35, 0.55), shoes=(0.95, 0.95, 0.95)),
+         dict(skin=(0.75, 0.55, 0.4), hair=(0.35, 0.18, 0.08), hair_style="ponytail", female=True), ("neutral", "shocked", "scared")),
+    BG("kid1", 1.2, dict(jersey=(0.3, 0.75, 0.4), sleeves=False, shorts=(0.2, 0.25, 0.4), shoes=(0.95, 0.3, 0.3)),
+         dict(skin=(0.75, 0.55, 0.4), hair=(0.15, 0.1, 0.06), hair_style="afro"), ("neutral", "shocked", "scared")),
+    BG("kid2", 1.1, dict(jersey=(0.75, 0.4, 0.85), sleeves=False, shorts=(0.95, 0.6, 0.7), shoes=(0.95, 0.95, 0.95)),
+         dict(skin=(0.75, 0.55, 0.4), hair=(0.35, 0.18, 0.08), hair_style="bun", female=True), ("neutral", "shocked", "scared")),
 ]
 FAM_SPOTS = [(V(-0.75, 0.5), 120), (V(0.75, 0.55), 240), (V(-0.55, -0.7), 30), (V(0.55, -0.75), -30)]
 PEOPLE = [gary] + FAM
@@ -612,7 +677,7 @@ def s01_tee(t):
         impact(t, tsn, BALL_TEE + V(0, 0.05, 0.12), 0.5, 0.18)
     if t < B["first"]:                                                  # what if... the whole hole, crane down onto the tee
         u = ease(clamp(t / B["first"]))
-        cam(vlerp(V(-14, -16, 10), V(4.2, -2.5, 1.6), u), vlerp(TEE + V(0, 22, 0), TEE + V(-0.6, 0, 0.9), u), lerp(22, 28, u))
+        cam(vlerp(TEE + V(-1.6, -7.5, 2.6), TEE + V(-1.2, -4.2, 1.7), u), vlerp(TEE + V(2, 60, 0), TEE + V(1.5, 40, 0.5), u), 26)   # down the line (the reference)
     elif t < tsn + 0.4:                                                 # face-on
         cam(TEE + V(3.3, -1.4, 1.2), TEE + V(-0.6, 0.2, 0.9), 28)
     else:                                                               # the stub (push in on him)

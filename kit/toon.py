@@ -183,3 +183,26 @@ def softify(max_size=25.0, bevel_pct=22.0, segments=3):
         if o.type == "LIGHT" and o.data.type == "SUN":
             o.data.angle = math.radians(10)
     S.render.use_compositing = False
+
+
+def diorama():
+    """DIORAMA: the low-poly toy-diorama look (reference: blocky golfers on a faceted course). Flat-shaded facets,
+    matte paint, soft warm sun, no ink."""
+    if os.environ.get("TOON_OFF"):
+        return
+    for m in bpy.data.materials:
+        if not m.use_nodes:
+            continue
+        p = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if p is None or p.inputs["Emission Strength"].default_value > 0:
+            continue
+        p.inputs["Roughness"].default_value = 0.8
+        try:
+            p.inputs["Specular IOR Level"].default_value = 0.2
+        except Exception:
+            pass
+    for o in bpy.data.objects:
+        if o.type == "MESH" and not o.get("smooth"):
+            for poly in o.data.polygons:
+                poly.use_smooth = False
+    S.render.use_compositing = False
