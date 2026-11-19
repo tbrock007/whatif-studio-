@@ -5,7 +5,7 @@ python3 scene.py chunk|multi|times|plan ..."""
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.environ.get("KIT_DIR", os.path.join(HERE, "..", "..", "kit"))); sys.path.insert(0, HERE)
-WORLD_CFG = dict(set="street", style=os.environ.get("STYLE_EP", "soft"))
+WORLD_CFG = dict(set="street", style=os.environ.get("STYLE_EP", "toon"))
 from goof import *
 import street as STR
 from goose import goose_template, hero_goose, waddle
@@ -348,17 +348,51 @@ def grip(o, g, k=0.0, hinge=0.55, goose=False, aim=None, L=0.95, zmin=0.035):
         o.matrix_world = Matrix.Translation(gp_ + d * 0.03) @ q.to_matrix().to_4x4() @ Matrix.Diagonal((1, 1, stretch, 1))
 
 
+def arms_to(g, G):
+    """two-arm aim IK: point both straight arms from their shoulders at the grip point G so the hands actually meet on it"""
+    WD.settle()
+    for side in ("L", "R"):
+        sh = g.limbs[side]["sh"]; g.limbs[side]["el"].rotation_euler = (math.radians(4), 0, 0)
+        sh.rotation_mode = "XYZ"; sh.rotation_euler = (0, 0, 0)
+    WD.settle()
+    for side in ("L", "R"):
+        sh = g.limbs[side]["sh"]
+        pq = sh.parent.matrix_world.to_quaternion()
+        d = pq.inverted() @ (G - sh.matrix_world.translation).normalized()
+        sh.rotation_euler = V(0, 0, -1).rotation_difference(d).to_euler()
+    WD.settle()
+
+
+def arm_len(g):
+    WD.settle()
+    sh = g.limbs["R"]["sh"].matrix_world.translation; hd = g.limbs["R"]["hand"].matrix_world.translation
+    return getattr(g, "_alen", None) or (sh - hd).length
+
+
 def swing(g, p, face, k, ex="determined", lean=18):
-    """golf swing, right-handed, target to the golfer's LEFT. k: 0 address, -1 top of backswing, +1 finish"""
-    if k <= 0:
-        u = -k; yaw = -85 * u; fwd = lerp(28, 115, u); side = lerp(-24, -30, u); elR = lerp(6, 70, u); elL = lerp(4, 10, u)
-    else:
-        u = k; yaw = 100 * u; fwd = lerp(28, 125, u); side = lerp(-24, -32, u); elR = lerp(6, 20, u); elL = lerp(4, 60, u)
+    """golf swing, right-handed, target to the golfer's LEFT. k: 0 address, -1 top of backswing, +1 finish.
+    The hands travel round the swing plane and both arms are aimed at that grip point, so the club is always in his hands."""
+    u = abs(k)
+    yaw = (-75 if k < 0 else 90) * u
     g.swing_k = k
     g.set_face(ex)
-    g.pose(p.x, p.y, face, legL=-6, legR=6, knL=14, knR=14, crouch=0.04, lean=lean * (1 - 0.6 * abs(k)),
-           armL=(fwd, side), armR=(fwd, side), elL=elL, elR=elR, head=lerp(14, -5, abs(k)))
-    g.torso.rotation_euler = (math.radians(-lean * (1 - 0.6 * abs(k))), 0, math.radians(yaw))
+    g.pose(p.x, p.y, face, legL=-6, legR=6, knL=14, knR=14, crouch=0.04, lean=lean * (1 - 0.6 * u),
+           armL=(20, 0), armR=(20, 0), elL=0, elR=0, head=lerp(14, -5, u))
+    g.torso.rotation_euler = (math.radians(-lean * (1 - 0.6 * u)), 0, math.radians(yaw))
+    WD.settle()
+    if not hasattr(g, "_alen"):
+        g.pose(p.x, p.y, face, armL=(0, 0), armR=(0, 0), elL=0, elR=0); WD.settle()
+        g._alen = (g.limbs["R"]["sh"].matrix_world.translation - g.limbs["R"]["hand"].matrix_world.translation).length
+        return swing(g, p, face, k, ex, lean)
+    shL = g.limbs["L"]["sh"].matrix_world.translation; shR = g.limbs["R"]["sh"].matrix_world.translation
+    mid = (shL + shR) / 2; half = (shL - shR).length / 2
+    F = V(math.sin(math.radians(face)), math.cos(math.radians(face)), 0)          # facing
+    T = V(-F.y, F.x, 0)                                                          # target side (golfer's left)
+    U = (F * 0.42 + V(0, 0, -1)).normalized()                                    # address: hands hang just in front
+    th = math.radians(-k * 150)
+    Dd = (U * math.cos(th) - T * math.sin(th)).normalized()
+    reach = math.sqrt(max(0.01, g._alen ** 2 - half ** 2)) * 0.96
+    arms_to(g, mid + Dd * reach)
 
 
 def splash(t, t0, p, sc=1.0):
@@ -831,8 +865,7 @@ def s07_putt(t):
         else:
             k_ = -0.35 + 0.65 * ease(clamp((t - ts) / 0.25))
         if t < B["cup"] + 0.05:
-            gary.set_face("determined")
-            gary.pose(gp.x, gp.y, 90, lean=30, crouch=0.06, armL=(20 - 60 * k_, -12), armR=(20 - 60 * k_, -12), elL=5, elR=5, head=25, knL=12, knR=12)
+            swing(gary, gp, 90, k_ * 0.18, "determined", lean=30)
             grip(PUTTER, gary, k_, hinge=0.15, aim=putt_ball(min(t, B["putt"])) + V(-0.08, 0, -0.03), L=0.8)
         else:
             arms_up(gary, gp, 30, t=t)
