@@ -26,6 +26,8 @@ def word_chunks(max_words=2):
     """captions from the real word timestamps; the FUCKING BRILLIANT shouts are left to the stamp"""
     words = []
     for ln in TM:
+        if ln["id"].endswith("_hfs"):
+            continue
         for s, e, w in WJ[ln["id"]]:
             s, e = ln["start"] + s, ln["start"] + e
             if any(f - 0.2 <= s <= BRIL[f] + 0.3 for f in FB) and w.lower().strip("!.,") in ("sack", "zach", "magic", "nut", "worthy"):
@@ -96,23 +98,30 @@ def title(img, t):
     img.alpha_composite(L)
 
 
+HFS = {}                                                     # shout start -> [(word time, word)]
+for ln in TM:
+    if ln["id"].endswith("_hfs"):
+        HFS[round(ln["start"], 2)] = [(ln["start"] + a, w.upper().strip(".,")) for a, b_, w in WJ[ln["id"]]]
+
+
 def brilliant(img, t, t0, t1, small=False):
-    """the catchphrase: SACK / MAGIC! slammed in on each word, gold with a black stroke, a little shake"""
-    tb = BRIL[t0]; top = HOLY[t0]
-    a = fade(t, t0, t1, 0.12)
+    """HOLY / FUCKING / SHIT! stacked, each word slammed in on its spoken word, shaking"""
+    k = min(HFS, key=lambda x: abs(x - t0)); words = HFS[k]
+    a = fade(t, words[0][0] - 0.03, t1, 0.1)
     if a <= 0:
         return
     L, d = layer()
-    s = 2.0 - 1.0 * min(1, (t - t0) / 0.14)
-    jx = 6 * math.sin(t * 61) if t - t0 < 0.4 else 0
-    sz = 0.62 if small else 1.0
-    y0 = 600 if not small else 520
-    d.text((W / 2 + jx, y0), top, font=F(int(170 * s * sz)), fill=WHITE if "SACK" in top else (255, 120, 60), anchor="mm", stroke_width=int(14 * s * sz), stroke_fill=(0, 0, 0))
-    if t >= tb - 0.05:
-        s2 = 2.0 - 1.0 * min(1, (t - tb + 0.05) / 0.14)
-        jx2 = 7 * math.sin(t * 57) if t - tb < 0.4 else 0
-        d.text((W / 2 - jx2, y0 + 175 * sz), LOW[t0], font=F(int(min(170, 1500 / len(LOW[t0])) * s2 * sz)), fill=GOLDY, anchor="mm", stroke_width=int(15 * s2 * sz), stroke_fill=(0, 0, 0))
-    L = L.rotate(-5 if not small else 3, center=(W / 2, y0 + 80))
+    sz = 0.6 if small else 1.0
+    y0 = 470 if not small else 470
+    cols = [WHITE, GOLDY, XRED]
+    for i, (tw, w) in enumerate(words[:3]):
+        if t < tw - 0.03:
+            continue
+        sc = 1.9 - 0.9 * min(1, (t - tw + 0.03) / 0.1)
+        jx = 9 * math.sin(t * 63 + i) if t - tw < 0.5 else 0
+        size = min(190, 1700 / max(4, len(w))) * sc * sz
+        d.text((W / 2 + jx, y0 + i * 175 * sz), w, font=F(int(size)), fill=cols[i % 3], anchor="mm", stroke_width=int(15 * sc * sz), stroke_fill=(0, 0, 0))
+    L = L.rotate(-4 if not small else 3, center=(W / 2, y0 + 175))
     if a < 1:
         L.putalpha(L.getchannel("A").point(lambda v: int(v * a)))
     img.alpha_composite(L)
