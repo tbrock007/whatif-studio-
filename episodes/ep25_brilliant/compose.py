@@ -72,7 +72,7 @@ def base_frame(t, T=None):
     while i > 0 and not os.path.exists(f"{d}/{i:04d}.{ext}"):
         i -= 1
     im = load(f"{d}/{i:04d}.{ext}").resize((W, H), Image.LANCZOS)
-    return ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.08)).enhance(1.12)
+    return ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.1)).enhance(1.3)
 
 
 def layer():

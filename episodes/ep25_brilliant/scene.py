@@ -5,7 +5,7 @@ python3 scene.py chunk|multi|times|plan ..."""
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.environ.get("KIT_DIR", os.path.join(HERE, "..", "..", "kit"))); sys.path.insert(0, HERE)
-WORLD_CFG = dict(set="street", style="toon")
+WORLD_CFG = dict(set="street", style=os.environ.get("STYLE_EP", "soft"))
 from goof import *
 import street as STR
 from goose import goose_template, hero_goose, waddle
@@ -25,9 +25,17 @@ WD.ball.location = (0, -3000, -500)
 ST = "slab"
 _R = _rnd.Random(25)
 SC = bpy.context.scene
-SC.view_settings.exposure = 0.0                       # toon paint is emitted: no exposure games on the farm
+SC.view_settings.exposure = float(os.environ.get("EXPO", "0.0"))   # the farm defaults EEVEE to +0.35: pin it
 wn = SC.world.node_tree.nodes["Background"]
-wn.inputs[0].default_value = (0.42, 0.68, 0.95, 1); wn.inputs[1].default_value = 1.0
+wn.inputs[0].default_value = (0.42, 0.68, 0.95, 1); wn.inputs[1].default_value = float(os.environ.get("WSTR", "0.45"))
+_wt = SC.world.node_tree                                     # the sky the camera sees stays bright; the light it casts is soft
+_bg2 = _wt.nodes.new("ShaderNodeBackground"); _bg2.inputs[0].default_value = (0.45, 0.72, 1.0, 1); _bg2.inputs[1].default_value = 1.0
+_lp = _wt.nodes.new("ShaderNodeLightPath"); _mx = _wt.nodes.new("ShaderNodeMixShader")
+_wo = next(n for n in _wt.nodes if n.type == "OUTPUT_WORLD")
+_wt.links.new(_lp.outputs["Is Camera Ray"], _mx.inputs[0]); _wt.links.new(wn.outputs[0], _mx.inputs[1]); _wt.links.new(_bg2.outputs[0], _mx.inputs[2])
+_wt.links.new(_mx.outputs[0], _wo.inputs["Surface"])
+if os.environ.get("LOOK"):
+    SC.view_settings.view_transform = "AgX"; SC.view_settings.look = os.environ["LOOK"]
 
 
 def V(x, y, z=0.0):
@@ -40,8 +48,11 @@ def M(name, col, gloss=False):
 
 INK = M("ink", (0.02, 0.02, 0.025)); WHT = M("white", (0.96, 0.96, 0.96))
 bpy.ops.object.light_add(type="SUN", location=(0, 0, 60))
-SUN = bpy.context.object; SUN.data.energy = 3.0; SUN.data.angle = math.radians(4)
+SUN = bpy.context.object; SUN.data.energy = float(os.environ.get("SUNE", "2.8")); SUN.data.color = (1.0, 0.93, 0.82); SUN.data.angle = math.radians(4)
 SUN.rotation_euler = (math.radians(42), 0, math.radians(-30))
+bpy.ops.object.light_add(type="SUN", location=(0, 0, 60))                       # shadowless fill: faces never go grey
+FILL = bpy.context.object; FILL.data.energy = float(os.environ.get("FILLE", "1.3")); FILL.data.color = (1.0, 0.95, 0.9)
+FILL.data.use_shadow = False; FILL.rotation_euler = (math.radians(55), 0, math.radians(150))
 
 # ================================================================ the hole (target line = +y)
 TEE = V(0, 0)
@@ -85,11 +96,11 @@ for k in range(int((LIP.y - CART0.y) / 9)):           # a row along the cart pat
     y = CART0.y + 6 + k * 9 + _R.uniform(-1.5, 1.5); h = _R.uniform(4.5, 7)
     tb.cyl(0.3, h * 0.35, (23.5, y, h * 0.17), TRK, seg=6); tb.cyl(h * 0.3, h * 0.75, (23.5, y, h * 0.35 + h * 0.37), LV[k % 3], seg=8, r2=0.02)
 tb.done()
-cb = STR.Batch("clouds")
+cb = STR.Batch("clouds"); CLOUDM = STR.glow("cloudm", (1.0, 1.0, 1.0), 1.0)
 for k in range(12):
-    cx, cy, cz = _R.uniform(-120, 140), _R.uniform(40, GREEN.y + 160), _R.uniform(75, 100)
+    cx, cy, cz = _R.uniform(-120, 140), _R.uniform(40, GREEN.y + 160), _R.uniform(110, 140)
     for j in range(4):
-        cb.ico(_R.uniform(4, 7), (cx + j * 5, cy + _R.uniform(-2, 2), cz + _R.uniform(-1, 1.5)), WHT, sz=(1.3, 1, 0.7))
+        cb.ico(_R.uniform(4, 7), (cx + j * 5, cy + _R.uniform(-2, 2), cz + _R.uniform(-1, 1.5)), CLOUDM, sz=(1.3, 1, 0.7))
 CLOUDS = cb.done(); CLOUDS.visible_shadow = False
 # the lake: mud bed under a water disc that shrinks as Gary drinks it
 lb = STR.Batch("lakebed"); lb.cyl(LAKE_R + 0.6, 0.04, (LAKE.x, LAKE.y, 0.03), M("mud", (0.42, 0.3, 0.18)), seg=40)
@@ -186,7 +197,7 @@ SPLM = M("splash", (0.6, 0.85, 1.0))
 for k in range(16):
     a = k / 16 * TAU
     o = ico(f"spl{k}", 0.16, (0, -3000, -500), SPLM, None, 1); SPLASH.append((o, V(math.cos(a) * 2.2, math.sin(a) * 2.2, 6 + 2 * (k % 3))))
-DUST = [ico(f"dust{k}", 0.4, (0, -3000, -500), STR.glow("dustm", (0.96, 0.92, 0.8), 1.0, alpha=0.55), None, 2) for k in range(12)]
+DUST = [ico(f"dust{k}", 0.4, (0, -3000, -500), STR.glow("dustm", (0.97, 0.94, 0.86), 0.9, alpha=0.22), None, 2) for k in range(12)]
 for o in DUST:
     o.visible_shadow = False
 POWM = STR.glow("pow", (1.0, 0.95, 0.4), 5.0, alpha=0.9)
@@ -738,7 +749,7 @@ def s05_picnic(t):
             a = t - T_LAND
             if 0 <= a < 1.2:
                 ang = k / len(DUST) * TAU
-                o.location = PICNIC + V(math.cos(ang) * (1.4 + 3 * a), math.sin(ang) * (1.4 + 3 * a), 0.3 + 0.5 * a); sc = 1.0 + 1.8 * a; o.scale = (sc, sc, sc * 0.6)
+                o.location = PICNIC + V(math.cos(ang) * (1.4 + 3 * a), math.sin(ang) * (1.4 + 3 * a), 0.3 + 0.5 * a); sc = (0.6 + 1.0 * a) * (1 - a / 1.2); o.scale = (sc, sc, sc * 0.6)
         cam(PICNIC + V(-5.0, -1.2, 1.1), PICNIC + V(0, -0.6, 2.0 if not landed else 0.9), 20, amp=0.08 if 0 <= t - T_LAND < 0.4 else 0.0, t=t)
     else:                                                               # oh shit (Gary, frozen in the wrecked cart)
         p, face, mode = place_cart(t, "shocked", armL=(70, 5), armR=(70, 5))

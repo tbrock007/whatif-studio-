@@ -551,6 +551,8 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
     build_crowd()
     if os.environ.get("TOON") or CFG.get("style") == "toon":
         import toon; toon.toonify()
+    elif CFG.get("style") == "soft":
+        import toon; toon.softify()
     args = sys.argv[1:]
     mode = args[0]
     if mode == "plan":

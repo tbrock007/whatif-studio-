@@ -141,3 +141,45 @@ def toonify(outline=True, smooth_angle=50.0):
                 print("smooth skip", o.name, ex)
     if outline:
         _outline_compositor(float(os.environ.get("TOON_LINE", "1.0")))
+
+
+def softify(max_size=25.0, bevel_pct=22.0, segments=3):
+    """SOFT: the clean toy look (ep25 v5+). No ink. Every small mesh gets rounded edges (bevel by % of edge length, so
+    it works at any scale), smooth shading with weighted normals, matte paint, soft sun shadows."""
+    if os.environ.get("TOON_OFF"):
+        return
+    for m in bpy.data.materials:
+        if not m.use_nodes:
+            continue
+        p = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if p is None or p.inputs["Emission Strength"].default_value > 0:
+            continue
+        p.inputs["Roughness"].default_value = max(0.45, min(0.7, p.inputs["Roughness"].default_value))
+        try:
+            p.inputs["Specular IOR Level"].default_value = 0.25
+        except Exception:
+            pass
+    seen = set()
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o.get("nosoft"):
+            continue
+        dims = o.dimensions
+        if max(dims) > max_size:
+            continue
+        if o.data.name not in seen:
+            seen.add(o.data.name)
+            for poly in o.data.polygons:
+                poly.use_smooth = True
+        if not any(md.type == "BEVEL" for md in o.modifiers):
+            bv = o.modifiers.new("soft_bevel", "BEVEL")
+            bv.offset_type = "PERCENT"; bv.width_pct = bevel_pct; bv.segments = segments
+            bv.limit_method = "ANGLE"; bv.angle_limit = math.radians(35); bv.harden_normals = False
+            try:
+                bv.use_clamp_overlap = True
+            except Exception:
+                pass
+            wn = o.modifiers.new("soft_wn", "WEIGHTED_NORMAL"); wn.keep_sharp = False
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.data.type == "SUN":
+            o.data.angle = math.radians(10)
+    S.render.use_compositing = False
