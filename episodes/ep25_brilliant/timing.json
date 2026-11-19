@@ -1,0 +1,153 @@
+[
+ {
+  "id": "00_tee",
+  "text": "What if you had to finish eighteen holes, no matter fucking what? First tee. Gary swings so hard, his driver snaps clean in half!",
+  "start": 0.2,
+  "end": 7.202,
+  "pauses": [
+   [
+    3.09,
+    3.6
+   ],
+   [
+    4.14,
+    4.6
+   ]
+  ]
+ },
+ {
+  "id": "01_goose",
+  "text": "No problem. He grabs a goose by the neck, and uses that motherfucker as a club. Four hundred yards!",
+  "start": 7.452,
+  "end": 12.982,
+  "pauses": [
+   [
+    8.11,
+    8.42
+   ],
+   [
+    11.38,
+    11.82
+   ]
+  ]
+ },
+ {
+  "id": "01_hfs",
+  "text": "HOLY FUCKING SHIT!",
+  "start": 13.232,
+  "end": 13.94,
+  "pauses": []
+ },
+ {
+  "id": "02_lake",
+  "text": "But the ball lands in the lake. So Gary grabs a straw, and drinks the whole fucking lake!",
+  "start": 14.19,
+  "end": 18.834,
+  "pauses": [
+   [
+    15.38,
+    15.93
+   ]
+  ]
+ },
+ {
+  "id": "02_hfs",
+  "text": "BOTTOMS UP, BITCH!",
+  "start": 19.084,
+  "end": 19.976,
+  "pauses": []
+ },
+ {
+  "id": "03_cart",
+  "text": "Now he has to piss like a racehorse. So he pisses straight into the golf cart's gas tank. Two hundred miles an hour!",
+  "start": 20.226,
+  "end": 26.032,
+  "pauses": [
+   [
+    21.81,
+    22.02
+   ],
+   [
+    24.27,
+    24.63
+   ],
+   [
+    25.83,
+    26.03
+   ]
+  ]
+ },
+ {
+  "id": "03_hfs",
+  "text": "FULL FUCKING SEND!",
+  "start": 26.282,
+  "end": 27.64,
+  "pauses": []
+ },
+ {
+  "id": "04_picnic",
+  "text": "Problem. Golf carts don't have real fucking brakes. He launches off a sand trap, and lands on a family of four having a picnic. Oh shit.",
+  "start": 27.89,
+  "end": 35.219,
+  "pauses": [
+   [
+    28.25,
+    28.49
+   ],
+   [
+    30.25,
+    30.67
+   ],
+   [
+    34.25,
+    34.67
+   ]
+  ]
+ },
+ {
+  "id": "05_ghosts",
+  "text": "Four very pissed off ghosts float up. So Gary hires them as caddies. Ghosts work for free!",
+  "start": 35.469,
+  "end": 41.04,
+  "pauses": [
+   [
+    37.42,
+    37.95
+   ],
+   [
+    39.4,
+    39.72
+   ]
+  ]
+ },
+ {
+  "id": "05_hfs",
+  "text": "ZERO DOLLARS, BABY!",
+  "start": 41.29,
+  "end": 42.777,
+  "pauses": []
+ },
+ {
+  "id": "06_putt",
+  "text": "Ghost dad reads the green. Gary drains a sixty footer! Then the goose wakes up, and beats the absolute shit out of him.",
+  "start": 43.027,
+  "end": 48.965,
+  "pauses": [
+   [
+    44.32,
+    44.79
+   ],
+   [
+    46.06,
+    46.35
+   ]
+  ]
+ },
+ {
+  "id": "06_hfs",
+  "text": "holy fucking shit.",
+  "start": 49.215,
+  "end": 49.892,
+  "pauses": []
+ }
+]
