@@ -1,0 +1,25 @@
+[
+ {
+  "id": "01_goose",
+  "text": "No problem bro! He grabs a GOOSE by the neck, and uses that motherfucker as a CLUB! FOUR HUNDRED YARDS!",
+  "start": 0.2,
+  "end": 7.21,
+  "pauses": [
+   [
+    2.57,
+    2.81
+   ],
+   [
+    4.93,
+    5.43
+   ]
+  ]
+ },
+ {
+  "id": "01_hfs",
+  "text": "HOLY FUCKING SHIT!",
+  "start": 7.46,
+  "end": 8.485,
+  "pauses": []
+ }
+]
