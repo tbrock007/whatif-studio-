@@ -101,7 +101,9 @@ def title(img, t):
 HFS = {}                                                     # shout start -> [(word time, word)]
 for ln in TM:
     if ln["id"].endswith("_hfs"):
-        HFS[round(ln["start"], 2)] = [(ln["start"] + a, w.upper().strip(".,")) for a, b_, w in WJ[ln["id"]]]
+        import re as _re
+        script = [w for w in _re.sub(r"\[[a-z ]+\]", "", dict(json.load(open(f"{BASE}/lines.json")))[ln["id"]]).split()]
+        HFS[round(ln["start"], 2)] = [(ln["start"] + a, (script[i] if i < len(script) else w).upper().strip(".,")) for i, (a, b_, w) in enumerate(WJ[ln["id"]])]
 
 
 def brilliant(img, t, t0, t1, small=False):
