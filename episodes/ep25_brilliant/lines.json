@@ -1,14 +1,50 @@
 [
- ["00_tee", "[excited] Bro, what if you HAD to finish eighteen holes, no matter FUCKING what? First tee. [shouting] Gary swings so hard his driver SNAPS IN HALF!"],
- ["01_goose", "[excited] No problem bro! He grabs a GOOSE by the neck, and uses that motherfucker as a CLUB! [shouting] FOUR HUNDRED YARDS!"],
- ["01_hfs", "[shouting] HOLY FUCKING SHIT!"],
- ["02_lake", "Ball lands in the lake. [shouting] NO WAY! [excited] Gary grabs a straw, and drinks the whole FUCKING lake!"],
- ["02_hfs", "[shouting] BOTTOMS UP, BITCH!"],
- ["03_cart", "Now he has to piss. BAD. [excited] So he pisses straight into the golf cart's gas tank. [shouting] TWO HUNDRED MILES AN HOUR!"],
- ["03_hfs", "[shouting] FULL FUCKING SEND!"],
- ["04_picnic", "Problem. Golf carts don't have brakes. [shouting] He launches off a sand trap, and lands on a family of four having a picnic! [whispers] Oh shit."],
- ["05_ghosts", "[excited] Four VERY pissed off ghosts float up. So Gary hires them as caddies. [shouting] Ghosts work for FREE!"],
- ["05_hfs", "[shouting] ZERO DOLLARS, BABY!"],
- ["06_putt", "[excited] Ghost dad reads the green. [shouting] Gary DRAINS a sixty footer! [excited] Then the goose wakes up, and beats the absolute SHIT out of him."],
- ["06_hfs", "[whispers] holy fucking shit."]
+ [
+  "00_tee",
+  "[excited] Bro, what if you HAD to finish eighteen holes, no matter FUCKING what? First tee. [shouting] Gary swings so hard his driver SNAPS IN HALF!"
+ ],
+ [
+  "01_goose",
+  "[excited] No problem bro! He grabs a GOOSE by the neck, and uses that motherfucker as a CLUB! [shouting] FOUR HUNDRED YARDS!"
+ ],
+ [
+  "01_hfs",
+  "[shouting] HOLY FUCKING SHIT!"
+ ],
+ [
+  "02_lake",
+  "Ball lands in the lake. [shouting] NO WAY! [excited] Gary grabs a straw, and drinks the whole FUCKING lake!"
+ ],
+ [
+  "02_hfs",
+  "[shouting] BOTTOMS UP, BITCH!"
+ ],
+ [
+  "03_cart",
+  "[excited] So now you have to piss like a fucking racehorse, so you piss straight into the fucking golf cart's gas tank. [shouting] TWO HUNDRED MILES AN HOUR!"
+ ],
+ [
+  "03_hfs",
+  "[shouting] FULL FUCKING SEND!"
+ ],
+ [
+  "04_picnic",
+  "Problem. Golf carts don't have brakes. [shouting] He launches off a sand trap, and lands on a family of four having a picnic! [whispers] Oh shit."
+ ],
+ [
+  "05_ghosts",
+  "[excited] Four VERY pissed off ghosts float up. So Gary hires them as caddies. [shouting] Ghosts work for FREE!"
+ ],
+ [
+  "05_hfs",
+  "[shouting] ZERO DOLLARS, BABY!"
+ ],
+ [
+  "06_putt",
+  "[excited] Ghost dad reads the green. [shouting] Gary DRAINS a sixty footer! [excited] Then the goose wakes up, and beats the absolute SHIT out of him."
+ ],
+ [
+  "06_hfs",
+  "[whispers] holy fucking shit."
+ ]
 ]
