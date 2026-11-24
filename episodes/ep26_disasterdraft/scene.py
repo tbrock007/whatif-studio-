@@ -24,10 +24,32 @@ for _c in WD.ball.children_recursive:
 WD.ball.location = (0, -3000, -500)
 _R = _rnd.Random(26)
 GRN, GLD, WHT_, RED_ = (0.09, 0.3, 0.2), (0.98, 0.74, 0.12), (0.97, 0.97, 0.97), (0.8, 0.08, 0.1)
+_before = set(bpy.data.objects)
 build_field(endzone=GRN, crowd_cols=[GRN, GLD, WHT_, GRN, GLD, (0.2, 0.2, 0.22)])
+
+
+def merge_static(objs, name):
+    """hundreds of static field pieces (yard lines, hashes, numbers, posts, stands) -> one mesh: the farm's 2-CPU
+    containers spend most of each frame syncing objects, not shading them"""
+    objs = [o for o in objs if o.name in bpy.data.objects and o.parent is None and o.type in ("MESH", "FONT") and not o.hide_render]
+    if len(objs) < 2:
+        return
+    for o in bpy.data.objects:
+        o.select_set(False)
+    fonts = [o for o in objs if o.type == "FONT"]
+    if fonts:
+        with bpy.context.temp_override(selected_objects=fonts, selected_editable_objects=fonts, active_object=fonts[0], object=fonts[0]):
+            bpy.ops.object.convert(target="MESH")
+    objs = [bpy.data.objects[o.name] for o in objs if o.name in bpy.data.objects]
+    with bpy.context.temp_override(selected_objects=objs, selected_editable_objects=objs, active_object=objs[0], object=objs[0]):
+        bpy.ops.object.join()
+    objs[0].name = name
+
 CROWD = build_crowd_field(rows=int(os.environ.get("CROWD_ROWS", "10")), density=float(os.environ.get("CROWD_DEN", "0.5")))
 CROWD.visible_shadow = False                                    # thousands of fans casting shadows = the farm's slowest frame
 print("crowd polys", len(CROWD.data.polygons))
+_tmpl = set(getattr(WD, "_fan_body", [])) | set(getattr(WD, "_fan_head", []))
+merge_static([o for o in bpy.data.objects if o not in _before and o not in _tmpl and o is not CROWD], "field_static")
 SC = bpy.context.scene
 SC.view_settings.exposure = float(os.environ.get("EXPO", "0.0"))
 wn = SC.world.node_tree.nodes["Background"]

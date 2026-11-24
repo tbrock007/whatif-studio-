@@ -88,3 +88,14 @@ def blockify(g, kit=None, look=None):
     for o in g.root.children_recursive:                    # caps/brims/hair would shade the whole face grey
         if any(k in o.name for k in ("_bcap", "_bbrim", "_bhair", "_bhelm")):
             o.visible_shadow = False
+    # merge every bone's boxes into one mesh (a character drops from ~35 objects to ~14): fewer objects = faster frames
+    import collections
+    groups = collections.defaultdict(list)
+    for o in g.root.children_recursive:
+        if o.type == "MESH" and o.name.startswith(n + "_b") and o not in keep and o.visible_shadow:
+            groups[o.parent].append(o)
+    for par, objs in groups.items():
+        if len(objs) < 2:
+            continue
+        with bpy.context.temp_override(selected_objects=objs, selected_editable_objects=objs, active_object=objs[0], object=objs[0]):
+            bpy.ops.object.join()
