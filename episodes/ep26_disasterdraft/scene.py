@@ -25,7 +25,9 @@ WD.ball.location = (0, -3000, -500)
 _R = _rnd.Random(26)
 GRN, GLD, WHT_, RED_ = (0.09, 0.3, 0.2), (0.98, 0.74, 0.12), (0.97, 0.97, 0.97), (0.8, 0.08, 0.1)
 build_field(endzone=GRN, crowd_cols=[GRN, GLD, WHT_, GRN, GLD, (0.2, 0.2, 0.22)])
-build_crowd_field(rows=14, density=0.7)
+CROWD = build_crowd_field(rows=int(os.environ.get("CROWD_ROWS", "10")), density=float(os.environ.get("CROWD_DEN", "0.5")))
+CROWD.visible_shadow = False                                    # thousands of fans casting shadows = the farm's slowest frame
+print("crowd polys", len(CROWD.data.polygons))
 SC = bpy.context.scene
 SC.view_settings.exposure = float(os.environ.get("EXPO", "0.0"))
 wn = SC.world.node_tree.nodes["Background"]
@@ -200,11 +202,11 @@ OPP = dict(football=True, helmet=WHT_, jersey=RED_, trim=WHT_, shorts=WHT_, sock
 SUIT = dict(jersey=(0.15, 0.17, 0.24), sleeves=True, trim=(0.95, 0.95, 0.95), pants=(0.15, 0.17, 0.24), shoes=(0.08, 0.06, 0.05))
 gm = BG("gm", 1.8, SUIT, dict(skin=(0.93, 0.77, 0.64), hair=(0.55, 0.55, 0.58), hair_style="short", build=1.25))
 com = BG("commish", 1.82, dict(SUIT, jersey=(0.3, 0.32, 0.36), pants=(0.3, 0.32, 0.36)), dict(skin=(0.9, 0.72, 0.6), hair=(0.68, 0.68, 0.7), hair_style="short", build=1.1))
-OL = [BG(f"ol{i}", 1.95, PKR, dict(skin=SKINS[i % 6], build=1.6)) for i in range(9)]
-ICE = [BG(f"ice{i}", 1.8 + 0.05 * (i % 2), PKR, dict(skin=SKINS[(i + 2) % 6], build=1.0 + 0.1 * (i % 3))) for i in range(5)]
-mascot = BG("mascot", 1.8, dict(jersey=GLD, sleeves=True, pants=GLD, shoes=(0.9, 0.55, 0.1)), dict(skin=(0.93, 0.77, 0.64)))
-fan = BG("cheesehead", 1.78, dict(jersey=GRN, sleeves=True, pants=(0.2, 0.25, 0.4), shoes=WHT_), dict(skin=(0.93, 0.77, 0.64), hair=(0.35, 0.2, 0.1), hair_style="short", build=1.3))
-DEF = [BG(f"def{i}", 1.92, OPP, dict(skin=SKINS[(i + 1) % 6], build=1.4)) for i in range(4)]
+OL = [BG(f"ol{i}", 1.95, PKR, dict(skin=SKINS[i % 6], build=1.6), ("hyped",)) for i in range(9)]
+ICE = [BG(f"ice{i}", 1.8 + 0.05 * (i % 2), PKR, dict(skin=SKINS[(i + 2) % 6], build=1.0 + 0.1 * (i % 3)), ("smug", "scared")) for i in range(5)]
+mascot = BG("mascot", 1.8, dict(jersey=GLD, sleeves=True, pants=GLD, shoes=(0.9, 0.55, 0.1)), dict(skin=(0.93, 0.77, 0.64)), ("hyped", "scared"))
+fan = BG("cheesehead", 1.78, dict(jersey=GRN, sleeves=True, pants=(0.2, 0.25, 0.4), shoes=WHT_), dict(skin=(0.93, 0.77, 0.64), hair=(0.35, 0.2, 0.1), hair_style="short", build=1.3), ("hyped", "scared"))
+DEF = [BG(f"def{i}", 1.92, OPP, dict(skin=SKINS[(i + 1) % 6], build=1.4), ("determined", "shocked", "flop")) for i in range(4)]
 WD.settle()
 CW = STR.Batch("cheesecostume")                                   # the mascot: a giant cheese wedge with holes
 CW.box((0.95, 0.75, 1.0), (0, 0, 0.0), CHEESE)
