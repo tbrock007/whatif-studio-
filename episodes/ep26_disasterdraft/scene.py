@@ -411,6 +411,8 @@ def confetti(t, t0, center):
 
 def reset(t):
     for p in PEOPLE:
+        if not p.root.visible_get() and p not in (gm,):
+            continue
         p.root.location = (0, -3000, -500); p.root.rotation_mode = "XYZ"; p.root.rotation_euler = (0, 0, 0); p.root.scale = (1, 1, 1)
     park(BOOK, CALC, DETON, PAPER, PEN, FBALL, TROPHY, BRAT, POW, HOLE_WATER, CRACKS, FLOOD, WAVE, *SMOKE, *SPL, *WSPL, *CONF, *STARS, *FLOAT_HELM, *BUCKETS)
     for gh in GHOSTS:
@@ -723,6 +725,46 @@ def s07_draft(t):
         cam(ez + V(0.6, -3.2, 1.1), ez + V(0, 0, 1.25), 28)
 
 
+# per-shot groups: characters a shot doesn't use are excluded from the view layer, so every settle() evaluates
+# ~200 objects instead of ~1200 (the farm's 2-CPU containers were spending 3+ s a frame on scene updates)
+def _group(name, roots):
+    col = bpy.data.collections.new(name); SC.collection.children.link(col)
+    for r in roots:
+        for o in [r] + list(r.children_recursive):
+            for c in list(o.users_collection):
+                c.objects.unlink(o)
+            col.objects.link(o)
+    return name
+
+
+GROUPS = {
+    "g_ol": _group("g_ol", [g.root for g in OL] + FLOAT_HELM[:0]),
+    "g_ice": _group("g_ice", [g.root for g in ICE]),
+    "g_fans": _group("g_fans", [mascot.root, fan.root]),
+    "g_def": _group("g_def", [g.root for g in DEF]),
+    "g_ghosts": _group("g_ghosts", GHOSTS),
+    "g_com": _group("g_com", [com.root]),
+}
+NEED = {"s01_rule": (), "s02_cheese": ("g_ol",), "s03_count": ("g_com",), "s04_ice": ("g_ice",), "s05_fans": ("g_fans", "g_com"),
+        "s06_gm": ("g_com",), "s07_draft": ("g_com", "g_def", "g_ghosts")}
+_cur = [None]
+
+
+def _use(shot):
+    if _cur[0] == shot:
+        return
+    _cur[0] = shot
+    for gname in GROUPS:
+        bpy.context.view_layer.layer_collection.children[gname].exclude = gname not in NEED[shot]
+    bpy.context.view_layer.update()
+
+
+def _wrap(name, fn):
+    def f(t):
+        _use(name); return fn(t)
+    return f
+
+
 SHOTS = [
     ("s01_rule", 0.0, B["s02"], s01_rule, False),
     ("s02_cheese", B["s02"], B["s03"], s02_cheese, False),
@@ -732,6 +774,7 @@ SHOTS = [
     ("s06_gm", B["s06"], B["s07"], s06_gm, False),
     ("s07_draft", B["s07"], DUR, s07_draft, False),
 ]
+SHOTS = [(n, a_, b_, _wrap(n, fn), st) for n, a_, b_, fn, st in SHOTS]
 if os.environ.get("CAMOVR"):
     _c = [float(v) for v in os.environ["CAMOVR"].split(",")]
     SHOTS = [(n, a_, b_, (lambda f: (lambda t: (f(t), cam(V(*_c[:3]), V(*_c[3:6]), _c[6]))))(fn), st) for n, a_, b_, fn, st in SHOTS]
