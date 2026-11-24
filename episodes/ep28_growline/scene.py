@@ -118,12 +118,26 @@ def BG(name, h, kit, look, faces=FACES):
 
 
 HOME = dict(football=True, helmet=GLD, jersey=GRN, trim=GLD, shorts=GLD, socks=GRN, shoes=WHT_, sleeves=True)
-AWAY = dict(football=True, helmet=WHT_, jersey=PUR, trim=WHT_, shorts=WHT_, socks=PUR, shoes=BLK, sleeves=True)
+AWAY = dict(football=True, helmet=PUR, jersey=PUR, trim=GLD, shorts=WHT_, socks=PUR, shoes=BLK, sleeves=True)
 OL = [BG(f"ol{i}", 1.95, HOME, dict(skin=SKINS[(i * 2) % 6], build=1.6), ("determined", "shocked", "sad")) for i in range(5)]
 QB = BG("qb", 1.9, HOME, dict(skin=SKINS[1], build=1.05), ("determined", "scared", "flop"))
-DEF = [BG(f"def{i}", 1.9, AWAY, dict(skin=SKINS[(i * 2 + 1) % 6], build=1.25), ("determined", "hyped", "smug")) for i in range(3)]
+DEF = [BG(f"def{i}", 1.9, AWAY, dict(skin=SKINS[(i * 2 + 1) % 6], build=1.25), ("determined", "hyped", "smug")) for i in range(7)]
 WD.settle()
 PEOPLE = OL + [QB] + DEF
+
+
+def _letter(g, txt, size, front, z_off):
+    WD.settle()
+    ms = [o for o in g.torso.children if o.type == "MESH"]
+    pts = [o.matrix_world @ Vector(c) for o in ms for c in o.bound_box]
+    ymax, ymin = max(p.y for p in pts), min(p.y for p in pts)
+    zc = sum(p.z for p in pts) / len(pts); xc = sum(p.x for p in pts) / len(pts)
+    o = STR.sign_text(txt, size, WHT_, (xc, ymax + 0.01 if front else ymin - 0.01, zc + z_off), rz=math.pi if front else 0.0)
+    o.parent = g.torso; o.matrix_parent_inverse = g.torso.matrix_world.inverted()
+    return o
+
+
+_letter(QB, "10", 0.2, True, -0.02); _letter(QB, "10", 0.2, False, -0.04); _letter(QB, "LOVE", 0.08, False, 0.1)
 
 # ================================================================ helpers
 def park(*os_):
@@ -336,40 +350,72 @@ def play(t, k, lb):
     yd = 0.75 * sr + 2.0
     under = k >= 2
     xr = 0.0 if under else 2.5 * SP * sr + 1.6
-    rush = DEF[k % 3]
-    for j, d in enumerate(DEF):                                        # the other two: tiny DL across from giants
-        if d is rush:
-            continue
-        stand(d, V(-1.2 * sr - 1.0 + j * 0.6, yd), 180, "determined", crouch=0.4, lean=40, armL=(60, 10), armR=(60, 10))
+    rush = DEF[k % len(DEF)]
+    others = [d for d in DEF if d is not rush]
+    lw = 2.5 * SP * sr                                                 # half the width of the giant line
+    sacked = lb >= B["sack"] + 0.3
+    for j, d in enumerate(others):                                     # the rest of the Vikings, spread across the front
+        if j < 4:
+            p = V(-lw - 1.5 + j * (2 * lw + 3) / 3, yd)
+        else:
+            p = V((-1 if j == 4 else 1) * (0.5 * lw + 2.5), yd + 4.5)
+        if sacked:
+            arms_up(d, p, 180, "hyped", t=t + j)
+        elif lb >= B["snap"]:
+            walk(d, p + V(0, -0.8 * clamp((t - play_t(k, B["snap"])) / 1.2)), 180, t + j, "determined", run=True)
+        else:
+            stand(d, p, 180, "determined", crouch=0.4, lean=40, armL=(60, 10), armR=(60, 10))
     ts, tk = play_t(k, B["snap"]), play_t(k, B["sack"])
     sp = V(0.0, yq)
+    hit = sp + V(0, 0.55)                                               # where the rusher meets Love
     if lb < B["snap"]:
         stand(rush, V(xr, yd), 180, "smug", crouch=0.4, lean=40, armL=(60, 10), armR=(60, 10))
         stand(QB, V(0, yq + 1.4), 0, "determined", crouch=0.25, lean=20, armL=(60, -10), armR=(60, -10), elL=40, elR=40)
+        WD.settle(); hold(FBALL, QB)
         rp = V(xr, yd)
-    elif lb < B["sack"]:
-        u = clamp((t - ts) / (tk - ts))
+    elif t < tk - 0.22:                                                # the rush
+        u = clamp((t - ts) / (tk - 0.22 - ts))
+        end = hit + V(0, 1.3)
         if under:
-            rp = V(0, lerp(yd, yq + 0.9, u))
+            rp = V(0, lerp(yd, end.y, u))
         else:
-            a = u * math.pi / 2                                        # bend around the edge
-            rp = V(xr * math.cos(a), yd + (yq + 0.9 - yd) * math.sin(a))
+            a = u * math.pi / 2
+            rp = V(xr * math.cos(a), yd + (end.y - yd) * math.sin(a))
         walk(rush, rp, 180 + (0 if under else -40 * (1 - u)), t, "hyped", run=True)
-        qp = V(0, yq + 1.4 - 1.4 * u)
-        stand(QB, qp, 0, "determined" if u < 0.7 else "scared", armR=(110, 20), elR=110, armL=(40, -10), elL=40)
+        qp = V(0, lerp(yq + 1.4, yq, clamp(u * 1.6)))                  # Love drops back, looks downfield, ball cocked
+        stand(QB, qp, 0, "determined" if u < 0.75 else "scared", armR=(115, 25), elR=115, armL=(45, -10), elL=40, lean=-4)
         WD.settle(); hold(FBALL, QB)
     else:
-        lie(QB, sp.x, sp.y, 180, "flop", arms=(160, 15))
-        a = t - tk
-        if a < 0.45:
-            rush.set_face("hyped"); rush.pose(0, 0, 0, armL=(150, 20), armR=(150, 20), legL=-20, legR=20)
-            r_ = rush.root; r_.rotation_mode = "XYZ"; r_.rotation_euler = (math.radians(70), 0, math.pi); r_.location = sp + V(0, 0.4, 0.35)
+        a = t - (tk - 0.22)
+        dive = clamp(a / 0.22)                                         # rusher launches...
+        fall = clamp((t - tk) / 0.35)                                  # ...and they both go down together
+        back = 0.9 * ease(fall)
+        # Love: knocked backward, flat on his back
+        QB.set_face("scared" if fall < 1 else "flop")
+        QB.pose(0, 0, 0, armL=(lerp(60, 150, fall), 20), armR=(lerp(115, 160, fall), 20), elL=20, elR=20, legL=-10 * fall, legR=10 * fall)
+        q_ = QB.root; q_.rotation_mode = "XYZ"; q_.rotation_euler = (math.radians(84) * ease(fall), 0, 0)
+        q_.location = sp + V(0, -back, 0.0)
+        WD.settle()
+        lo = min((ob.matrix_world @ Vector(c)).z for ob in QB.root.children_recursive if ob.type == "MESH" and ob.visible_get() for c in ob.bound_box)
+        q_.location.z -= lo
+        # rusher: dive in, land on top, pop up and flex
+        if t < tk + 0.9:
+            rush.set_face("hyped")
+            rush.pose(0, 0, 0, armL=(100, 15), armR=(100, 15), elL=20, elR=20, legL=25, legR=-15)
+            r_ = rush.root; r_.rotation_mode = "XYZ"
+            r_.rotation_euler = (-math.radians(lerp(10, 80, max(dive * 0.8, fall))), 0, math.pi)
+            r_.location = (hit + V(0, 1.3)).lerp(hit + V(0, 0.4 - back), dive) + V(0, 0, 0.55 * fall + 0.25 * (1 - fall) * dive)
         else:
-            arms_up(rush, sp + V(0.9, 0.9), 200, "hyped", t=t)
-        FBALL.location = sp + V(-0.9 - min(a, 0.5) * 2, 0.3, 0.12 + 0.4 * math.sin(min(a * 6, math.pi)))
-        impact(t, tk, sp + V(0, 0, 0.6), 1.3, 0.25)
-        ko_stars(t, sp + V(0, -0.85, 0.0))
-        rp = sp
+            arms_up(rush, V(0.9, sp.y + 0.4 - back), 210, "hyped", t=t)   # celebrate over him
+        # the ball pops loose
+        ba = max(0.0, t - tk)
+        bp = hit + V(-1.6 * min(ba, 0.7), -0.4 * min(ba, 0.7), 1.2 + 4.2 * min(ba, 0.7) - 6.0 * min(ba, 0.7) ** 2)
+        FBALL.location = bp if bp.z > 0.12 else V(bp.x, bp.y, 0.12)
+        FBALL.rotation_euler = (ba * 12, ba * 5, 0)
+        impact(t, tk, hit + V(0, 0, 1.0), 1.0, 0.2)
+        if t > tk + 0.5:
+            WD.settle(); ko_stars(t, head_of(QB) + V(0, 0, -0.2))
+        rp = hit
     WD.settle()
     return rp, sp, sr
 
@@ -382,6 +428,8 @@ def shot_cams(t, k, lb, rp, sp, sr, s):
             cam(V(-3.6, 5.8, 1.5), V(0, -0.6, 0.9), 24)
         else:
             cam(V(-1.1 * H - 5, 1.9 * H + 8, 0.35 * H + 1.2), V(0, 0, 0.48 * H), 20)
+    elif lb >= B["sack"] - 0.5 and lb < B["sack"] + 1.6:              # the sack, side-on so you can read it
+        cam(sp + V(4.9, -0.2, 1.25), sp + V(0, -0.25, 1.0), 24, amp=0.06 if B["sack"] <= lb < B["sack"] + 0.4 else 0.0, t=t)
     elif lb < B["sack"]:                                               # chase the rusher in
         if k >= 2:
             if k >= 4:                                                  # QB's view: here he comes, between the legs
@@ -390,8 +438,6 @@ def shot_cams(t, k, lb, rp, sp, sr, s):
                 cam(V(-0.32 * Hr - 3.0, -0.08 * Hr - 1.0, 1.0), V(0, 0.1 * Hr, 0.3 * Hr), 16)
         else:
             cam(rp + V(-3.4, 6.4, 2.1), rp + V(0, -6.0, 1.2), 22)
-    elif lb < B["sack"] + 1.4:                                         # the sack
-        cam(sp + V(2.6, -3.4, 1.3), sp + V(0, 0.2, 0.4), 24, amp=0.08 if lb < B["sack"] + 0.4 else 0.0, t=t)
     else:                                                              # look up at them looking down
         if k <= 1:
             cam(sp + V(2.0, -3.2, 1.0), V(0, 0, 1.6 * s), 22)

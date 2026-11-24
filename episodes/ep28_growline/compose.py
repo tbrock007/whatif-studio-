@@ -144,7 +144,7 @@ def flash(img, t, t0, dur=0.2, peak=230, col=(255, 255, 255)):
 
 
 from PIL import ImageFont as _IF
-ITAL = _IF.truetype(os.path.join(os.path.dirname(OV.__file__), "fonts", "Poppins-BoldItalic.ttf"), 54)
+ITAL = _IF.truetype(os.path.join(os.path.dirname(OV.__file__), "fonts", "Poppins-BoldItalic.ttf"), 64)
 
 
 def ptime(k, lb):
@@ -188,12 +188,12 @@ def counter(img, t):
     hot = any(0 <= t - ptime(k, B["sack"]) < 0.45 for k in range(B["plays"]))
     x1 = W - 360
     rrect(d, (x1, y0, x1 + 300, y0 + 160), 26, DARK + (215,))
-    d.text((x1 + 150, y0 + 40), "SACKS ALLOWED", font=F(32), fill=(200, 200, 210), anchor="mm")
+    d.text((x1 + 150, y0 + 40), "LOVE SACKED", font=F(34), fill=(200, 200, 210), anchor="mm")
     d.text((x1 + 150, y0 + 105), str(n), font=F(int(84 * (1.3 if hot else 1.0))), fill=XRED, anchor="mm")
     img.alpha_composite(L)
 
 
-LINES = {0: "Normal size. Sacked.",
+LINES = {0: "Normal size. Jordan Love, sacked.",
          1: "Taller than a basketball hoop. Still sacked.",
          2: "Giraffe tall. He ran right through their fucking legs.",
          3: "Taller than the goalposts. Sack.",
@@ -201,24 +201,54 @@ LINES = {0: "Normal size. Sacked.",
          5: "Twenty stories tall. Sacked AGAIN.",
          6: "Taller than the Statue of Liberty. They didn't even see him.",
          7: "Almost Eiffel Tower tall. Still a fucking sack."}
+NOW = {1: "Already taller than anyone in the NFL.",
+       2: "Now almost as tall as a giraffe.",
+       3: "Now taller than a three-story house.",
+       4: "Now taller than the goalposts.",
+       5: "Now 16 stories tall.",
+       6: "Now taller than the Statue of Liberty.",
+       7: "Now taller than the Space Needle."}
 
 
-def italic(img, t, t0, t1, txt, y=1290):
-    if not (t0 <= t < t1):
+def caption_at(t):
+    """one line at a time, cut on the beat, held until the next one (pop-star style)"""
+    evs = [(B["t0"], "Every beat, the O-line gets 10% bigger.")]
+    for k in range(B["plays"]):
+        if k in NOW:
+            evs.append((ptime(k, B["snap"]), NOW[k]))
+        evs.append((ptime(k, B["sack"]), LINES[k]))
+    cur = None
+    for t0, txt in evs:
+        if t >= t0:
+            cur = (t0, txt)
+    if cur is None or t >= B["e8"] + 0.3:
+        return None
+    return cur
+
+
+def italic(img, t, y=1185):
+    c = caption_at(t)
+    if not c:
         return
-    a = min(1.0, (t - t0) / 0.15, (t1 - t) / 0.15)
+    t0, txt = c
+    p = min(1.0, (t - t0) / 0.12)
     L, d = layer()
     words = txt.split(); rows = []; cur = ""
     for w_ in words:
-        if d.textlength((cur + " " + w_).strip(), font=ITAL) > W - 160:
+        if d.textlength((cur + " " + w_).strip(), font=ITAL) > W - 190:
             rows.append(cur); cur = w_
         else:
             cur = (cur + " " + w_).strip()
     rows.append(cur)
+    lh = 84
+    top = y - (len(rows) - 1) * lh / 2
+    wmax = max(d.textlength(r, font=ITAL) for r in rows)
+    rrect(d, (W / 2 - wmax / 2 - 36, top - 58, W / 2 + wmax / 2 + 36, top + (len(rows) - 1) * lh + 58), 30, (0, 0, 0, 150))
     for i, r in enumerate(rows):
-        d.text((W / 2, y + i * 74), r, font=ITAL, fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
-    if a < 1:
-        L.putalpha(L.getchannel("A").point(lambda v: int(v * a)))
+        d.text((W / 2, top + i * lh), r, font=ITAL, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+    if p < 1:
+        L = L.resize((max(1, int(W * (0.92 + 0.08 * p))), max(1, int(H * (0.92 + 0.08 * p)))))
+        L2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); L2.alpha_composite(L, ((W - L.width) // 2, (H - L.height) // 2)); L = L2
     img.alpha_composite(L)
 
 
@@ -242,12 +272,11 @@ def endcard(img, t):
 def overlays(img, t):
     title(img, t)
     counter(img, t)
-    italic(img, t, ptime(0, 2), ptime(0, 5), "Every beat, the O-line gets 10% bigger.")
     for k in range(B["plays"]):
         tk = ptime(k, B["sack"])
         flash(img, t, tk, 0.12, 140)
         stamp(img, t, tk, tk + 0.75, "SACK!", XRED, y=640, size=190, rot=(-6 if k % 2 else 6))
-        italic(img, t, tk + 0.2, ptime(k, 8) - 0.05, LINES[k])
+    italic(img, t)
     endcard(img, t)
 
 
