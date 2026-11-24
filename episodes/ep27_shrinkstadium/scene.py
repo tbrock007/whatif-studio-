@@ -204,7 +204,6 @@ def stand(g, p, face, ex="smug", z=0.0, **kw):
     g.pose(p.x, p.y, face, **kw)
     if z:
         g.root.location.z = z
-    WD.settle()
 
 
 def seat_hips(g, p):
