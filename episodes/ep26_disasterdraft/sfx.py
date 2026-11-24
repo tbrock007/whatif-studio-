@@ -143,61 +143,77 @@ def slurp(t0, dur, gain=0.12):
     at(t0, s / (np.abs(s).max() + 1e-9) * np.minimum(1, tt / 0.05) * np.minimum(1, (dur - tt) / 0.1), gain)
 
 
-# bed: stadium crowd murmur (Lambeau) except out on the frozen lake (wind)
-crowd = lowpass(rng.normal(0, 1, n), 700); crowd /= np.abs(crowd).max()
-onlake = (T >= B["s04"]) & (T < B["s05"])
-out += crowd * 0.07 * (~onlake)
-wind_ = bandpass(rng.normal(0, 1, n), 200, 900); wind_ /= np.abs(wind_).max()
-out += wind_ * 0.05 * onlake * (0.7 + 0.3 * np.sin(2 * np.pi * 0.3 * T))
-for k, f in enumerate([392, 523, 659, 784, 659, 784]):
-    tone(0.3 + 0.36 * k, f, 0.32, 0.035, "saw")
-# s01: rulebook thud, ding
-at(B["rule"], thump(140, 0.06), 0.35); tone(B["fifteen"], 1568, 0.3, 0.05); tone(B["team"], 2093, 0.5, 0.05)
-# s02: footsteps, splooshes, the tsunami roar
-for i in range(9):
-    tl = B["jump0"] + i * 0.36
-    at(tl, whoosh(0.4, 400, 3000), 0.12)
-    noise(tl + 0.55, 0.35, 150, 1500, 0.22, 0.003, 0.12); at(tl + 0.55, thump(80, 0.1), 0.35)
-noise(B["tsunami"], 1.8, 80, 1200, 0.5, 0.05, 0.6); at(B["tsunami"], thump(40, 0.4), 0.9)
-crowd_roar = lowpass(rng.normal(0, 1, int(2.2 * SR)), 1500); crowd_roar /= np.abs(crowd_roar).max()
-at(B["tsunami"] + 0.1, crowd_roar * np.sin(np.pi * np.arange(len(crowd_roar)) / len(crowd_roar)), 0.18)
-# shouts: sting + air horn
 def airhorn(t0, d=0.7, g=0.09):
     for f in (440, 554, 659):
         tone(t0, f, d, g, "saw")
-for f in (B["fb1"], B["fb3"], B["fb4"]):
+
+
+def sweep(t0, dur, f0, f1, gain, kind="sin"):
+    m = int(dur * SR); tt = np.arange(m) / SR
+    f = f0 + (f1 - f0) * tt / dur
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = np.sin(ph) if kind == "sin" else (2 * ((ph / (2 * np.pi)) % 1) - 1)
+    at(t0, s * np.minimum(1, tt / 0.02) * np.minimum(1, (dur - tt) / 0.08), gain)
+
+
+# bed: stadium murmur, except the airport (jet whine) and the basement (boiling)
+crowd = lowpass(rng.normal(0, 1, n), 700); crowd /= np.abs(crowd).max()
+jet = (T >= B["s04"]) & (T < B["wtf"])
+vat = (T >= B["s08"]) & (T < B["baby"])
+out += crowd * 0.07 * (~jet) * (~vat)
+whine = np.sin(2 * np.pi * 2900 * T) * 0.5 + bandpass(rng.normal(0, 1, n), 300, 4000) / 3.0
+out += whine * 0.035 * jet * (1 + 1.5 * ((T >= B["suck"]) & (T < B["shred"] + 0.5)))
+boil = bandpass(rng.normal(0, 1, n), 100, 700); boil /= np.abs(boil).max()
+out += boil * 0.12 * vat * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 3.1 * T)))
+for k, f in enumerate([392, 523, 659, 784, 659, 784]):
+    tone(0.3 + 0.36 * k, f, 0.32, 0.035, "saw")
+for k in range(6):                                                       # camera shutters at the presser
+    noise(B["press"] + 0.3 + 0.27 * k + rng.uniform(0, 0.1), 0.05, 2000, 9000, 0.08, 0.001, 0.02)
+# s02: catapult creak, FIRE, whoosh into the sun, the sun burps
+noise(B["s02"] + 0.2, 0.6, 200, 900, 0.1, 0.05, 0.3)
+at(B["launch"], thump(70, 0.15), 1.0); at(B["launch"] + 0.22, thump(120, 0.08), 0.8); noise(B["launch"] + 0.22, 0.2, 500, 3000, 0.3, 0.002, 0.08)
+sweep(B["launch"] + 0.2, B["sunhit"] - B["launch"] - 0.2, 900, 300, 0.05, "saw")
+at(B["launch"] + 0.25, whoosh(1.2, 300, 3000), 0.3)
+noise(B["sunhit"], 1.2, 1000, 9000, 0.35, 0.003, 0.4); at(B["sunhit"], thump(40, 0.5), 0.9)
+for f in (B["hfs1"], B["wtf"], B["bro"], B["baby"]):
     at(f, thump(60, 0.15), 0.5); airhorn(f + 0.05)
-# s03: calculator beeps, sad trombone on "no draft"
-for k in range(5):
-    tone(B["calc"] + 0.6 + 0.12 * k, 2400, 0.06, 0.04)
-for k, f in enumerate([392, 370, 349, 330]):
-    tone(B["near"] + 0.2 + 0.45 * k, f, 0.5 if k < 3 else 1.1, 0.06, "saw")
-# s04: ice creak, cannon, whistle, crack + splash
-at(B["fire"], thump(55, 0.3), 0.9); noise(B["fire"], 0.5, 200, 3000, 0.35, 0.002, 0.2)
-m = int((B["hit"] - B["fire"]) * SR); tt = np.arange(m) / SR
-at(B["fire"], np.sin(2 * np.pi * np.cumsum(1400 - 600 * tt) / SR) * np.minimum(1, tt / 0.05), 0.05)
-shatter(B["hit"], 0.25); at(B["hit"], thump(45, 0.35), 1.0); noise(B["hit"] + 0.12, 1.0, 200, 3000, 0.4, 0.005, 0.3)
-# s05: the plunger, KABOOM, debris, the commissioner's whistle
-at(B["boom"] - 0.15, thump(300, 0.03), 0.3)
-at(B["boom"], thump(35, 0.6), 1.0); noise(B["boom"], 1.6, 80, 6000, 0.6, 0.002, 0.7)
-tone(B["commish"] + 0.1, 3000, 0.4, 0.06); tone(B["commish"] + 0.55, 3000, 0.25, 0.06)
-# s06: scribble, footsteps, cannonball yell-whoosh, sploosh
+# s03: record scratch on "no comment"
+sweep(B["nocomment"] - 0.05, 0.25, 1200, 200, 0.06, "saw")
+# s04: SHRED
+at(B["shred"], thump(45, 0.35), 1.0); noise(B["shred"], 1.4, 300, 8000, 0.45, 0.002, 0.5)
+for k in range(8):
+    at(B["shred"] + 0.05 * k, thump(180 + 30 * k, 0.03), 0.3)
+# s05: thunder x2
+for bt in (B["bolt1"], B["bolt2"]):
+    noise(bt, 0.12, 2000, 12000, 0.5, 0.001, 0.05); at(bt, thump(35, 0.7), 1.0); noise(bt + 0.05, 1.5, 40, 400, 0.6, 0.01, 0.6)
+noise(B["bolt2"] + 0.35, 2.0, 2000, 6000, 0.05, 0.1, 1.0)                 # sizzle
+at(B["bolt2"] + 0.3, thump(90, 0.12), 0.6)
+# s06: brat swoop, CHOMP, chewing, burp
+at(B["eat"], whoosh(0.4, 200, 1500), 0.35)
+at(B["chomp"], thump(80, 0.08), 1.0); noise(B["chomp"], 0.15, 300, 3000, 0.4, 0.001, 0.06)
+for k in range(6):
+    noise(B["chomp"] + 0.35 + 0.35 * k, 0.12, 200, 1500, 0.15, 0.01, 0.05)
+sweep(B["bro"] - 0.4, 0.5, 110, 70, 0.25, "saw")
+# s07: pen scribbles, trap door clunk, falling whistle
 noise(B["signs"] + 0.2, 1.2, 2000, 7000, 0.04, 0.05)
-for k in range(int((B["jump"] - B["run"]) / 0.18)):
-    at(B["run"] + 0.18 * k, thump(110, 0.03), 0.22)
-at(B["jump"], whoosh(1.0, 300, 3000), 0.3)
+at(B["drops"], thump(90, 0.06), 0.8); noise(B["drops"], 0.15, 300, 2000, 0.3, 0.002, 0.05)
+sweep(B["drops"] + 0.1, B["splash"] - B["drops"] - 0.1, 1800, 400, 0.05)
+# s08: sploosh
 noise(B["splash"], 1.0, 120, 2000, 0.6, 0.003, 0.35); at(B["splash"], thump(55, 0.25), 0.9)
-airhorn(B["draft"], 1.0, 0.1)
-# s07: draft chime, honk, crowd + football, the crowd losing it, confetti cannons
-tone(B["select"], 1047, 0.4, 0.05); tone(B["select"] + 0.2, 1319, 0.6, 0.05)
+for k in range(10):
+    at(B["splash"] + 0.4 + 0.12 * k + rng.uniform(0, 0.05), thump(300 + 60 * (k % 4), 0.03), 0.15)
+# s09-s11: draft chime, honk, ghosts, champs, the goose eats the GM
+tone(B["goose"] - 0.3, 1047, 0.4, 0.05); tone(B["goose"] - 0.1, 1319, 0.6, 0.05)
 honk1(B["goose"] + 0.1, 1.0, 0.4)
 for k in range(4):
-    at(B["tackle"] - 0.9 + 0.35 * k, whoosh(0.3, 300, 3000), 0.12); at(B["tackle"] - 0.6 + 0.35 * k, thump(70, 0.1), 0.5)
-roar2 = lowpass(rng.normal(0, 1, int(3.5 * SR)), 2200); roar2 /= np.abs(roar2).max()
+    at(B["block"] - 0.9 + 0.35 * k, whoosh(0.3, 300, 3000), 0.12)
+roar2 = lowpass(rng.normal(0, 1, int(3.0 * SR)), 2200); roar2 /= np.abs(roar2).max()
 at(B["sb"] - 0.3, roar2 * np.minimum(1, np.arange(len(roar2)) / SR / 0.3), 0.22)
 for k in range(3):
     at(B["sb"] + 0.12 * k, thump(90, 0.06), 0.5)
-honk1(B["fb5"] + 0.7, 1.0, 0.25)
+sweep(B["grow"], 0.4, 200, 60, 0.12, "saw")
+at(B["eats"] + 0.25, thump(70, 0.12), 0.9); slurp(B["eats"] + 0.3, 0.4, 0.15)
+honk1(B["eats"] + 0.9, 0.55, 0.4, 0.6)
 out = np.clip(out, -1, 1)
 sf.write(os.path.join(HERE, "sfx.wav"), out.astype(np.float32), SR)
 print("ok", len(out) / SR)

@@ -1,4 +1,4 @@
-"""Ep25 compositor: renders + overlays + captions -> video_silent.mp4.  python3 compose.py [preview_times...]"""
+"""Ep26 compositor: renders + overlays + captions -> video_silent.mp4.  python3 compose.py [preview_times...]"""
 import json, os, subprocess, sys, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "kit"))
 from overlays import *
@@ -13,8 +13,9 @@ B = json.load(open(f"{BASE}/beats.json"))
 DUR = TM[-1]["end"] + 0.6
 from edl import EDL
 E = EDL(BASE, DUR)
-SHOTS = [("s01_rule", 0.0), ("s02_cheese", B["s02"]), ("s03_count", B["s03"]), ("s04_ice", B["s04"]), ("s05_fans", B["s05"]),
-         ("s06_gm", B["s06"]), ("s07_draft", B["s07"])]
+SHOTS = [(n, B[k] if k else 0.0) for n, k in (("s01_press", None), ("s02_sun", "s02"), ("s03_nine", "s03"), ("s04_jet", "s04"), ("s05_bolt", "s05"),
+         ("s06_brat", "s06"), ("s07_trap", "s07"), ("s08_vat", "s08"), ("s09_pick", "s09"), ("s10_play", "s10"), ("s11_eat", "s11"))]
+SHOUT = ("_hfs", "_s")
 OV.CAP["start"] = 4.95; OV.CAP["y"] = 1420
 
 
@@ -22,7 +23,7 @@ def word_chunks(max_words=2):
     """captions from the real word timestamps; the FUCKING BRILLIANT shouts are left to the stamp"""
     words = []
     for ln in TM:
-        if ln["id"].endswith("_hfs"):
+        if ln["id"].endswith(SHOUT):
             continue
         for s, e, w in WJ[ln["id"]]:
             s, e = ln["start"] + s, ln["start"] + e
@@ -107,7 +108,7 @@ def title(img, t):
 
 HFS = {}                                                     # shout start -> [(word time, word)]
 for ln in TM:
-    if ln["id"].endswith("_hfs"):
+    if ln["id"].endswith(SHOUT):
         import re as _re
         script = [w for w in _re.sub(r"\[[a-z ]+\]", "", dict(json.load(open(f"{BASE}/lines.json")))[ln["id"]]).split()]
         HFS[round(ln["start"], 2)] = [(ln["start"] + a, (script[i] if i < len(script) else w).upper().strip(".,")) for i, (a, b_, w) in enumerate(WJ[ln["id"]])]
@@ -136,63 +137,6 @@ def brilliant(img, t, t0, t1, small=False):
     img.alpha_composite(L)
 
 
-def yardage(img, t):
-    t0, t1 = B["yards"] - 0.1, B["fb1"] - 0.1
-    if not (t0 <= t < t1):
-        return
-    L, d = layer()
-    p = ease_out_back(clamp((t - t0) / 0.3))
-    yd = int(400 * clamp((t - t0) / 0.7))
-    x0, y0 = W / 2 - 230, int(-260 + 470 * p)
-    rrect(d, (x0, y0, x0 + 460, y0 + 210), 30, DARK + (230,))
-    d.text((W / 2, y0 + 90), f"{yd}", font=F(120), fill=GOLDY, anchor="mm")
-    d.text((W / 2, y0 + 170), "YARDS", font=F(48), fill=WHITE, anchor="mm")
-    img.alpha_composite(L)
-
-
-def fuel(img, t):
-    t0, t1 = B["gas"] - 0.05, B["go"]
-    if not (t0 <= t < t1):
-        return
-    L, d = layer()
-    cx, cy, R = W / 2, 620, 230
-    p = pop(t, t0, 0.25)
-    rrect(d, (cx - R - 30, cy - R - 30, cx + R + 30, cy + 90), 40, DARK + (int(230 * p),))
-    for k in range(11):
-        a = math.radians(200 - k * 22)
-        r0, r1 = R - 34, R - 6
-        d.line((cx + r0 * math.cos(a), cy - r0 * math.sin(a), cx + r1 * math.cos(a), cy - r1 * math.sin(a)), fill=WHITE, width=8)
-    d.text((cx - R + 40, cy + 35), "E", font=F(60), fill=XRED, anchor="mm"); d.text((cx + R - 40, cy + 35), "F", font=F(60), fill=GRN, anchor="mm")
-    u = clamp((t - t0 - 0.15) / 0.5); u = 1 - (1 - u) ** 3
-    a = math.radians(200 - 220 * u + 3 * math.sin(t * 40) * u)
-    d.line((cx, cy, cx + (R - 50) * math.cos(a), cy - (R - 50) * math.sin(a)), fill=(255, 200, 30), width=14)
-    d.ellipse((cx - 24, cy - 24, cx + 24, cy + 24), fill=WHITE)
-    d.text((cx, cy - 95), "FUEL", font=F(50), fill=WHITE, anchor="mm")
-    img.alpha_composite(L)
-
-
-VMAX, ACC = 45.0, 75.0
-
-
-def mph(t):
-    a = max(0.0, t - B["go"])
-    if t >= B["launch"]:
-        return 200
-    return int(round(min(VMAX, ACC * a) / VMAX * 200))
-
-
-def speedo(img, t):
-    if not (B["go"] <= t < B["launch"] + 0.4) or B["fb3"] - 0.1 <= t < B["s05"]:
-        return
-    L, d = layer()
-    x0, y0 = W - 330, 150
-    rrect(d, (x0, y0, x0 + 270, y0 + 170), 26, DARK + (225,))
-    v = mph(t)
-    d.text((x0 + 135, y0 + 72), str(v), font=F(96), fill=XRED if v > 150 else WHITE, anchor="mm")
-    d.text((x0 + 135, y0 + 140), "MPH", font=F(36), fill=GOLDY, anchor="mm")
-    img.alpha_composite(L)
-
-
 def flash(img, t, t0, dur=0.2, peak=230, col=(255, 255, 255)):
     if t0 <= t < t0 + dur:
         a = int(peak * (1 - (t - t0) / dur))
@@ -202,27 +146,14 @@ def flash(img, t, t0, dur=0.2, peak=230, col=(255, 255, 255)):
 GREENY = (60, 200, 110)
 
 
-def landings():
-    return [B["jump0"] + i * 0.36 + 0.55 for i in range(9)]
-
-
 def dead(t):
-    """the running body count, and whether it has just been overruled"""
-    if t < B["s02"]:
+    if t < B["s02"] or t >= B["s09"]:
         return None
-    if t < B["s04"]:
-        return sum(1 for x in landings() if t >= x)
-    if t < B["hit"] + 0.2:
-        return 9
-    if t < B["boom"] + 0.15:
-        return 14
-    if t < B["commish"] + 0.3:
-        return 16
-    if t < B["splash"]:
-        return 14
-    if t < B["s07"]:
-        return 15
-    return None
+    n = 0
+    for k, v in (("sunhit", 9), ("shred", 11), ("bolt2", 12), ("chomp", 14), ("splash", 15)):
+        if t >= B[k]:
+            n = v
+    return n
 
 
 def counter(img, t):
@@ -231,60 +162,48 @@ def counter(img, t):
         return
     L, d = layer()
     x0, y0 = W - 360, 150
-    hot = (t >= B["boom"] + 0.15 and t < B["commish"] + 0.3)
     rrect(d, (x0, y0, x0 + 300, y0 + 150), 26, DARK + (225,))
     d.text((x0 + 150, y0 + 42), "DEAD", font=F(40), fill=WHITE, anchor="mm")
-    col = XRED if n < 15 else GREENY
-    if hot:
-        col = GOLDY
-    d.text((x0 + 150, y0 + 105), f"{n}/15", font=F(78), fill=col, anchor="mm")
-    if B["commish"] + 0.3 <= t < B["s06"] and B["s05"] <= t:
-        d.line((x0 + 40, y0 + 130, x0 + 260, y0 + 20), fill=XRED, width=10)
-    img.alpha_composite(L)
-
-
-def rulecard(img, t):
-    t0, t1 = B["rule"], B["s02"] - 0.1
-    if not (t0 <= t < t1):
-        return
-    L, d = layer()
-    p = ease_out_back(clamp((t - t0) / 0.3))
-    y0 = int(-300 + 560 * p)
-    rrect(d, (90, y0, W - 90, y0 + 300), 30, (250, 246, 235, 240))
-    d.text((W / 2, y0 + 55), "NFL DISASTER RULE", font=F(54), fill=XRED, anchor="mm")
-    d.text((W / 2, y0 + 140), "15+ PLAYERS DIE", font=F(76), fill=DARK, anchor="mm")
-    if t >= B["team"] - 0.3:
-        d.text((W / 2, y0 + 230), "= BRAND NEW TEAM", font=F(64), fill=(30, 140, 70), anchor="mm")
+    hot = any(0 <= t - B[k] < 0.5 for k in ("sunhit", "shred", "bolt2", "chomp", "splash"))
+    sc = 1.25 if hot else 1.0
+    d.text((x0 + 150, y0 + 105), f"{n}/15", font=F(int(78 * sc)), fill=GOLDY if hot else (XRED if n < 15 else GREENY), anchor="mm")
     img.alpha_composite(L)
 
 
 def overlays(img, t):
     title(img, t)
-    rulecard(img, t)
     counter(img, t)
-    tag(img, t, B["lures"], B["tsunami"], "FREE NACHOS", GOLDY, (W / 2, 330), size=58)
-    flash(img, t, B["tsunami"], 0.15, 160, (255, 200, 60))
-    stamp(img, t, B["tsunami"], B["fb1"] - 0.05, "CHEESE TSUNAMI", (255, 150, 20), y=560, size=104, rot=-6)
-    brilliant(img, t, B["fb1"], B["s03"])
-    stamp(img, t, B["near"], B["fuck"], "NEAR DISASTER", XRED, y=560, size=120, rot=5)
-    stamp(img, t, B["fuck"], B["s04"], "NO DRAFT", XRED, y=560, size=150, rot=-5)
-    tag(img, t, B["s04"] + 0.3, B["cracks"], "LAKE MICHIGAN", WHITE_, (W / 2, 330), size=56)
-    tag(img, t, B["cracks"], B["fire"], "BRATWURST CANNON", GOLDY, (W / 2, 330), size=56)
-    flash(img, t, B["hit"], 0.15, 200)
-    stamp(img, t, B["hit"], B["fourteen"], "KABRAT", XRED, y=560, size=170, rot=6)
-    brilliant(img, t, B["fb3"], B["s05"])
-    flash(img, t, B["boom"], 0.22, 240, (255, 220, 120))
-    stamp(img, t, B["boom"], B["commish"], "BOOM", XRED, y=560, size=220, rot=-7)
-    stamp(img, t, B["commish"] + 0.3, B["fb4"], "FANS DON'T COUNT", XRED, y=560, size=100, rot=4)
-    brilliant(img, t, B["fb4"], B["s06"])
-    stamp(img, t, B["signs"], B["run"], "1-DAY CONTRACT", GOLDY, y=560, size=104, rot=-5)
-    stamp(img, t, B["jump"], B["splash"], "CANNONBALL", GOLDY, y=520, size=130, rot=5)
-    flash(img, t, B["splash"], 0.15, 150, (255, 200, 60))
-    stamp(img, t, B["draft"], B["s07"], "DISASTER DRAFT!", GREENY, y=560, size=104, rot=-6)
-    stamp(img, t, B["goose"], B["play"], "THE GOOSE", GOLDY, y=520, size=170, rot=6)
-    stamp(img, t, B["tackle"], B["sb"], "CAN'T TACKLE A GHOST", XRED, y=520, size=78, rot=-4)
-    stamp(img, t, B["sb"], B["fb5"], "SUPER BOWL CHAMPS", GOLDY, y=520, size=84, rot=5)
-    brilliant(img, t, B["fb5"], DUR + 1, small=True)
+    tag(img, t, B["press"] + 0.95, B["trip"], "PRESS CONFERENCE", WHITE_, (W / 2, 330), size=56)
+    tag(img, t, B["trip"] + 0.6, B["s02"], "TEAM BUILDING TRIP", GOLDY, (W / 2, 330), size=56)
+    tag(img, t, B["s02"] + 0.6, B["launch"], "GIANT CHEESE CATAPULT", GOLDY, (W / 2, 330), size=54)
+    stamp(img, t, B["launch"], B["launch"] + 0.9, "FIRE!", XRED, y=560, size=200, rot=-6)
+    flash(img, t, B["sunhit"], 0.25, 230, (255, 220, 120))
+    stamp(img, t, B["sunhit"], B["hfs1"] - 0.03, "INTO THE SUN", (255, 150, 20), y=560, size=118, rot=5)
+    brilliant(img, t, B["hfs1"], B["s03"])
+    stamp(img, t, B["nocomment"], B["s04"], "NO COMMENT", XRED, y=560, size=130, rot=-5)
+    tag(img, t, B["s04"] + 0.3, B["suck"], "THE TEAM PLANE", WHITE_, (W / 2, 330), size=56)
+    flash(img, t, B["shred"], 0.15, 160)
+    stamp(img, t, B["shred"], B["wtf"] - 0.03, "SHREDDED", XRED, y=560, size=150, rot=6)
+    brilliant(img, t, B["wtf"], B["s05"])
+    tag(img, t, B["s05"] + 0.3, B["bolt1"], "LONG SNAPPER", WHITE_, (W / 2, 330), size=56)
+    flash(img, t, B["bolt1"], 0.12, 255, (220, 235, 255)); flash(img, t, B["bolt2"], 0.14, 255, (220, 235, 255))
+    stamp(img, t, B["bolt1"], B["bolt2"], "ZAP", (120, 190, 255), y=560, size=200, rot=-6)
+    stamp(img, t, B["bolt2"], B["purpose"], "ZAP ZAP", (120, 190, 255), y=560, size=180, rot=6)
+    stamp(img, t, B["purpose"], B["s06"], "ON PURPOSE", GOLDY, y=560, size=124, rot=-4)
+    tag(img, t, B["s06"] + 0.3, B["eat"], "40 FOOT BRATWURST", GOLDY, (W / 2, 330), size=54)
+    stamp(img, t, B["chomp"], B["fourteen"], "CHOMP", XRED, y=560, size=200, rot=5)
+    brilliant(img, t, B["bro"], B["s07"])
+    stamp(img, t, B["signs"], B["drops"], "1-DAY CONTRACT", GOLDY, y=560, size=104, rot=-5)
+    stamp(img, t, B["drops"], B["s08"], "TRAP DOOR", XRED, y=560, size=150, rot=5)
+    tag(img, t, B["s08"] + 0.2, B["splash"], "BOILING LITE BEER", GOLDY, (W / 2, 330), size=54)
+    flash(img, t, B["splash"], 0.15, 150, (255, 210, 80))
+    stamp(img, t, B["splash"], B["baby"] - 0.03, "SPLOOSH", GOLDY, y=560, size=170, rot=-6)
+    brilliant(img, t, B["baby"], B["s09"])
+    stamp(img, t, B["goose"], B["s10"], "FIRST PICK", GOLDY, y=560, size=150, rot=6)
+    tag(img, t, B["s10"] + 0.2, B["sb"], "GHOST O-LINE", (190, 230, 255), (W / 2, 330), size=58)
+    stamp(img, t, B["sb"], B["s11"], "SUPER BOWL CHAMPS", GOLDY, y=520, size=84, rot=5)
+    stamp(img, t, B["eats"] + 0.4, B["hfs2"], "GM: EATEN", XRED, y=560, size=150, rot=-5)
+    brilliant(img, t, B["hfs2"], DUR + 1, small=True)
 
 
 def frame(T):
@@ -298,7 +217,7 @@ def frame(T):
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         for x in sys.argv[1:]:
-            frame(E.old_to_new(float(x))).resize((540, 960)).save(f"/tmp/prev25_{float(x):05.1f}.jpg", quality=85)
+            frame(E.old_to_new(float(x))).resize((540, 960)).save(f"/tmp/prev26_{float(x):05.1f}.jpg", quality=85)
         sys.exit()
     n = int(E.new_dur() * FPS)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
