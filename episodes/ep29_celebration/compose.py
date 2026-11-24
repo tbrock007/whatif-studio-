@@ -171,12 +171,12 @@ def counter(img, t):
 def overlays(img, t):
     title(img, t)
     counter(img, t)
-    stamp(img, t, B["spike"], B["flag1"] - 0.05, "SPIKE", WHITE_, y=600, size=150, rot=-5)
+    stamp(img, t, B["spike"], B["flag1"] - 0.05, "SPIKE", XRED, y=600, size=150, rot=-5)
     for k in FLAGS:
         stamp(img, t, B[k] + 0.35, B[k] + 1.4, "FLAG! 15 YDS", (255, 215, 40), y=600, size=120, rot=5)
-    stamp(img, t, B["flip"] + 0.4, B["flag2"] - 0.05, "BACKFLIP", WHITE_, y=600, size=150, rot=-6)
+    stamp(img, t, B["flip"] + 0.4, B["flag2"] - 0.05, "BACKFLIP", GOLDY, y=600, size=140, rot=-6)
     tag(img, t, B["moto"], B["jump"], "WHERE DID THAT COME FROM", GOLDY, (W / 2, 360), size=50)
-    stamp(img, t, B["jump"] + 0.3, B["hfs1"] - 0.05, "OVER THE BENCH", GOLDY, y=600, size=110, rot=-5)
+    stamp(img, t, B["jump"] + 0.3, B["hfs1"] - 0.05, "OVER THE BENCH", GOLDY, y=600, size=92, rot=-5)
     brilliant(img, t, B["hfs1"], B["s04"])
     tag(img, t, B["s04"] + 0.8, B["crush"], "MONSTER TRUCK", WHITE_, (W / 2, 360), size=58)
     stamp(img, t, B["crush"] + 0.2, B["cooler"], "CRUNCH", XRED, y=600, size=170, rot=6)
@@ -184,7 +184,7 @@ def overlays(img, t):
     stamp(img, t, B["kicker"], B["flag3"] + 0.3, "KICKER: FLAT", XRED, y=600, size=120, rot=5)
     brilliant(img, t, B["wtf"], B["s05"])
     flash(img, t, B["fires"], 0.15, 160)
-    stamp(img, t, B["fires"] + 0.65, B["fine"] - 0.05, "JUMBOTRON: DEAD", XRED, y=600, size=100, rot=-5)
+    stamp(img, t, B["fires"] + 0.65, B["fine"] - 0.05, "JUMBOTRON: DEAD", XRED, y=600, size=82, rot=-5)
     brilliant(img, t, B["fine"], B["s06"])
     tag(img, t, B["builds"], B["launch"], "ROCKET (HOMEMADE)", WHITE_, (W / 2, 360), size=54)
     stamp(img, t, B["launch"] + 0.1, B["moon"], "LIFTOFF", (255, 140, 20), y=600, size=150, rot=-5)
@@ -192,7 +192,7 @@ def overlays(img, t):
     stamp(img, t, B["moonspike"] + 0.1, B["refup"], "MOON SPIKE", GOLDY, y=600, size=130, rot=5)
     tag(img, t, B["refup"] + 0.2, B["flag5"], "THE REF FOLLOWED HIM", WHITE_, (W / 2, 360), size=52)
     brilliant(img, t, B["exc"], B["s07"])
-    stamp(img, t, B["honk"], B["walk"] + 0.6, "HONK.", WHITE_, y=600, size=170, rot=-4)
+    stamp(img, t, B["honk"], B["walk"] + 0.6, "HONK.", GOLDY, y=600, size=170, rot=-4)
     stamp(img, t, B["walk"] + 0.8, B["hfs2"] - 0.05, "NO FLAG", (90, 220, 120), y=600, size=150, rot=5)
     brilliant(img, t, B["hfs2"], DUR + 1, small=True)
 
