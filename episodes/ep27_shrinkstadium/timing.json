@@ -1,0 +1,119 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if every touchdown shrank the whole fucking stadium by ten percent? Opening drive. Touchdown. Ninety percent. Nobody notices.",
+  "start": 0.2,
+  "end": 7.349,
+  "pauses": [
+   [
+    3.88,
+    4.1
+   ]
+  ]
+ },
+ {
+  "id": "01_deck",
+  "text": "Three touchdowns in. Seventy-three percent. The upper deck folds down onto the lower deck and the nosebleed seats become a fucking fan sandwich.",
+  "start": 7.599,
+  "end": 16.555,
+  "pauses": [
+   [
+    9.02,
+    9.26
+   ]
+  ]
+ },
+ {
+  "id": "01_hfs",
+  "text": "HOLY FUCKING SHIT!",
+  "start": 16.805,
+  "end": 17.777,
+  "pauses": []
+ },
+ {
+  "id": "02_half",
+  "text": "Halftime. Nine touchdowns. Thirty-nine percent. The field is forty yards long. The punter just quits. The halftime show is a guy with a kazoo standing on the fifty because that's all that fits.",
+  "start": 18.027,
+  "end": 28.704,
+  "pauses": [
+   [
+    20.76,
+    20.97
+   ],
+   [
+    22.72,
+    23.06
+   ],
+   [
+    24.36,
+    24.73
+   ]
+  ]
+ },
+ {
+  "id": "02_s",
+  "text": "BRO, IT'S TINY!",
+  "start": 28.954,
+  "end": 30.32,
+  "pauses": []
+ },
+ {
+  "id": "03_q4",
+  "text": "Fourth quarter. Twenty-two touchdowns. Ten percent. The linemen are wedged between the goalposts. The ref has to make calls from the parking lot. The running back scores by falling forward.",
+  "start": 30.57,
+  "end": 40.709,
+  "pauses": [
+   [
+    33.29,
+    33.76
+   ],
+   [
+    35.7,
+    35.92
+   ],
+   [
+    38.01,
+    38.24
+   ]
+  ]
+ },
+ {
+  "id": "03_s",
+  "text": "WHAT THE FUCK!",
+  "start": 40.959,
+  "end": 42.659,
+  "pauses": [
+   [
+    42.26,
+    42.62
+   ]
+  ]
+ },
+ {
+  "id": "04_end",
+  "text": "Touchdown forty-four. One percent. The stadium shrinks so small it fits around the quarterback's finger like a fucking ring. He puts the whole stadium in his pocket. Sixty thousand fans, still cheering, in his pocket.",
+  "start": 42.909,
+  "end": 55.464,
+  "pauses": [
+   [
+    44.31,
+    44.54
+   ],
+   [
+    45.32,
+    45.69
+   ],
+   [
+    51.99,
+    52.21
+   ]
+  ]
+ },
+ {
+  "id": "04_hfs",
+  "text": "holy fucking shit.",
+  "start": 55.714,
+  "end": 56.673,
+  "pauses": []
+ }
+]
