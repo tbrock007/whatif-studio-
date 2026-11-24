@@ -60,9 +60,13 @@ _lp = _wt.nodes.new("ShaderNodeLightPath"); _mx = _wt.nodes.new("ShaderNodeMixSh
 _wo = next(n for n in _wt.nodes if n.type == "OUTPUT_WORLD")
 _wt.links.new(_lp.outputs["Is Camera Ray"], _mx.inputs[0]); _wt.links.new(wn.outputs[0], _mx.inputs[1]); _wt.links.new(_bg2.outputs[0], _mx.inputs[2])
 _wt.links.new(_mx.outputs[0], _wo.inputs["Surface"])
-for o in bpy.data.objects:
-    if o.type == "LIGHT" and o.data.type == "SUN":
-        o.data.energy = 3.0; o.data.color = (1.0, 0.94, 0.84)
+_suns = 0
+for o in bpy.data.objects:                                       # one shadow sun only; the kit's 5 shadowed area lights (an
+    if o.type == "LIGHT" and o.data.type == "AREA":             # indoor-court rig) made every frame ~8x slower on the farm
+        o.hide_render = True; o.data.energy = 0.0
+    elif o.type == "LIGHT" and o.data.type == "SUN":
+        o.data.energy = 3.0 if _suns == 0 else 0.0; o.data.color = (1.0, 0.94, 0.84); o.data.use_shadow = _suns == 0
+        o.hide_render = _suns > 0; _suns += 1
 for rz in (150, 60):
     bpy.ops.object.light_add(type="SUN", location=(0, 0, 60))
     f = bpy.context.object; f.data.energy = 1.6; f.data.use_shadow = False; f.rotation_euler = (math.radians(58), 0, math.radians(rz))
