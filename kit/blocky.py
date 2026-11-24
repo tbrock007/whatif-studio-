@@ -59,6 +59,19 @@ def blockify(g, kit=None, look=None):
         box(n + "_bbeard", (2 * hw * 1.02, 0.05 * s, 0.1 * s), (0, fy - 0.01 * s, 0.05 * s), BM, g.neck)
         for sx in (-1, 1):
             box(n + "_bburn", (0.05 * s, fy * 1.2, 0.26 * s), (sx * hw * 1.0, 0.1 * fy, 0.17 * s), BM, g.neck)
+    if kit.get("football"):                                 # helmet shell (top/sides/back, face left open), facemask, pads
+        HL = _m("helm", kit.get("helmet", (0.95, 0.75, 0.15)))
+        FM = _m("fmask", (0.75, 0.76, 0.8))
+        box(n + "_bhelm", (2 * hw * 1.16, 2 * fy * 1.14, 0.2 * s), (0, -0.01 * s, 0.66 * s), HL, g.neck)
+        box(n + "_bhelmb", (2 * hw * 1.16, 0.1 * s, 0.5 * s), (0, -fy * 1.08, 0.38 * s), HL, g.neck)
+        for sx in (-1, 1):
+            box(n + "_bhelms", (0.07 * s, 2 * fy * 1.1, 0.42 * s), (sx * hw * 1.1, 0, 0.42 * s), HL, g.neck)
+        for zz in (0.12, 0.24):
+            box(n + "_bmask", (2 * hw * 1.05, 0.03 * s, 0.03 * s), (0, fy + 0.06 * s, zz * s), FM, g.neck)
+        box(n + "_bmaskv", (0.03 * s, 0.03 * s, 0.2 * s), (0, fy + 0.06 * s, 0.18 * s), FM, g.neck)
+        box(n + "_bpads", (2 * tw * 1.35, 2 * td * 1.15, 0.16 * s), (0, 0, 0.44 * s), J, g.torso)
+        if kit.get("number") is not None:
+            pass
     # arms
     AM = J if kit.get("sleeves") else SK
     for side in ("L", "R"):
@@ -73,5 +86,5 @@ def blockify(g, kit=None, look=None):
             box(n + "_bshin", (0.136 * s, 0.146 * s, shin * 0.55), (0, 0, -shin * 0.22), SK, lb["kn"])
         box(n + "_bshoe", (0.15 * s, 0.27 * s, foot + 0.02 * s), (0, 0.05 * s, -shin - foot / 2), SHOE, lb["kn"])
     for o in g.root.children_recursive:                    # caps/brims/hair would shade the whole face grey
-        if any(k in o.name for k in ("_bcap", "_bbrim", "_bhair")):
+        if any(k in o.name for k in ("_bcap", "_bbrim", "_bhair", "_bhelm")):
             o.visible_shadow = False
