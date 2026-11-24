@@ -41,7 +41,7 @@ def word_chunks(max_words=2):
     return chunks
 
 
-CHUNKS = word_chunks()
+CHUNKS = []
 GOLDY = (250, 200, 40); XRED = (215, 30, 40); DARK = (10, 12, 26); GRN = (40, 190, 80); WHITE_ = (245, 245, 245); PINK = (240, 90, 160)
 _cache = {}
 
@@ -96,7 +96,7 @@ def title(img, t):
         return
     a = fade(t, -1, 3.4, 0.25)
     L, d = layer()
-    rows = [("WHAT IF THE PACKERS O-LINE", WHITE, 0.1, 74), ("GREW 10%", GOLDY, 0.6, 110), ("ON EVERY BEAT?", (90, 220, 120), 1.2, 96)]
+    rows = [("WHAT IF THE PACKERS O-LINE", WHITE, 0.1, 62), ("GREW 10%", GOLDY, 0.6, 110), ("ON EVERY BEAT?", (90, 220, 120), 1.2, 96)]
     for i, (txt, col, t0, sz) in enumerate(rows):
         p = pop(t, t0, 0.3)
         if p > 0:
@@ -178,12 +178,12 @@ def counter(img, t):
     ft = 6.4167 * scale_at(t)
     L, d = layer()
     x0, y0 = 60, 150
-    rrect(d, (x0, y0, x0 + 430, y0 + 250), 26, DARK + (215,))
+    rrect(d, (x0, y0, x0 + 500, y0 + 260), 26, DARK + (215,))
     d.text((x0 + 30, y0 + 22), "O-LINE HEIGHT", font=F(34), fill=(200, 200, 210))
     d.text((x0 + 30, y0 + 62), hfmt(ft), font=F(78), fill=GOLDY)
     cmp_ = next((n for h, n in CMP if ft >= h), "AN NFL LINEMAN")
-    d.text((x0 + 30, y0 + 160), "TALLER THAN" if ft >= 10 else "SIZE OF", font=F(26), fill=(200, 200, 210))
-    d.text((x0 + 30, y0 + 192), cmp_, font=F(34 if len(cmp_) < 20 else 28), fill=WHITE)
+    d.text((x0 + 30, y0 + 160), "TALLER THAN" if ft >= 10 else "SIZE OF", font=F(30), fill=(200, 200, 210))
+    d.text((x0 + 30, y0 + 192), cmp_, font=F(38 if len(cmp_) < 18 else 32), fill=WHITE)
     n = sum(1 for k in range(B["plays"]) if t >= ptime(k, B["sack"]))
     hot = any(0 <= t - ptime(k, B["sack"]) < 0.45 for k in range(B["plays"]))
     x1 = W - 360
