@@ -1,0 +1,131 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if every touchdown celebration had to be crazier than the last one? Touchdown one. He spikes the ball. The ref throws a fucking flag. Fifteen yards.",
+  "start": 0.2,
+  "end": 8.885,
+  "pauses": [
+   [
+    3.59,
+    3.82
+   ],
+   [
+    4.57,
+    4.85
+   ],
+   [
+    5.62,
+    5.8
+   ],
+   [
+    7.64,
+    7.86
+   ]
+  ]
+ },
+ {
+  "id": "01_flip",
+  "text": "Touchdown two. He runs up the goalpost and does a backflip off the fucking crossbar. Flag.",
+  "start": 9.135,
+  "end": 14.945,
+  "pauses": [
+   [
+    10.25,
+    10.57
+   ],
+   [
+    14.05,
+    14.48
+   ]
+  ]
+ },
+ {
+  "id": "02_moto",
+  "text": "Touchdown three. He rips a motorcycle out of the turf and jumps the other team's entire fucking bench.",
+  "start": 15.195,
+  "end": 20.754,
+  "pauses": []
+ },
+ {
+  "id": "02_hfs",
+  "text": "HOLY FUCKING SHIT!",
+  "start": 21.004,
+  "end": 21.71,
+  "pauses": []
+ },
+ {
+  "id": "03_truck",
+  "text": "Touchdown four. Monster truck. It crushes the bench, the Gatorade cooler, and the fucking kicker. Flag. Fifteen yards.",
+  "start": 21.96,
+  "end": 29.443,
+  "pauses": [
+   [
+    23.0,
+    23.18
+   ],
+   [
+    27.45,
+    27.81
+   ]
+  ]
+ },
+ {
+  "id": "03_s",
+  "text": "WHAT THE FUCK!",
+  "start": 29.693,
+  "end": 30.956,
+  "pauses": []
+ },
+ {
+  "id": "04_cannon",
+  "text": "Touchdown five. He climbs into a cannon and fires himself straight through the fucking jumbotron.",
+  "start": 31.206,
+  "end": 36.563,
+  "pauses": [
+   [
+    32.32,
+    32.52
+   ]
+  ]
+ },
+ {
+  "id": "04_s",
+  "text": "BRO, HE'S FINE!",
+  "start": 36.813,
+  "end": 37.92,
+  "pauses": []
+ },
+ {
+  "id": "05_rocket",
+  "text": "Touchdown six. He builds a rocket on the fifty yard line, flies to the fucking moon, and spikes the ball on the moon. The ref follows him all the way up there. And throws the flag. On the moon.",
+  "start": 38.17,
+  "end": 49.14,
+  "pauses": [
+   [
+    48.25,
+    48.45
+   ]
+  ]
+ },
+ {
+  "id": "05_s",
+  "text": "EXCESSIVE FUCKING CELEBRATION!",
+  "start": 49.39,
+  "end": 51.508,
+  "pauses": []
+ },
+ {
+  "id": "06_goose",
+  "text": "Then the goose scores. No dance. No rocket. He just honks once and walks off. Best celebration in league history.",
+  "start": 51.758,
+  "end": 58.814,
+  "pauses": []
+ },
+ {
+  "id": "06_hfs",
+  "text": "holy fucking shit.",
+  "start": 59.064,
+  "end": 59.938,
+  "pauses": []
+ }
+]
