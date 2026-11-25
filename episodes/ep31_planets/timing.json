@@ -1,0 +1,121 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if every quarter of the Super Bowl was played on a different planet? First quarter. The moon. One sixth of Earth's gravity. The punter kicks it three hundred yards, and it hangs in the air for twenty-seven fucking seconds.",
+  "start": 0.2,
+  "end": 11.54,
+  "pauses": [
+   [
+    3.32,
+    3.56
+   ],
+   [
+    6.5,
+    6.72
+   ]
+  ]
+ },
+ {
+  "id": "00_hfs",
+  "text": "HOLY FUCKING SHIT!",
+  "start": 11.79,
+  "end": 12.746,
+  "pauses": []
+ },
+ {
+  "id": "01_moon",
+  "text": "Receivers jump eighteen feet. A linebacker misses a tackle and just floats into the upper deck.",
+  "start": 12.996,
+  "end": 18.286,
+  "pauses": [
+   [
+    14.7,
+    15.05
+   ]
+  ]
+ },
+ {
+  "id": "02_mars",
+  "text": "Second quarter. Mars. The punt goes a hundred and thirty yards, the sky is fucking orange, and everybody's nose is bleeding.",
+  "start": 18.536,
+  "end": 25.169,
+  "pauses": [
+   [
+    19.86,
+    20.1
+   ]
+  ]
+ },
+ {
+  "id": "02_s",
+  "text": "BRO, WE'RE ON MARS!",
+  "start": 25.419,
+  "end": 26.752,
+  "pauses": []
+ },
+ {
+  "id": "03_jup",
+  "text": "Third quarter. Jupiter. Two and a half times Earth's gravity. Every lineman weighs six hundred pounds. The punt goes twenty yards. Nobody can stand up, so they just crawl at each other.",
+  "start": 27.002,
+  "end": 37.426,
+  "pauses": [
+   [
+    27.67,
+    27.88
+   ]
+  ]
+ },
+ {
+  "id": "03_s",
+  "text": "WHAT THE FUCK!",
+  "start": 37.676,
+  "end": 38.713,
+  "pauses": []
+ },
+ {
+  "id": "04_sun",
+  "text": "Fourth quarter. The fucking sun. Twenty-eight times gravity. Your helmet weighs a hundred and forty pounds. The punt goes six feet. Everybody is flat as a pancake, and also on fire.",
+  "start": 38.963,
+  "end": 50.991,
+  "pauses": [
+   [
+    41.42,
+    41.71
+   ]
+  ]
+ },
+ {
+  "id": "04_s",
+  "text": "IT'S TEN THOUSAND DEGREES!",
+  "start": 51.241,
+  "end": 53.211,
+  "pauses": []
+ },
+ {
+  "id": "05_goose",
+  "text": "Only one player is still standing. The goose. He picks up the ball and waddles ninety-nine yards for the touchdown. On the sun.",
+  "start": 53.461,
+  "end": 60.904,
+  "pauses": [
+   [
+    55.18,
+    55.48
+   ],
+   [
+    56.21,
+    56.56
+   ],
+   [
+    59.66,
+    59.88
+   ]
+  ]
+ },
+ {
+  "id": "05_hfs",
+  "text": "holy fucking shit.",
+  "start": 61.154,
+  "end": 62.719,
+  "pauses": []
+ }
+]
