@@ -50,8 +50,8 @@ def pluck(f, d=0.3):
 
 
 K, C, H, HO = kick(), clap(), hat(), hat(True)
-ROOTS = [55.0, 55.0, 43.65, 49.0]                       # A, A, F, G (808s)
-LEAD = [440, 523.25, 659.25, 587.33, 523.25, 440, 392, 440]
+ROOTS = [55.0, 43.65, 65.41, 49.0]                      # A, F, C, G (808s) -- v2: moving bass line
+LEAD = [659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 659.25, 523.25]
 t0 = B["t0"]; nb = int((DUR - t0) / BT)
 last = B["throws"]
 for b in range(-2, nb):
@@ -67,6 +67,11 @@ for b in range(-2, nb):
         at(t + s16 * BT / 4, H, 0.12 if s16 % 2 == 0 else 0.07)
     if beat == 3:
         at(t + BT / 2, HO, 0.12)
+    if bar % 4 == 3 and beat == 3:                                 # v2: hat roll into every 4th bar
+        for r in range(6):
+            at(t + r * BT / 6, H, 0.1)
+    if bar % 2 == 1 and beat == 3:                                 # v2: extra clap on the and-of-4
+        at(t + BT / 2, C, 0.25)
     if beat == 0:
         at(t, bass(ROOTS[bar % 4], BT * 3.5), 0.5)
     if big and b >= 0:

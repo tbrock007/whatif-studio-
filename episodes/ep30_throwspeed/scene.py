@@ -7,7 +7,7 @@ from goof import *
 from field import *
 import street as STR
 import world as WD
-from mathutils import Matrix, Euler
+from mathutils import Matrix, Euler, Quaternion
 from blocky import blockify
 import random as _rnd
 TAU = 2 * math.pi
@@ -301,7 +301,8 @@ def confetti(t, t0, center):
 # ================================================================ timeline
 BT = 60 / B["bpm"]
 NT = B["throws"]
-REL = V(0.35, 0.25, 2.05)                                              # release point, relative to the QB
+_REL = []
+HB_SLOT = 3                                                             # pool ball used as the one in his hand
 
 
 def ti(i):
@@ -312,19 +313,64 @@ def mph(i):
     return B["v0"] * B["rate"] ** i
 
 
+# ---------------------------------------------------------------- the throwing motion
+ARM_KEYS = [(-0.32, (80, 18), 70, (40, -10), 30, 0.0),                 # carry
+            (-0.09, (168, 28), 112, (95, -12), 8, -9.0),               # cocked, ball by the ear, left arm aims
+            (0.12, (112, 8), 6, (55, -14), 20, 6.0),                    # release, arm long
+            (0.30, (30, -6), 22, (20, -8), 30, 20.0),                   # follow-through
+            (0.52, (80, 18), 70, (40, -10), 30, 2.0)]                  # back to carry
+
+
+def arm_at(a):
+    a = max(ARM_KEYS[0][0], min(ARM_KEYS[-1][0], a))
+    for k0, k1 in zip(ARM_KEYS, ARM_KEYS[1:]):
+        if a <= k1[0]:
+            u = ease((a - k0[0]) / (k1[0] - k0[0]))
+            return ((lerp(k0[1][0], k1[1][0], u), lerp(k0[1][1], k1[1][1], u)), lerp(k0[2], k1[2], u),
+                    (lerp(k0[3][0], k1[3][0], u), lerp(k0[3][1], k1[3][1], u)), lerp(k0[4], k1[4], u), lerp(k0[5], k1[5], u))
+    k = ARM_KEYS[-1]
+    return k[1], k[2], k[3], k[4], k[5]
+
+
+def qb_pose(a, ex="smug"):
+    aR, eR, aL, eL, ln = arm_at(a)
+    QB.set_face(ex)
+    QB.pose(QBP.x, QBP.y, 0, armR=aR, elR=eR, armL=aL, elL=eL, lean=ln, legL=-12, legR=14)
+
+
+def REL():
+    """where the ball actually leaves his hand (measured once off the release pose)"""
+    if not _REL:
+        qb_pose(0.12); WD.settle()
+        _REL.append(QB.limbs["R"]["hand"].matrix_world.translation - V(QBP.x, QBP.y, 0) + V(0, 0.12, 0.05))
+    return _REL[0]
+
+
+REL()
+
+
+# ---------------------------------------------------------------- the receiver
+def stageB_base(c):
+    """where he's lying after hit c (stage B: every ball knocks him back on his ass)"""
+    return WRP.y + S(14) + 1.1 * (c - 14)
+
+
 def slide(j):
-    return 0.15 * 1.13 ** j if j < 15 else 1.2
+    return 0.15 * 1.13 ** j
 
 
 def S(c):
-    return sum(slide(j) for j in range(c + 1)) if c >= 0 else 0.0
+    return sum(slide(j) for j in range(min(c, 14) + 1)) if c >= 0 else 0.0
 
 
 def target(i):
+    if i < 15:
+        return V(0, WRP.y + S(i - 1) - 0.5, 1.32)                       # his hands
     if i < 24:
-        return WRP + V(0, S(i - 1), 1.2)
+        y = stageB_base(i - 1)
+        return V(0, y - 0.25, 1.32 if i == 15 else 0.72)                # chest (sitting up)
     if i < 27:
-        return WRP + V((i - 25) * 1.8, 0.0, 1.2)
+        return WRP + V((i - 25) * 1.8, -0.5, 1.32)
     if i == 27:
         return V(JT.x - 2.0, JT.y - 0.1, JT.z + 1.0)
     if i < 60:
@@ -336,7 +382,7 @@ def flight(i):
     tg = target(i)
     if tg is None:
         return 9.0
-    d = (tg - (QBP + REL)).length
+    d = (tg - (QBP + REL())).length
     return max(0.05, min(0.55, d / (mph(i) * 0.447)))
 
 
@@ -345,21 +391,37 @@ def arrive(i):
 
 
 def ball_at(i, t):
-    """position of throw i at time t (None if not in the air)"""
+    """(position, velocity dir, state) of throw i, or None. state: fly / held / pop"""
     r0 = ti(i) + 0.12
     if t < r0:
         return None
     a = t - r0
-    R = QBP + REL
+    R = QBP + REL()
     if i == NT - 1:                                                    # the orbital one
         d = V(0, 0.55, 0.835).normalized()
-        return R + d * (90.0 * a + 25 * a * a)
+        return R + d * (90.0 * a + 25 * a * a), d, "fly"
     fl = flight(i)
-    if a > fl:
-        return None
-    u = a / fl
     tg = target(i)
-    return R.lerp(tg, u) + V(0, 0, 1.4 * fl * math.sin(u * math.pi))
+    arc = 1.2 * fl
+    if a <= fl:
+        u = a / fl
+        p = R.lerp(tg, u) + V(0, 0, arc * math.sin(u * math.pi))
+        dv = (tg - R) + V(0, 0, arc * math.pi * math.cos(u * math.pi))
+        return p, dv.normalized(), "fly"
+    b = a - fl
+    if i < 15:                                                         # caught: stays in his hands until the next one lands
+        if b < BT - 0.05:
+            return None, None, "held"
+        return None
+    if i < 27:                                                         # deflects off him: up and back over his head
+        if b < 0.7:
+            v0 = V(0.6 * math.sin(i * 1.7), 4.0, 6.5)
+            p = tg + V(v0.x * b, v0.y * b, v0.z * b - 9.8 * b * b)
+            if p.z < 0.12:
+                p.z = 0.12
+            return p, V(0, 0.4, 1).normalized(), "pop"
+        return None
+    return None
 
 
 def reset(t):
@@ -379,33 +441,56 @@ def place_trail(tr, p, back, L):
     tr.rotation_mode = "QUATERNION"; tr.rotation_quaternion = d.to_track_quat("Z", "Y")
 
 
+def spiral(b, d, t):
+    """nose along the flight path, spinning on its long axis"""
+    q = d.to_track_quat("Y", "Z")
+    roll = Quaternion(V(0, 1, 0), t * 40.0)
+    b.rotation_mode = "QUATERNION"; b.rotation_quaternion = q @ roll
+
+
 def balls(t):
     k = 0
     for i in range(NT):
-        if k >= len(BALLS):
+        if k >= HB_SLOT:
             break
-        p = ball_at(i, t)
-        if p is None:
+        r = ball_at(i, t)
+        if r is None:
             continue
+        p, d, st = r
         b, tr, ftr = BALLS[k]; k += 1
         hot = i >= 44
         b.data.materials[0] = FIREB if hot else PIG
-        b.location = p; b.rotation_euler = (t * 20, 0, 0)
-        R = QBP + REL
+        if st == "held":                                               # tucked in the receiver's hands
+            g = WRS[0]
+            hL = g.limbs["L"]["hand"].matrix_world.translation; hR = g.limbs["R"]["hand"].matrix_world.translation
+            b.location = (hL + hR) / 2 + V(0, -0.05, 0.0)
+            b.rotation_mode = "XYZ"; b.rotation_euler = (0, 0, math.pi / 2)
+            continue
+        b.location = p
+        spiral(b, d, t) if st == "fly" else (setattr(b, "rotation_mode", "XYZ"), setattr(b, "rotation_euler", (t * 14, t * 9, 0)))
+        if st != "fly":
+            continue
+        R = QBP + REL()
         v = mph(i)
-        L = min((p - R).length, 1.5 + max(0.0, (v - 120) / 40.0))
+        L = min((p - R).length, 0.6 + max(0.0, (v - 90) / 40.0))
         if L > 0.3:
-            place_trail(ftr if hot else tr, p, R - p, L)
+            place_trail(ftr if hot else tr, p, -d, L)
             if hot:
-                place_trail(tr, p, R - p, L * 0.6)
+                place_trail(tr, p, -d, L * 0.6)
 
 
 def qb(t, i, fire=False):
-    """a throw on every beat"""
-    u = clamp((t - (ti(i) - 0.15)) / 0.3)
-    QB.set_face("smug" if i < 30 else "hyped")
-    QB.pose(QBP.x, QBP.y, 0, armR=(lerp(115, 40, u), lerp(25, 10, u)), elR=lerp(115, 10, u), armL=(lerp(45, 20, u), -10), elL=40, lean=lerp(-4, 18, u))
+    """a throw on every beat: carry, cock, release, follow through, reload"""
+    a = t - ti(i)
+    qb_pose(a, "smug" if i < 30 else "hyped")
     WD.settle()
+    # the next ball is already in his hand once he's reloaded
+    loaded = a < 0.12 or a > 0.4
+    if loaded and t < B["orbit"]:
+        b, tr, ftr = BALLS[HB_SLOT]
+        h = QB.limbs["R"]["hand"].matrix_world.translation
+        b.data.materials[0] = FIREB if i >= 44 else PIG
+        b.location = h + V(0, 0.06, 0.06); b.rotation_mode = "XYZ"; b.rotation_euler = (math.radians(-20), 0, 0)
     if fire:
         h = QB.limbs["R"]["hand"].matrix_world.translation
         for k, o in enumerate(FLAMES):
@@ -414,32 +499,58 @@ def qb(t, i, fire=False):
 
 
 def cur_throw(t):
-    return int(max(0, min(NT - 1, round((t - B["t0"]) / BT))))
+    return int(max(0, min(NT - 1, math.floor((t - B["t0"] + 0.32) / BT))))
+
+
+def back_fall(g, p, ang, ex="flop", arms=(150, 25)):
+    """knocked backward, away from the QB (he faces -y, so he goes down toward +y)"""
+    g.set_face(ex)
+    g.pose(0, 0, 0, armL=arms, armR=arms, elL=15, elR=15, legL=-10 + 0.25 * ang, legR=10 + 0.25 * ang)
+    r_ = g.root; r_.rotation_mode = "XYZ"; r_.rotation_euler = (math.radians(ang), 0, math.pi)
+    r_.location = (p.x, p.y, 0.0)
+    WD.settle()
+    lo = min((ob.matrix_world @ Vector(c)).z for ob in g.root.children_recursive if ob.type == "MESH" and ob.visible_get() for c in ob.bound_box)
+    r_.location.z -= lo
 
 
 def wr0(t):
-    """catches everything, slides further back every time, then starts getting flattened"""
+    """A: catches it clean and gets shoved back further every time.  B: every ball knocks him flat on his back."""
+    g = WRS[0]
     c = -1
     for i in range(min(24, NT)):
         if arrive(i) <= t:
             c = i
+    nxt = c + 1
+    reach = nxt < 24 and t > arrive(nxt) - 0.28                        # hands up for the next one
     if c < 0:
-        stand(WRS[0], WRP, 180, "determined", armL=(75, 10), armR=(75, 10), elL=30, elR=30)
+        stand(g, WRP, 180, "determined", armL=(85 if reach else 60, 8), armR=(85 if reach else 60, 8), elL=25, elR=25)
         return
     a = t - arrive(c)
-    y = WRP.y + S(c - 1) + slide(c) * ease(min(1.0, a / 0.25))
-    g = WRS[0]
     if c < 15:
-        stand(g, V(0, y), 180, "determined" if c < 8 else "scared", armL=(85, 8), armR=(85, 8), elL=30, elR=30, lean=-10 if a < 0.25 else 0)
+        y = WRP.y + S(c - 1) + slide(c) * ease(min(1.0, a / 0.22))
+        rec = math.exp(-a * 7)                                         # the recoil: chest back, hips back
+        stand(g, V(0, y), 180, "determined" if c < 8 else "scared",
+              armL=(88 if (a < 0.35 or reach) else 70, 6), armR=(88 if (a < 0.35 or reach) else 70, 6), elL=35, elR=35,
+              lean=-22 * rec - (6 if c >= 8 else 0), crouch=0.12 + 0.1 * rec)
         if c > 6 and a < 0.5:
-            puffs(t, arrive(c), V(0, y, 0.0), n=6, spread=0.4, life=0.5, size=0.5)
-    else:
-        if a < 0.32:
-            lie(g, 0, y + 0.8, 180, "flop", arms=(160, 20))
-        else:
-            stand(g, V(0, y), 180, "scared", armL=(85, 8), armR=(85, 8), elL=30, elR=30)
-        if a < 0.4:
-            impact(t, arrive(c), V(0, y - 0.3, 1.2), 0.9, 0.2)
+            puffs(t, arrive(c), V(0, y + 0.2, 0.0), n=6, spread=0.4, life=0.5, size=0.5)
+        if a < 0.18:
+            impact(t, arrive(c), V(0, y - 0.5, 1.3), 0.35 + 0.04 * c, 0.15)
+        return
+    # stage B
+    y0 = stageB_base(c - 1)
+    y1 = stageB_base(c)
+    start = 0.0 if c == 15 else 42.0                                   # first one hits him standing, then sitting up
+    if a < 0.26:
+        u = ease(a / 0.26)
+        back_fall(g, V(0, lerp(y0, y1, u)), lerp(start, 88, u), "scared", arms=(lerp(90, 160, u), 25))
+    elif a < 0.36:
+        back_fall(g, V(0, y1), 88, "flop", arms=(160, 25))
+    else:                                                              # sits up just in time for the next one
+        u = ease(min(1.0, (a - 0.36) / 0.22))
+        back_fall(g, V(0, y1), lerp(88, 42, u), "scared", arms=(lerp(160, 95, u), 15))
+    if a < 0.2:
+        impact(t, arrive(c), V(0, y0 - 0.2, 1.0 if c == 15 else 0.7), 0.7, 0.18)
 
 
 def launched(t):
@@ -448,17 +559,23 @@ def launched(t):
         g = WRS[k + 1]
         base = WRP + V((i - 25) * 1.8, 0.0)
         ta = arrive(i)
+        land = V(base.x * 2.5, EZB + 9.5, 0.0)
+        land.z = 0.5 + ((land.y - (EZB + 7)) / 0.9) * 0.5 + 0.3
         if t < ta:
-            stand(g, base, 180, "determined" if t < ta - 0.6 else "scared", armL=(85, 8), armR=(85, 8), elL=30, elR=30)
-        else:
+            reach = t > ta - 0.28
+            stand(g, base, 180, "determined" if t < ta - 0.6 else "scared", armL=(88 if reach else 65, 8), armR=(88 if reach else 65, 8), elL=30, elR=30)
+        else:                                                           # blown backward into the stands, head over heels
             u = clamp((t - ta) / 0.7)
-            land = V(base.x * 2.5, EZB + 9.5, 0.0)
-            land.z = 0.5 + ((land.y - (EZB + 7)) / 0.9) * 0.5 + 0.3
             p = base.lerp(land, u) + V(0, 0, 6.0 * math.sin(u * math.pi))
-            if u < 1:
-                tuck(g, p, 180, rot=TAU * 1.5 * u)
-            else:
-                lie(g, land.x, land.y, 180, "flop", arms=(160, 20), z=land.z)
+            g.set_face("scared" if u < 1 else "flop")
+            g.pose(0, 0, 0, armL=(160, 30), armR=(160, 30), elL=10, elR=10, legL=20, legR=-10)
+            r_ = g.root; r_.rotation_mode = "XYZ"
+            r_.rotation_euler = (math.radians(lerp(10, 88, min(1, u * 2))) + (TAU * u if u < 1 else 0), 0, math.pi)
+            r_.location = p + V(0, 0, 0.3 if u < 1 else land.z)
+            if u >= 1:
+                WD.settle()
+            if t - ta < 0.2:
+                impact(t, ta, base + V(0, -0.5, 1.3), 1.0, 0.2)
 
 
 def boom(t):
@@ -492,13 +609,10 @@ def world(t, i):
     holes(t)
     if t < ti(24) + 0.1:
         wr0(t)
-    elif t < ti(28):
-        launched(t)
     else:
-        for k in range(3):
-            g = WRS[k + 1]; base = WRP + V((24 + k - 25) * 1.8, 0.0)
-            land = V(base.x * 2.5, EZB + 9.5); z = 0.5 + ((land.y - (EZB + 7)) / 0.9) * 0.5 + 0.3
-            lie(g, land.x, land.y, 180, "flop", arms=(160, 20), z=z)
+        back_fall(WRS[0], V(0, stageB_base(23)), 88, "flop", arms=(160, 25))
+    if t >= ti(23):
+        launched(t)
 
 
 def play(t):
