@@ -122,16 +122,26 @@ wb = STR.Batch("wpbucket")
 wb.cyl(1.25, 1.6, (0, 0, -0.8), YEL, seg=16); wb.cyl(1.3, 0.12, (0, 0, 0.0), M("wprim", (0.95, 0.2, 0.25)), seg=16)
 wb.cyl(1.12, 0.04, (0, 0, -0.06), GATS, seg=16)
 WPB = wb.done()                                                         # pivot at the rim centre
-hb = STR.Batch("heli"); HR = M("helired", (0.85, 0.12, 0.1))
-hb.box((1.8, 5.0, 1.9), (0, 0, 0), HR); hb.box((1.6, 1.4, 1.2), (0, 2.6, -0.1), M("heliglass", (0.3, 0.45, 0.6)))
-hb.box((0.5, 5.5, 0.5), (0, -5.0, 0.4), HR); hb.box((0.15, 0.9, 1.8), (0, -7.6, 0.9), HR)
-for sx in (-1, 1):
-    hb.box((0.15, 4.4, 0.15), (sx * 1.0, 0.2, -1.4), INK)
-hb.box((0.35, 0.35, 0.5), (0, 0, 1.2), INK)
-HELI = hb.done()
-ROTOR = cube((14.0, 0.5, 0.06), (0, -3000, -500), INK)
-CABLE = cyl(0.04, 1.0, (0, -3000, -500), INK, None, verts=6)
-BAMBI = STR.Batch("bambi"); BAMBI.cyl(1.0, 1.4, (0, 0, -0.7), M("bambim", (0.95, 0.55, 0.1)), seg=12); BAMBI = BAMBI.done()
+HR = M("helired", (0.85, 0.12, 0.1))
+
+
+def make_heli(name, col):
+    hb = STR.Batch(name); HC = M(name + "m", col)
+    hb.box((1.8, 5.0, 1.9), (0, 0, 0), HC); hb.box((1.6, 1.4, 1.2), (0, 2.6, -0.1), M("heliglass", (0.3, 0.45, 0.6)))
+    hb.box((0.5, 5.5, 0.5), (0, -5.0, 0.4), HC); hb.box((0.15, 0.9, 1.8), (0, -7.6, 0.9), HC)
+    for sx in (-1, 1):
+        hb.box((0.15, 4.4, 0.15), (sx * 1.0, 0.2, -1.4), INK)
+    hb.box((0.35, 0.35, 0.5), (0, 0, 1.2), INK)
+    body = hb.done()
+    rot = cube((14.0, 0.5, 0.06), (0, -3000, -500), INK)
+    cab = cyl(0.04, 1.0, (0, -3000, -500), INK, None, verts=6)
+    bm = STR.Batch(name + "bambi"); bm.cyl(1.0, 1.4, (0, 0, -0.7), M("bambim", (0.95, 0.55, 0.1)), seg=12); bm = bm.done()
+    return [body, rot, cab, bm]
+
+
+HELIS = [make_heli("heliA", (0.85, 0.12, 0.1)), make_heli("heliB", (0.95, 0.78, 0.1))]
+HELI, ROTOR, CABLE, BAMBI = HELIS[0]
+MOUND = ico("mound", 1.0, (0, -3000, -500), GATS, None, 2)
 pb = STR.Batch("tanker"); PW = M("planew2", (0.95, 0.95, 0.96))
 pb.cyl(1.6, 22.0, (0, 0, 0), PW, seg=14, rot=(math.pi / 2, 0, 0)); pb.ico(1.6, (0, 11.0, 0), PW, sz=(1, 1.6, 1))
 pb.box((30.0, 3.6, 0.35), (0, 1.0, 0.4), PW); pb.box((0.3, 3.0, 4.0), (0, -9.5, 2.4), HR); pb.box((10.0, 2.2, 0.3), (0, -9.5, 0.6), PW)
@@ -142,7 +152,7 @@ for sx in (-1, 1):
 PLANE = pb.done()
 CURTAIN = [cube((6.0, 3.0, 1.2), (0, -3000, -500), GATM) for k in range(26)]
 SPRAY = [ico(f"spray{k}", 0.12, (0, -3000, -500), M("foam2", (1.0, 0.88, 0.7)), None, 1) for k in range(14)]
-for o in CURTAIN + SPRAY + [STREAM, PUDDLE, ROTOR, CABLE]:
+for o in CURTAIN + SPRAY + [STREAM, PUDDLE, MOUND] + [h[1] for h in HELIS] + [h[2] for h in HELIS]:
     o.visible_shadow = False
 bb = STR.Batch("bench"); bb.box((0.5, 10.0, 0.08), (0, 0, 0.48), M("benchseat", (0.55, 0.57, 0.6)))
 for yy in (-4.5, 0, 4.5):
@@ -360,7 +370,7 @@ def reset(t):
         if not p.root.visible_get():
             continue
         p.root.location = (0, -3000, -500); p.root.rotation_mode = "XYZ"; p.root.rotation_euler = (0, 0, 0); p.root.scale = (1, 1, 1)
-    park(BUCKET, BLOB, SKY, FLOOD, WAVE, BOARD, CUP, POW, STREAM, PUDDLE, WPTOWER, WPB, HELI, ROTOR, CABLE, BAMBI, PLANE, *CURTAIN, *SPRAY, *DROPS, *SMOKE, *STARS)
+    park(BUCKET, BLOB, SKY, FLOOD, WAVE, BOARD, CUP, POW, STREAM, PUDDLE, WPTOWER, WPB, MOUND, *[o for h in HELIS for o in h], PLANE, *CURTAIN, *SPRAY, *DROPS, *SMOKE, *STARS)
     BUCKET.scale = (1, 1, 1); BUCKET.rotation_euler = (0, 0, 0)
     BENCH.location = (BENCH_P.x, BENCH_P.y, 0); BENCH.rotation_euler = (0, 0, 0)
 
@@ -490,48 +500,82 @@ def stage_waterpark(t, n):
 
 
 # ---------------------------------------------------------------- wins 9-12: fire helicopter, wins 13-17: fire plane
-def swept(t, n, n0, step=1.6):
-    """he gets washed down the sideline, a little more every hit"""
-    k = n - n0
-    return V(CP.x, CP.y + step * k + step * ease(clamp((t - tw(n) - 0.2) / 0.3)))
+SPOT = V(CP.x, CP.y + 5.1)                                              # where he stands for the air drops
+HTIMES = [(B["b8"], B["b8"] + 0.4, B["b8"] + 0.9, B["b8"] + 1.4),   # heli A: arrive, open, close, gone
+          (B["b8"] + 0.8, B["b8"] + 1.2, B["b8"] + 1.7, B["b8"] + 2.4)]
+HITS = [h[1] + 0.15 for h in HTIMES]
+
+
+def place_heli(h, t, k):
+    body, rot, cab, bm = h
+    ta, to, tc, tg = HTIMES[k]
+    if t < ta or t > tg:
+        return None
+    if t < to:
+        u = ease((t - ta) / (to - ta)); off = V(0, lerp(-45, 0, u), lerp(14, 0, u))
+    elif t < tc:
+        off = V(0, 0, 0)
+    else:
+        u = ease((t - tc) / (tg - tc)); off = V(0, lerp(0, 60, u), lerp(0, 10, u))
+    hc = SPOT + V(4.0, -1.5 + (0.6 if k else 0), 22.0 + 0.3 * math.sin(t * 2)) + off
+    body.location = hc; body.rotation_euler = (0.08 if t < to else -0.05, -0.05, math.radians(10))
+    rot.location = hc + V(0, 0, 1.45); rot.rotation_euler = (0, 0, t * 25)
+    bp = hc + V(-3.2, 1.8, -13.0) + V(0.3 * math.sin(t * 1.3), 0, 0)
+    bm.location = bp; bm.rotation_euler = (0.1 * math.sin(t * 1.7), 0.1 * math.sin(t * 1.3), 0)
+    top = hc + V(0, 0, -1.2)
+    d = top - bp; cab.location = (top + bp) / 2; cab.scale = (1, 1, d.length)
+    cab.rotation_mode = "QUATERNION"; cab.rotation_quaternion = d.normalized().to_track_quat("Z", "Y")
+    return bp, to, tc
+
+
+def coach_air(t, hits, face=180, look=True):
+    """stands looking up until a load actually lands on him, goes down face first, gets back up"""
+    past = [h for h in hits if h <= t]
+    if not past:
+        stand(COACH, SPOT, face, "scared", armL=(40, 30), armR=(40, 30), head=-35 if look else 0, crouch=0.1)
+        return
+    a = t - past[-1]
+    if a < 0.24:
+        fwd_fall(COACH, SPOT, 88 * ease(a / 0.24), face, "shocked", arms=(lerp(40, 150, a / 0.24), 30))
+    elif a < 0.45:
+        fwd_fall(COACH, SPOT, 88, face, "flop")
+    elif a < 0.85:
+        fwd_fall(COACH, SPOT, lerp(88, 0, ease((a - 0.45) / 0.4)), face, "scared", arms=(70, 20))
+    else:
+        stand(COACH, SPOT, face, "scared", armL=(40, 30), armR=(40, 30), head=-35 if look else 0, crouch=0.1)
 
 
 def stage_heli(t, n):
-    a = t - tw(n)
-    pos = swept(t, n, 8)
-    hc = pos + V(4.0, -1.5, 22.0 + 0.3 * math.sin(t * 2))
-    HELI.location = hc; HELI.rotation_euler = (0.06, -0.05, math.radians(10))
-    ROTOR.location = hc + V(0, 0, 1.45); ROTOR.rotation_euler = (0, 0, t * 25)
-    bp = pos + V(0.8 + 0.4 * math.sin(t * 1.3), 0.3, 9.0)
-    BAMBI.location = bp; BAMBI.rotation_euler = (0.1 * math.sin(t * 1.7), 0.1 * math.sin(t * 1.3), 0)
-    top = hc + V(0, 0, -1.2)
-    d = top - bp; CABLE.location = (top + bp) / 2; CABLE.scale = (1, 1, d.length)
-    CABLE.rotation_mode = "QUATERNION"; CABLE.rotation_quaternion = d.normalized().to_track_quat("Z", "Y")
-    hit = tw(n) + 0.25
-    if 0.0 <= a < 0.45:
-        stream(bp + V(0, 0, -1.4), pos + V(0, 0, 0.2), 0.75)
-    coach_hit(t, n, hit, pos, True)
-    drops(t, hit, pos + V(0, 0, 0.3), sc=2.0, up=5.0)
-    puddle(pos, 5.0)
-    if a >= 0.25 and a < 0.5:
-        impact(t, hit, pos + V(0, 0, 0.8), 1.4, 0.2)
-
-
-PLANE_T0 = None
+    for k, h in enumerate(HELIS):
+        r = place_heli(h, t, k)
+        if r is None:
+            continue
+        bp, to, tc = r
+        if to <= t < tc:                                               # the bucket opens. once.
+            u = clamp((t - to) / 0.15)
+            stream(bp + V(0, 0, -1.4), (bp + V(0, 0, -1.4)).lerp(SPOT + V(0, 0, 0.1), u), 0.8 + 0.25 * k)
+    coach_air(t, HITS)
+    for i, hh in enumerate(HITS):
+        drops(t, hh, SPOT + V(0, 0, 0.3), sc=2.0 + 0.5 * i, up=5.0)
+        if 0 <= t - hh < 0.25:
+            impact(t, hh, SPOT + V(0, 0, 0.8), 1.4, 0.2)
+    puddle(SPOT, 4.0 + 1.5 * len([h for h in HITS if h <= t]))
 
 
 def plane_xy(t):
     t0, t1 = tw(12) - 0.4, tw(17) - 0.3
     u = clamp((t - t0) / (t1 - t0))
-    return V(CP.x - 3.0, lerp(-50, 90, u), 34.0 - 4 * math.sin(u * math.pi)), u
+    return V(SPOT.x, lerp(-50, 90, u), 34.0 - 4 * math.sin(u * math.pi)), u
+
+
+BURY = tw(15)
 
 
 def stage_plane(t, n):
-    pos = swept(t, n, 12, step=2.2) + V(0, 6.4, 0)
     pp, u = plane_xy(t)
     PLANE.location = pp; PLANE.rotation_euler = (math.radians(4), math.radians(-6), 0)
     t0 = tw(12) - 0.4
-    for k, o in enumerate(CURTAIN):                                    # a curtain of orange dropping out of the belly
+    for k, o in enumerate(CURTAIN):
         ts = t0 + k * 0.12
         a = t - ts
         if a < 0 or a > 2.2:
@@ -542,12 +586,23 @@ def stage_plane(t, n):
             continue
         sz = 1.0 + 1.6 * a
         o.location = (src.x + 0.6 * math.sin(k), src.y + 5 * a, z); o.scale = (1.6 * sz, 2.0 + 1.0 * a, 2.0 + 4.0 * a)
-    hit = tw(n) + 0.15
-    coach_hit(t, n, hit, pos, True)
-    drops(t, hit, pos + V(0, 0, 0.3), sc=2.4, up=6.0)
-    puddle(pos, 7.0)
-    if 0 <= t - hit < 0.25:
-        impact(t, hit, pos + V(0, 0, 0.8), 1.6, 0.2)
+    st = tw(12) - 0.3
+    if t < BURY:
+        if t < st + 0.5:                                               # still getting up from the second heli
+            fwd_fall(COACH, SPOT, lerp(88, 0, ease((t - st) / 0.5)), 180, "scared", arms=(70, 20))
+        else:                                                           # bracing, staring up at the plane
+            stand(COACH, SPOT, 180, "scared", armL=(150, 35), armR=(150, 35), elL=80, elR=80, head=-40, crouch=0.2, lean=-8)
+    else:                                                               # buried. gone.
+        a = t - BURY
+        g = ease(min(1.0, a / 0.5))
+        MOUND.location = (SPOT.x, SPOT.y, 0.0); MOUND.scale = (3.6 * g, 3.6 * g, 2.6 * g)
+        if a < 0.35:
+            stand(COACH, SPOT, 180, "shocked", armL=(165, 25), armR=(165, 25), head=-40)
+            COACH.root.location.z = -1.8 * ease(a / 0.35)
+        drops(t, BURY, SPOT + V(0, 0, 1.0), sc=3.0, up=7.0)
+        if a < 0.3:
+            impact(t, BURY, SPOT + V(0, 0, 1.5), 2.2, 0.25)
+    puddle(SPOT, 7.0)
 
 
 # ---------------------------------------------------------------- wins 18+: out of hand. swim, then surf
@@ -594,7 +649,7 @@ def flood_stage(t, n):
     FLOOD.location = (0, 0, zc - 0.5)
     tsurf = tw(21)
     if t < tsurf:                                                      # swimming for his life first
-        p = V(CP.x - 3 - 2.2 * (t - tw(17)), CP.y + 9)
+        p = V(SPOT.x - 2.5 - 2.2 * (t - tw(17)), SPOT.y + 1.0)
         swim_pose(COACH, p, 270, t, zc)
         if t >= tsurf - 0.6:                                           # the cooler lid floats up next to him
             BOARD.location = (p.x - 1.2, p.y + 0.4, zc + 0.06); BOARD.rotation_euler = (0, 0, 0.3)
@@ -638,11 +693,11 @@ def cams(t, n):
     elif n < 8:
         cam(V(SIDE_X - 9.5, -6.5, 2.4), CP + V(0.6, 0, 3.4), 22)
     elif n < 12:
-        y = COACH.root.location.y
-        cam(V(SIDE_X - 10, y - 9, 1.6), V(SIDE_X + 1, y + 1, 8.0), 20)
+        cam(V(SIDE_X - 10, SPOT.y - 9, 1.6), V(SIDE_X + 1, SPOT.y + 1, 8.0), 20)
+    elif t < BURY - 0.2:
+        cam(V(SIDE_X - 13, SPOT.y - 12, 1.2), V(SIDE_X - 1, SPOT.y, 8.5), 16)
     elif n < 17:
-        y = COACH.root.location.y
-        cam(V(SIDE_X - 10, y - 8, 1.4), V(SIDE_X - 2, y + 2, 11.0), 18)
+        cam(V(SIDE_X - 8, SPOT.y - 7, 2.6), SPOT + V(0, 0, 1.2), 22, amp=0.15 if t < BURY + 0.5 else 0.0, t=t)
     elif t < tw(21):
         cp = COACH.root.location
         cam(cp + V(-1.2, -4.8, 1.7), cp + V(-0.8, 0, 0.0), 24)

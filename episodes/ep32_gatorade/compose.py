@@ -190,8 +190,10 @@ EVENTS = [(1.2, "Every win, the Gatorade dump doubles."),
           (tw(0), "Win 1. A normal 5 gallon bucket."),
           (tw(2), "Win 3. Coach is getting fucking knocked over."),
           (tw(4), "Win 5. Now it's a water park bucket."),
-          (tw(8), "Win 9. They called in a fire helicopter."),
-          (tw(12), "Win 13. A fucking fire plane."),
+          (tw(8) - 0.3, "Win 9. They called in a fire helicopter."),
+          (B["b8"] + 1.2, "Win 11. A second fucking helicopter."),
+          (tw(12) - 0.3, "Win 13. A fucking fire plane."),
+          (tw(15), "Coach is buried in Gatorade."),
           (tw(17), "Win 18. An Olympic pool. Coach is swimming for his life."),
           (tw(19), "More than Niagara Falls pours in a second."),
           (tw(21), "He found the cooler lid. He's fucking surfing."),
@@ -263,6 +265,7 @@ def overlays(img, t):
         flash(img, t, tw(n) + 0.15, 0.12, 120, (255, 160, 40))
     stamp(img, t, 3.45, tw(4), "FACE FIRST", XRED, y=640, size=110, rot=-5)
     stamp(img, t, tw(8) + 0.1, tw(9), "AIR SUPPORT", XRED, y=640, size=104, rot=5)
+    stamp(img, t, tw(15) + 0.1, tw(17) - 0.3, "BURIED", XRED, y=640, size=170, rot=-5)
     stamp(img, t, tw(21) + 0.1, tw(22) + 0.3, "SURF'S UP", (80, 200, 255), y=640, size=150, rot=-5)
     stamp(img, t, tw(41) + 0.2, B["loss"], "LAKE MEAD", (80, 200, 255), y=640, size=160, rot=5)
     stamp(img, t, B["cup"] + 0.2, B["card"], "1 CUP", (80, 200, 255), y=640, size=190, rot=-6)
