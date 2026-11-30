@@ -261,8 +261,8 @@ def overlays(img, t):
     counter(img, t)
     for n in (8, 17, 24, 41):
         flash(img, t, tw(n) + 0.15, 0.12, 120, (255, 160, 40))
-    stamp(img, t, tw(5) + 0.15, tw(6), "KNOCKED OUT", XRED, y=640, size=130, rot=-5)
-    stamp(img, t, tw(11) + 0.15, tw(12) + 0.3, "PANCAKE", XRED, y=640, size=170, rot=5)
+    stamp(img, t, tw(5) + 0.15, tw(6), "KNOCKED OUT", XRED, y=640, size=96, rot=-5)
+    stamp(img, t, tw(11) + 0.15, tw(12) + 0.3, "PANCAKE", XRED, y=640, size=130, rot=5)
     stamp(img, t, tw(20) + 0.1, tw(21) + 0.3, "SURF'S UP", (80, 200, 255), y=640, size=150, rot=-5)
     stamp(img, t, tw(41) + 0.2, B["loss"], "LAKE MEAD", (80, 200, 255), y=640, size=160, rot=5)
     stamp(img, t, B["cup"] + 0.2, B["card"], "1 CUP", (80, 200, 255), y=640, size=190, rot=-6)
