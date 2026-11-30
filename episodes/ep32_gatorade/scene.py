@@ -695,7 +695,7 @@ def cams(t, n):
     elif n < 12:
         cam(V(SIDE_X - 10, SPOT.y - 9, 1.6), V(SIDE_X + 1, SPOT.y + 1, 8.0), 20)
     elif t < BURY - 0.2:
-        cam(V(SIDE_X - 13, SPOT.y - 12, 1.2), V(SIDE_X - 1, SPOT.y, 8.5), 16)
+        cam(V(SIDE_X - 13, SPOT.y - 12, 0.8), V(SIDE_X - 1, SPOT.y, 5.5), 14)
     elif n < 17:
         cam(V(SIDE_X - 8, SPOT.y - 7, 2.6), SPOT + V(0, 0, 1.2), 22, amp=0.15 if t < BURY + 0.5 else 0.0, t=t)
     elif t < tw(21):
