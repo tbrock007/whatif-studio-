@@ -188,13 +188,13 @@ def counter(img, t):
 
 EVENTS = [(1.2, "Every win, the Gatorade dump doubles."),
           (tw(0), "Win 1. A normal 5 gallon bucket."),
-          (tw(3), "Win 4. A bathtub of Gatorade."),
-          (tw(5), "Coach is getting fucking knocked over now."),
-          (tw(8), "They can't lift it anymore. It falls out of the sky."),
-          (tw(11), "A whole tanker truck. Coach is a pancake."),
-          (tw(17), "Win 18. An Olympic swimming pool."),
-          (tw(18), "More than Niagara Falls pours in a second."),
-          (tw(20), "The field is flooded. Coach is fucking surfing."),
+          (tw(2), "Win 3. Coach is getting fucking knocked over."),
+          (tw(4), "Win 5. Now it's a water park bucket."),
+          (tw(8), "Win 9. They called in a fire helicopter."),
+          (tw(12), "Win 13. A fucking fire plane."),
+          (tw(17), "Win 18. An Olympic pool. Coach is swimming for his life."),
+          (tw(19), "More than Niagara Falls pours in a second."),
+          (tw(21), "He found the cooler lid. He's fucking surfing."),
           (tw(24), "Win 25. A supertanker of Gatorade."),
           (tw(28), "The stadium is gone. It's an orange ocean."),
           (tw(34), "Coach is still surfing."),
@@ -213,7 +213,7 @@ def caption_at(t):
     return cur
 
 
-def italic(img, t, y=1185):
+def italic(img, t, y=1370):
     c = caption_at(t)
     if not c:
         return
@@ -261,9 +261,9 @@ def overlays(img, t):
     counter(img, t)
     for n in (8, 17, 24, 41):
         flash(img, t, tw(n) + 0.15, 0.12, 120, (255, 160, 40))
-    stamp(img, t, tw(5) + 0.15, tw(6), "KNOCKED OUT", XRED, y=640, size=96, rot=-5)
-    stamp(img, t, tw(11) + 0.15, tw(12) + 0.3, "PANCAKE", XRED, y=640, size=130, rot=5)
-    stamp(img, t, tw(20) + 0.1, tw(21) + 0.3, "SURF'S UP", (80, 200, 255), y=640, size=150, rot=-5)
+    stamp(img, t, tw(2) + 0.2, tw(3), "FACE FIRST", XRED, y=640, size=110, rot=-5)
+    stamp(img, t, tw(8) + 0.1, tw(9), "AIR SUPPORT", XRED, y=640, size=104, rot=5)
+    stamp(img, t, tw(21) + 0.1, tw(22) + 0.3, "SURF'S UP", (80, 200, 255), y=640, size=150, rot=-5)
     stamp(img, t, tw(41) + 0.2, B["loss"], "LAKE MEAD", (80, 200, 255), y=640, size=160, rot=5)
     stamp(img, t, B["cup"] + 0.2, B["card"], "1 CUP", (80, 200, 255), y=640, size=190, rot=-6)
     italic(img, t)
