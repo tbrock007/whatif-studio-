@@ -1,0 +1,90 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Krampus showed up to the NFL combine? Eight foot goat demon. Horns. Chains. And he runs the forty yard dash in two point one fucking seconds.",
+  "start": 0.2,
+  "end": 8.857,
+  "pauses": []
+ },
+ {
+  "id": "00_hfs",
+  "text": "HOLY FUCKING SHIT!",
+  "start": 9.107,
+  "end": 10.04,
+  "pauses": []
+ },
+ {
+  "id": "01_bench",
+  "text": "Bench press. He doesn't lift the bar. He lifts the whole fucking bench. With the spotter still on it.",
+  "start": 10.29,
+  "end": 16.32,
+  "pauses": []
+ },
+ {
+  "id": "01_s",
+  "text": "PUT HIM DOWN!",
+  "start": 16.57,
+  "end": 18.037,
+  "pauses": []
+ },
+ {
+  "id": "02_vert",
+  "text": "Vertical jump. Forty eight feet. He takes every single flag off the pole on the way up.",
+  "start": 18.287,
+  "end": 23.321,
+  "pauses": []
+ },
+ {
+  "id": "02_s",
+  "text": "WHAT THE FUCK!",
+  "start": 23.571,
+  "end": 24.75,
+  "pauses": []
+ },
+ {
+  "id": "03_scout",
+  "text": "Then a scout walks up with a clipboard and asks about his character concerns. Krampus eats him. One bite. Clipboard and all.",
+  "start": 25.0,
+  "end": 32.466,
+  "pauses": [
+   [
+    28.48,
+    28.82
+   ],
+   [
+    31.0,
+    31.21
+   ]
+  ]
+ },
+ {
+  "id": "03_s",
+  "text": "HE ATE THE FUCKING SCOUT!",
+  "start": 32.716,
+  "end": 34.725,
+  "pauses": []
+ },
+ {
+  "id": "04_end",
+  "text": "Five seconds later he spits the scout back out. Covered in goat slime. Still holding the clipboard. And he writes down two words. Draft him.",
+  "start": 34.975,
+  "end": 43.066,
+  "pauses": [
+   [
+    35.82,
+    36.01
+   ],
+   [
+    40.21,
+    40.45
+   ]
+  ]
+ },
+ {
+  "id": "04_hfs",
+  "text": "holy fucking shit.",
+  "start": 43.316,
+  "end": 44.542,
+  "pauses": []
+ }
+]
