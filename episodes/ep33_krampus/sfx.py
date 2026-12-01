@@ -191,29 +191,29 @@ out += fire * 0.06 * ((T >= go) & (T < B["s02"])) * (0.5 + 0.5 * np.abs(np.sin(2
 noise(B["fin"], 0.6, 200, 2500, 0.25, 0.01)
 for f in (B["hfs1"], B["putdown"], B["wtf"], B["ate"]):
     at(f, thump(60, 0.15), 0.5); airhorn(f + 0.05)
-# bench: creak, clank on every rep
-noise(B["grab"], 1.2, 120, 700, 0.12, 0.2)
-at(B["up"], thump(90, 0.08), 0.5)
+# bench: clank at the top of every rep
+for j in range(30):
+    tt = B["krep"] + j * 1.4
+    if tt >= B["putdown"]:
+        break
+    at(tt + 0.7, thump(150, 0.05), 0.35); noise(tt + 0.7, 0.12, 2000, 7000, 0.08, 0.001, 0.05)
 for j in range(4):
-    at(B["putdown"] + 0.1 + j * 0.63, thump(150, 0.05), 0.4); noise(B["putdown"] + 0.1 + j * 0.63, 0.15, 2000, 7000, 0.1, 0.001, 0.05)
+    at(B["putdown"] + 0.37 + j * 0.75, thump(150, 0.05), 0.4); noise(B["putdown"] + 0.37 + j * 0.75, 0.15, 2000, 7000, 0.1, 0.001, 0.05)
 # vertical: launch, flags popping, landing boom
 at(B["jump"], thump(55, 0.2), 0.8); at(B["jump"], whoosh(1.2, 400, 3000), 0.3)
 for j in range(16):
     pop_(B["jump"] + 0.1 * j + 0.1, 0.1)
 sweep(B["peak"] - 0.2, 2.5, 1600, 400, 0.03)
 stomp(B["land"], 1.0); noise(B["land"], 0.5, 100, 1200, 0.3, 0.002, 0.2)
-# scout: steps, grab, GULP, chomp, clipboard slurp
-for j in range(6):
-    at(B["swalk"] + 0.26 * j, thump(200, 0.03), 0.18)
-at(B["kgrab"], whoosh(0.25, 600, 3000), 0.3)
-at(B["gulp"] + 0.3, thump(70, 0.15), 0.8); slurp(B["gulp"], 0.35, 0.18)
-for j in range(3):
-    at(B["bite"] + 0.2 * j, thump(160, 0.04), 0.4)
-slurp(B["clip"] - 0.05, 0.35, 0.16)
-# spit, splat, slime squish, pen scribble, sting
-pop_(B["spit"], 0.3); at(B["spit"], whoosh(0.5, 500, 3000), 0.25)
-at(B["spit"] + 0.6, thump(90, 0.1), 0.6); slurp(B["spit"] + 0.6, 0.4, 0.14)
-slurp(B["slime"], 0.6, 0.08)
+# scout: steps, snatch, drop in the sack, the knot, wriggling, pops out, pen, sting
+for j in range(5):
+    at(B["swalk"] + 0.2 * j, thump(200, 0.03), 0.18)
+at(B["kgrab"], whoosh(0.3, 600, 3000), 0.3)
+at(B["stuff"] + 0.2, thump(80, 0.12), 0.7); noise(B["stuff"] + 0.2, 0.3, 300, 2500, 0.15, 0.002, 0.12)
+noise(B["clip"], 0.25, 800, 4000, 0.12, 0.005, 0.1)
+for j in range(14):
+    noise(B["stuff"] + 0.6 + 0.3 * j, 0.12, 400, 2500, 0.06, 0.005, 0.08)
+pop_(B["climb"], 0.3); at(B["climb"], whoosh(0.4, 500, 3000), 0.25); at(B["climb"] + 0.75, thump(110, 0.06), 0.4)
 for j in range(8):
     noise(B["write"] + 0.1 + 0.11 * j, 0.08, 2500, 7000, 0.06, 0.005, 0.03)
 sting(B["draft"], 0.08)

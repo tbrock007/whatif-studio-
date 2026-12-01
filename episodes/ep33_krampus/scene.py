@@ -265,9 +265,13 @@ SCOUTS = [BG(f"scout{i}", 1.78, SCOUTK, dict(skin=SKINS[[0, 1, 3, 4][i]], build=
              ("determined", "shocked", "scared", "flop", "hyped", "smug")) for i in range(4)]
 SC0 = SCOUTS[0]
 WD.settle()
-PEOPLE = [KR] + PROS + SCOUTS
+LINEK = dict(COMBK, jersey=(0.5, 0.52, 0.56))
+LINE = [BG(f"line{i}", 1.95, LINEK, dict(skin=SKINS[(i * 2 + 2) % 6], build=1.7, hair=(0.08, 0.06, 0.05), hair_style="short"),
+           ("scared", "shocked", "determined")) for i in range(4)]
+WD.settle()
+PEOPLE = [KR] + PROS + SCOUTS + LINE
 # belly bulge after he eats a man
-BELLY = cube((0.62 * KS, 0.3 * KS, 0.36 * KS), (0, 0.24 * KS, 0.16 * KS), M("kbelly", (0.075, 0.05, 0.04)), KR.torso)
+
 
 # ================================================================ props
 SY, FY = -18.3, 18.3                                                   # 40-yard lane: start / finish (along +y)
@@ -316,15 +320,23 @@ for o in DRAFT:
 # bench + rack + barbell, built around its own origin (pad top at z=0.45)
 BENCHB = STR.Batch("bench")
 PADM, BLKM = M("pad", (0.08, 0.08, 0.1)), M("blk", (0.12, 0.12, 0.13))
-BENCHB.box((1.3, 0.32, 0.1), (0, 0, 0.4), PADM)
-for x in (-0.5, 0.5):
-    BENCHB.box((0.06, 0.4, 0.36), (x, 0, 0.18), STEEL)
-for sy in (-1, 1):
-    BENCHB.box((0.06, 0.06, 1.1), (-0.62, sy * 0.45, 0.55), STEEL); BENCHB.box((0.12, 0.06, 0.06), (-0.58, sy * 0.45, 1.04), STEEL)
-BENCHB.cyl(0.025, 2.1, (-0.58, 0, 1.1), STEEL, seg=8, rot=(math.pi / 2, 0, 0))
-for sy in (-1, 1):
-    BENCHB.cyl(0.22, 0.07, (-0.58, sy * 0.8, 1.1), BLKM, seg=12, rot=(math.pi / 2, 0, 0))
+PADZ = 0.5                                                              # pad top
+BENCHB.box((0.42, 1.5, 0.1), (0, 0, PADZ - 0.05), PADM)
+for y in (-0.55, 0.55):
+    BENCHB.box((0.4, 0.06, PADZ - 0.1), (0, y, (PADZ - 0.1) / 2), STEEL)
+for sx in (-1, 1):
+    BENCHB.box((0.06, 0.06, 1.7), (sx * 0.62, 0.95, 0.85), STEEL); BENCHB.box((0.06, 0.14, 0.06), (sx * 0.62, 0.88, 1.62), STEEL)
 BENCH = BENCHB.done()
+BARB = STR.Batch("bar")
+BARB.cyl(0.05, 4.8, (0, 0, 0), STEEL, seg=8, rot=(0, math.pi / 2, 0))
+for sx in (-1, 1):
+    BARB.cyl(0.34, 0.08, (sx * 2.3, 0, 0), BLKM, seg=14, rot=(0, math.pi / 2, 0)); BARB.cyl(0.26, 0.08, (sx * 2.2, 0, 0), BLKM, seg=14, rot=(0, math.pi / 2, 0))
+BAR = BARB.done()
+SACKM, ROPEM = M("sack", (0.45, 0.32, 0.18)), M("rope", (0.75, 0.62, 0.38))
+SACK = ico("sack", 1.0, (0, -3000, -500), SACKM, None, 2)
+SNECK = cyl(0.2, 0.22, (0, -3000, -500), SACKM, None, verts=10)
+SHOLE = cyl(0.17, 0.02, (0, -3000, -500), M("sackin", (0.08, 0.05, 0.03)), None, verts=10)
+SKNOT = cyl(0.23, 0.07, (0, -3000, -500), ROPEM, None, verts=10)
 # vertec: tall pole with 30 flags; each flag is its own object so it can fly off
 VP = V(0.75, 0.0)
 POLE = STR.Batch("pole"); POLE.box((0.7, 0.7, 0.25), (VP.x, VP.y, 0.125), BLKM); POLE.cyl(0.05, 16.5, (VP.x, VP.y, 8.25), STEEL); POLE = POLE.done()
@@ -339,10 +351,10 @@ PUDDLE = cyl(1.0, 0.02, (0, -3000, -500), SLIMEM, None, verts=14); PUDDLE.visibl
 for o in SLIME:
     o.visible_shadow = False
 
-PROPS = [SCORCH, *FIRE, *WATCH, *CLIPS, BENCH, POLE, *FLAGS, CRATER, *SLIME, PUDDLE, POW, *SMOKE, *STARS]
+PROPS = [SCORCH, *FIRE, *WATCH, *CLIPS, BENCH, BAR, SACK, SNECK, SHOLE, SKNOT, POLE, *FLAGS, CRATER, *SLIME, PUDDLE, POW, *SMOKE, *STARS]
 STATIC = [LANE]
 BASESC = {o.name: tuple(o.scale) for o in PROPS}
-BELLYSC = tuple(BELLY.scale)
+
 
 
 def reset(t):
@@ -351,11 +363,27 @@ def reset(t):
     park(*PROPS)
     for o in PROPS:
         o.scale = BASESC[o.name]; o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, 0)
-    BELLY.scale = (0, 0, 0)
-    KR.tongue.rotation_euler = (math.radians(-6), 0, 0)
     for o in DRAFT:
         o.hide_render = True
     LANE.hide_render = True
+
+
+SACKSC = (0.52, 0.52, 0.56)
+
+
+def sack(p, t=0.0, tied=False, wig=0.0, bulge=1.0):
+    """burlap sack sitting on the ground at p; open neck unless tied"""
+    w = wig * math.sin(t * 17)
+    SACK.location = (p.x, p.y, SACKSC[2] * bulge); SACK.scale = (SACKSC[0] * bulge, SACKSC[1] * bulge, SACKSC[2] * bulge)
+    SACK.rotation_euler = (0.12 * w, 0.1 * wig * math.cos(t * 13), 0)
+    top = V(p.x, p.y, 2 * SACKSC[2] * bulge)
+    SNECK.location = top + V(0, 0, 0.0); SNECK.scale = (0.75, 0.75, 1) if tied else (1, 1, 1)
+    SNECK.rotation_euler = SACK.rotation_euler
+    if tied:
+        SKNOT.location = top + V(0, 0, 0.02); SKNOT.scale = (0.75, 0.75, 1)
+    else:
+        SHOLE.location = top + V(0, 0, 0.11)
+    return top
 
 
 def fwd(face):
@@ -371,7 +399,7 @@ def mouth(g=KR):
 
 
 def tongue_wag(t, amp=12):
-    KR.tongue.rotation_euler = (math.radians(-6 + amp * math.sin(t * 9)), 0, math.radians(amp * 0.6 * math.sin(t * 6.3)))
+    return
 
 
 def scout_row(t, pos, face, ex, look=0, watch=False, clip=True, n=4, step=1.3, axis=V(1, 0, 0)):
@@ -402,10 +430,12 @@ def kr_dash(t):
     if t < B["chains"]:
         stand(KR, V(0, SY), 0, "stern", armL=(8, 14), armR=(8, 14))
         tongue_wag(t, 8)
-    elif t < B["stance"]:                                               # rattles the chains at the camera
+    elif t < B["sack"]:                                                 # rattles the chains at the camera
         sh = 10 * math.sin(t * 28)
         stand(KR, V(0, SY), 0, "hyped", armL=(95 + sh, 30), armR=(95 - sh, 30), elL=70, elR=70, lean=-4)
         tongue_wag(t, 14)
+    elif t < B["stance"]:                                               # a sack for naughty kids
+        stand(KR, V(0, SY), 0, "smug", armL=(8, 14), armR=(20, 35), elR=10)
     elif t < go:                                                        # three-point stance
         u = ease(clamp((t - B["stance"]) / 0.35))
         KR.set_face("stern")
@@ -450,6 +480,7 @@ def dash_fire(t):
 def s01_dash(t):
     reset(t)
     LANE.hide_render = False
+    sack(V(1.45, SY - 0.2), t, tied=True, wig=0.6 if B["sack"] <= t < B["stance"] + 0.5 else 0.15)
     kr_dash(t)
     WD.settle()
     for i, g in enumerate(PROS):
@@ -470,8 +501,10 @@ def s01_dash(t):
         cam(V(-1.6, SY + 5.2, 1.1), V(0, SY, lerp(0.35, 2.5, u)), 26)
     elif t < B["chains"]:                                               # horns
         cam(V(-0.9, SY + 2.6, 3.1), V(0, SY, 2.85), 34)
-    elif t < B["stance"]:                                               # chains
+    elif t < B["sack"]:                                                 # chains
         cam(V(-1.2, SY + 4.2, 1.9), V(0, SY, 1.75), 28, amp=0.03, t=t)
+    elif t < B["stance"]:                                               # the sack, wriggling
+        cam(V(-0.4, SY + 5.0, 1.5), V(0.7, SY - 0.1, 1.15), 26)
     elif t < B["go"]:                                                   # side-on at the line
         cam(V(-6.5, SY + 0.8, 1.0), V(0, SY + 1.6, 0.9), 28)
     elif t < B["fin"] + 0.5:                                            # tracking side-on, fire behind him
@@ -481,67 +514,61 @@ def s01_dash(t):
         cam(V(-2.4, FY + 12.5, 1.7), V(1.2, FY + 1.0, 1.3), 24, amp=0.08 if t >= B["hfs1"] else 0.0, t=t)
 
 
-# ================================================================ s02: bench
-BP = V(0, 0)                                                            # bench centre (pad along x)
-KB = V(0, -0.78)                                                        # krampus stands at its side, facing +y
+# ================================================================ s02: bench (on his back, four linemen sitting on the bar)
+BP = V(0, 0)
+
+
+def on_back(g, hip, face, ex, **kw):
+    """lies face-up: head toward -y (for face 0), hips placed exactly at `hip`"""
+    g.set_face(ex)
+    g.pose(0, 0, 0, **kw)
+    g._z = 1.0
+    r = g.root; r.rotation_mode = "XYZ"
+    r.rotation_euler = Euler((math.pi / 2, 0, -math.radians(face)), "XYZ")
+    r.location = (0, 0, 0)
+    WD.settle()
+    r.location += hip - g.hips.matrix_world.translation
+    WD.settle()
+
+
+LX = [-1.75, -0.95, 0.95, 1.75]
+
+
+def rep_phase(t):
+    kr, pd = B["krep"], B["putdown"]
+    if t < kr:
+        return 1.0                                                      # locked out, holding them up
+    per = 1.4 if t < pd else 0.75
+    return 0.5 + 0.5 * math.cos(2 * math.pi * (t - kr) / per)
 
 
 def s02_bench(t):
     reset(t)
-    gr, up = B["grab"], B["up"]
-    lift = 0.0
-    if t < B["bar"]:                                                    # walks in from the left
-        u = clamp((t - B["bwalk"]) / 0.95)
-        p = V(-4.5, KB.y).lerp(KB, ease(u))
-        if u < 1:
-            walk(KR, p, 90, t, "stern", speed=9.0)
+    BENCH.location = (BP.x, BP.y, 0)
+    p = rep_phase(t)
+    hip = V(BP.x, BP.y - 0.5, PADZ + 0.27)
+    on_back(KR, hip, 180, "hyped" if t >= B["putdown"] else "determined",
+            armL=(lerp(62, 90, p), 22), armR=(lerp(62, 90, p), 22), elL=lerp(100, 4, p), elR=lerp(100, 4, p),
+            legL=-20, legR=-20, knL=85, knR=85, head=-10)
+    hm = (hand(KR, "L") + hand(KR, "R")) / 2
+    BAR.location = (BP.x, hm.y, hm.z + 0.03)
+    flail = t >= B["putdown"]
+    for i, g in enumerate(LINE):
+        seat = V(BP.x + LX[i], hm.y, hm.z + 0.06)
+        if flail:
+            w = math.sin(t * 13 + i * 1.7)
+            sit_at(g, seat, 30, "scared", armL=(150 + 25 * w, 45), armR=(150 - 25 * w, 45), elL=20, elR=20, legs=-80)
         else:
-            stand(KR, KB, 0, "stern", armL=(8, 14), armR=(8, 14))
-    elif t < gr - 0.3:                                                  # "doesn't lift the bar": finger wag
-        stand(KR, KB, 0, "smug", armR=(95, 8), elR=85, armL=(8, 14), twR=18 * math.sin(t * 14))
-    else:
-        if t < up:
-            lift = ease(clamp((t - gr) / (up - gr)))
-        elif t < B["putdown"]:
-            lift = 1.0
-        else:                                                           # reps!
-            lift = 0.82 + 0.18 * abs(math.cos((t - B["putdown"]) * 5.0))
-        grab = clamp((t - (gr - 0.3)) / 0.3)
-        KR.set_face("hyped" if t >= B["putdown"] else "determined")
-        KR.pose(KB.x, KB.y, 0, crouch=lerp(0.35, 0.0, lift) * grab + 0.0, lean=lerp(22, -6, lift) * grab,
-                armL=(lerp(lerp(8, 70, grab), 172, lift), 14), armR=(lerp(lerp(8, 70, grab), 172, lift), 14),
-                elL=lerp(25, 4, lift), elR=lerp(25, 4, lift), knL=25 * (1 - lift) * grab, knR=25 * (1 - lift) * grab)
+            sit_at(g, seat, 30, "scared" if t >= B["krep"] else "shocked", armL=(-8, 18), armR=(-8, 18), elL=5, elR=5, legs=-80)
+    scout_row(t, V(-0.4, -4.8), 0, "shocked" if t >= B["krep"] else "determined", n=3, step=1.6)
     WD.settle()
-    if lift > 0 or (t >= gr - 0.3):
-        hm = (hand(KR, "L") + hand(KR, "R")) / 2
-        BENCH.location = V(BP.x, BP.y, 0) if t < gr else V(BP.x, BP.y + (hm.y - BP.y) * 0.0, hm.z - 0.36 - 0.04)
-        BENCH.location.x = BP.x; BENCH.location.y = hm.y + 0.0
-        if t < gr:
-            BENCH.location = V(BP.x, BP.y, 0)
+    if t < B["krep"]:                                                   # slow push from the feet end
+        u = clamp((t - B["s02"]) / (B["krep"] - B["s02"]))
+        cam(vlerp(V(4.6, 4.0, 3.2), V(3.9, 3.4, 2.9), u), V(0, -0.3, 1.05), 22)
+    elif t < B["putdown"]:
+        cam(V(3.9, 3.4, 2.9), V(0, -0.3, 1.05), 22)
     else:
-        BENCH.location = V(BP.x, BP.y, 0)
-    bz = BENCH.location.z
-    # the spotter, sitting on the pad the whole time
-    sp = V(BENCH.location.x + 0.25, BENCH.location.y, bz + 0.5)
-    scared = t >= gr + 0.2
-    if scared:
-        sit_at(PROS[0], sp, 0, "scared", armL=(lerp(60, 150, 0.5 + 0.5 * math.sin(t * 13)), 45), armR=(lerp(60, 150, 0.5 + 0.5 * math.cos(t * 12)), 45),
-               elL=30, elR=30, legs=-75)
-    else:
-        sit_at(PROS[0], sp, 0, "determined", armL=(40, 20), armR=(40, 20), elL=60, elR=60)
-    scout_row(t, V(0.4, -6.0), 0, "shocked" if t >= gr + 0.6 else "determined", look=-25 if t >= up - 0.3 else 0, n=3, step=1.4)
-    WD.settle()
-    if t < B["bar"]:
-        cam(V(-4.0, 5.8, 1.9), V(-0.6, -0.4, 1.1), 26)
-    elif t < gr - 0.2:
-        cam(V(-1.9, 3.4, 2.0), V(-0.3, -0.4, 1.45), 30)
-    elif t < B["spot"]:                                                 # the lift, wide enough to hold the whole bench overhead
-        cam(V(-3.9, 2.4, 1.4), V(0, -0.4, lerp(1.3, 2.6, ease(clamp((t - gr) / (up - gr))))), 26)
-    elif t < B["putdown"]:                                              # spotter, still on it
-        hd = head_of(PROS[0])
-        cam(hd + V(-1.6, 2.8, -1.0), hd + V(0, 0, -0.2), 30)
-    else:
-        cam(V(-3.9, 2.4, 1.4), V(0, -0.4, 2.6), 26, amp=0.1, t=t)
+        cam(V(3.7, 3.2, 2.8), V(0, -0.3, 1.1), 22, amp=0.1, t=t)
 
 
 # ================================================================ s03: vertical
@@ -631,194 +658,182 @@ def s03_vert(t):
         cam(V(-4.8, 5.0, 1.1), V(0, 0, 1.3), 24, amp=0.14 if t < ld + 0.6 or t >= B["wtf"] else 0.0, t=t)
 
 
-# ================================================================ s04: the interview
+# ================================================================ s04: the interview -> the sack
 KP = V(0.0, 0.0)
-KF = 125.0                                                               # krampus faces mostly +x, a touch toward camera
-SP = V(1.25, -0.2)                                                       # where the scout stops
+KF = 180.0                                                              # faces the camera
+SP = V(-1.0, -1.05)                                                     # where the scout stops to talk
+SPF = 125.0
+LIFT = dict(armR=(-10, 125), elR=0, armL=(8, 14))
 
 
 def neck_off(g):
     WD.settle(); return g.neck.matrix_world.translation - g.root.location
 
 
-def kr_grab_pose(t):
-    gr, gl = B["kgrab"], B["gulp"]
-    reach = ease(clamp((t - gr) / 0.3)); lift = ease(clamp((t - gr - 0.3) / (gl - gr - 0.3)))
-    KR.set_face("hyped")
-    KR.pose(KP.x, KP.y, KF, crouch=0.18 * reach * (1 - lift), lean=18 * reach * (1 - lift),
-            armR=(lerp(lerp(10, 62, reach), 128, lift), 6), elR=lerp(20, 62, lift), armL=(10, 14), head=lerp(18, 0, lift))
+_SK = {}
+
+
+def sack_spot():
+    """the sack sits right under his fist at full lift"""
+    if "p" not in _SK:
+        stand(KR, KP, KF, "smug", **LIFT); WD.settle()
+        h = hand(KR, "R"); _SK["p"] = V(h.x, h.y, 0); _SK["hz"] = h.z
+    return _SK["p"]
+
+
+def kr_s04(t):
+    gr, st = B["kgrab"], B["stuff"]
+    if t < gr:
+        stand(KR, KP, KF, "stern" if t < B["talk"] else "smug", armL=(8, 14), armR=(8, 14), head=12 if t >= B["talk"] else 0)
+    elif t < st + 0.35:
+        reach = ease(clamp((t - gr) / 0.3)); lift = ease(clamp((t - gr - 0.3) / 0.5))
+        KR.set_face("hyped")
+        arm = (lerp(lerp(8, 35, reach), -10, lift), lerp(lerp(14, 40, reach), 125, lift))
+        KR.pose(KP.x, KP.y, KF, armR=arm, elR=lerp(15, 0, lift), armL=(8, 14), crouch=0.12 * reach * (1 - lift), lean=10 * reach * (1 - lift))
+    else:                                                               # hands on hips, very pleased
+        stand(KR, KP, KF, "smug", armL=(-20, 40), armR=(-20, 40), elL=110, elR=110)
+    WD.settle()
+
+
+def scout_held(t):
+    """scout dangling from his fist by the collar (call after krampus is posed)"""
+    gr = B["kgrab"]
+    k_ = math.sin(t * 15)
+    SC0.set_face("scared")
+    SC0.pose(0, 0, 160, legL=30 * k_, legR=-30 * k_, knL=35, knR=35, armL=(130 + 20 * k_, 35), armR=(130 - 20 * k_, 35), elL=20, elR=20)
+    WD.settle(); off = neck_off(SC0)
+    target = hand(KR, "R") - off - V(0, 0, 0.06)
+    u = ease(clamp((t - gr) / 0.3))
+    if u < 1:                                                           # snatched up off his feet
+        target = V(SP.x, SP.y, 0).lerp(target, u)
+    SC0.root.location = target
+    WD.settle(); hold(CLIP0, SC0, "L", off=(0, 0.05, -0.05))
+
+
+def bg_scouts(t, shocked_at):
+    for i, g in enumerate(SCOUTS[1:3]):
+        p = V(1.9 + 1.0 * i, -0.6 - 0.5 * i)
+        sh = t >= shocked_at
+        stand(g, p, 215, "shocked" if sh else "determined", armL=(55, 10) if not sh else (150, 30), elL=70 if not sh else 20,
+              armR=(10, 10) if not sh else (150, 30), elR=20)
+        c = CLIPS[i + 1]
+        if not sh:
+            WD.settle(); c.location = hand(g, "L") + fwd(215) * 0.08 + V(0, 0, 0.08)
+            c.rotation_euler = (math.radians(-55), 0, -math.radians(215) + math.pi)
+        else:
+            c.location = p + fwd(215) * 0.5 + V(0, 0, 0.01); c.rotation_euler = (math.radians(90), 0, 0.4 * i)
 
 
 def s04_scout(t):
     reset(t)
-    gr, gl, cl = B["kgrab"], B["gulp"], B["clip"]
-    # krampus
+    gr, st = B["kgrab"], B["stuff"]
+    sk = sack_spot()
+    kr_s04(t)
+    # sack: open until he's in, then bulging, wiggling, tied
+    inside = t >= st + 0.22
+    sack(sk, t, tied=t >= B["clip"], wig=(0.0 if not inside else (0.5 if t < B["ate"] else 1.0)), bulge=1.12 if inside else 1.0)
     if t < gr:
-        stand(KR, KP, KF, "stern" if t < B["talk"] else "smug", armL=(8, 14), armR=(8, 14), head=18 if t >= B["talk"] else 0)
-        tongue_wag(t, 10)
-    elif t < gl + 0.38:
-        kr_grab_pose(t)
-    else:                                                               # chewing, then patting the belly
-        KR.set_face("smug")
-        chew = 8 * abs(math.sin((t - gl) * 9)) if t < B["clip"] + 0.5 else 0
-        pat = 10 * math.sin(t * 10) if t >= B["ate"] - 0.3 else 0
-        KR.pose(KP.x, KP.y, KF, armL=(38 + pat, 8), elL=95, armR=(38 - pat, 8), elR=95, head=chew - 4, lean=-8 if t >= B["ate"] - 0.3 else 0)
-        _u = ease(clamp((t - gl - 0.3) / 0.4)); BELLY.scale = tuple(v * _u for v in BELLYSC)
-    WD.settle()
-    # the scout
-    off = None
-    if t < gr + 0.3:
         u = clamp((t - B["swalk"]) / (B["talk"] - B["swalk"]))
-        p = V(7.0, 1.2).lerp(SP, u)
+        p = V(-6.5, -1.6).lerp(SP, u)
         if u < 1:
-            walk(SC0, p, 250, t, "determined", speed=8.0)
+            walk(SC0, p, 80, t, "determined", speed=8.0)
             WD.settle(); hold(CLIP0, SC0, "L", off=(0, 0.04, -0.05))
         else:                                                           # asks his question, clipboard up, pen pointing
-            ex = "determined" if t < gr else "scared"
-            stand(SC0, SP, 235, ex, armL=(70, 6), elL=60, armR=(55 + 12 * math.sin(t * 7), 4), elR=50, head=-28)
-            WD.settle(); c = CLIP0; c.location = hand(SC0, "L") + fwd(235) * 0.06 + V(0, 0, 0.1)
-            c.rotation_euler = (math.radians(-60), 0, -math.radians(235) + math.pi)
-    elif t < gl:                                                        # dangling from krampus' fist by the collar
-        SC0.set_face("scared")
-        k_ = math.sin(t * 16)
-        SC0.pose(0, 0, 200, legL=30 * k_, legR=-30 * k_, knL=40, knR=40, armL=(140 + 20 * k_, 40), armR=(140 - 20 * k_, 40), elL=20, elR=20, head=-20)
-        WD.settle(); off = neck_off(SC0)
-        hp = hand(KR, "R")
-        SC0.root.location = hp - off - V(0, 0, 0.05)
-        WD.settle(); hold(CLIP0, SC0, "L", off=(0, 0.04, -0.05))
-    elif t < gl + 0.35:                                                 # GULP: into the mouth, shrinking
-        u = ease((t - gl) / 0.35)
-        SC0.set_face("scared"); SC0.pose(0, 0, 200, armL=(170, 20), armR=(170, 20), legL=0, legR=0)
-        WD.settle(); off = neck_off(SC0)
-        m = mouth(); hp = hand(KR, "R")
-        SC0.root.scale = (1 - u,) * 3
-        SC0.root.location = hp.lerp(m, u) - off * (1 - u)
-    # clipboard: sticks out of his mouth, then gets slurped in
-    if gl + 0.3 <= t < cl + 0.25:
-        WD.settle(); m = mouth()
-        f = fwd(KF)
-        sl = clamp((t - cl) / 0.25)
-        CLIP0.location = m + f * (0.14 * (1 - sl)) + V(0, 0, -0.04)
-        CLIP0.rotation_euler = (math.radians(90), math.radians(90) + 0.2 * math.sin(t * 9) * (1 - sl), -math.radians(KF) + math.pi)
-        CLIP0.scale = (1 - sl,) * 3
-    impact(t, gl + 0.3, mouth() if t >= gl else None, 0.9, 0.2)
-    # two more scouts watching from behind him
-    for i, g in enumerate(SCOUTS[1:3]):
-        p = V(-2.6 - 1.2 * i, 2.4 + 0.9 * i)
-        sh = t >= gl
-        stand(g, p, 125, "shocked" if sh else "determined", armL=(55, 10) if not sh else (150, 30), elL=70 if not sh else 20,
-              armR=(10, 10) if not sh else (150, 30), elR=20)
-        if not sh:
-            WD.settle(); c = CLIPS[i + 1]; c.location = hand(g, "L") + fwd(125) * 0.08 + V(0, 0, 0.08)
-            c.rotation_euler = (math.radians(-55), 0, -math.radians(125) + math.pi)
-        else:                                                           # dropped
-            c = CLIPS[i + 1]; c.location = p + fwd(125) * 0.5 + V(0, 0, 0.01); c.rotation_euler = (math.radians(90), 0, 0.4 * i)
+            stand(SC0, SP, SPF, "determined", armL=(70, 6), elL=60, armR=(55 + 12 * math.sin(t * 7), 4), elR=50, head=-25)
+            WD.settle(); c = CLIP0; c.location = hand(SC0, "L") + fwd(SPF) * 0.06 + V(0, 0, 0.1)
+            c.rotation_euler = (math.radians(-60), 0, -math.radians(SPF) + math.pi)
+    elif t < st:
+        scout_held(t)
+    elif t < st + 0.22:                                                 # dropped straight down into the sack
+        a = (t - st) / 0.22
+        scout_held(st - 0.001)
+        SC0.root.location.z -= (SC0.root.location.z + 0.6) * a * a
+        WD.settle(); hold(CLIP0, SC0, "L", off=(0, 0.05, -0.05))
+    if st - 0.05 <= t < st + 0.9:
+        puffs(t, st + 0.2, V(sk.x, sk.y, 1.15), n=8, spread=0.6, life=0.7, size=0.4)
+    if B["clip"] <= t < B["clip"] + 0.6:
+        puffs(t, B["clip"], V(sk.x, sk.y, 1.3), n=5, spread=0.4, life=0.5, size=0.3)
+    bg_scouts(t, st + 0.1)
     WD.settle()
     if t < B["talk"]:
-        cam(V(2.0, -7.8, 1.8), V(2.4, 0.2, 1.3), 24)
+        cam(V(-2.2, -7.0, 1.7), V(-1.6, 0.0, 1.3), 24)
     elif t < gr:
-        cam(V(0.7, -4.6, 1.6), V(0.65, -0.1, 1.75), 28)
-    elif t < gl + 0.6:                                                  # the grab and the gulp, both in frame
-        cam(V(0.9, -4.4, 2.2), V(0.55, -0.2, 2.25), 28, amp=0.05 if t >= gl else 0.0, t=t)
-    elif t < B["ate"]:                                                  # clipboard sticking out of his mouth
-        m = mouth(); f = fwd(KF)
-        cam(m + f * 1.6 + V(-0.9, -0.6, 0.0), m + V(0, 0, -0.05), 32)
+        cam(V(-0.8, -4.4, 1.6), V(-0.6, -0.4, 1.65), 26)
+    elif t < st + 0.6:                                                  # grab, lift, drop: all three in one frame
+        cam(V(-0.8, -4.9, 1.7), V(-0.75, 0.0, 1.65), 24)
+    elif t < B["ate"]:
+        cam(V(-0.8, -4.0, 1.4), V(-0.7, 0.0, 1.2), 26)
     else:
-        cam(V(0.9, -3.8, 1.7), V(0.1, 0.0, 1.75), 26, amp=0.1, t=t)
+        cam(V(-0.8, -4.0, 1.4), V(-0.7, 0.0, 1.2), 26, amp=0.1, t=t)
 
 
-# ================================================================ s05: spat out, draft him
-LP = V(2.9, -0.6)                                                        # where the scout lands
-
-
-SF = 215.0                                                              # sitting scout faces down-left, toward camera
-
-
-def slime(t, g, t0):
-    hd = head_of(g)
-    for k, o in enumerate(SLIME):
-        r = _rnd.Random(k + 7)
-        ang = r.random() * TAU
-        if k < 6:                                                       # globs on the head and shoulders
-            o.location = hd + V(math.cos(ang) * 0.16, math.sin(ang) * 0.14, 0.12 - 0.06 * k % 3 * 0.1); o.scale = (1.3,) * 3
-        else:                                                           # drips running down
-            ph = ((t - t0) * 0.6 + r.random()) % 1.0
-            o.location = hd + V(math.cos(ang) * 0.25, math.sin(ang) * 0.2, -0.2 - 0.9 * ph); o.scale = (0.7, 0.7, 1.4)
-    PUDDLE.location = (g.root.location.x, g.root.location.y, 0.015); PUDDLE.scale = (0.55, 0.55, 1)
+# ================================================================ s05: climbs out, draft him
+LP = V(-0.55, -1.7)                                                     # where the scout lands after climbing out
+SF = 165.0
 
 
 def s05_draft(t):
     reset(t)
-    sp, dr = B["spit"], B["draft"]
-    # krampus: gags, spits, then smug
-    if t < sp - 0.35:
-        stand(KR, KP, KF, "smug", armL=(38, 8), elL=95, armR=(38, 8), elR=95)
-        BELLY.scale = BELLYSC
-    elif t < sp + 0.3:
-        u = clamp((t - (sp - 0.35)) / 0.35)
-        KR.set_face("shocked"); KR.pose(KP.x, KP.y, KF, lean=lerp(-10, 30, u), armL=(38, 8), elL=95, armR=(38, 8), elR=95, head=lerp(-15, 15, u))
-        _u = 1 - clamp((t - sp) / 0.1); BELLY.scale = tuple(v * _u for v in BELLYSC)
-    else:
-        stand(KR, KP, KF, "smug", armL=(8, 14), armR=(8, 14))
-        tongue_wag(t, 10)
+    cb, dr = B["climb"], B["draft"]
+    sk = sack_spot()
+    stand(KR, KP, KF, "smug" if t < cb else ("shocked" if t < B["hold"] else "smug"), armL=(-20, 40), armR=(-20, 40), elL=110, elR=110)
     WD.settle()
-    m = mouth()
-    # scout: flies out of the mouth and lands on his butt
-    if t < sp:
-        pass
-    elif t < sp + 0.6:
-        u = (t - sp) / 0.6
-        p = m.lerp(V(LP.x, LP.y, 0.0), u) + V(0, 0, 1.6 * 4 * u * (1 - u))
-        SC0.set_face("scared")
-        SC0.pose(0, 0, 250, armL=(160, 50), armR=(160, 50), legL=-60, legR=-60, knL=30, knR=30)
-        SC0.root.location = p - V(0, 0, 0.9 * min(1.0, u * 1.2)); SC0.root.scale = (min(1.0, u / 0.15),) * 3
-        SC0.root.rotation_euler = (0, 0, -math.radians(250)); SC0.root.rotation_euler.x = -u * 6.28
-        WD.settle(); hold(CLIP0, SC0, "L", off=(0, 0.04, -0.05))
+    if t < cb:
+        sack(sk, t, tied=True, wig=0.8, bulge=1.12)
     else:
-        hold_up = t >= B["hold"]
-        wr = t >= B["write"]
-        if t < dr:
-            sit_at(SC0, V(LP.x, LP.y, 0.42), SF, "flop" if not hold_up else "determined",
-                   armL=(100, 8) if hold_up else (20, 30), elL=55 if hold_up else 20,
-                   armR=(85 + 6 * math.sin(t * 22) if wr else 20, 0 if wr else 30), elR=70 if wr else 20, head=10 if wr else 0)
-            WD.settle()
-            if hold_up:
-                c = CLIP0; c.location = hand(SC0, "L") + fwd(SF) * 0.16 + V(0, 0, -0.02)
-                c.rotation_euler = (math.radians(-50), 0, -math.radians(SF) + math.pi)
-            else:
-                hold(CLIP0, SC0, "L", off=(0, 0.04, -0.05))
-        else:                                                           # turns the clipboard to us: DRAFT HIM
-            sit_at(SC0, V(LP.x, LP.y, 0.42), 200, "hyped", armL=(110, 8), elL=40, armR=(110, 8), elR=40)
-            WD.settle()
+        sack(sk, t, tied=False, wig=0.0, bulge=1.0)
+        a = t - cb
+        if a < 0.6:                                                     # knot pops off
+            SKNOT.location = V(sk.x, sk.y, 1.12 + 3.0 * a - 4.9 * a * a); SKNOT.rotation_euler = (a * 8, a * 5, 0)
+    if t >= cb:
+        a = t - cb
+        if a < 0.3:                                                     # pops up out of the sack
+            u = ease(a / 0.3)
+            stand(SC0, V(sk.x, sk.y), SF, "shocked", armL=(165, 25), armR=(165, 25))
+            SC0.root.location.z = lerp(-0.6, 0.75, u)
+        elif a < 0.75:                                                  # hops down next to it
+            u = (a - 0.3) / 0.45
+            p = V(sk.x, sk.y).lerp(LP, u)
+            stand(SC0, p, SF, "shocked", armL=(120, 40), armR=(120, 40), legL=-25, legR=-25, knL=40, knR=40)
+            SC0.root.location.z = lerp(0.75, 0.0, u) + 0.6 * 4 * u * (1 - u)
+        elif t < B["hold"]:                                             # dazed
+            stand(SC0, LP, SF, "flop", armL=(15, 25), armR=(15, 25))
+            WD.settle(); hd = head_of(SC0)
+            for k, o in enumerate(STARS):
+                ang = t * 6 + k * TAU / 3
+                o.location = hd + V(0.28 * math.cos(ang), 0.28 * math.sin(ang), 0.28); o.scale = (1.6,) * 3
+        elif t < dr:                                                    # reads it, then writes
+            wr = t >= B["write"]
+            stand(SC0, LP, SF, "determined", armL=(80, 8), elL=45, armR=(70 + 6 * math.sin(t * 22) if wr else 15, 4 if wr else 20), elR=70 if wr else 20, head=12)
+        else:                                                           # holds it up to us
+            stand(SC0, LP, SF, "hyped", armL=(110, 8), elL=40, armR=(110, 8), elR=40)
+        WD.settle()
+        if a < 0.75:
+            hold(CLIP0, SC0, "L", off=(0, 0.05, -0.05))
+        elif t < dr:
+            c = CLIP0; c.location = hand(SC0, "L") + fwd(SF) * 0.16 + V(0, 0, 0.02)
+            c.rotation_euler = (math.radians(-50), 0, -math.radians(SF) + math.pi)
+        else:
             hm = (hand(SC0, "L") + hand(SC0, "R")) / 2
-            CLIP0.location = hm + fwd(200) * 0.12 + V(0, 0, 0.12)
-            CLIP0.rotation_euler = (math.radians(-12), 0, -math.radians(200))
+            CLIP0.location = hm + fwd(SF) * 0.12 + V(0, 0, 0.12)
+            CLIP0.rotation_euler = (math.radians(-12), 0, -math.radians(SF))
         if t >= B["write"] + 0.6:
             for o in DRAFT:
                 o.hide_render = False
-        if t >= sp + 0.6:
-            slime(t, SC0, sp + 0.6)
-    if sp + 0.55 <= t < sp + 0.9:
-        impact(t, sp + 0.6, V(LP.x, LP.y, 0.4), 1.2, 0.22)
+    bg_scouts(t, B["climb"] + 0.3)
     WD.settle()
-    if t < sp - 0.4:
-        cam(V(2.3, -3.6, 1.7), V(0.2, 0.1, 1.75), 26)
-    elif t < B["slime"]:                                                # wide enough for the whole arc
-        cam(V(2.0, -7.6, 1.7), V(1.9, 0.4, 1.3), 24)
-    elif t < B["hold"]:                                                 # slimed, face on
-        hd = head_of(SC0); f = fwd(SF)
-        cam(hd + f * 2.0 + V(0, 0, 0.05), hd + V(0, 0, -0.25), 30)
+    if t < B["hold"]:
+        cam(V(-0.9, -4.6, 1.5), V(-0.8, -0.4, 1.15), 24, amp=0.04 if t < cb else 0.0, t=t)
     elif t < dr:
         hd = head_of(SC0); f = fwd(SF)
-        cam(hd + f * 2.6 + V(-f.y, f.x, 0) * 0.6 + V(0, 0, 0.4), hd + V(0.0, 0, -0.4), 28)
-    elif t < B["hfs2"]:                                                 # DRAFT HIM, filling the frame
+        cam(hd + f * 2.5 + V(0, 0, 0.25), hd + V(0, 0, -0.4), 28)
+    elif t < B["hfs2"]:
         c = CLIP0.location
-        cam(c + fwd(200) * 1.05 + V(0, 0, 0.08), c, 40)
+        cam(c + fwd(SF) * 1.05 + V(0, 0, 0.08), c, 40)
     else:                                                               # push in on a very pleased goat demon
         u = ease(clamp((t - B["hfs2"]) / 1.5))
         hd = head_of(KR)
-        f = fwd(KF)
-        cam(hd + f * lerp(3.2, 2.0, u) + V(0, 0, -0.1) + V(-f.y, f.x, 0) * -0.4, hd + V(0, 0, -0.15), 30)
+        cam(hd + fwd(KF) * lerp(3.2, 2.0, u) + V(0.3, 0, -0.1), hd + V(0, 0, -0.15), 30)
 
 
 SHOTS = [

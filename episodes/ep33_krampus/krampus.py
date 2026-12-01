@@ -43,7 +43,7 @@ def make_krampus(name="krampus", height=2.45, faces=("stern", "smug", "hyped", "
         box(f"{name}_kear{sx}", (0.16 * s, 0.05 * s, 0.06 * s), (sx * (hw + 0.06 * s), -0.02 * s, 0.4 * s), M("kskin", SKINK), g.neck, rot=(0, sx * math.radians(-20), 0))
     # goat beard + long tongue hanging over it
     box(f"{name}_gbeard", (0.2 * s, 0.07 * s, 0.24 * s), (0, fy - 0.0 * s, -0.08 * s), F2, g.neck)
-    g.tongue = box(f"{name}_tongue", (0.09 * s, 0.025 * s, 0.46 * s), (0, fy + 0.025 * s, -0.12 * s), TM, g.neck, rot=(math.radians(-6), 0, 0))
+    g.tongue = None
     # shaggy fur: shoulder tufts and a hairy back
     td = 0.13 * s * 1.55 ** 1.15; tw = 0.2 * s * 1.55
     for sx in (-1, 1):

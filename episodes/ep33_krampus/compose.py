@@ -145,7 +145,7 @@ def flash(img, t, t0, dur=0.2, peak=230, col=(255, 255, 255)):
         img.alpha_composite(Image.new("RGBA", img.size, col + (a,)))
 
 
-RES = [("40 YARD", "fin", "2.1 SEC"), ("BENCH", "up", "THE BENCH"), ("VERTICAL", "peak", "48 FT"), ("INTERVIEW", "gulp", "ATE SCOUT")]
+RES = [("40 YARD", "fin", "2.1 SEC"), ("BENCH", "krep", "4 LINEMEN"), ("VERTICAL", "peak", "48 FT"), ("INTERVIEW", "stuff", "BAGGED HIM")]
 
 
 def results(img, t):
@@ -175,13 +175,13 @@ def overlays(img, t):
     results(img, t)
     stamp(img, t, B["fin"], B["hfs1"] - 0.05, "2.1 SEC", XRED, y=640, size=190, rot=-5)
     brilliant(img, t, B["hfs1"], B["s02"])
-    stamp(img, t, B["up"], B["spot"] + 0.6, "WHOLE BENCH", XRED, y=640, size=130, rot=5)
+    stamp(img, t, B["krep"] + 0.3, B["putdown"] - 0.1, "4 LINEMEN", XRED, y=640, size=150, rot=5)
     brilliant(img, t, B["putdown"], B["s03"])
     stamp(img, t, B["peak"], B["peak"] + 1.8, "48 FEET", XRED, y=640, size=170, rot=-5)
     brilliant(img, t, B["wtf"], B["s04"])
-    stamp(img, t, B["gulp"] + 0.3, B["ate"] - 0.1, "CHOMP", XRED, y=640, size=190, rot=6)
+    stamp(img, t, B["stuff"] + 0.25, B["ate"] - 0.1, "BAGGED", XRED, y=640, size=190, rot=6)
     brilliant(img, t, B["ate"], B["s05"])
-    stamp(img, t, B["spit"], B["spit"] + 0.9, "PTOOEY", XRED, y=640, size=170, rot=-5)
+    stamp(img, t, B["climb"] + 0.3, B["climb"] + 1.2, "HE'S OUT", XRED, y=640, size=160, rot=-5)
     brilliant(img, t, B["hfs2"], DUR + 1, small=True)
 
 
