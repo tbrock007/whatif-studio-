@@ -1,7 +1,7 @@
 [
  {
   "id": "00_hook",
-  "text": "What if Krampus showed up to the NFL combine? Eight foot goat demon. Horns. Chains. And he runs the forty yard dash in two point one fucking seconds.",
+  "text": "What if Krampus showed up to the NFL combine? Eight foot goat demon. Horns. Chains. A sack for naughty kids. And he runs the forty yard dash in two point one fucking seconds.",
   "start": 0.2,
   "end": 8.857,
   "pauses": []
@@ -15,14 +15,14 @@
  },
  {
   "id": "01_bench",
-  "text": "Bench press. He doesn't lift the bar. He lifts the whole fucking bench. With the spotter still on it.",
+  "text": "Bench press. Most guys rep two twenty five. Krampus reps the bar with four fucking linemen sitting on it.",
   "start": 10.29,
   "end": 16.32,
   "pauses": []
  },
  {
   "id": "01_s",
-  "text": "PUT HIM DOWN!",
+  "text": "PUT THEM DOWN!",
   "start": 16.57,
   "end": 18.037,
   "pauses": []
@@ -43,7 +43,7 @@
  },
  {
   "id": "03_scout",
-  "text": "Then a scout walks up with a clipboard and asks about his character concerns. Krampus eats him. One bite. Clipboard and all.",
+  "text": "Then a scout walks up and asks about his character concerns. Krampus picks him up by the collar and stuffs him in the sack. Clipboard and all.",
   "start": 25.0,
   "end": 32.466,
   "pauses": [
@@ -59,14 +59,14 @@
  },
  {
   "id": "03_s",
-  "text": "HE ATE THE FUCKING SCOUT!",
+  "text": "HE BAGGED THE FUCKING SCOUT!",
   "start": 32.716,
   "end": 34.725,
   "pauses": []
  },
  {
   "id": "04_end",
-  "text": "Five seconds later he spits the scout back out. Covered in goat slime. Still holding the clipboard. And he writes down two words. Draft him.",
+  "text": "Five seconds later the scout climbs back out. Still holding the clipboard. And he writes down two words. Draft him.",
   "start": 34.975,
   "end": 43.066,
   "pauses": [
