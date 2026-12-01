@@ -3,88 +3,88 @@
   "id": "00_hook",
   "text": "What if Krampus showed up to the NFL combine? Eight foot goat demon. Horns. Chains. A sack for naughty kids. And he runs the forty yard dash in two point one fucking seconds.",
   "start": 0.2,
-  "end": 8.857,
+  "end": 11.219,
   "pauses": []
  },
  {
   "id": "00_hfs",
   "text": "HOLY FUCKING SHIT!",
-  "start": 9.107,
-  "end": 10.04,
+  "start": 11.469,
+  "end": 12.401,
   "pauses": []
  },
  {
   "id": "01_bench",
   "text": "Bench press. Most guys rep two twenty five. Krampus reps the bar with four fucking linemen sitting on it.",
-  "start": 10.29,
-  "end": 16.32,
-  "pauses": []
+  "start": 12.651,
+  "end": 18.44,
+  "pauses": [
+   [
+    13.36,
+    13.54
+   ]
+  ]
  },
  {
   "id": "01_s",
   "text": "PUT THEM DOWN!",
-  "start": 16.57,
-  "end": 18.037,
+  "start": 18.69,
+  "end": 20.09,
   "pauses": []
  },
  {
   "id": "02_vert",
   "text": "Vertical jump. Forty eight feet. He takes every single flag off the pole on the way up.",
-  "start": 18.287,
-  "end": 23.321,
+  "start": 20.34,
+  "end": 25.374,
   "pauses": []
  },
  {
   "id": "02_s",
   "text": "WHAT THE FUCK!",
-  "start": 23.571,
-  "end": 24.75,
+  "start": 25.624,
+  "end": 26.803,
   "pauses": []
  },
  {
   "id": "03_scout",
   "text": "Then a scout walks up and asks about his character concerns. Krampus picks him up by the collar and stuffs him in the sack. Clipboard and all.",
-  "start": 25.0,
-  "end": 32.466,
-  "pauses": [
-   [
-    28.48,
-    28.82
-   ],
-   [
-    31.0,
-    31.21
-   ]
-  ]
+  "start": 27.053,
+  "end": 34.318,
+  "pauses": []
  },
  {
   "id": "03_s",
   "text": "HE BAGGED THE FUCKING SCOUT!",
-  "start": 32.716,
-  "end": 34.725,
+  "start": 34.568,
+  "end": 36.368,
   "pauses": []
  },
  {
   "id": "04_end",
   "text": "Five seconds later the scout climbs back out. Still holding the clipboard. And he writes down two words. Draft him.",
-  "start": 34.975,
-  "end": 43.066,
+  "start": 36.618,
+  "end": 43.503,
   "pauses": [
    [
-    35.82,
-    36.01
+    37.52,
+    37.71
    ],
    [
-    40.21,
-    40.45
+    38.92,
+    39.19
+   ],
+   [
+    42.08,
+    42.36
    ]
   ]
  },
  {
   "id": "04_hfs",
   "text": "holy fucking shit.",
-  "start": 43.316,
-  "end": 44.542,
+  "start": 43.753,
+  "end": 44.978,
   "pauses": []
  }
 ]
