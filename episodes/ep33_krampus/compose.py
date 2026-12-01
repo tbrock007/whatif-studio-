@@ -121,7 +121,7 @@ def brilliant(img, t, t0, t1, small=False):
         return
     L, d = layer()
     sz = 0.6 if small else 1.0
-    y0 = 470 if not small else 470
+    y0 = 560
     cols = [WHITE, GOLDY, XRED, WHITE]
     n5 = len(words) >= 5
     if n5:
@@ -131,8 +131,8 @@ def brilliant(img, t, t0, t1, small=False):
             continue
         sc = 1.9 - 0.9 * min(1, (t - tw + 0.03) / 0.1)
         jx = 9 * math.sin(t * 63 + i) if t - tw < 0.5 else 0
-        size = min(190, 1700 / max(4, len(w))) * sc * sz
-        d.text((W / 2 + jx, y0 + i * (175 if len(words) < 4 else (150 if len(words) == 4 else 128)) * sz), w, font=F(int(size)), fill=cols[i % 3], anchor="mm", stroke_width=int(15 * sc * sz), stroke_fill=(0, 0, 0))
+        size = min(190 if len(words) < 5 else 140, 1700 / max(4, len(w))) * sc * sz
+        d.text((W / 2 + jx, y0 + i * (170 if len(words) < 4 else (150 if len(words) == 4 else 140)) * sz), w, font=F(int(size)), fill=cols[i % 3], anchor="mm", stroke_width=int(15 * sc * sz), stroke_fill=(0, 0, 0))
     L = L.rotate(-4 if not small else 3, center=(W / 2, y0 + 175))
     if a < 1:
         L.putalpha(L.getchannel("A").point(lambda v: int(v * a)))
