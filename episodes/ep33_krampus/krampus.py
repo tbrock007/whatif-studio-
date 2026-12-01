@@ -1,6 +1,7 @@
 """Krampus: blocky goat demon built on the Goof rig. Front of every Goof is +y."""
 import math
 from goof import Goof, box
+from goof import box as hardbox
 from blocky import blockify
 from brand import smat
 import street as STR
@@ -22,7 +23,24 @@ def make_krampus(name="krampus", height=2.45, faces=("stern", "smug", "hyped", "
     look = dict(skin=SKINK, build=1.55, hair=FUR2, hair_style="short")
     g = Goof(name, height, kit, look, faces=faces)
     blockify(g, kit, look)
+    import os as _os
+    ROUND = bool(_os.environ.get("NOBLOCK"))
     s = g.s; fy = g.fy; hw = 0.2 * s
+    if ROUND:                                                           # cartoon style: soft round fur clumps, black hooves
+        import bpy as _bpy
+        _hoof = M("hoof", (0.04, 0.03, 0.03))
+        for side in ("L", "R"):
+            for p in g.limbs[side]["kn"].children:
+                if not p.name.startswith(name) and p.type == "MESH":
+                    p.data.materials.clear(); p.data.materials.append(_hoof)
+
+        def box(nm, size, loc, mat, parent, rot=(0, 0, 0)):        # same call shape as the blocky box(), but a soft clump
+            _bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.5, location=loc)
+            o = _bpy.context.object; o.name = nm; o.scale = size; o.rotation_euler = rot
+            o.data.materials.append(mat); o.parent = parent
+            for poly in o.data.polygons:
+                poly.use_smooth = True
+            return o
     HM, FM, IM, TM, F2 = M("horn", HORN), M("kfur", FUR), M("iron", IRON), M("tongue", TONG), M("kfur2", FUR2)
     # horns: one continuous tapered curve per side, rooted in the top corners of the skull, out-up then curling back
     from mathutils import Vector
@@ -65,11 +83,11 @@ def make_krampus(name="krampus", height=2.45, faces=("stern", "smug", "hyped", "
     for k in range(n):
         u = k / (n - 1)
         x = (-tw * 0.85) + u * tw * 1.7; z = 0.47 * s - u * 0.4 * s
-        box(f"{name}_link{k}", (0.075 * s, 0.03 * s, 0.045 * s), (x, td + 0.015 * s, z), IM, g.torso, rot=(0, math.radians(40 + (k % 2) * 50), 0))
+        hardbox(f"{name}_link{k}", (0.075 * s, 0.03 * s, 0.045 * s), (x, td + 0.015 * s, z), IM, g.torso, rot=(0, math.radians(40 + (k % 2) * 50), 0))
     g.shackles = []
     for side in ("L", "R"):
         el = g.limbs[side]["el"]
-        box(f"{name}_shk{side}", (0.14 * s, 0.14 * s, 0.07 * s), (0, 0, -0.17 * s), IM, el)
+        hardbox(f"{name}_shk{side}", (0.14 * s, 0.14 * s, 0.07 * s), (0, 0, -0.17 * s), IM, el)
         for k in range(3):
-            box(f"{name}_dang{side}{k}", (0.03 * s, 0.05 * s, 0.07 * s), (0.06 * s, 0, -0.24 * s - k * 0.06 * s), IM, el, rot=(0, 0, math.radians(90 * (k % 2))))
+            hardbox(f"{name}_dang{side}{k}", (0.03 * s, 0.05 * s, 0.07 * s), (0.06 * s, 0, -0.24 * s - k * 0.06 * s), IM, el, rot=(0, 0, math.radians(90 * (k % 2))))
     return g

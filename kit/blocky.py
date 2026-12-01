@@ -12,6 +12,9 @@ def _m(key, col, st="slab"):
 
 
 def blockify(g, kit=None, look=None):
+    import os as _os
+    if _os.environ.get("NOBLOCK"):
+        return
     kit = kit or {}; look = look or {}
     s = g.s; n = g.root.name
     b = look.get("build", 1.0); fem = look.get("female", False); L = look.get("legs", 1.0)

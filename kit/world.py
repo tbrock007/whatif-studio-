@@ -49,6 +49,15 @@ if os.environ.get("ENGINE") == "EEVEE":
     except Exception as e:
         print("eevee", e)
     S.view_settings.exposure = 0.35  # EEVEE renders ~25% darker than Cycles; match the v3 look
+if os.environ.get("ENGINE") == "WORKBENCH":                         # flat cartoon look, fast on plain CPUs
+    S.render.engine = "BLENDER_WORKBENCH"
+    sh = S.display.shading
+    sh.light = os.environ.get("WB_LIGHT", "FLAT"); sh.color_type = "MATERIAL"
+    sh.show_shadows = True; sh.shadow_intensity = 0.35
+    sh.show_object_outline = True; sh.object_outline_color = (0.02, 0.02, 0.03)
+    sh.show_cavity = False
+    S.display.render_aa = "8"
+    S.display.light_direction = (0.35, -0.45, 0.82)
 if os.environ.get("JPEG"):
     pass
 S.render.image_settings.file_format = "JPEG" if os.environ.get("JPEG") else "PNG"
@@ -549,6 +558,8 @@ def run(SHOTS, DUR, on_chunk=None, ep_dir=None):
         settle()
     bpy.app.handlers.frame_change_pre.append(on_frame)
     build_crowd()
+    if S.render.engine == "BLENDER_WORKBENCH":
+        import toon; toon.workbench_colors()
     if os.environ.get("TOON") or CFG.get("style") == "toon":
         import toon; toon.toonify()
     elif CFG.get("style") == "soft":

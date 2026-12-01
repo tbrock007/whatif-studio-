@@ -1,0 +1,82 @@
+name: render-gh
+# Free CPU render on GitHub runners (flat cartoon look: Blender Workbench). Modal (render.yml) stays as the fast backup.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "episode folder, e.g. ep33_krampus", required: true}
+      scale: {description: "render scale (1.0 = 1080x1920)", required: false, default: "1.0"}
+      runners: {description: "parallel runners (each builds the scene once)", required: false, default: "20"}
+      env: {description: "extra scene settings, e.g. STRIDE=1", required: false, default: ""}
+      shots: {description: "compose only (none) or blank for a full render", required: false, default: ""}
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.b.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python pipeline/plan.py "episodes/${{ inputs.episode }}"
+      - id: b
+        run: |
+          if [ "${{ inputs.shots }}" = "none" ]; then echo 'matrix=[]' >> "$GITHUB_OUTPUT"; else
+          echo "matrix=$(python pipeline/bundle.py episodes/${{ inputs.episode }} ${{ inputs.runners }})" >> "$GITHUB_OUTPUT"; fi
+  render:
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix:
+        b: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: .github/workflows/render_gh.yml}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglx-mesa0 libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgomp1
+      - run: pip install bpy==5.3.0 numpy pillow
+      - name: render bundle ${{ matrix.b.i }}
+        working-directory: episodes/${{ inputs.episode }}
+        run: |
+          for kv in ${{ inputs.env }}; do export "$kv"; done
+          export ENGINE=WORKBENCH NOBLOCK=1 JPEG=1 OUT_DIR="$GITHUB_WORKSPACE/out" KIT_DIR="$GITHUB_WORKSPACE/kit"
+          python scene.py multi "${{ matrix.b.spec }}" ${{ inputs.scale }} 2>&1 | grep -vE "EGL|vulkan" | tail -40
+          n=$(find "$OUT_DIR" -name '*.jpg' | wc -l); echo "rendered $n frames"; [ "$n" -gt 0 ]
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.b.i }}", path: out, retention-days: 3}
+  finish:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install numpy soundfile pillow
+      - if: inputs.shots != 'none'
+        uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: "episodes/${{ inputs.episode }}/frames", merge-multiple: true}
+      - name: reuse the last GitHub render's frames (compose-only runs)
+        if: inputs.shots == 'none'
+        uses: actions/cache/restore@v4
+        with:
+          path: episodes/${{ inputs.episode }}/frames
+          key: ghframes-${{ inputs.episode }}-none
+          restore-keys: ghframes-${{ inputs.episode }}-
+      - run: ls episodes/${{ inputs.episode }}/frames | while read d; do echo "$d $(ls episodes/${{ inputs.episode }}/frames/$d | wc -l)"; done
+      - if: inputs.shots != 'none'
+        uses: actions/cache/save@v4
+        with:
+          path: episodes/${{ inputs.episode }}/frames
+          key: ghframes-${{ inputs.episode }}-${{ github.run_id }}
+      - run: bash pipeline/finish.sh "episodes/${{ inputs.episode }}"
+      - name: publish to the videos branch
+        run: bash pipeline/publish.sh "episodes/${{ inputs.episode }}/${{ inputs.episode }}.mp4"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

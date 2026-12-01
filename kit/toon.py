@@ -206,3 +206,24 @@ def diorama():
             for poly in o.data.polygons:
                 poly.use_smooth = False
     S.render.use_compositing = False
+
+
+def workbench_colors():
+    """Workbench reads material.diffuse_color: copy each node material's base / emission colour into it"""
+    for m in bpy.data.materials:
+        col = None
+        if m.use_nodes:
+            for n in m.node_tree.nodes:
+                if n.type == "BSDF_PRINCIPLED":
+                    col = tuple(n.inputs["Base Color"].default_value); break
+                if n.type == "EMISSION":
+                    col = tuple(n.inputs["Color"].default_value)
+                if n.type == "BSDF_TOON" and col is None:
+                    col = tuple(n.inputs["Color"].default_value)
+        if col:
+            m.diffuse_color = (col[0], col[1], col[2], 1.0)
+    w = bpy.context.scene.world
+    if w and w.use_nodes:
+        bg = next((n for n in w.node_tree.nodes if n.type == "BACKGROUND"), None)
+        if bg is not None:
+            c = bg.inputs[0].default_value; w.color = (c[0], c[1], c[2])
