@@ -1,0 +1,99 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if an NFL team hired a creepy little elf as head of discipline? Nobody knows where he came from. Nobody has ever seen him blink.",
+  "start": 0.2,
+  "end": 7.674,
+  "pauses": [
+   [
+    3.83,
+    4.09
+   ]
+  ]
+ },
+ {
+  "id": "01_places",
+  "text": "He's in the weight room. He's in the cold tub. He's in the fucking shower vents.",
+  "start": 7.924,
+  "end": 11.585,
+  "pauses": []
+ },
+ {
+  "id": "02_book",
+  "text": "Fumble? He writes it down. Holding? He writes it down. The kicker misses an extra point, he writes it down, and then he just stares at him. For forty five minutes.",
+  "start": 11.835,
+  "end": 23.061,
+  "pauses": [
+   [
+    12.32,
+    12.56
+   ],
+   [
+    13.36,
+    13.68
+   ],
+   [
+    14.09,
+    14.44
+   ],
+   [
+    15.31,
+    15.68
+   ],
+   [
+    17.12,
+    17.36
+   ],
+   [
+    18.19,
+    18.59
+   ],
+   [
+    19.04,
+    19.31
+   ],
+   [
+    20.67,
+    20.95
+   ]
+  ]
+ },
+ {
+  "id": "03_phone",
+  "text": "A rookie leaves his phone in the locker room, comes back, and the elf is sitting there scrolling through his DMs.",
+  "start": 23.311,
+  "end": 28.151,
+  "pauses": []
+ },
+ {
+  "id": "04_coal",
+  "text": "Christmas morning the whole roster opens their lockers. Coal. Coal. Coal. Coal.",
+  "start": 28.401,
+  "end": 33.484,
+  "pauses": [
+   [
+    30.92,
+    31.18
+   ]
+  ]
+ },
+ {
+  "id": "05_car",
+  "text": "Except the long snapper. He gets a fucking Ferrari. Nobody knows why.",
+  "start": 33.734,
+  "end": 37.56,
+  "pauses": [
+   [
+    36.56,
+    36.76
+   ]
+  ]
+ },
+ {
+  "id": "06_wink",
+  "text": "The elf just winks.",
+  "start": 37.81,
+  "end": 39.332,
+  "pauses": []
+ }
+]
