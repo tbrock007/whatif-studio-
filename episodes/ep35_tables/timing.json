@@ -1,0 +1,72 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Bills fans table smashing was an Olympic sport? Judges. Scorecards. Slow motion. The whole fucking thing.",
+  "start": 0.2,
+  "end": 6.49,
+  "pauses": []
+ },
+ {
+  "id": "01_gary",
+  "text": "First up, Gary from Orchard Park. Swan dive off the truck. Clean break. The judges give it a seven.",
+  "start": 6.74,
+  "end": 12.544,
+  "pauses": [
+   [
+    8.54,
+    8.82
+   ]
+  ]
+ },
+ {
+  "id": "02_grandma",
+  "text": "Then a grandma in a full snowsuit cannonballs off a cooler, and holy shit, she snaps it perfectly in half. Ten. Ten. Ten.",
+  "start": 12.794,
+  "end": 21.661,
+  "pauses": [
+   [
+    19.44,
+    19.65
+   ],
+   [
+    20.88,
+    21.16
+   ]
+  ]
+ },
+ {
+  "id": "03_flip",
+  "text": "Next guy goes for a backflip off the roof. Lands flat on his ass and the table doesn't break. He just bounces off it. Zero.",
+  "start": 21.911,
+  "end": 28.997,
+  "pauses": [
+   [
+    28.23,
+    28.48
+   ]
+  ]
+ },
+ {
+  "id": "04_heli",
+  "text": "Final contestant jumps out of a fucking helicopter, through forty tables, straight into a hot tub.",
+  "start": 29.247,
+  "end": 34.195,
+  "pauses": []
+ },
+ {
+  "id": "05_end",
+  "text": "Gold medal. They play the anthem. And he's crying with half a table still stuck to his back.",
+  "start": 34.445,
+  "end": 39.394,
+  "pauses": [
+   [
+    34.94,
+    35.18
+   ],
+   [
+    36.2,
+    36.39
+   ]
+  ]
+ }
+]
