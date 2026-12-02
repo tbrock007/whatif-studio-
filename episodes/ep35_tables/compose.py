@@ -143,9 +143,9 @@ def scorebar(img, t, t0, t1, name, score, col):
 def overlays(img, t):
     title(img, t)
     stamp(img, t, B["slowmo"], B["whole"], "SLOW MO", XRED, y=640, size=170, rot=-5)
-    stamp(img, t, B["ghit"] + 0.05, B["ghit"] + 1.1, "CLEAN BREAK", XRED, y=640, size=140, rot=5)
+    stamp(img, t, B["ghit"] + 0.05, B["ghit"] + 1.1, "CLEAN BREAK", XRED, y=640, size=108, rot=5)
     scorebar(img, t, B["gscore"], B["s03"], "GARY, ORCHARD PARK", "7.0", GOLDY)
-    stamp(img, t, B["mhit"] + 0.05, B["mhit"] + 1.0, "HOLY SHIT", XRED, y=640, size=170, rot=-6)
+    stamp(img, t, B["mhit"] + 0.05, B["mhit"] + 1.0, "HOLY SHIT", XRED, y=640, size=128, rot=-6)
     scorebar(img, t, B["m3"], B["s04"], "GRANDMA", "PERFECT 10", GRN)
     stamp(img, t, B["fland"] + 1.3, B["fbounce"], "IT DIDN'T BREAK", XRED, y=640, size=92, rot=4)
     scorebar(img, t, B["fscore"], B["s05"], "ROOF GUY", "0.0", XRED)
