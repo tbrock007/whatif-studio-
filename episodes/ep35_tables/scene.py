@@ -294,7 +294,7 @@ for x, h, n in ((0, 1.2, "1"), (-1.6, 0.8, "2"), (1.6, 0.5, "3")):
     PODB.box((1.5, 1.4, h), (x, 40.0, h / 2), WHT)
 STATIC_PIECES.append(PODB.done())
 for x, h, n in ((0, 1.2, "1"), (-1.6, 0.8, "2"), (1.6, 0.5, "3")):
-    o = sign_text(n, 0.55, (0.9, 0.7, 0.1), (x, 40.0 - 0.71, h / 2 - 0.25), rz=0.0)
+    o = sign_text(n, 0.36, (0.9, 0.7, 0.1), (x, 40.0 - 0.71, h / 2 - 0.16), rz=0.0)
 POD = {1: V(0, 40.0, 1.2), 2: V(-1.6, 40.0, 0.8), 3: V(1.6, 40.0, 0.5)}
 
 # ================================================================ tables: two hinged halves each
@@ -339,18 +339,18 @@ NT = 40
 TZ = [2.4 + 0.9 * k for k in range(NT)]
 TOWER = [Table(f"tw{k}", legs=False) for k in range(NT)]
 SCAF = STR.Batch("scaffold")
-for x in (-1.3, 1.3):
+for x in (-1.75, 1.75):
     for y in (-1.05, 1.05):
         SCAF.box((0.09, 0.09, TZ[-1] + 1.0), (TOWER_C.x + x, TOWER_C.y + y, (TZ[-1] + 1.0) / 2), M("scaf", (0.9, 0.55, 0.1)))
 for z in TZ:
     for y in (-0.97, 0.97):
-        SCAF.box((2.6, 0.06, 0.06), (TOWER_C.x, TOWER_C.y + y, z - 0.08), M("scaf", (0.9, 0.55, 0.1)))
+        SCAF.box((3.5, 0.06, 0.06), (TOWER_C.x, TOWER_C.y + y, z - 0.08), M("scaf", (0.9, 0.55, 0.1)))
 STATIC_PIECES.append(SCAF.done())
 TUBB = STR.Batch("tub")
-TUBB.box((2.2, 0.15, 0.9), (TOWER_C.x, TOWER_C.y - 0.9, 0.45), M("tubw", (0.45, 0.3, 0.2))); TUBB.box((2.2, 0.15, 0.9), (TOWER_C.x, TOWER_C.y + 0.9, 0.45), M("tubw", (0.45, 0.3, 0.2)))
-for x in (-1.1, 1.1):
+TUBB.box((3.35, 0.15, 0.9), (TOWER_C.x, TOWER_C.y - 0.9, 0.45), M("tubw", (0.45, 0.3, 0.2))); TUBB.box((3.35, 0.15, 0.9), (TOWER_C.x, TOWER_C.y + 0.9, 0.45), M("tubw", (0.45, 0.3, 0.2)))
+for x in (-1.6, 1.6):
     TUBB.box((0.15, 1.95, 0.9), (TOWER_C.x + x, TOWER_C.y, 0.45), M("tubw", (0.45, 0.3, 0.2)))
-TUBB.box((2.05, 1.65, 0.05), (TOWER_C.x, TOWER_C.y, 0.78), M("water", (0.2, 0.65, 0.95)))
+TUBB.box((3.05, 1.65, 0.05), (TOWER_C.x, TOWER_C.y, 0.78), M("water", (0.2, 0.65, 0.95)))
 STATIC_PIECES.append(TUBB.done())
 WATER_Z = 0.8
 # helicopter
@@ -472,10 +472,10 @@ def judges(t, scores=()):
         else:
             u = ease(clamp((t - up[0]) / 0.25))
             sit_at(g, V(JX[i], -3.4, 0.48 + 0.46), 180, "hyped" if up[1] == "10" else "stern",
-                   armR=(lerp(55, 165, u), 6), elR=lerp(60, 5, u), armL=(55, 10), elL=60)
+                   armR=(lerp(55, 172, u), 4), elR=lerp(60, 0, u), armL=(55, 10), elL=60)
             WD.settle()
             c = CARDS[(up[1], i)]
-            c.location = hand(g, "R") + V(0, -0.05, 0.24); c.rotation_euler = (0, 0, 0)
+            c.location = hand(g, "R") + V(0, -0.18, 0.4); c.rotation_euler = (0, 0, 0)
 
 
 def hand(g, side="R"):
