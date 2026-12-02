@@ -1,0 +1,98 @@
+[
+ {
+  "id": "00_intro",
+  "text": "I'm a football. Eleven years in the league. Kicked, thrown, spiked. And I felt every single fucking second of it.",
+  "start": 0.2,
+  "end": 6.942,
+  "pauses": [
+   [
+    4.0,
+    4.27
+   ]
+  ]
+ },
+ {
+  "id": "01_qb",
+  "text": "Every Sunday the quarterback grabs me with both hands, pulls me in real close, whispers hut, and then throws me away like I meant nothing.",
+  "start": 7.192,
+  "end": 15.024,
+  "pauses": [
+   [
+    12.65,
+    12.83
+   ]
+  ]
+ },
+ {
+  "id": "02_kick",
+  "text": "Kickoff week was the worst. They booted me sixty yards straight into a grown man's chest. He didn't even buy me dinner first.",
+  "start": 15.274,
+  "end": 21.912,
+  "pauses": [
+   [
+    16.95,
+    17.13
+   ],
+   [
+    20.26,
+    20.46
+   ]
+  ]
+ },
+ {
+  "id": "03_kevin",
+  "text": "Then a guy named Big Kevin spiked me into the ground and did the worm on top of me. On top of me. In front of seventy thousand people.",
+  "start": 22.162,
+  "end": 29.569,
+  "pauses": [
+   [
+    26.33,
+    26.61
+   ]
+  ]
+ },
+ {
+  "id": "04_ref",
+  "text": "And the refs? They just passed me around. Hand to hand. Every quarter. Like a fucking party favor.",
+  "start": 29.819,
+  "end": 36.021,
+  "pauses": [
+   [
+    30.4,
+    30.65
+   ],
+   [
+    31.86,
+    32.19
+   ]
+  ]
+ },
+ {
+  "id": "05_dog",
+  "text": "Now I'm retired. I live in a golden retriever's mouth. He's gentle. He's warm. He's a little wet. And honestly? I've never been happier.",
+  "start": 36.271,
+  "end": 44.762,
+  "pauses": [
+   [
+    37.3,
+    37.56
+   ],
+   [
+    39.39,
+    39.64
+   ],
+   [
+    40.19,
+    40.4
+   ],
+   [
+    40.95,
+    41.26
+   ],
+   [
+    43.15,
+    43.36
+   ]
+  ]
+ }
+]
