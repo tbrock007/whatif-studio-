@@ -5,6 +5,7 @@ Sky presets: day, sunset, night, interior. Env RLOOK_ENGINE=EEVEE|WORKBENCH over
 import bpy, os, math
 
 S = bpy.context.scene
+_REF = {}
 SKIES = {   # (zenith, mid, horizon) linear colours, sun (energy, colour, elevation deg, azimuth deg), ambient
     "day":     dict(sky=[(0.12, 0.35, 0.95), (0.35, 0.6, 1.0), (0.75, 0.88, 1.0)], sun=(3.6, (1.0, 0.96, 0.9), 50, -35), amb=(0.33, 0.38, 0.48)),
     "sunset":  dict(sky=[(0.1, 0.18, 0.6), (0.95, 0.45, 0.45), (1.0, 0.55, 0.12)], sun=(3.6, (1.0, 0.78, 0.55), 22, -30), amb=(0.32, 0.28, 0.36)),
@@ -34,6 +35,7 @@ def _world(sky, amb, strength=1.0):
     nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
     nt.links.new(bg_amb.outputs[0], mix.inputs[1]); nt.links.new(bg_cam.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    _REF.update(ramp=cr, amb=bg_amb)
 
 
 def _sky_png(sky, fn="/tmp/r6tex/sky.png", W=270, H=480):
@@ -113,6 +115,7 @@ def rbx_look(sky="day", engine=None, taa=None):
         bpy.ops.object.light_add(type="SUN"); sun = bpy.context.object; sun["rbx"] = 1
         sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(float(os.environ.get("SUNANG", "1.2")))
         sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az))
+        _REF["sun"] = sun
     else:
         import toon
         S.render.engine = "BLENDER_WORKBENCH"
@@ -123,3 +126,18 @@ def rbx_look(sky="day", engine=None, taa=None):
         sh.show_shadows = True; sh.shadow_intensity = 0.4
         S.display.render_aa = "8"; S.display.light_direction = (0.4, -0.5, 0.75)
         _sky_comp(P["sky"])
+
+
+def set_sky(sky, sun_scale=1.0, amb_scale=1.0):
+    """switch the sky / sun / ambient per shot (EEVEE). sky: preset name or dict like SKIES entries"""
+    P = SKIES[sky] if isinstance(sky, str) else sky
+    if "ramp" not in _REF:
+        return
+    cr = _REF["ramp"]
+    els = sorted(cr.elements, key=lambda e: e.position)
+    els[0].color = (*P["sky"][2], 1); els[1].color = (*P["sky"][1], 1); els[2].color = (*P["sky"][0], 1)
+    _REF["amb"].inputs["Color"].default_value = (*P["amb"], 1)
+    _REF["amb"].inputs["Strength"].default_value = float(os.environ.get("AMB", "0.6")) * amb_scale
+    en, col, el, az = P["sun"]
+    sun = _REF["sun"]; sun.data.energy = en * sun_scale; sun.data.color = col
+    sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az))

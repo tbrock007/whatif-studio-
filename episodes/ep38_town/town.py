@@ -85,7 +85,7 @@ def house(B, BG, x, y, face_rz, seed, night=False):
         B.box((0.25, 0.25, 2.8), P(dx + sx * (pw / 2 - 0.1), fy + pd - 0.15, 1.6), trim, rz=face_rz)
     # porch light
     BG.box((0.25, 0.2, 0.35), P(dx + 1.0, fy + 0.12, 2.6), STR.glow("plight", (1.0, 0.85, 0.5), 2.5 if night else 0.6), rz=face_rz)
-    return dict(door=P(dx, fy + pd + 0.9, 0), front=P(0, fy, 0))
+    return dict(door=P(dx, fy + pd + 0.9, 0), front=P(0, fy, 0), win=P(w * 0.27, fy + 0.13, 1.9), rz=face_rz)
 
 
 def build_town(night=False, rows=6, seed=3, sky_ground=(0.3, 0.55, 0.2)):
@@ -117,18 +117,18 @@ def build_town(night=False, rows=6, seed=3, sky_ground=(0.3, 0.55, 0.2)):
             wx = sx * (ROAD_W / 2 + 2.2 + 3)
             B.box((6, 1.4, 0.06), (wx, y - 1.9, 0.02), side)
             if i % 2 == 0:
-                tx = sx * (ROAD_W / 2 + 2.2 + 3); ty = y + 4.5
+                tx = sx * (ROAD_W / 2 + 2.2 + 6.2); ty = y + 6.2
                 B.cyl(0.3, 2.6, (tx, ty, 1.3), trunk, seg=8)
                 blob(2.0, (tx, ty, 3.7), leaf if i % 4 == 0 else leaf2, sz=(1, 1, 0.92))
                 blob(1.35, (tx + 0.9, ty - 0.6, 4.7), leaf2, sz=(1, 1, 0.92))
                 blob(1.2, (tx - 1.0, ty + 0.5, 4.4), leaf, sz=(1, 1, 0.92))
-            B.box((0.12, 0.12, 1.1), (sx * (ROAD_W / 2 + 1.8), y - 3.3, 0.55), pole)
-            B.box((0.5, 0.8, 0.45), (sx * (ROAD_W / 2 + 1.8), y - 3.3, 1.2), M("mail", (0.2, 0.25, 0.6)))
-            if i % 2 == 1:   # street lamp
-                lx = sx * (ROAD_W / 2 + 0.9)
+            B.box((0.12, 0.12, 1.1), (sx * (ROAD_W / 2 + 2.6), y - 3.3, 0.55), pole)
+            B.box((0.5, 0.8, 0.45), (sx * (ROAD_W / 2 + 2.6), y - 3.3, 1.2), M("mail", (0.2, 0.25, 0.6)))
+            if i % 2 == 1 and sx > 0:   # street lamps on the right side only
+                lx = sx * (ROAD_W / 2 + 2.7)
                 B.cyl(0.12, 5.5, (lx, y + 6, 2.75), pole, seg=8)
-                B.box((1.4, 0.2, 0.2), (lx - sx * 0.6, y + 6, 5.4), pole)
-                BG.box((0.6, 0.5, 0.25), (lx - sx * 1.2, y + 6, 5.25), STR.glow("lamp", (1.0, 0.9, 0.65), 3.0 if night else 0.8))
+                B.box((2.4, 0.2, 0.2), (lx - sx * 1.1, y + 6, 5.4), pole)
+                BG.box((0.6, 0.5, 0.25), (lx - sx * 2.2, y + 6, 5.25), STR.glow("lamp", (1.0, 0.9, 0.65), 3.0 if night else 0.8))
     o1 = B.done(); o2 = BG.done(); o3 = BT.done()
     for p_ in o3.data.polygons:
         p_.use_smooth = True
