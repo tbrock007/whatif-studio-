@@ -43,8 +43,8 @@ jobs:
       - name: render bundle ${{ matrix.b.i }}
         working-directory: episodes/${{ inputs.episode }}
         run: |
-          for kv in ${{ inputs.env }}; do export "$kv"; done
           export ENGINE=WORKBENCH NOBLOCK=1 JPEG=1 OUT_DIR="$GITHUB_WORKSPACE/out" KIT_DIR="$GITHUB_WORKSPACE/kit"
+          for kv in ${{ inputs.env }}; do export "$kv"; done
           python scene.py multi "${{ matrix.b.spec }}" ${{ inputs.scale }} 2>&1 | grep -vE "EGL|vulkan" | tail -40
           n=$(find "$OUT_DIR" -name '*.jpg' | wc -l); echo "rendered $n frames"; [ "$n" -gt 0 ]
       - uses: actions/upload-artifact@v4
