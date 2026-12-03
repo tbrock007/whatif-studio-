@@ -1,0 +1,100 @@
+[
+ {
+  "id": "00_hook",
+  "text": "In this town, everyone is a three hundred and twenty pound lineman. Except me. I'm one forty.",
+  "start": 0.2,
+  "end": 5.695,
+  "pauses": [
+   [
+    0.93,
+    1.14
+   ],
+   [
+    3.67,
+    3.95
+   ],
+   [
+    4.59,
+    4.91
+   ]
+  ]
+ },
+ {
+  "id": "01_babies",
+  "text": "Babies are born in shoulder pads. The nurse tried to pick one up and got driven across the parking lot.",
+  "start": 5.945,
+  "end": 11.322,
+  "pauses": [
+   [
+    7.93,
+    8.39
+   ]
+  ]
+ },
+ {
+  "id": "02_grandma",
+  "text": "My grandma pancake blocks the mailman every single morning. He hasn't delivered a letter since 2009.",
+  "start": 11.572,
+  "end": 17.276,
+  "pauses": []
+ },
+ {
+  "id": "03_priest",
+  "text": "Church starts with the priest in a three point stance. Hut. The whole front row comes off the ball.",
+  "start": 17.526,
+  "end": 22.684,
+  "pauses": [
+   [
+    19.87,
+    20.13
+   ]
+  ]
+ },
+ {
+  "id": "04_breath",
+  "text": "Nobody here talks. They just breathe. Loud. All day.",
+  "start": 22.934,
+  "end": 26.641,
+  "pauses": [
+   [
+    25.69,
+    25.99
+   ]
+  ]
+ },
+ {
+  "id": "05_cashier",
+  "text": "Yesterday the cashier handed me my change with a two hand touch. I went through the fucking window.",
+  "start": 26.891,
+  "end": 31.845,
+  "pauses": []
+ },
+ {
+  "id": "06_mom",
+  "text": "My mom says I'll grow into it. She said that while bench pressing my dad.",
+  "start": 32.095,
+  "end": 35.624,
+  "pauses": [
+   [
+    33.53,
+    33.81
+   ]
+  ]
+ },
+ {
+  "id": "07_end",
+  "text": "Anyway, it's three AM, and they're all outside my window. Breathing.",
+  "start": 35.874,
+  "end": 41.35,
+  "pauses": [
+   [
+    37.81,
+    38.04
+   ],
+   [
+    39.93,
+    40.49
+   ]
+  ]
+ }
+]
