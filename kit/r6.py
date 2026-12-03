@@ -21,11 +21,11 @@ _tex_dir = os.environ.get("R6_TEX", "/tmp/r6tex")
 FACES = ("smile", "happy", "grin", "sleepy", "shocked", "angry", "smug", "sweat", "cry", "huff", "wink", "dead", "flat", "scream", "freaky")
 
 
-def _face_image(ex, skin, W=1024, H=256):
+def _face_image(ex, skin, W=2048, H=512):
     """full 360 deg wrap of the head; the front of the face sits at u = 0.5"""
     from PIL import Image, ImageDraw
     os.makedirs(_tex_dir, exist_ok=True)
-    fn = f"{_tex_dir}/{ex}_{'%02x%02x%02x' % tuple(int(c * 255) for c in _srgb(skin))}.png"
+    fn = f"{_tex_dir}/{ex}{W}_{'%02x%02x%02x' % tuple(int(c * 255) for c in _srgb(skin))}.png"
     if os.path.exists(fn):
         return fn
     S2 = 2

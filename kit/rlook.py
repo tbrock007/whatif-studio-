@@ -89,7 +89,7 @@ def rbx_look(sky="day", engine=None, taa=None):
     if engine == "EEVEE":
         S.render.engine = "BLENDER_EEVEE"
         e = S.eevee
-        e.taa_render_samples = int(taa or os.environ.get("TAA", "6"))
+        e.taa_render_samples = int(taa or os.environ.get("TAA", "8"))
         try:
             e.use_raytracing = False
         except Exception:
@@ -98,10 +98,20 @@ def rbx_look(sky="day", engine=None, taa=None):
             e.use_shadows = True; e.shadow_resolution_scale = 1.0
         except Exception:
             pass
-        _world(P["sky"], P["amb"], 1.0)
+        try:
+            S.render.filter_size = float(os.environ.get("FILTER", "0.9"))   # default 1.5 px blurs edges
+        except Exception:
+            pass
+        try:
+            e.shadow_ray_count = 2; e.shadow_step_count = 8
+            e.use_fast_gi = os.environ.get("FASTGI", "1") == "1"; e.fast_gi_distance = 2.0
+        except Exception:
+            pass
+        _world(P["sky"], P["amb"], float(os.environ.get("AMB", "0.6")))
+        S.view_settings.look = os.environ.get("RLOOK", "High Contrast").replace("_", " ")
         en, col, el, az = P["sun"]
         bpy.ops.object.light_add(type="SUN"); sun = bpy.context.object; sun["rbx"] = 1
-        sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(2.5)
+        sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(float(os.environ.get("SUNANG", "1.2")))
         sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az))
     else:
         import toon

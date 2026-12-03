@@ -5,6 +5,7 @@ import world as WD
 from brand import smat
 import street as STR
 import random as _r
+import bmesh
 from mathutils import Matrix, Euler, Vector
 
 ST = "slab"
@@ -88,8 +89,12 @@ def house(B, BG, x, y, face_rz, seed, night=False):
 
 
 def build_town(night=False, rows=6, seed=3, sky_ground=(0.3, 0.55, 0.2)):
-    B = STR.Batch("town"); BG = STR.Batch("townglow")
-    grass = M("grass", sky_ground); side = M("side", (0.7, 0.7, 0.72)); road = M("road", (0.12, 0.12, 0.14))
+    B = STR.Batch("town"); BG = STR.Batch("townglow"); BT = STR.Batch("trees")
+
+    def blob(r, loc, m, sz=(1, 1, 1)):
+        M_ = Matrix.LocRotScale(Vector(loc), Euler((0, 0, 0)), Vector(sz) * r)
+        BT._paint(bmesh.ops.create_icosphere(BT.bm, subdivisions=3, radius=1.0, matrix=M_)["verts"], m)
+    grass = M("grass", sky_ground); side = M("side", (0.55, 0.56, 0.58)); road = M("road", (0.12, 0.12, 0.14))
     curb = M("curb", (0.85, 0.85, 0.86)); dash = M("dash", (0.95, 0.75, 0.1))
     L = rows * LOT
     B.box((400, 400, 0.2), (0, L / 2 - LOT, -0.12), grass)
@@ -114,8 +119,9 @@ def build_town(night=False, rows=6, seed=3, sky_ground=(0.3, 0.55, 0.2)):
             if i % 2 == 0:
                 tx = sx * (ROAD_W / 2 + 2.2 + 3); ty = y + 4.5
                 B.cyl(0.3, 2.6, (tx, ty, 1.3), trunk, seg=8)
-                B.ico(2.0, (tx, ty, 3.6), leaf if i % 4 == 0 else leaf2, sz=(1, 1, 0.9))
-                B.ico(1.3, (tx + 0.8, ty - 0.5, 4.6), leaf2, sz=(1, 1, 0.9))
+                blob(2.0, (tx, ty, 3.7), leaf if i % 4 == 0 else leaf2, sz=(1, 1, 0.92))
+                blob(1.35, (tx + 0.9, ty - 0.6, 4.7), leaf2, sz=(1, 1, 0.92))
+                blob(1.2, (tx - 1.0, ty + 0.5, 4.4), leaf, sz=(1, 1, 0.92))
             B.box((0.12, 0.12, 1.1), (sx * (ROAD_W / 2 + 1.8), y - 3.3, 0.55), pole)
             B.box((0.5, 0.8, 0.45), (sx * (ROAD_W / 2 + 1.8), y - 3.3, 1.2), M("mail", (0.2, 0.25, 0.6)))
             if i % 2 == 1:   # street lamp
@@ -123,5 +129,7 @@ def build_town(night=False, rows=6, seed=3, sky_ground=(0.3, 0.55, 0.2)):
                 B.cyl(0.12, 5.5, (lx, y + 6, 2.75), pole, seg=8)
                 B.box((1.4, 0.2, 0.2), (lx - sx * 0.6, y + 6, 5.4), pole)
                 BG.box((0.6, 0.5, 0.25), (lx - sx * 1.2, y + 6, 5.25), STR.glow("lamp", (1.0, 0.9, 0.65), 3.0 if night else 0.8))
-    o1 = B.done(); o2 = BG.done()
+    o1 = B.done(); o2 = BG.done(); o3 = BT.done()
+    for p_ in o3.data.polygons:
+        p_.use_smooth = True
     return houses
