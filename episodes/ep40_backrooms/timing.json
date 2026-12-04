@@ -1,0 +1,115 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if a big hit sent a receiver into the backrooms?",
+  "start": 0.2,
+  "end": 3.204,
+  "pauses": []
+ },
+ {
+  "id": "01_hit",
+  "text": "Third and long. Jaylen goes over the middle. The linebacker lights him up, and he clips straight through the turf.",
+  "start": 3.454,
+  "end": 8.876,
+  "pauses": []
+ },
+ {
+  "id": "02_rooms",
+  "text": "He wakes up in the backrooms. Yellow hallways. Buzzing lights. Damp carpet. No exit. Just the hum.",
+  "start": 9.126,
+  "end": 17.254,
+  "pauses": [
+   [
+    10.95,
+    11.19
+   ],
+   [
+    14.39,
+    14.86
+   ],
+   [
+    15.63,
+    16.01
+   ]
+  ]
+ },
+ {
+  "id": "03_gatorade",
+  "text": "Year three, he meets an old man made entirely of Gatorade. Blue flavor. He teaches Jaylen patience. And route running.",
+  "start": 17.504,
+  "end": 24.907,
+  "pauses": [
+   [
+    20.81,
+    21.06
+   ],
+   [
+    21.69,
+    22.11
+   ],
+   [
+    23.57,
+    23.9
+   ]
+  ]
+ },
+ {
+  "id": "04_years",
+  "text": "Forty fucking years go by. Jaylen gets old. Real old. Long gray beard. Still in his pads.",
+  "start": 25.157,
+  "end": 31.594,
+  "pauses": [
+   [
+    27.79,
+    28.05
+   ],
+   [
+    30.16,
+    30.38
+   ]
+  ]
+ },
+ {
+  "id": "05_return",
+  "text": "One day he finds a door. Walks out. Same game. Same play. Zero seconds have passed.",
+  "start": 31.844,
+  "end": 37.993,
+  "pauses": [
+   [
+    33.27,
+    33.67
+   ],
+   [
+    34.23,
+    34.67
+   ],
+   [
+    35.33,
+    35.58
+   ],
+   [
+    36.3,
+    36.57
+   ]
+  ]
+ },
+ {
+  "id": "06_td",
+  "text": "He catches the game winning touchdown. The crowd goes crazy. And he dies of old age in the end zone.",
+  "start": 38.243,
+  "end": 43.655,
+  "pauses": []
+ },
+ {
+  "id": "07_end",
+  "text": "Refs reviewed it. Still counts.",
+  "start": 43.905,
+  "end": 45.852,
+  "pauses": [
+   [
+    44.69,
+    45.01
+   ]
+  ]
+ }
+]
