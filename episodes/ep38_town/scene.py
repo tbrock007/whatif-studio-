@@ -10,6 +10,7 @@ import street as STR
 from brand import smat, ico
 from mathutils import Matrix, Euler, Vector
 from r6 import R6, rbox
+from r6b import R6B
 from rlook import rbx_look, set_sky
 from town import build_town, ROAD_W, LOT, gable
 import random as _rnd
@@ -30,7 +31,18 @@ def V(x, y, z=0.0):
     return Vector((x, y, z))
 
 
+from rbxenv import tmat
+STEX = dict(hwall=("plaster", 1.0), asph=("asphalt", 2.0), hgrass=("grass", 1.6), hwalk=("concrete", 1.6), cwall=("plaster", 1.0),
+            cwood=("wood", 1.2), carpet=("carpet", 0.6), cfloor=("wood", 1.4), cceil=("plaster", 1.0), swall=("plaster", 1.0),
+            stile=("tile", 1.0), glot=("asphalt", 2.0), counter=("wood", 0.8), lwall=("plaster", 1.0), lfloor=("wood", 1.3),
+            rug=("carpet", 0.5), couch=("carpet", 0.4), bwall=("plaster", 1.0), bfloor=("carpet", 0.8), bgrass=("grass", 1.6),
+            island=("concrete", 1.0), shelf=("plastic", 1.0))
+
+
 def M(n, c):
+    if n in STEX:
+        k, sc = STEX[n]
+        return tmat(k, c, sc)
     return smat(n + str(c), c, "slab")
 
 
@@ -294,8 +306,8 @@ def breath(t, g, period=1.1, phase=0.0, parts=None, k0=0, amp=0.06):
         for j, o in enumerate(parts):
             aa = a - j * 0.12
             if 0 <= aa < 0.6:
-                o.location = hd + f * (g.hr * 1.1 + aa * 0.9) + V(0, 0, -0.1 * g.hh + aa * 0.25)
-                s = (0.6 + aa * 2.2) * g.st / 0.35; o.scale = (s, s, s)
+                o.location = hd + f * (g.hr * 1.5 + aa * 1.3) + V(0, 0, -0.2 * g.hh + aa * 0.2)
+                s = (0.3 + aa * 1.3) * g.st / 0.35; o.scale = (s, s, s)
             else:
                 park(o)
 
@@ -306,37 +318,35 @@ SKINS = [YEL, YEL, YEL, (0.95, 0.75, 0.55), (0.62, 0.42, 0.28), (0.42, 0.27, 0.1
 FACE_SET = ("smile", "angry", "huff", "flat", "shocked", "scream", "dead", "smug", "happy", "freaky", "grin", "sweat", "sleepy", "cry")
 
 
-def LM(name, shirt, pants, num, look=None, h=2.35, faces=FACE_SET, **of):
-    lk = dict(build=1.7, belly=True); lk.update(look or {})
-    o = dict(shirt=shirt, pants=pants, number=num, pads=True, trim=(0.97, 0.97, 0.97)); o.update(of)
-    return R6(name, h, o, lk, faces=faces)
+def LM(name, color, pants, num, hair=("bald", (0.06, 0.05, 0.05)), h=2.3, faces=FACE_SET, skin=YEL, acc=("pads",), style="jersey",
+       shoes=(0.08, 0.08, 0.09), bottom="pants", trim=(0.97, 0.97, 0.97), sleeve="short", extra=None, logo=None):
+    return R6B(name, h, dict(style=style, color=color, number=num, trim=trim, sleeve=sleeve, extra=extra, logo=logo),
+               dict(style=bottom, color=pants, shoes=shoes), dict(style=hair[0], color=hair[1]), skin=skin, acc=acc, faces=faces)
 
 
-ME = R6("me", 1.8, dict(shirt=(0.95, 0.42, 0.06), pants=(0.12, 0.22, 0.48), hood=True), dict(hair=(0.07, 0.05, 0.04), hair_style="messy"),
-        faces=("smile", "sweat", "shocked", "scream", "dead", "flat", "sleepy", "cry", "grin"))
+ME = R6B("me", 1.75, dict(style="hoodie", color=(0.95, 0.33, 0.04), logo="JR", sleeve="long"), dict(style="jeans", color=(0.12, 0.2, 0.45)),
+         dict(style="spiky", color=(0.05, 0.04, 0.04)), faces=("smile", "sweat", "shocked", "scream", "dead", "flat", "sleepy", "cry", "grin"))
 NEIGH = [
-    LM("n1", (0.8, 0.1, 0.12), (0.97, 0.97, 0.97), 72, dict(hair_style="cap", hat=(0.1, 0.1, 0.12))),
-    LM("n2", (0.12, 0.35, 0.75), (0.85, 0.85, 0.88), 64, dict(hair=(0.25, 0.15, 0.08), hair_style="messy", skin=SKINS[4])),
-    LM("n3", (0.15, 0.55, 0.25), (0.95, 0.95, 0.95), 55, dict(hair_style="bald")),
-    LM("n4", (0.95, 0.7, 0.1), (0.2, 0.2, 0.25), 77, dict(hair_style="beanie", hat=(0.85, 0.2, 0.2), skin=SKINS[3])),
-    LM("n5", (0.5, 0.2, 0.6), (0.9, 0.9, 0.9), 68, dict(hair=(0.06, 0.05, 0.05), hair_style="bowl", skin=SKINS[5])),
-    LM("n6", (0.2, 0.2, 0.22), (0.75, 0.6, 0.2), 79, dict(hair_style="cap", hat=(0.15, 0.4, 0.8))),
-    LM("n7", (0.9, 0.45, 0.6), (0.3, 0.3, 0.35), 61, dict(hair=(0.5, 0.3, 0.12), hair_style="long")),
-    LM("n8", (0.1, 0.6, 0.65), (0.95, 0.95, 0.95), 70, dict(hair_style="bald", skin=SKINS[4])),
+    LM("n1", (0.8, 0.1, 0.12), (0.97, 0.97, 0.97), 72, acc=("pads", "cap:0.1,0.1,0.12")),
+    LM("n2", (0.12, 0.35, 0.75), (0.85, 0.85, 0.88), 64, ("curly", (0.08, 0.05, 0.03)), skin=SKINS[4]),
+    LM("n3", (0.15, 0.55, 0.25), (0.95, 0.95, 0.95), 55),
+    LM("n4", (0.95, 0.7, 0.1), (0.2, 0.2, 0.25), 77, skin=SKINS[3], acc=("pads", "beanie:0.85,0.2,0.2")),
+    LM("n5", (0.5, 0.2, 0.6), (0.9, 0.9, 0.9), 68, ("swoop", (0.06, 0.05, 0.05)), skin=SKINS[5]),
+    LM("n6", (0.2, 0.2, 0.22), (0.75, 0.6, 0.2), 79, acc=("pads", "cap:0.15,0.4,0.8")),
+    LM("n7", (0.9, 0.45, 0.6), (0.3, 0.3, 0.35), 61, ("long", (0.5, 0.3, 0.12))),
+    LM("n8", (0.1, 0.6, 0.65), (0.95, 0.95, 0.95), 70, skin=SKINS[4]),
 ]
-BABY = R6("baby", 1.2, dict(shirt=(0.45, 0.75, 1.0), pants=(0.97, 0.97, 0.97), number=0, pads=True, shoes=(0.97, 0.97, 0.97)),
-          dict(kid=True, build=1.55, belly=True), faces=("angry", "huff", "smile"))
-NURSE = LM("nurse", (0.3, 0.7, 0.65), (0.3, 0.7, 0.65), None, dict(hair=(0.3, 0.18, 0.08), hair_style="bun"), sleeves="short")
-GMA = LM("gma", (0.6, 0.38, 0.7), (0.28, 0.28, 0.34), 99, dict(hair=(0.88, 0.88, 0.9), hair_style="bun"), trim=(1, 0.85, 0.25))
-MAIL = LM("mail", (0.45, 0.6, 0.8), (0.12, 0.18, 0.35), None, dict(hair_style="cap", hat=(0.12, 0.18, 0.35)))
-PRIEST = LM("priest", (0.06, 0.06, 0.07), (0.06, 0.06, 0.07), None, dict(hair=(0.4, 0.4, 0.42), hair_style="bald_ring"), sleeves="long")
-rbox("collar", (0.38, 0.05, 0.22), (0, PRIEST.dims["torD"] * 0.42 + PRIEST.dims["torD"] * 0.25 + 0.015, PRIEST.dims["torH"] * 0.93), M("collar", (0.98, 0.98, 0.98)), PRIEST.torso, bev=0.02)
-ROW = [LM(f"row{k}", c, (0.12, 0.12, 0.15), None, dict(hair_style=hs, hair=(0.1, 0.07, 0.05), hat=(0.1, 0.1, 0.1), skin=SKINS[k % 6]), sleeves="long")
-       for k, (c, hs) in enumerate([((0.15, 0.17, 0.3), "messy"), ((0.3, 0.15, 0.12), "bald"), ((0.25, 0.25, 0.28), "bowl"), ((0.12, 0.25, 0.18), "long")])]
-CASH = LM("cash", (0.85, 0.15, 0.15), (0.2, 0.2, 0.25), None, dict(hair_style="cap", hat=(0.85, 0.15, 0.15)))
-rbox("tag", (0.3, 0.04, 0.16), (-CASH.dims["torW"] * 0.25, CASH.dims["torD"] * 0.42 + CASH.dims["torD"] * 0.25 + 0.02, CASH.dims["torH"] * 0.78), M("tag", (0.98, 0.98, 0.98)), CASH.torso, bev=0.01)
-MOM = LM("mom", (0.95, 0.5, 0.65), (0.25, 0.25, 0.3), 88, dict(hair=(0.35, 0.2, 0.08), hair_style="long"))
-DAD = LM("dad", (0.2, 0.45, 0.3), (0.55, 0.45, 0.32), 74, dict(hair=(0.12, 0.08, 0.05), hair_style="messy"))
+BABY = R6B("baby", 1.15, dict(style="jersey", color=(0.45, 0.75, 1.0), number=0, sleeve="short"), dict(style="pants", color=(0.97, 0.97, 0.97), shoes=(0.97, 0.97, 0.97)),
+           dict(style="bald", color=(0, 0, 0)), acc=("pads",), faces=("angry", "huff", "smile"), kid=True)
+NURSE = LM("nurse", (0.3, 0.7, 0.65), (0.3, 0.7, 0.65), None, ("bun", (0.3, 0.18, 0.08)), style="scrubs", acc=(), shoes=(0.96, 0.96, 0.96))
+GMA = LM("gma", (0.6, 0.38, 0.7), (0.28, 0.28, 0.34), 99, ("bun", (0.88, 0.88, 0.9)), trim=(1, 0.85, 0.25))
+MAIL = LM("mail", (0.45, 0.6, 0.8), (0.12, 0.18, 0.35), None, style="polo", acc=("cap:0.12,0.18,0.35",), bottom="shorts", shoes=(0.1, 0.1, 0.1))
+PRIEST = LM("priest", (0.06, 0.06, 0.07), (0.06, 0.06, 0.07), None, ("bald_ring", (0.55, 0.55, 0.58)), style="priest", acc=(), sleeve="long")
+ROW = [LM(f"row{k}", c, (0.12, 0.12, 0.15), None, (hs, (0.1, 0.07, 0.05)), style="suit", acc=(), sleeve="long", skin=SKINS[k % 6])
+       for k, (c, hs) in enumerate([((0.15, 0.17, 0.3), "spiky"), ((0.3, 0.15, 0.12), "bald"), ((0.25, 0.25, 0.28), "curly"), ((0.12, 0.25, 0.18), "swoop")])]
+CASH = LM("cash", (0.85, 0.15, 0.15), (0.2, 0.2, 0.25), None, style="polo", extra="DALE", acc=("cap:0.85,0.15,0.15",))
+MOM = LM("mom", (0.95, 0.5, 0.65), (0.25, 0.25, 0.3), 88, ("long", (0.35, 0.2, 0.08)))
+DAD = LM("dad", (0.2, 0.45, 0.3), (0.55, 0.45, 0.32), 74, ("spiky", (0.12, 0.08, 0.05)), style="flannel", acc=(), sleeve="long")
 PEOPLE = [ME, *NEIGH, BABY, NURSE, GMA, MAIL, PRIEST, *ROW, CASH, MOM, DAD]
 LAWN_GUYS = NEIGH
 
@@ -434,33 +444,33 @@ def street_life(t, y0=0.0, skip=()):
     for k, g in enumerate((G[2], G[3])):                              # stance pair glaring down the sidewalk
         if g in skip:
             continue
-        stance(g, V(XL - 2.0 - k * 2.6, y0 + 13.5 + k * 0.6), 200, "angry", rock=3 * math.sin(t * 3 + k))
+        stance(g, V(XL - 2.0 - k * 2.6, y0 + 13.5 + k * 0.6), 125, "angry", rock=3 * math.sin(t * 3 + k))
     g = G[4]                                                          # jogger up the road toward camera
     if g not in skip:
         walk(g, V(-1.8, y0 + 30 - t * 2.4), 180, t, "huff", run=True)
     g = G[5]                                                          # flexer
     if g not in skip:
         w = math.sin(t * 4) * 8
-        stand(g, V(XL - 2.0, y0 + 17.5), 205, "smug", armL=(0, 95 + w), armR=(0, 95 - w), head=-8)
+        stand(g, V(XL - 2.0, y0 + 17.5), 120, "smug", armL=(0, 95 + w), armR=(0, 95 - w), head=-8)
     for k, g in enumerate((G[6], G[7])):                              # two just standing there breathing
         if g in skip:
             continue
-        stand(g, V(XL - 2.4 - k * 2.6, y0 + 21.5 + k * 1.0), 205, "flat", armL=(10, 8), armR=(10, 8))
+        stand(g, V(XL - 2.4 - k * 2.6, y0 + 21.5 + k * 1.0), 125, "flat", armL=(10, 8), armR=(10, 8))
         breath(t + k * 0.4, g)
 
 
 def s01_hook(t):
     reset(t); set_sky("sunset")
     street_life(t)
-    yme = 24.0 - t * 1.05
+    yme = 30.0 - t * 1.05 if t < B["except"] else 24.0 - t * 1.05
     walk(ME, V(XL + 0.15, yme), 180, t, "sweat" if t >= B["except"] else "smile", speed=0.9)
     if t < B["everyone"]:          # crane down over the street
         u = ease(ar(t, 0.0, B["everyone"]))
         cam(V(XL + 4.0, lerp(-14, -10, u), lerp(9.0, 4.0, u)), V(XL - 1.0, 12.0, lerp(1.0, 1.6, u)), 22)
     elif t < B["except"]:          # track up the sidewalk past the linemen
         u = ar(t, B["everyone"], B["except"])
-        p = V(-1.4, lerp(4.5, 19.5, u), 1.5)
-        cam(p, V(XL - 3.4, p.y + 1.4, 1.7), 24, 0.01, t)
+        p = V(-1.0, lerp(4.5, 19.5, u), 1.6)
+        cam(p, V(XL - 3.2, p.y + 1.8, 1.5), 26, 0.01, t)
     else:                          # me
         hd = head_pos(ME)
         u = ease(ar(t, B["except"], B["s02"]))

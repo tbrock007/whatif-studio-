@@ -186,7 +186,7 @@ def paint_arm(style, color, skin, w=1.0, d=1.0, h=2.0, sleeve="long", cuff=True,
 
 
 def paint_leg(style, color, shoes, w=1.0, d=1.0, h=2.0, side=1, seed=0, skin=None):
-    key = _key("leg4b", style, color, shoes, w, d, h, side, seed, skin)
+    key = _key("leg5", style, color, shoes, w, d, h, side, seed, skin)
     fn = f"{DIR}/l_{key}.png"
     if os.path.exists(fn):
         return fn
@@ -224,6 +224,8 @@ def paint_leg(style, color, shoes, w=1.0, d=1.0, h=2.0, side=1, seed=0, skin=Non
                     yy = sy + ch * 0.025 * (j + 1)
                     dr.line((x0 + cw * 0.35, yy, x0 + cw * 0.65, yy), fill=(170, 170, 175), width=4)
         dr.line((x0, sy, x0 + cw, sy), fill=shade(base, 0.5), width=4)
-    x0, y0, cw, ch = C["bottom"]; dr.rectangle((x0, y0, x0 + cw, y0 + ch), fill=(60, 60, 64))
+    x0, y0, cw, ch = C["bottom"]
+    dr.rectangle((x0, y0, x0 + cw, y0 + ch), fill=srgb(shoes))
+    dr.rectangle((x0 + cw * 0.08, y0 + ch * 0.08, x0 + cw * 0.92, y0 + ch * 0.92), fill=(150, 150, 155) if sum(srgb(shoes)) > 300 else (70, 70, 74))
     im = im.filter(ImageFilter.GaussianBlur(0.6)); im.save(fn)
     return fn

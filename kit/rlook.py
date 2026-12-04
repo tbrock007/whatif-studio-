@@ -116,6 +116,12 @@ def rbx_look(sky="day", engine=None, taa=None):
         sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(float(os.environ.get("SUNANG", "1.2")))
         sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az))
         _REF["sun"] = sun
+        if S.camera and float(os.environ.get("FILL", "45")) > 0:   # soft light from the camera: faces never go muddy in shade
+            bpy.ops.object.light_add(type="AREA"); fl = bpy.context.object; fl["rbx"] = 1
+            fl.data.size = 4.0; fl.data.energy = float(os.environ.get("FILL", "45")); fl.data.color = (1.0, 0.97, 0.92)
+            fl.data.use_shadow = False
+            fl.parent = S.camera; fl.matrix_parent_inverse.identity(); fl.location = (0, 0.6, 0); fl.rotation_euler = (0, 0, 0)
+            _REF["fill"] = fl
         if os.environ.get("BLOOM", "1") == "1":
             _bloom()
     else:

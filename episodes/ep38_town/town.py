@@ -15,7 +15,16 @@ ROAD_W = 9.0
 LOT = 13.0
 
 
+from rbxenv import tmat
+TEX = dict(wall=("siding", 1.2), roof=("shingle", 1.0), grass=("grass", 1.6), side=("concrete", 1.8), road=("asphalt", 2.0),
+           porch=("wood", 1.4), step=("concrete", 1.2), brick=("brick", 1.0), curb=("concrete", 1.0), trunk=("wood", 0.6),
+           trim=("plaster", 1.0), door=("wood", 0.7), shut=("wood", 0.5))
+
+
 def M(n, c):
+    if n in TEX:
+        k, sc = TEX[n]
+        return tmat(k, c, sc)
     return smat(n + str(c), c, ST)
 
 
@@ -122,8 +131,9 @@ def build_town(night=False, rows=6, seed=3, sky_ground=(0.3, 0.55, 0.2)):
                 blob(2.0, (tx, ty, 3.7), leaf if i % 4 == 0 else leaf2, sz=(1, 1, 0.92))
                 blob(1.35, (tx + 0.9, ty - 0.6, 4.7), leaf2, sz=(1, 1, 0.92))
                 blob(1.2, (tx - 1.0, ty + 0.5, 4.4), leaf, sz=(1, 1, 0.92))
-            B.box((0.12, 0.12, 1.1), (sx * (ROAD_W / 2 + 2.6), y - 3.3, 0.55), pole)
-            B.box((0.5, 0.8, 0.45), (sx * (ROAD_W / 2 + 2.6), y - 3.3, 1.2), M("mail", (0.2, 0.25, 0.6)))
+            if sx > 0:
+                B.box((0.12, 0.12, 1.1), (sx * (ROAD_W / 2 + 2.6), y - 3.3, 0.55), pole)
+                B.box((0.5, 0.8, 0.45), (sx * (ROAD_W / 2 + 2.6), y - 3.3, 1.2), M("mail", (0.2, 0.25, 0.6)))
             if i % 2 == 1 and sx > 0:   # street lamps on the right side only
                 lx = sx * (ROAD_W / 2 + 2.7)
                 B.cyl(0.12, 5.5, (lx, y + 6, 2.75), pole, seg=8)
