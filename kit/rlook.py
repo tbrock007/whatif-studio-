@@ -7,9 +7,9 @@ import bpy, os, math
 S = bpy.context.scene
 _REF = {}
 SKIES = {   # (zenith, mid, horizon) linear colours, sun (energy, colour, elevation deg, azimuth deg), ambient
-    "day":     dict(sky=[(0.12, 0.35, 0.95), (0.35, 0.6, 1.0), (0.75, 0.88, 1.0)], sun=(3.6, (1.0, 0.96, 0.9), 50, -35), amb=(0.33, 0.38, 0.48)),
+    "day":     dict(sky=[(0.12, 0.35, 0.95), (0.35, 0.6, 1.0), (0.75, 0.88, 1.0)], sun=(3.4, (1.0, 0.95, 0.88), 50, -35), amb=(0.5, 0.5, 0.5)),
     "sunset":  dict(sky=[(0.1, 0.18, 0.6), (0.95, 0.45, 0.45), (1.0, 0.55, 0.12)], sun=(3.6, (1.0, 0.78, 0.55), 22, -30), amb=(0.32, 0.28, 0.36)),
-    "night":   dict(sky=[(0.004, 0.008, 0.04), (0.01, 0.025, 0.1), (0.03, 0.06, 0.2)], sun=(0.5, (0.55, 0.65, 1.0), 40, 30), amb=(0.12, 0.15, 0.3)),
+    "night":   dict(sky=[(0.004, 0.008, 0.04), (0.01, 0.025, 0.1), (0.03, 0.06, 0.2)], sun=(0.7, (0.55, 0.65, 1.0), 40, 30), amb=(0.22, 0.25, 0.42)),
     "interior": dict(sky=[(0.6, 0.6, 0.6)] * 3, sun=(1.6, (1.0, 0.92, 0.8), 55, 40), amb=(0.6, 0.55, 0.5)),
 }
 
@@ -116,6 +116,8 @@ def rbx_look(sky="day", engine=None, taa=None):
         sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(float(os.environ.get("SUNANG", "1.2")))
         sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az))
         _REF["sun"] = sun
+        if os.environ.get("BLOOM", "1") == "1":
+            _bloom()
     else:
         import toon
         S.render.engine = "BLENDER_WORKBENCH"
@@ -141,3 +143,25 @@ def set_sky(sky, sun_scale=1.0, amb_scale=1.0):
     en, col, el, az = P["sun"]
     sun = _REF["sun"]; sun.data.energy = en * sun_scale; sun.data.color = col
     sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az))
+
+
+def _bloom():
+    """soft glow around lamps, windows and the sun-lit highlights (compositor glare)"""
+    ng = bpy.data.node_groups.new("rbx_bloom", "CompositorNodeTree")
+    ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    N = ng.nodes; L = ng.links
+    rl = N.new("CompositorNodeRLayers"); go = N.new("NodeGroupOutput")
+    g = N.new("CompositorNodeGlare")
+    for k, v in (("glare_type", "BLOOM"), ("quality", "HIGH")):
+        try:
+            setattr(g, k, v)
+        except Exception:
+            pass
+    for nm, v in (("Threshold", 0.85), ("Strength", 0.35), ("Size", 0.6), ("Type", "Bloom"), ("Quality", "High")):
+        if nm in g.inputs:
+            try:
+                g.inputs[nm].default_value = v
+            except Exception:
+                pass
+    L.new(rl.outputs["Image"], g.inputs[0]); L.new(g.outputs[0], go.inputs[0])
+    S.compositing_node_group = ng; S.render.use_compositing = True
