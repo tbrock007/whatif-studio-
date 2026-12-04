@@ -141,6 +141,10 @@ def set_sky(sky, sun_scale=1.0, amb_scale=1.0):
     P = SKIES[sky] if isinstance(sky, str) else sky
     if "ramp" not in _REF:
         return
+    key = (repr(P), sun_scale, amb_scale)
+    if _REF.get("last") == key:      # touching the ramp recompiles the world shader on GPU: only when it changes
+        return
+    _REF["last"] = key
     cr = _REF["ramp"]
     els = sorted(cr.elements, key=lambda e: e.position)
     els[0].color = (*P["sky"][2], 1); els[1].color = (*P["sky"][1], 1); els[2].color = (*P["sky"][0], 1)
