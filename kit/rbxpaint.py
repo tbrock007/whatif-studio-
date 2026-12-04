@@ -3,7 +3,10 @@ six faces map into one image. Layout per part (P px per stud):
   row 0 (height h): front | back | left | right      row 1 (height d): top | bottom
 paint_torso / paint_arm / paint_leg return the path of a cached PNG. Pure PIL, run once at build (cached on disk)."""
 import os, hashlib, json, random
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+except ImportError:      # render boxes: every texture is already painted and committed
+    Image = ImageDraw = ImageFilter = ImageFont = None
 
 DIR = os.environ.get("R6_TEX", os.path.join(os.path.dirname(os.path.abspath(__file__)), "r6tex")) + "/clothes"
 P = 192

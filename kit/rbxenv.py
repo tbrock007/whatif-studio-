@@ -2,7 +2,10 @@
 box-projected in object space, so batched meshes need no UVs. tmat(kind, colour, scale) -> material.
 kinds: siding, shingle, wood, grass, concrete, brick, carpet, asphalt, plaster, tile, plastic (no pattern)."""
 import bpy, os, random
-from PIL import Image, ImageDraw, ImageFilter
+try:
+    from PIL import Image, ImageDraw, ImageFilter
+except ImportError:
+    Image = ImageDraw = ImageFilter = None
 
 DIR = os.environ.get("R6_TEX", os.path.join(os.path.dirname(os.path.abspath(__file__)), "r6tex")) + "/env"
 _M = {}
