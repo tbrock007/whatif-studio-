@@ -637,6 +637,23 @@ def _apply_quality(S):
                 o.data.use_shadow = False
 
 
+def _blank(fp):
+    """True when the bottom third of the frame is a smooth gradient: no ground, no props, only sky"""
+    if os.environ.get("NOBLANKCHECK"):
+        return False
+    import numpy as _np
+    im = bpy.data.images.load(fp, check_existing=False)
+    try:
+        w, h = im.size
+        px = _np.empty(w * h * 4, dtype=_np.float32); im.pixels.foreach_get(px)
+        a = _np.clip(px.reshape(h, w, 4)[: h // 3, ::4, :3], 0, 1) ** (1 / 2.2)   # rows start at the bottom; back to display values
+        lum = a @ _np.array([0.3, 0.59, 0.11], dtype=_np.float32)
+        rough = _np.abs(_np.diff(lum, axis=1)).mean() + _np.abs(_np.diff(lum, axis=0)).mean()
+        return rough < 0.0002
+    finally:
+        bpy.data.images.remove(im)
+
+
 def _render_range(S, d, ext, f0, f1):
     if not globals().get("_QSET"):
         globals()["_QSET"] = 1; _apply_quality(S)
@@ -645,6 +662,11 @@ def _render_range(S, d, ext, f0, f1):
         S.frame_set(f); bpy.context.view_layer.update(); ts = _time.time() - tf
         S.render.filepath = f"{d}/{f:04d}.{ext}"
         bpy.ops.render.render(write_still=True)
+        tries = 0
+        while S.render.engine == "BLENDER_EEVEE" and tries < 3 and _blank(S.render.filepath):
+            tries += 1                       # GPU EEVEE sometimes returns sky only: render it again
+            print("BLANK", f, "retry", tries, flush=True)
+            bpy.ops.render.render(write_still=True)
         print("FRAME", f, round(_time.time() - tf, 2), "set", round(ts, 2), flush=True)
         if not globals().get("_GLSAID"):
             globals()["_GLSAID"] = 1
