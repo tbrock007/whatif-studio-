@@ -272,6 +272,12 @@ PROPS = [*SMOKE, *FOG, POW, *LETTERS, MAILBAG, *SHARDS, *COIN]
 BASESC = {o.name: tuple(o.scale) for o in PROPS}
 
 
+def vis(o, show):
+    """only touch hide_render when it changes: any write re-syncs the GPU scene and can drop a frame"""
+    if o.hide_render == show:
+        o.hide_render = not show
+
+
 def park(*os_):
     for o in os_:
         o.location = (0, -3000, -500)
@@ -353,14 +359,14 @@ LAWN_GUYS = NEIGH
 
 def reset(t):
     for p in PEOPLE:
-        p.root.location = (0, -3000, -500); p.root.rotation_mode = "XYZ"; p.root.rotation_euler = (0, 0, 0); p.root.scale = (1, 1, 1)
+        p.root.location = (0, -3000, -500); p.root.rotation_euler = (0, 0, 0); p.root.scale = (1, 1, 1)
         p.torso.scale = (1, 1, 1); p._z = 0.0
     park(*PROPS)
     for o in PROPS:
-        o.scale = BASESC[o.name]; o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, 0)
+        o.scale = BASESC[o.name]; o.rotation_euler = (0, 0, 0)
     for k, r in enumerate(PEW0):
         r.location = (CX + (-1, 1)[k] * 4.0, PEW_Y[0], 0); r.rotation_euler = (0, 0, 0)
-    GLASS.hide_render = False
+    vis(GLASS, True)
     park(ENDWIN)
     CAR1.location = CAR1B; CAR1.rotation_euler = (0, 0, 0)
 
@@ -393,7 +399,7 @@ def place_rot(g, hip, rx, face, ex, rz_extra=0.0, ry=0.0, **kw):
     g.set_face(ex)
     g.pose(0, 0, 0, **kw)
     g._z = 1.0
-    r = g.root; r.rotation_mode = "XYZ"
+    r = g.root
     m = Matrix.Rotation(-math.radians(face), 4, "Z") @ Matrix.Rotation(math.radians(ry), 4, "Y") @ Matrix.Rotation(math.radians(-rx), 4, "X")
     r.matrix_world = m
     WD.settle()
@@ -688,7 +694,7 @@ def s06_cashier(t):
                       armL=(150, 40), armR=(150, 40), legL=30, legR=-30)
             if land:
                 on_back(ME, GX - 0.6 * u, y, 180, "dead", armL=(10, 70), armR=(10, 70))
-            GLASS.hide_render = y < GY - 4.7
+            vis(GLASS, not (y < GY - 4.7))
             tg = None
             if y < GY - 4.7:
                 # when did he cross the glass (solve 9.5u + 2u^2 = 4.45)
