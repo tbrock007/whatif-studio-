@@ -663,9 +663,10 @@ def _render_range(S, d, ext, f0, f1):
         S.render.filepath = f"{d}/{f:04d}.{ext}"
         bpy.ops.render.render(write_still=True)
         tries = 0
-        while S.render.engine == "BLENDER_EEVEE" and tries < 3 and _blank(S.render.filepath):
-            tries += 1                       # GPU EEVEE sometimes returns sky only: render it again
+        while S.render.engine.startswith("BLENDER_EEVEE") and tries < 20 and _blank(S.render.filepath):
+            tries += 1                       # GPU EEVEE returns sky only while shaders are still compiling: wait, render again
             print("BLANK", f, "retry", tries, flush=True)
+            _time.sleep(min(3.0, 0.5 * tries))
             bpy.ops.render.render(write_still=True)
         print("FRAME", f, round(_time.time() - tf, 2), "set", round(ts, 2), flush=True)
         if not globals().get("_GLSAID"):

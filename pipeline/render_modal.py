@@ -52,8 +52,9 @@ def render(args: list, prefer: str = "EEVEE") -> bytes:
             for f in fs:
                 z.write(os.path.join(root, f), os.path.relpath(os.path.join(root, f), out))
     shutil.rmtree(out)
-    print(args, used, n, f"{time.time() - t0:.0f}s", "| HW:", gi.replace("\n", " ; "))
-    timing = "\n".join(l for l in p.stdout.splitlines() if l.startswith(("BUILD", "FRAME", "SECONDS", "GL")))
+    nb = sum(1 for l in p.stdout.splitlines() if l.startswith("BLANK"))
+    print(args, used, n, f"{time.time() - t0:.0f}s", "blank retries", nb, "| HW:", gi.replace("\n", " ; "))
+    timing = "\n".join(l for l in p.stdout.splitlines() if l.startswith(("BUILD", "FRAME", "SECONDS", "GL", "BLANK")))
     if os.environ.get("PROBE") or True:
         with zipfile.ZipFile(buf, "a") as z:
             z.writestr(f"logs/{'_'.join(a.replace('=', '-').replace(' ', '') for a in args)}.txt", f"engine {used}\nHW {gi}\n{timing}\n")
