@@ -1,0 +1,79 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if your quarterback's hands were two tiny quarterbacks?",
+  "start": 0.2,
+  "end": 3.075,
+  "pauses": []
+ },
+ {
+  "id": "01_intro",
+  "text": "Meet Derek. Franchise QB. Two hundred million dollar contract. And instead of hands, he's got Lil Lefty and Lil Righty.",
+  "start": 3.325,
+  "end": 10.062,
+  "pauses": []
+ },
+ {
+  "id": "02_snap",
+  "text": "Problem is, they both think they're QB1. Ball's snapped. Righty wants to throw it. Lefty wants to hand it off.",
+  "start": 10.312,
+  "end": 15.908,
+  "pauses": [
+   [
+    12.45,
+    12.7
+   ],
+   [
+    14.47,
+    14.69
+   ]
+  ]
+ },
+ {
+  "id": "03_fight",
+  "text": "So they start fighting. Mid dropback. Lefty slaps the shit out of Righty. Righty headbutts Lefty. Derek's just standing there getting sacked by three dudes.",
+  "start": 16.158,
+  "end": 24.533,
+  "pauses": [
+   [
+    17.06,
+    17.31
+   ]
+  ]
+ },
+ {
+  "id": "04_throw",
+  "text": "Third down, they finally agree on something. They both throw it. In opposite directions. The ball rips in half.",
+  "start": 24.783,
+  "end": 31.138,
+  "pauses": [
+   [
+    26.83,
+    27.12
+   ],
+   [
+    27.95,
+    28.19
+   ]
+  ]
+ },
+ {
+  "id": "05_presser",
+  "text": "Postgame presser. All three at the mic. Lefty says Righty can't read a defense. Righty says Lefty's been texting his wife.",
+  "start": 31.388,
+  "end": 38.412,
+  "pauses": [
+   [
+    33.41,
+    33.71
+   ]
+  ]
+ },
+ {
+  "id": "06_end",
+  "text": "Derek tried to cover his face. They both slapped him.",
+  "start": 38.662,
+  "end": 41.607,
+  "pauses": []
+ }
+]
