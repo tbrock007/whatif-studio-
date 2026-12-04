@@ -20,10 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: |
-          for i in 1 2 3; do timeout 180 sh -c 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg' && break; echo apt retry $i; done
-        timeout-minutes: 10
-      - run: pip install modal numpy soundfile pillow
+      - run: pip install modal numpy soundfile pillow static-ffmpeg
+      - name: ffmpeg without apt
+        timeout-minutes: 5
+        run: |
+          python -c "import static_ffmpeg.run as r, os; f, p = r.get_or_fetch_platform_executables_else_raise(); print(os.path.dirname(f))" | tail -1 >> $GITHUB_PATH
       - run: python pipeline/plan.py "episodes/${{ inputs.episode }}"
       - name: restore frames from an interrupted run
         id: frames
