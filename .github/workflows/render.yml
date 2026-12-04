@@ -10,6 +10,7 @@ on:
       variants: {description: "probe only: compare settings, e.g. BLUR=1|TAA=8", required: false, default: ""}
       containers: {description: "max GPUs at once (fewer = fewer scene builds; use 2-3 for small redos)", required: false, default: "10"}
       max_cost: {description: "refuse to render if the projected cost (USD) is above this", required: false, default: "5"}
+      cpu: {description: "true = CPU-only containers (software GL), no GPU", required: false, default: "false"}
 permissions:
   contents: write
 jobs:
@@ -53,6 +54,7 @@ jobs:
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           CONTAINERS: ${{ inputs.containers }}
+          RENDER_CPU: ${{ inputs.cpu }}
       - name: save frames so a rerun picks up where this one stopped
         if: always() && inputs.probe != 'true'
         uses: actions/cache/save@v4
