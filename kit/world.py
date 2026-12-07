@@ -52,10 +52,13 @@ if os.environ.get("ENGINE") == "EEVEE":
 if os.environ.get("ENGINE") == "WORKBENCH":                         # flat cartoon look, fast on plain CPUs
     S.render.engine = "BLENDER_WORKBENCH"
     sh = S.display.shading
-    sh.light = os.environ.get("WB_LIGHT", "FLAT"); sh.color_type = "MATERIAL"
+    sh.light = os.environ.get("WB_LIGHT", "FLAT"); sh.color_type = os.environ.get("WB_COLOR", "MATERIAL")
     sh.show_shadows = True; sh.shadow_intensity = 0.35
     sh.show_object_outline = True; sh.object_outline_color = (0.02, 0.02, 0.03)
-    sh.show_cavity = False
+    sh.show_cavity = bool(os.environ.get("WB_CAVITY"))
+    if sh.show_cavity:
+        sh.cavity_type = "BOTH"; sh.cavity_ridge_factor = 1.0; sh.cavity_valley_factor = 1.0
+        sh.curvature_ridge_factor = 1.0; sh.curvature_valley_factor = 1.0
     S.display.render_aa = "8"
     S.display.light_direction = (0.35, -0.45, 0.82)
 if os.environ.get("JPEG"):
