@@ -12,6 +12,8 @@ shots = re.findall(r'\("(s\d\d\w*)", ' + num + ', ' + num, src)
 def val(v):
     return v if v == "DUR" else (BEATS[v[3:-2]] if v.startswith("B[") else float(v))
 shots = [(n, val(a), val(b)) for n, a, b in shots]
+if not shots and os.path.exists(f"{EP}/shots.json"):      # scenes that time their shots from words.json export them here
+    shots = [(n, a, "DUR" if b is None else b) for n, a, b in json.load(open(f"{EP}/shots.json"))]
 plan = []
 for n, a, b in shots:
     if ONLY and n not in ONLY:
