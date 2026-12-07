@@ -138,16 +138,31 @@ for k in range(-3, 4):                                                        # 
 # the narrator's house (s09): a lone house across from the square with Mom's window
 NHX, NHY = 120.0, 0.0
 SB.box((60, 60, 0.2), (NHX, NHY, -0.09), M("lawn", (0.35, 0.62, 0.25)))
-SB.box((9, 7, 7), (NHX, NHY + 3.5, 3.5), M("nhouse", (0.98, 0.9, 0.7)))
+HOUSEW = M("nhouse", (0.98, 0.9, 0.7))
+WX0, WX1, WZ0, WZ1 = NHX + 0.2, NHX + 3.4, 3.4, 5.9                        # Mom's window opening (upstairs)
+SB.box((9, 3.8, 7), (NHX, NHY + 5.2, 3.5), HOUSEW)                           # house body, set back behind the room
+for _sx in (-1, 1):
+    SB.box((0.4, 3.0, 7), (NHX + _sx * 4.3, NHY + 1.9, 3.5), HOUSEW)
+SB.box((WX0 - (NHX - 4.5), 0.4, 7), ((NHX - 4.5 + WX0) / 2, NHY + 0.4, 3.5), HOUSEW)        # front wall left of window
+SB.box(((NHX + 4.5) - WX1, 0.4, 7), ((WX1 + NHX + 4.5) / 2, NHY + 0.4, 3.5), HOUSEW)        # right of window
+SB.box((WX1 - WX0, 0.4, WZ0), ((WX0 + WX1) / 2, NHY + 0.4, WZ0 / 2), HOUSEW)               # below
+SB.box((WX1 - WX0, 0.4, 7 - WZ1), ((WX0 + WX1) / 2, NHY + 0.4, (WZ1 + 7) / 2), HOUSEW)     # above
+ROOMY = NHY + 0.6                                                              # the lit room behind the window
+SB.box((3.6, 2.6, 0.1), ((WX0 + WX1) / 2, ROOMY + 1.3, WZ0 - 0.05), M("roomfloor", (0.6, 0.42, 0.26)))
+SB.box((3.6, 0.1, 3.0), ((WX0 + WX1) / 2, ROOMY + 2.6, WZ0 + 1.4), M("roomwall", (1.0, 0.88, 0.55)))
+for sx in (WX0 - 0.05, WX1 + 0.05):
+    SB.box((0.1, 2.6, 3.0), (sx, ROOMY + 1.3, WZ0 + 1.4), M("roomwall", (1.0, 0.88, 0.55)))
+SB.box((3.6, 2.6, 0.1), ((WX0 + WX1) / 2, ROOMY + 1.3, WZ1 + 0.4), M("roomwall", (1.0, 0.88, 0.55)))
+SB.box((0.25, 0.5, 0.25), (WX0 + 0.5, ROOMY + 2.4, WZ0 + 2.2), M("frame", (0.3, 0.5, 0.75)))
+SB.box((WX1 - WX0 + 0.4, 0.5, 0.22), ((WX0 + WX1) / 2, NHY + 0.25, WZ0 - 0.11), TRIM)     # sill
+SB.box((WX1 - WX0 + 0.4, 0.5, 0.18), ((WX0 + WX1) / 2, NHY + 0.25, WZ1 + 0.09), TRIM)
 for k in range(4):
-    SB.box((10 - k * 2.4, 7.4, 0.9), (NHX, NHY + 3.5, 7.45 + k * 0.9), ROOF)
-SB.box((1.5, 0.3, 2.4), (NHX - 2.6, NHY - 0.02, 1.2), M("door", (0.35, 0.22, 0.14)))
-WINLIT = M("winlit", (1.0, 0.9, 0.55))
-SB.box((2.6, 0.2, 1.9), (NHX + 1.8, NHY - 0.02, 4.6), WINLIT)               # Mom's window, lit
-SB.box((3.0, 0.35, 0.22), (NHX + 1.8, NHY - 0.1, 3.55), TRIM)
-SB.box((3.0, 0.3, 0.18), (NHX + 1.8, NHY - 0.08, 5.62), TRIM)
-SB.box((0.15, 0.3, 2.1), (NHX + 1.8, NHY - 0.08, 4.6), TRIM)
-SB.box((2.6, 0.2, 1.9), (NHX - 2.4, NHY - 0.02, 4.6), WIN)
+    SB.box((10 - k * 2.4, 7.4, 0.9), (NHX, NHY + 3.6, 7.45 + k * 0.9), ROOF)
+SB.box((1.5, 0.3, 2.4), (NHX - 2.6, NHY + 0.2, 1.2), M("door", (0.35, 0.22, 0.14)))
+SB.box((2.2, 0.2, 1.7), (NHX - 2.4, NHY + 0.2, 4.6), WIN)
+for k in range(6):
+    SB.box((0.12, 0.12, 0.9), (NHX - 6 + k * 2.4, NHY - 3.0, 0.45), TRIM)
+SB.box((14.0, 0.08, 0.1), (NHX, NHY - 3.0, 0.8), TRIM)
 SQUARE = SB.done()
 STR.sign_text("TOWN HALL", 0.9, (0.3, 0.2, 0.12), (0, HALL_Y - 1.65, 9.4))
 # the banner: poles and a cloth sign hung over the stage edge
@@ -163,7 +178,7 @@ CLW = M("cloudw", (0.98, 0.98, 1.0))
 for k in range(14):
     c = V(_R.uniform(-80, 80), _R.uniform(60, 140), _R.uniform(30, 55))
     for j in range(4):
-        o = ico(_R.uniform(4, 8), c + V(_R.uniform(-8, 8), _R.uniform(-2, 2), _R.uniform(-1.5, 2)), CLW, None, 2)
+        o = _bico("cloud", _R.uniform(4, 8), c + V(_R.uniform(-8, 8), _R.uniform(-2, 2), _R.uniform(-1.5, 2)), CLW, None, 3, smooth=True)
 # crowd: cheap blocky townsfolk round the carpet
 SHIRTS = [(0.85, 0.15, 0.12), (0.15, 0.35, 0.8), (0.2, 0.6, 0.3), (0.95, 0.8, 0.2), (0.95, 0.95, 0.95), (0.5, 0.3, 0.7), (0.9, 0.5, 0.15)]
 SKINS = [(0.98, 0.84, 0.62), (0.81, 0.6, 0.42), (0.55, 0.36, 0.22), (0.96, 0.78, 0.6), (0.68, 0.47, 0.3)]
@@ -210,17 +225,19 @@ class Monster:
         self.head = empty(name + "_head", (0, 0, hr * 0.85), self.neck)
         self._fur(name + "_hd", (2.3 * hr, 2.0 * hr, 1.9 * hr), (0, 0, 0), self.head, 420, 0.6 * st, ball=True)
         mouth = M("maw", (0.12, 0.02, 0.08)); tooth = M("tooth", (0.98, 0.97, 0.92))
-        mo = ico(1.0, (0, hr * 0.78, -hr * 0.2), mouth, self.head, 2); mo.scale = (hr * 0.95, hr * 0.35, hr * 0.62)
-        bm = bmesh.new()
-        for k in range(11):
-            a = -1.0 + k * 0.2
-            for up, zz in ((1, hr * 0.32), (-1, -hr * 0.72)):
+        self.hr = hr
+        self.maw = ico(1.0, (0, hr * 0.78, -hr * 0.2), mouth, self.head, 2); self.maw.scale = (hr * 0.95, hr * 0.35, hr * 0.62)
+        self.jaw = empty(name + "_jaw", (0, 0, 0), self.head)
+        for up, zz, par in ((1, hr * 0.32, self.head), (-1, -hr * 0.72, self.jaw)):
+            bm = bmesh.new()
+            for k in range(11):
+                a_ = -1.0 + k * 0.2
                 ln = (0.42 if k % 2 == 0 else 0.3) * hr
-                c = Vector((a * hr * 0.88, hr * 0.98 + 0.02 * k % 2, zz))
+                c = Vector((a_ * hr * 0.88, hr * 0.98, zz))
                 bmesh.ops.create_cone(bm, cap_ends=True, segments=5, radius1=0.09 * hr, radius2=0.0, depth=ln,
                                       matrix=Matrix.Translation(c + Vector((0, 0, -up * ln / 2))) @ Matrix.Rotation(math.pi if up > 0 else 0, 4, "X"))
-        me = bpy.data.meshes.new(name + "_teeth"); bm.to_mesh(me); bm.free(); te = bpy.data.objects.new(name + "_teeth", me)
-        bpy.context.collection.objects.link(te); te.data.materials.append(tooth); te.parent = self.head
+            me = bpy.data.meshes.new(name + f"_teeth{up}"); bm.to_mesh(me); bm.free(); te = bpy.data.objects.new(name + f"_teeth{up}", me)
+            bpy.context.collection.objects.link(te); te.data.materials.append(tooth); te.parent = par
         EYE = STR.glow("meye", (0.55, 1.0, 0.35), 3.0); PUP = M("pupil", (0.05, 0.05, 0.05))
         self.eyes = []
         for ex, ez, r in ((-0.48, 0.55, 0.3), (0.48, 0.55, 0.3), (0.0, 0.88, 0.24)):
@@ -289,6 +306,23 @@ MON = Monster("monster", 21.0)
 MON_HOME = V(0, 9.0)
 
 
+def chomp(k):
+    """0 = mouth wide open, 1 = shut"""
+    hr = MON.hr; k = clamp(k)
+    MON.jaw.location = (0, 0, hr * 0.62 * k)
+    MON.maw.scale = (hr * 0.95, hr * 0.35, hr * 0.62 * (1 - 0.85 * k))
+
+
+def point_at(rig, side, target):
+    """swing one arm to aim straight at a world point (after the dance pose is set)"""
+    WD.settle()
+    shp = rig.limbs[side]["sh"]
+    d = (Vector(target) - shp.matrix_world.translation).normalized()
+    parent_q = shp.parent.matrix_world.to_quaternion()
+    shp.rotation_mode = "QUATERNION"
+    shp.rotation_quaternion = parent_q.inverted() @ Vector((0, 0, -1)).rotation_difference(d)
+
+
 def blink_eyes(k):
     for e, p in MON.eyes:
         e.scale = (1, 0.6, max(0.05, k)); p.hide_render = k < 0.3
@@ -310,12 +344,15 @@ MOM = R6B("mom", 1.75, dict(style="tee", color=(0.95, 0.5, 0.65), sleeve="short"
           dict(style="bun", color=(0.2, 0.12, 0.06)), SK["tan"], faces=("happy", "shocked", "sweat", "grin"))
 RIGS = [ME, CHEF, MAIL, BODY, GPA, MOM, MON]
 # the goat: a four-legged blocky goat that dances on its hind legs with the same rig layout
-GOAT = R6("goat", 1.3, dict(jersey=(0.95, 0.95, 0.93), pants=(0.95, 0.95, 0.93), shoes=(0.2, 0.18, 0.15), sleeves=True),
-          dict(skin=(0.95, 0.95, 0.93)), faces=("smile",))
+GOAT = R6("goat", 1.3, dict(shirt=(0.78, 0.62, 0.42), pants=(0.62, 0.46, 0.3), shoes=(0.18, 0.14, 0.1)),
+          dict(skin=(0.86, 0.74, 0.56)), faces=("grin",))
 _gh = M("goathorn", (0.45, 0.4, 0.35))
 for sx in (-1, 1):
-    o = cyl(0.06, 0.4, (sx * 0.15, 0, 0.62), _gh, GOAT.head, 6); o.rotation_euler = (math.radians(-25), sx * math.radians(15), 0)
-cube((0.12, 0.08, 0.25), (0, 0.32, 0.05), M("beard", (0.9, 0.9, 0.88)), GOAT.head)
+    o = cyl(0.07, 0.55, (sx * 0.16, -0.08, 0.72), _gh, GOAT.head, 6); o.rotation_euler = (math.radians(-35), sx * math.radians(18), 0)
+cube((0.12, 0.08, 0.25), (0, 0.3, -0.25), M("beard", (0.85, 0.85, 0.82)), GOAT.head)
+cube((0.3, 0.22, 0.2), (0, 0.27, -0.1), M("snout", (0.97, 0.9, 0.88)), GOAT.head)
+for _sx in (-1, 1):
+    _e = cube((0.28, 0.06, 0.12), (_sx * 0.33, 0, 0.12), M("goatear", (0.95, 0.95, 0.93)), GOAT.head); _e.rotation_euler = (0, _sx * 0.5, 0)
 RIGS.append(GOAT)
 WD.settle()
 PROPS = []
@@ -327,7 +364,7 @@ def reset(t):
         for o in [r.hips, r.torso, r.neck] + [r.limbs[s][k] for s in ("L", "R") for k in ("sh", "hp")]:
             o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, 0); o.rotation_quaternion = (1, 0, 0, 0)
         r.hips.location = (0, 0, r.base_h)
-    blink_eyes(1.0)
+    blink_eyes(1.0); chomp(0.0)
 
 
 # dance takes, picked by description once the capture library is in (fallbacks keep QA running)
@@ -349,16 +386,258 @@ def dance(rig, tid, t, pos, face=0.0, **kw):
         rig.root.location = pos; rig.root.rotation_euler = (0, 0, -math.radians(face))
 
 
-def test_shot(t):
+# ================================================================ takes (CMU dance captures)
+T_MON = "143_35"      # Macarena: the monster's signature
+T_CHEF = "103_03"     # Charleston
+T_MAIL = "60_01"      # salsa
+T_BODY = "141_12"     # the Twist
+T_GOAT = "143_34"     # Chicken Dance
+T_GPA = "55_02"       # lambada
+T_ME = "103_08"       # extra fancy Charleston
+STAGE = V(0, 0)
+CROWD_ME = V(-8.0, -3.0)
+
+
+def mon_head():
+    WD.settle(); return MON.head.matrix_world.translation.copy()
+
+
+def rig_head(r):
+    WD.settle(); return r.head.matrix_world.translation.copy() if hasattr(r, "head") else r.neck.matrix_world.translation + V(0, 0, 0.4)
+
+
+def monster_idle(t, amp=0.35, take=T_MON, face=180, pos=None, **kw):
+    dance(MON, take, t, pos or MON_HOME, face, amp=amp, travel=0.15, **kw)
+
+
+def mon_close(t, dist=9.0, side=1.6, h=-1.0, lens=30, face=180):
+    """monster's face: camera out in front of the fur, aimed at the eyes and teeth"""
+    hd = mon_head(); f = fwd(face); r = V(f.y, -f.x, 0); hr = MON.hr
+    tgt = hd + f * hr * 0.9 + V(0, 0, hr * 0.1)
+    cam(tgt + f * (hr * 3.2 + dist * 0.6) + r * side * 1.6 + V(0, 0, h * 1.5), tgt, lens)
+
+
+def stage_cam(t, r, dist=4.6, h=1.3, side=1.6, lens=26):
+    hd = V(STAGE.x, STAGE.y, 1.0 * r.s)
+    cam(hd + V(side, -dist, h - 1.0 * r.s + 0.9), hd, lens)
+
+
+def cover_eyes(r, pos, face):
+    stand_rig(r, pos, face)
+    hd = rig_head(r) + fwd(face) * 0.35
+    point_at(r, "L", hd + V(-0.15, 0, 0)); point_at(r, "R", hd + V(0.15, 0, 0))
+
+
+def stand_rig(r, pos, face, ex=None):
+    r.root.location = (pos.x, pos.y, pos.z if len(pos) > 2 else 0); r.root.rotation_mode = "XYZ"; r.root.rotation_euler = (0, 0, -math.radians(face))
+    if ex and hasattr(r, "set_face"):
+        r.set_face(ex)
+
+
+def face(r, ex):
+    if hasattr(r, "set_face"):
+        try:
+            r.set_face(ex)
+        except Exception:
+            pass
+
+
+def s00_rule(t):
     reset(t)
-    dance(MON, take("dance", n=0), t, MON_HOME, 180)
-    dance(CHEF, take("dance", n=1), t, V(0, 0), 180)
-    if t < 3:
-        cam(V(6, -16, 4.0), V(0, 4, 9.0), 22)
+    tm, tthen, tcopy = W("00_rule", "monster"), W("00_rule", "then"), W("00_rule", "copy")
+    if t < tm - 0.15:                                       # the town, the monster looming
+        monster_idle(t, 0.25)
+        u = ease(t / max(0.5, tm))
+        cam(V(lerp(6, 3.5, u), lerp(-12, -10, u), 2.4), V(0, 8, lerp(10, 13, u)), 18)
+    elif t < tthen - 0.1:                                   # the monster dances first
+        monster_idle(t - tm, 1.0, offset=2.0)
+        cam(V(3.5, -11.5, 1.8), V(0, 8, 11), 18, amp=0.05, t=t)
+    elif t < tcopy - 0.1:                                   # then it points at someone
+        monster_idle(t, 0.3)
+        tgt = V(-9.0, -3.0, 1.75)
+        point_at(MON, "R", tgt)
+        cam(V(-6.5, -8.0, 1.6), V(-2.0, 6.0, 12.0), 20)
+    else:                                                   # and they copy it. perfectly.
+        monster_idle(t, 0.3)
+        dance(CHEF, T_MON, t - tcopy, STAGE, 180, travel=0.3, offset=2.0); face(CHEF, "sweat")
+        stage_cam(t, CHEF)
+
+
+def s01_chef(t):
+    reset(t)
+    teat, tchef, tperf = W("01_chef", "eats"), W("01_chef", "chef"), W("01_chef", "perfect")
+    if t < tchef - 0.2:                                     # it eats you
+        monster_idle(t, 0.2)
+        chomp(0.0 if t < teat else ease((t - teat) / 0.2))
+        mon_close(t, 8.0, 1.2, -1.2, 30)
+    elif t < tperf - 0.1:                                   # the chef copies the Charleston
+        a = t - tchef
+        dance(CHEF, T_CHEF, a, STAGE, 180, travel=0.4); face(CHEF, "grin")
+        monster_idle(t, 0.2)
+        stage_cam(t, CHEF, 5.0, 1.4, 1.8, 24)
+    else:                                                   # perfect.
+        monster_idle(t, 0.2); blink_eyes(0.45)
+        mon_close(t, 7.0, 0.8, -0.6, 32)
+
+
+def s02_mail(t):
+    reset(t)
+    tsl, tgone = W("02_mail", "slipped"), W("02_mail", "gone")
+    monster_idle(t, 0.2)
+    if t < tgone - 0.15:
+        if t < tsl:
+            dance(MAIL, T_MAIL, t - L("02_mail"), STAGE, 180, travel=0.3); face(MAIL, "happy")
+        else:                                               # slips: feet out, flat on his back
+            a = clamp((t - tsl) / 0.35)
+            dance(MAIL, T_MAIL, tsl - L("02_mail"), STAGE, 180, travel=0.3, amp=1 - a); face(MAIL, "scream")
+            MAIL.root.rotation_mode = "XYZ"; MAIL.root.rotation_euler = (math.radians(-85 * ease(a)), 0, math.pi)
+            MAIL.root.location.z = 0.35 * math.sin(a * math.pi) + 0.3 * a
+        stage_cam(t, MAIL, 5.2, 1.5, 2.0, 24)
+    else:                                                   # gone.
+        chomp(ease((t - tgone + 0.15) / 0.25))
+        mon_close(t, 8.0, -1.4, -1.0, 30)
+
+
+def s03_body(t):
+    reset(t)
+    tsome = W("03_body", "somehow")
+    if t < tsome - 0.1:
+        dance(BODY, T_BODY, t - L("03_body"), STAGE, 180, travel=0.3); face(BODY, "smug")
+        monster_idle(t, 0.2)
+        stage_cam(t, BODY, 5.4, 1.6, -1.6, 24)
     else:
-        cam(V(2.5, -4.5, 1.6), V(0, 0, 1.0), 26)
+        monster_idle(t, 0.2); blink_eyes(0.5)
+        mon_close(t, 7.5, 1.4, -0.8, 30)
 
 
-SHOTS = [("s00_test", 0.0, DUR, test_shot, False)]
+def s04_goat(t):
+    reset(t)
+    thon = W("04_goat", "honestly")
+    if t < thon - 0.1:
+        dance(GOAT, T_GOAT, t - L("04_goat"), STAGE, 180, travel=0.3)
+        monster_idle(t, 0.2)
+        stage_cam(t, GOAT, 3.2, 0.9, 1.2, 26)
+    else:
+        monster_idle(t, 0.2); blink_eyes(0.4 + 0.6 * ((t * 2) % 1 < 0.5))
+        mon_close(t, 7.5, -1.2, -0.8, 30)
+
+
+def s05_grandpa(t):
+    reset(t)
+    twob, tgone = W("05_grandpa", "wobble"), W("05_grandpa", "gone")
+    monster_idle(t, 0.2)
+    if t < tgone - 0.15:
+        a = t - L("05_grandpa")
+        if t < twob:
+            dance(GPA, T_GPA, a, STAGE, 180, travel=0.2, speed=0.8); face(GPA, "happy")
+        else:                                               # one wobble
+            w = t - twob
+            dance(GPA, T_GPA, twob - L("05_grandpa"), STAGE, 180, travel=0.2, amp=0.4); face(GPA, "sweat")
+            GPA.root.rotation_mode = "XYZ"; GPA.root.rotation_euler = (0, math.radians(14 * math.sin(w * 16) * max(0, 1 - w)), math.pi)
+        stage_cam(t, GPA, 4.6, 1.3, -1.5, 26)
+    else:
+        chomp(ease((t - tgone + 0.15) / 0.25))
+        mon_close(t, 8.0, 1.6, -1.0, 30)
+
+
+def s06_notice(t):
+    reset(t)
+    tnever, tso, tshut, tev, texc = (W("06_notice", "never"), W("06_notice", "yelled") - 0.5, W("06_notice", "shut"),
+                                     W("06_notice", "everyone"), W("06_notice", "except"))
+    monster_idle(t, 0.2)
+    if t < tnever - 0.15:                                   # I noticed something
+        stand_rig(ME, CROWD_ME, 90); face(ME, "flat")
+        hd = rig_head(ME); cam(hd + V(2.2, -1.2, 0.1), hd + V(0, 0, -0.1), 32)
+    elif t < tso - 0.15:                                    # it never picks anyone with their eyes closed
+        blink_eyes(0.3 + 0.7 * (math.sin(t * 3) > -0.6)); mon_close(t, 6.5, 0.0, -0.5, 34)
+    elif t < tev - 0.15:                                    # so I yelled: shut your eyes!
+        stand_rig(ME, CROWD_ME, 90); face(ME, "shocked")
+        hd = rig_head(ME)
+        point_at(ME, "L", hd + V(0.3, -0.25, 0.1)); point_at(ME, "R", hd + V(0.3, 0.25, 0.1))
+        cam(hd + V(2.4, 0.6, 0.0), hd + V(0, 0, -0.15), 30, amp=0.03 if t > tshut else 0, t=t)
+    elif t < texc - 0.1:                                    # and everyone did
+        for r, y in ((CHEF, -1.2), (BODY, 0.4), (GOAT, 1.9)):
+            cover_eyes(r, V(-8.2, y), 90)
+        cam(V(-3.4, 0.4, 1.6), V(-8.2, 0.4, 1.3), 24)
+    else:                                                   # except me
+        for r, y in ((CHEF, -1.2), (BODY, 0.4), (GOAT, 1.9)):
+            cover_eyes(r, V(-8.2, y), 90)
+        stand_rig(ME, V(-8.0, -2.6), 90); face(ME, "sweat")
+        hd = rig_head(ME); cam(hd + V(2.0, -1.0, 0.0), hd + V(0, 0.5, -0.1), 30)
+
+
+def s07_me(t):
+    reset(t)
+    tgood, tev, tsin, tnight = W("07_me", "good"), W("07_me", "every"), W("07_me", "single"), W("07_me", "night")
+    if t < tgood - 0.15:                                    # it pointed at me
+        monster_idle(t, 0.2)
+        stand_rig(ME, CROWD_ME, 60); face(ME, "sweat")
+        point_at(MON, "R", rig_head(ME))
+        cam(CROWD_ME + V(1.6, -2.2, 1.0), V(0, 8, 11), 20)
+    else:                                                   # good thing I practiced. every. single. night.
+        a = t - tgood
+        dance(ME, T_ME, a, STAGE, 180, travel=0.4); face(ME, "smug")
+        monster_idle(t, 0.2)
+        if t < tev - 0.1:
+            stage_cam(t, ME, 3.0, 0.9, 1.2, 26)
+        elif t < tsin - 0.05:
+            stage_cam(t, ME, 2.6, 0.4, -1.6, 26)
+        elif t < tnight - 0.05:
+            stage_cam(t, ME, 3.0, 1.6, 1.9, 26)
+        else:
+            cam(V(0.6, -5.5, 0.8), V(0, 3, 3.6), 22)
+
+
+def s08_house(t):
+    reset(t)
+    tturn, twarn, tforgot = W("08_house", "turned"), W("08_house", "warned"), W("08_house", "forgot")
+    if t < tturn - 0.15:                                    # the monster smiled
+        monster_idle(t, 0.15); chomp(0.75); blink_eyes(0.45)
+        mon_close(t, 6.5, 0.4, -0.7, 34)
+    elif t < twarn - 0.15:                                  # then it turned toward my house
+        u = ease((t - tturn) / 1.6)
+        monster_idle(t, 0.15, face=lerp(180, 90, u))
+        cam(V(-5.5, -11.0, 2.2), V(2.0, 8.0, 10.0), 20)
+    else:                                                   # I warned the whole town. but I forgot my mom.
+        monster_idle(t, 0.15, face=90)
+        stand_rig(ME, V(0.5, -1.0), 150); face(ME, "sweat" if t < tforgot else "shocked")
+        hd = rig_head(ME); cam(hd + V(-0.9, -2.4, 0.1), hd + V(0, 0, -0.1), 30)
+
+
+def s09_mom(t):
+    reset(t)
+    tmon, tsec = W("09_mom", "monster"), W("09_mom", "second")
+    mp = V((WX0 + WX1) / 2, ROOMY + 1.0, WZ0)
+    winc = V((WX0 + WX1) / 2, NHY, (WZ0 + WZ1) / 2)
+    if t < tmon - 0.15:                                     # my mom cannot dance (she waves, happy)
+        stand_rig(MOM, mp, 180); face(MOM, "happy")
+        hd = rig_head(MOM); point_at(MOM, "R", hd + V(0.5, -0.3, 0.6))
+        cam(winc + V(1.4, -7.5, -1.2), winc + V(0, 0, -0.2), 30)
+    elif t < tsec - 0.15:                                   # the monster dances first tonight
+        dance(MON, T_MON, t - tmon, V(NHX - 2.0, NHY - 16.0), 0, travel=0.3, offset=1.0)
+        stand_rig(MOM, mp, 180); face(MOM, "shocked")
+        cam(V(NHX + 30, NHY - 20, 3.0), V(NHX - 3, NHY - 7, 8.0), 20)
+    else:                                                   # my mom dances second
+        dance(MOM, T_MON, t - tsec, mp, 180, travel=0.08, amp=0.8, hold=8, offset=1.0); face(MOM, "grin")
+        monster_idle(t, 0.2, pos=V(NHX - 2.0, NHY - 16.0), face=0)
+        cam(winc + V(0.8, -5.0, -0.9), winc + V(0, 0, -0.3), 30)
+
+
+def S(n, lid):
+    return L(lid) - 0.12
+
+
+SHOTS = [
+    ("s00_rule", 0.0, S(0, "01_chef"), s00_rule, False),
+    ("s01_chef", S(0, "01_chef"), S(0, "02_mail"), s01_chef, False),
+    ("s02_mail", S(0, "02_mail"), S(0, "03_body"), s02_mail, False),
+    ("s03_body", S(0, "03_body"), S(0, "04_goat"), s03_body, False),
+    ("s04_goat", S(0, "04_goat"), S(0, "05_grandpa"), s04_goat, False),
+    ("s05_grandpa", S(0, "05_grandpa"), S(0, "06_notice"), s05_grandpa, False),
+    ("s06_notice", S(0, "06_notice"), S(0, "07_me"), s06_notice, False),
+    ("s07_me", S(0, "07_me"), S(0, "08_house"), s07_me, False),
+    ("s08_house", S(0, "08_house"), S(0, "09_mom"), s08_house, False),
+    ("s09_mom", S(0, "09_mom"), DUR, s09_mom, False),
+]
 if __name__ == "__main__":
     run(SHOTS, DUR)
