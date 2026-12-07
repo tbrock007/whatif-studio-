@@ -1,0 +1,182 @@
+[
+ {
+  "id": "00_rule",
+  "text": "This town has one rule. The monster dances first. Then it points at someone, and they have to copy the dance. Perfectly.",
+  "start": 0.2,
+  "end": 8.078,
+  "pauses": [
+   [
+    3.77,
+    3.97
+   ],
+   [
+    6.87,
+    7.22
+   ]
+  ]
+ },
+ {
+  "id": "01_chef",
+  "text": "If it doesn't like your dance, it eats you. First up, the chef. Perfect.",
+  "start": 8.328,
+  "end": 13.689,
+  "pauses": [
+   [
+    9.52,
+    9.81
+   ],
+   [
+    10.74,
+    11.06
+   ],
+   [
+    12.42,
+    12.8
+   ],
+   [
+    13.4,
+    13.61
+   ]
+  ]
+ },
+ {
+  "id": "02_mail",
+  "text": "Then the mailman. He slipped. Gone.",
+  "start": 13.939,
+  "end": 16.591,
+  "pauses": [
+   [
+    14.79,
+    15.01
+   ],
+   [
+    15.71,
+    16.02
+   ]
+  ]
+ },
+ {
+  "id": "03_body",
+  "text": "Then the bodybuilder. Somehow... perfect.",
+  "start": 16.841,
+  "end": 20.098,
+  "pauses": [
+   [
+    17.95,
+    18.32
+   ],
+   [
+    18.97,
+    19.5
+   ]
+  ]
+ },
+ {
+  "id": "04_goat",
+  "text": "Then a goat. Honestly? Perfect.",
+  "start": 20.348,
+  "end": 23.378,
+  "pauses": [
+   [
+    21.17,
+    21.67
+   ],
+   [
+    22.24,
+    22.68
+   ]
+  ]
+ },
+ {
+  "id": "05_grandpa",
+  "text": "Then grandpa. One wobble. Gone.",
+  "start": 23.628,
+  "end": 26.164,
+  "pauses": [
+   [
+    25.43,
+    25.76
+   ]
+  ]
+ },
+ {
+  "id": "06_notice",
+  "text": "Then I noticed something. It never picks anyone whose eyes are closed. So I yelled to the whole town, shut your eyes! And everyone did. Except me.",
+  "start": 26.414,
+  "end": 36.15,
+  "pauses": [
+   [
+    27.4,
+    27.75
+   ],
+   [
+    30.46,
+    30.66
+   ],
+   [
+    32.34,
+    32.58
+   ],
+   [
+    34.88,
+    35.27
+   ]
+  ]
+ },
+ {
+  "id": "07_me",
+  "text": "It pointed at me. Good thing I practiced. Every. Single. Night.",
+  "start": 36.4,
+  "end": 41.619,
+  "pauses": [
+   [
+    37.48,
+    37.82
+   ],
+   [
+    39.08,
+    39.41
+   ],
+   [
+    40.8,
+    41.06
+   ]
+  ]
+ },
+ {
+  "id": "08_house",
+  "text": "The monster smiled. Then it turned... toward my house. I warned the whole town. But I forgot my mom.",
+  "start": 41.869,
+  "end": 49.46,
+  "pauses": [
+   [
+    42.96,
+    43.35
+   ],
+   [
+    44.11,
+    44.63
+   ],
+   [
+    45.79,
+    46.01
+   ],
+   [
+    47.53,
+    47.95
+   ]
+  ]
+ },
+ {
+  "id": "09_mom",
+  "text": "And my mom cannot dance. The monster dances first tonight. My mom dances second.",
+  "start": 49.71,
+  "end": 55.421,
+  "pauses": [
+   [
+    51.55,
+    52.05
+   ]
+  ]
+ }
+]
