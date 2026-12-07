@@ -1,7 +1,7 @@
 """Pull every CMU mocap take whose description mentions dancing, run forward kinematics on the ASF/AMC skeleton
 and save compact joint paths (z-up metres, 24 fps) to kit/mocap/<trial>.json plus an index.json of descriptions.
 CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu: free for any use, credit requested."""
-import json, math, os, re, sys, urllib.request
+import json, math, os, re, sys, urllib.parse, urllib.request
 import numpy as np
 
 OUT = "kit/mocap"; os.makedirs(OUT, exist_ok=True)
@@ -104,21 +104,15 @@ if "--probe" in sys.argv:
         except Exception as e:
             print("=====", u, e)
     sys.exit(0)
-html = get(f"{BASE}/search.php?subjectnumber=%25&motion=%25&maincat=%25&subcat=%25&subtext=yes")
-rows = re.findall(r"(\d{2,3}_\d{2,3})</[^>]+>.*?<td[^>]*>([^<]*)</td>", html, re.S)
-if not rows:                                            # fall back: walk each subject page
-    rows = []
-    for s in range(1, 145):
-        try:
-            h = get(f"{BASE}/search.php?subjectnumber={s}")
-        except Exception:
-            continue
-        rows += re.findall(r"(\d{2,3}_\d{2,3})\D[^\n]{0,400}?<td[^>]*>([^<]{3,120})</td>", h, re.S)
-dance = {}
-for tid, d in rows:
-    d = " ".join(d.split())
-    if re.search(r"danc|salsa|charleston|lindy|disco|ballet|hip.?hop|jig|twist|shuffle|step|swing|moonwalk|break", d, re.I):
-        dance[tid] = d
+ROW = re.compile(r"<TD>(\d+)</TD><TD>([^<]*)</TD><TD><A HREF=\"/subjects/(\d+)/(\d+_\d+)\.", re.I)
+dance, rows = {}, []
+for kw in ("dance", "salsa", "charleston", "lindy", "disco", "ballet", "jig", "twist", "hip hop", "moonwalk", "swing", "break"):
+    try:
+        h = get(f"{BASE}/search.php?subjectnumber=%25&motion={urllib.parse.quote(kw)}")
+    except Exception as e:
+        print("search fail", kw, e); continue
+    for _n, d, _s, tid in ROW.findall(h):
+        rows.append(tid); dance[tid] = " ".join(d.split())
 print(len(rows), "trials seen,", len(dance), "dance-ish")
 index = {}
 for tid, d in sorted(dance.items()):
