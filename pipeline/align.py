@@ -37,9 +37,11 @@ def spoken(word):
 
 def tokens(text):
     """display words and the char groups to align; a tag becomes a '*' wildcard"""
-    disp, groups = [], []
+    disp, groups, after_noise = [], [], set()
+    noise = False
     for part in re.split(r"(\[[a-z ]+\])", text):
         if part.startswith("["):
+            noise = noise or any(k in part for k in ("laugh", "sigh", "gasp", "cough", "breath", "scream"))
             groups.append(("*", None)); continue
         for w in part.split():
             sp = spoken(w)
@@ -47,16 +49,18 @@ def tokens(text):
                 if disp: disp[-1] += " " + w
                 continue
             disp.append(w); groups.append(("".join(sp), len(disp) - 1))
+            if noise:
+                after_noise.add(len(disp) - 1); noise = False
             # stars between words also absorb breaths and ad-libs
             groups.append(("*", None))
-    return disp, groups
+    return disp, groups, after_noise
 
 
 out = {}
 for ln in TM:
     lid = ln["id"]
     wav = torch.from_numpy(pcm(f"{EP}/voice/tight/{lid}.wav"))[None]
-    disp, groups = tokens(RAW[lid])
+    disp, groups, after_noise = tokens(RAW[lid])
     with torch.inference_mode():
         em, _ = model(wav)
     em = torch.log_softmax(em, -1)
@@ -89,6 +93,23 @@ for ln in TM:
         if w[0] is None:
             w[0] = words[i - 1][1] if i else 0.0
             w[1] = words[i + 1][0] if i + 1 < len(words) and words[i + 1][0] else w[0] + 0.2
+    # CTC puts a word on its vowel; pull each start back to where its sound begins (a fricative or a shouted
+    # onset after a pause), but never into a laugh or other non-word noise the script tagged
+    x = wav[0].numpy()
+    ldb = 20 * np.log10(np.sqrt(np.convolve(x ** 2, np.ones(320) / 320, "same")[::160] + 1e-12))   # 10 ms frames
+    for i, w in enumerate(words):
+        if i in after_noise:
+            continue
+        lo = max(words[i - 1][1] if i else 0.0, w[0] - 0.4)
+        a, b = int(lo * 100), int(w[0] * 100)
+        on = None
+        for f in range(b, a, -1):
+            if ldb[f] > -40 and ldb[f - 1] <= -40 and all(ldb[max(0, f - 6):f] <= -40):
+                on = f / 100; break
+        if on is not None and on < w[0]:
+            w[0] = on
+            if i:
+                words[i - 1][1] = min(words[i - 1][1], on)
     out[lid] = [[round(s, 3), round(e, 3), w] for s, e, w in words]
     print(lid, " ".join(f"{w}@{s:.2f}" for s, e, w in out[lid]))
 json.dump(out, open(f"{EP}/words.json", "w"), indent=0)
@@ -101,13 +122,17 @@ diffs = []
 for ln in TM:
     i0, i1 = int(ln["start"] * 100), int(ln["end"] * 100); loud = db[i0:i1] > -38
     starts = [ln["start"] + w[0] for w in out[ln["id"]]]
+    noisy = [ln["start"] + out[ln["id"]][k][0] for k in tokens(RAW[ln["id"]])[2]]
     k = 0
     while k < len(loud):
         if loud[k]: k += 1; continue
         j = k
         while j < len(loud) and not loud[j]: j += 1
         if (j - k >= 12 or k == 0) and j < len(loud):
-            t = (i0 + j) / 100; n = min(starts, key=lambda s: abs(s - t)); diffs.append(n - t)
+            t = (i0 + j) / 100; n = min(starts, key=lambda s: abs(s - t))
+            if any(0 < q - t < 1.5 for q in noisy) and n - t > 0.15:
+                print(f"  skip {ln['id']:12s} {t:6.2f}: tagged laugh/noise before the next word"); k = j; continue
+            diffs.append(n - t)
             print(f"  sync {ln['id']:12s} speech {t:6.2f}  caption {n:6.2f}  {n - t:+.2f}")
         k = j
 d = np.array(diffs)
