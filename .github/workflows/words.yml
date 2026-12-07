@@ -16,4 +16,4 @@ jobs:
         run: python pipeline/align.py "episodes/${{ inputs.episode }}"
       - run: |
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
-          git add "episodes/${{ inputs.episode }}/words.json"; git commit -m "words: ${{ inputs.episode }}" || true; git pull --rebase -q; git push
+          git add "episodes/${{ inputs.episode }}/words.json"; git commit -m "words: ${{ inputs.episode }}" || true; for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
