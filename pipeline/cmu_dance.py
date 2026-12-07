@@ -97,6 +97,13 @@ def convert(tid, asf, amc, desc):
     return len(out)
 
 
+if "--probe" in sys.argv:
+    for u in (f"{BASE}/search.php?subjectnumber=5", f"{BASE}/subjects/05/", f"{BASE}/search.php?subjectnumber=%25&motion=dance"):
+        try:
+            h = get(u); i = max(0, h.find("05_01")); print("=====", u, len(h)); print(h[max(0, i - 1500): i + 2500])
+        except Exception as e:
+            print("=====", u, e)
+    sys.exit(0)
 html = get(f"{BASE}/search.php?subjectnumber=%25&motion=%25&maincat=%25&subcat=%25&subtext=yes")
 rows = re.findall(r"(\d{2,3}_\d{2,3})</[^>]+>.*?<td[^>]*>([^<]*)</td>", html, re.S)
 if not rows:                                            # fall back: walk each subject page
