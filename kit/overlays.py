@@ -131,8 +131,11 @@ def stamp(img, t, t0, t1, txt, col, y=700, size=150, rot=-8):
     if a <= 0:
         return
     s = 2.2 - 1.2 * min(1, (t - t0) / 0.15)
-    font = F(int(size * s))
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+    fit = (W - 120) / max(1.0, d.textlength(txt, font=F(size)) + 24)      # settled stamp always fits the frame
+    if fit < 1:
+        size = int(size * fit)
+    font = F(int(size * s))
     d.text((W / 2, y), txt, font=font, fill=col, anchor="mm", stroke_width=int(12 * s), stroke_fill=WHITE)
     layer = layer.rotate(rot, center=(W / 2, y))
     if a < 1:
