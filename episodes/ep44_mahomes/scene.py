@@ -625,7 +625,7 @@ def s05_sleep(t):
 
 def s06_bye(t):
     reset(t)
-    tguy, tmah, tnap = W("06_bye", "guy"), W("06_bye", "mahomes"), W("06_bye", "nap")
+    tguy, tmah, tnap = W("06_bye", "guy"), W("06_bye", "mahomo"), W("06_bye", "nap")
     if t < tguy - 0.15:                                      # the bye week: an empty stadium
         cam(V(0, -12, 1.8), V(0, 30, 3.0), 22)
     elif t < tmah - 0.15:                                    # the guy goes on vacation
