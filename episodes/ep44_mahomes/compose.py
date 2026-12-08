@@ -195,7 +195,7 @@ def overlays(img, t):
     stamp(img, t, Wt("03_hire", "twenty"), LS["04_pm2"] - 0.15, "24/7", GOLDY2, y=640, size=190, rot=-5)
     stamp(img, t, Wt("06_bye", "bye"), Wt("06_bye", "guy") - 0.15, "BYE WEEK", XRED, y=640, size=150, rot=4)
     stamp(img, t, Wt("07_grav", "gravity"), Wt("07_grav", "cows") - 0.1, "GRAVITY: OFF", XRED, y=640, size=130, rot=-4)
-    stamp(img, t, Wt("09_end", "ever"), DUR, "NEVER STOPS", GOLDY2, y=640, size=140, rot=4)
+    stamp(img, t, Wt("09_end", "ever", 2), DUR, "NEVER STOPS", GOLDY2, y=640, size=140, rot=4)
 
 
 def frame(T):
