@@ -53,10 +53,30 @@ def sh(*a):
     return subprocess.run(a, capture_output=True, text=True, check=True)
 
 
+_SHARED = {}
+
+
 def spk_cfg(row):
-    """per-line speaker: lines.json rows may be [id, text, speaker]; voice.json "speakers": {name: {voice, sts, pitch, tempo, stability}}"""
+    """per-line speaker: lines.json rows may be [id, text, speaker]; voice.json "speakers": {name: {voice, sts, pitch, tempo, stability,
+    shared: {owner, id, name}}} (a shared-library voice is added to the account once and its new id used)"""
     if len(row) > 2 and row[2] in CFG.get("speakers", {}):
-        return {**CFG, **CFG["speakers"][row[2]]}
+        sp = dict(CFG["speakers"][row[2]])
+        if sp.get("shared"):
+            a_ = sp["shared"]
+            if a_["id"] not in _SHARED:
+                vid = None
+                try:
+                    vs = requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=30).json().get("voices", [])
+                    vid = next((v["voice_id"] for v in vs if v["name"] == a_["name"]), None)
+                except Exception as e:
+                    print("voice list", e)
+                if not vid:
+                    rr = requests.post(f"https://api.elevenlabs.io/v1/voices/add/{a_['owner']}/{a_['id']}", headers=H, json={"new_name": a_["name"]}, timeout=60)
+                    print("add_shared", rr.status_code, rr.text[:200], flush=True)
+                    vid = rr.json().get("voice_id", a_["id"]) if rr.ok else a_["id"]
+                _SHARED[a_["id"]] = vid
+            sp["voice"] = _SHARED[a_["id"]]
+        return {**CFG, **sp, "sts": sp.get("sts")}
     return CFG
 
 
