@@ -1,0 +1,193 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Patrick Mahomes' voice was the only thing holding the universe together? If he stops talking, reality breaks!",
+  "start": 0.2,
+  "end": 7.667,
+  "pauses": [
+   [
+    4.92,
+    5.21
+   ]
+  ]
+ },
+ {
+  "id": "01_pm",
+  "text": "Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...",
+  "start": 7.917,
+  "end": 15.927,
+  "pauses": [
+   [
+    8.59,
+    8.94
+   ],
+   [
+    9.82,
+    10.16
+   ],
+   [
+    11.36,
+    11.63
+   ],
+   [
+    12.69,
+    13.02
+   ],
+   [
+    14.27,
+    14.48
+   ]
+  ]
+ },
+ {
+  "id": "02_glitch",
+  "text": "But the second he takes a breath... the sky turns into a loading screen. The stadium flips inside out. Travis Kelce turns into a lamp!",
+  "start": 16.177,
+  "end": 24.654,
+  "pauses": [
+   [
+    17.8,
+    18.0
+   ],
+   [
+    20.65,
+    20.87
+   ]
+  ]
+ },
+ {
+  "id": "03_hire",
+  "text": "So the Chiefs hire a guy. One job. Keep Mahomes talking. Twenty four seven.",
+  "start": 24.904,
+  "end": 30.694,
+  "pauses": [
+   [
+    26.22,
+    26.47
+   ]
+  ]
+ },
+ {
+  "id": "04_pm2",
+  "text": "So yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?",
+  "start": 30.944,
+  "end": 38.992,
+  "pauses": [
+   [
+    31.44,
+    31.94
+   ],
+   [
+    33.14,
+    33.56
+   ],
+   [
+    34.26,
+    34.75
+   ],
+   [
+    36.64,
+    37.0
+   ],
+   [
+    37.35,
+    37.77
+   ]
+  ]
+ },
+ {
+  "id": "05_sleep",
+  "text": "He talks in his sleep. He talks underwater. He talks through a whole root canal.",
+  "start": 39.242,
+  "end": 44.249,
+  "pauses": [
+   [
+    40.47,
+    40.79
+   ],
+   [
+    41.84,
+    42.14
+   ]
+  ]
+ },
+ {
+  "id": "06_bye",
+  "text": "Then... the bye week. The guy goes on vacation. Mahomes lays down. Just one nap...",
+  "start": 44.499,
+  "end": 51.944,
+  "pauses": [
+   [
+    44.96,
+    45.47
+   ],
+   [
+    46.26,
+    46.8
+   ],
+   [
+    48.38,
+    48.67
+   ],
+   [
+    50.35,
+    50.86
+   ]
+  ]
+ },
+ {
+  "id": "07_grav",
+  "text": "And gravity quits! Cows are floating! Linemen are floating! Andy Reid is floating and still calling plays!",
+  "start": 52.194,
+  "end": 58.873,
+  "pauses": []
+ },
+ {
+  "id": "08_pm3",
+  "text": "Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!",
+  "start": 59.123,
+  "end": 66.131,
+  "pauses": [
+   [
+    60.22,
+    60.41
+   ],
+   [
+    60.72,
+    61.23
+   ],
+   [
+    61.93,
+    62.28
+   ],
+   [
+    63.65,
+    64.18
+   ],
+   [
+    65.1,
+    65.51
+   ]
+  ]
+ },
+ {
+  "id": "09_end",
+  "text": "Everything slams back down. And that's why he never stops talking. Ever.",
+  "start": 66.381,
+  "end": 71.882,
+  "pauses": [
+   [
+    68.08,
+    68.3
+   ],
+   [
+    70.92,
+    71.13
+   ],
+   [
+    71.13,
+    71.33
+   ]
+  ]
+ }
+]
