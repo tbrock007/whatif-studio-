@@ -2,28 +2,28 @@
  "audition_text": "Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!",
  "audition": [
   {
-   "name": "N2_more_nasal",
+   "name": "N3_deeper_a_bit",
    "voice": "J5iaaqzR5zn6HFG4jV3b",
    "pitch": 1.0,
    "tempo": 1.05,
-   "eq": "highpass=f=320,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1150:t=q:w=0.8:g=12,equalizer=f=2000:t=q:w=1:g=5,lowpass=f=4600,asoftclip=type=tanh,volume=1.35",
+   "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.8214:formant=preserved,highpass=f=380,equalizer=f=650:t=q:w=1:g=-7,equalizer=f=1150:t=q:w=0.7:g=15,equalizer=f=2400:t=q:w=1:g=6,lowpass=f=4300,asoftclip=type=tanh,volume=1.25",
    "text": "[doing an over-the-top, extremely nasal Kermit the Frog impression] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
   },
   {
-   "name": "N3_more_nasal_tinythroat",
+   "name": "N3_deeper_more",
    "voice": "J5iaaqzR5zn6HFG4jV3b",
    "pitch": 1.0,
    "tempo": 1.05,
-   "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.8929:formant=preserved,highpass=f=320,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1150:t=q:w=0.8:g=12,equalizer=f=2000:t=q:w=1:g=5,lowpass=f=4600,asoftclip=type=tanh,volume=1.35",
+   "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.7768:formant=preserved,highpass=f=380,equalizer=f=650:t=q:w=1:g=-7,equalizer=f=1150:t=q:w=0.7:g=15,equalizer=f=2400:t=q:w=1:g=6,lowpass=f=4300,asoftclip=type=tanh,volume=1.25",
    "text": "[doing an over-the-top, extremely nasal Kermit the Frog impression] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
   },
   {
-   "name": "N4_original_tinythroat",
+   "name": "N3_deeper_most",
    "voice": "J5iaaqzR5zn6HFG4jV3b",
    "pitch": 1.0,
    "tempo": 1.05,
-   "eq": "asetrate=51156,aresample=44100,rubberband=pitch=0.8621:formant=preserved,highpass=f=320,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1150:t=q:w=0.8:g=12,equalizer=f=2000:t=q:w=1:g=5,lowpass=f=4600,asoftclip=type=tanh,volume=1.35",
-   "text": "[doing a Kermit the Frog impression] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
+   "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.7321:formant=preserved,highpass=f=380,equalizer=f=650:t=q:w=1:g=-7,equalizer=f=1150:t=q:w=0.7:g=15,equalizer=f=2400:t=q:w=1:g=6,lowpass=f=4300,asoftclip=type=tanh,volume=1.25",
+   "text": "[doing an over-the-top, extremely nasal Kermit the Frog impression] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
   }
  ]
 }
