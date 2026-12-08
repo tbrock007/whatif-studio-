@@ -2,33 +2,28 @@
  "audition_text": "Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!",
  "audition": [
   {
-   "name": "M_quibble_impression",
-   "voice": "RDSy0QN68yhrjuOgqzQ4",
-   "pitch": 1.0,
-   "tempo": 1.05,
-   "eq": "highpass=f=200,equalizer=f=1150:t=q:w=0.9:g=6,equalizer=f=500:t=q:w=1:g=-3,lowpass=f=6000",
-   "text": "[doing a Kermit the Frog impression] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
-  },
-  {
-   "name": "N_joseph_impression",
+   "name": "N2_more_nasal",
    "voice": "J5iaaqzR5zn6HFG4jV3b",
    "pitch": 1.0,
    "tempo": 1.05,
-   "eq": "highpass=f=200,equalizer=f=1150:t=q:w=0.9:g=6,equalizer=f=500:t=q:w=1:g=-3,lowpass=f=6000",
-   "text": "[doing a Kermit the Frog impression] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
+   "eq": "highpass=f=320,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1150:t=q:w=0.8:g=12,equalizer=f=2000:t=q:w=1:g=5,lowpass=f=4600,asoftclip=type=tanh,volume=1.35",
+   "text": "[doing an over-the-top, extremely nasal Kermit the Frog impression] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
   },
   {
-   "name": "O_eddie_impression",
-   "voice": "OTMqA7lryJHXgAnPIQYt",
-   "pitch": 0.95,
+   "name": "N3_more_nasal_tinythroat",
+   "voice": "J5iaaqzR5zn6HFG4jV3b",
+   "pitch": 1.0,
    "tempo": 1.05,
-   "eq": "highpass=f=200,equalizer=f=1150:t=q:w=0.9:g=6,equalizer=f=500:t=q:w=1:g=-3,lowpass=f=6000",
-   "text": "[doing a Kermit the Frog impression] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
+   "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.8929:formant=preserved,highpass=f=320,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1150:t=q:w=0.8:g=12,equalizer=f=2000:t=q:w=1:g=5,lowpass=f=4600,asoftclip=type=tanh,volume=1.35",
+   "text": "[doing an over-the-top, extremely nasal Kermit the Frog impression] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
   },
   {
-   "name": "P_designed",
-   "design": "An American man in his 40s doing a spot-on, warm impression of a famous green puppet frog: very nasal, pinched and strained throat, slightly raspy and warbly, mid-high pitch, frantic and excitable, flailing delivery, cartoon character.",
-   "text": "Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
+   "name": "N4_original_tinythroat",
+   "voice": "J5iaaqzR5zn6HFG4jV3b",
+   "pitch": 1.0,
+   "tempo": 1.05,
+   "eq": "asetrate=51156,aresample=44100,rubberband=pitch=0.8621:formant=preserved,highpass=f=320,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1150:t=q:w=0.8:g=12,equalizer=f=2000:t=q:w=1:g=5,lowpass=f=4600,asoftclip=type=tanh,volume=1.35",
+   "text": "[doing a Kermit the Frog impression] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom! Okay okay, I'm talking, I'm talking, nobody panic!"
   }
  ]
 }
