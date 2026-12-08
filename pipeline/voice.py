@@ -116,7 +116,7 @@ for row in lines:
     if os.path.exists(out) and not (ONLY and name in ONLY):
         continue
     r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{TTS_}?output_format=mp3_44100_128", headers=H,
-                      json={"text": text, "model_id": "eleven_v3", "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=180)
+                      json={"text": C_.get("prefix", "") + text, "model_id": "eleven_v3", "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=180)
     if not r.ok:
         sys.exit(f"ElevenLabs text-to-speech failed {r.status_code}: {r.text[:400]}")
     open(f"{EP}/voice/raw/{name}.mp3", "wb").write(r.content)
