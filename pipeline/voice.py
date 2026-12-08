@@ -33,7 +33,23 @@ if CFG.get("search"):                         # discovery only: list matching vo
     sys.exit(0)
 if CFG.get("audition"):                       # short samples to pick a voice by ear: audition/<name>.mp3, nothing else recorded
     os.makedirs(f"{EP}/audition", exist_ok=True)
+    import base64
     for a_ in CFG["audition"]:
+        if a_.get("design"):                     # voice designed from a written description: save each preview take
+            txt_ = a_.get("text", CFG["audition_text"])
+            r = requests.post("https://api.elevenlabs.io/v1/text-to-voice/create-previews", headers=H,
+                              json={"voice_description": a_["design"], "text": txt_}, timeout=240)
+            if not r.ok:
+                r = requests.post("https://api.elevenlabs.io/v1/text-to-voice/design", headers=H,
+                                  json={"voice_description": a_["design"], "text": txt_, "model_id": "eleven_ttv_v3"}, timeout=240)
+            print("design", a_["name"], r.status_code, r.text[:300] if not r.ok else "", flush=True)
+            if r.ok:
+                for k_, pv in enumerate(r.json().get("previews", [])[:3]):
+                    raw_ = f"/tmp/aud_{a_['name']}{k_}.mp3"; open(raw_, "wb").write(base64.b64decode(pv["audio_base_64"]))
+                    print("design voice id", a_["name"], k_, pv.get("generated_voice_id"), flush=True)
+                    af_ = a_.get("eq") or "anull"
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw_, "-af", af_, f"{EP}/audition/{a_['name']}_{k_}.mp3"], check=True)
+            continue
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{a_['voice']}?output_format=mp3_44100_128", headers=H,
                           json={"text": a_.get("text", CFG["audition_text"]), "model_id": "eleven_v3", "voice_settings": {"stability": a_.get("stability", 0.0)}}, timeout=180)
         print("audition", a_["name"], r.status_code, r.text[:200] if not r.ok else "", flush=True)
