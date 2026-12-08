@@ -31,6 +31,19 @@ if CFG.get("search"):                         # discovery only: list matching vo
         except Exception as e:
             print("search failed", q, e)
     sys.exit(0)
+if CFG.get("audition"):                       # short samples to pick a voice by ear: audition/<name>.mp3, nothing else recorded
+    os.makedirs(f"{EP}/audition", exist_ok=True)
+    for a_ in CFG["audition"]:
+        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{a_['voice']}?output_format=mp3_44100_128", headers=H,
+                          json={"text": CFG["audition_text"], "model_id": "eleven_v3", "voice_settings": {"stability": a_.get("stability", 0.0)}}, timeout=180)
+        print("audition", a_["name"], r.status_code, r.text[:200] if not r.ok else "", flush=True)
+        if not r.ok:
+            continue
+        raw_ = f"/tmp/aud_{a_['name']}.mp3"; open(raw_, "wb").write(r.content)
+        p_ = float(a_.get("pitch", 1.0)); t_ = float(a_.get("tempo", 1.0)) / p_
+        af_ = (f"aresample=44100,asetrate={int(44100 * p_)},aresample=44100," if p_ != 1.0 else "") + f"atempo={t_:.4f}" + ("," + a_["eq"] if a_.get("eq") else "")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw_, "-af", af_, f"{EP}/audition/{a_['name']}.mp3"], check=True)
+    sys.exit(0)
 if CFG.get("add_shared"):                     # add a shared-library voice to the account (once) and use it
     a_ = CFG["add_shared"]
     rr = requests.post(f"https://api.elevenlabs.io/v1/voices/add/{a_['owner']}/{a_['id']}", headers=H, json={"new_name": a_["name"]}, timeout=60)
@@ -103,11 +116,11 @@ for row in lines:
     print("recorded", name, flush=True)
 
 # tighten pauses, pace up 7%, then lay the lines end to end with 0.25s gaps
-def af(tempo, pitch=None):
+def af(tempo, pitch=None, eq=None):
     return (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
             "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
             f"silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26," +
-            _pitch_tempo(tempo, pitch))
+            _pitch_tempo(tempo, pitch) + ("," + eq if eq else ""))
 
 
 def _pitch_tempo(tempo, pitch=None):
@@ -130,7 +143,7 @@ for row in lines:
     name, text = row[0], row[1]; C_ = spk_cfg(row)
     w = f"{EP}/voice/tight/{name}.wav"
     sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"{EP}/voice/{name}.mp3", "-af",
-       af(CFG.get("line_tempo", {}).get(name, C_.get("tempo", 1.07)), C_.get("pitch", 1.0)), "-ar", "44100", "-ac", "1", w)
+       af(CFG.get("line_tempo", {}).get(name, C_.get("tempo", 1.07)), C_.get("pitch", 1.0), C_.get("eq") if C_ is not CFG else None), "-ar", "44100", "-ac", "1", w)
     d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", w).stdout)
     err = subprocess.run(["ffmpeg", "-i", w, "-af", "silencedetect=n=-35dB:d=0.18", "-f", "null", "-"], capture_output=True, text=True).stderr
     ss = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]; se = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
