@@ -8,7 +8,7 @@ from num2words import num2words
 
 EP = sys.argv[1]
 TM = json.load(open(f"{EP}/timing.json"))
-RAW = dict(json.load(open(f"{EP}/lines.json")))
+RAW = {r[0]: r[1] for r in json.load(open(f"{EP}/lines.json"))}
 B = torchaudio.pipelines.MMS_FA
 model = B.get_model(with_star=True).eval()
 DICT = B.get_dict(star="*")

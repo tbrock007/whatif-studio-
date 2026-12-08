@@ -53,18 +53,27 @@ def sh(*a):
     return subprocess.run(a, capture_output=True, text=True, check=True)
 
 
-for name, text in lines:
+def spk_cfg(row):
+    """per-line speaker: lines.json rows may be [id, text, speaker]; voice.json "speakers": {name: {voice, sts, pitch, tempo, stability}}"""
+    if len(row) > 2 and row[2] in CFG.get("speakers", {}):
+        return {**CFG, **CFG["speakers"][row[2]]}
+    return CFG
+
+
+for row in lines:
+    name, text = row[0], row[1]
+    C_ = spk_cfg(row); TTS_ = C_.get("voice", TTS) if C_ is not CFG else TTS
     out = f"{EP}/voice/{name}.mp3"
     if os.path.exists(out) and not (ONLY and name in ONLY):
         continue
-    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{TTS}?output_format=mp3_44100_128", headers=H,
-                      json={"text": text, "model_id": "eleven_v3", "voice_settings": {"stability": CFG.get("stability", 0.0)}}, timeout=180)
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{TTS_}?output_format=mp3_44100_128", headers=H,
+                      json={"text": text, "model_id": "eleven_v3", "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=180)
     if not r.ok:
         sys.exit(f"ElevenLabs text-to-speech failed {r.status_code}: {r.text[:400]}")
     open(f"{EP}/voice/raw/{name}.mp3", "wb").write(r.content)
-    if not CFG.get("sts"):
+    if not C_.get("sts"):
         open(out, "wb").write(r.content); print("recorded", name, flush=True); continue
-    r = requests.post(f"https://api.elevenlabs.io/v1/speech-to-speech/{CFG['sts']}?output_format=mp3_44100_128", headers=H,
+    r = requests.post(f"https://api.elevenlabs.io/v1/speech-to-speech/{C_['sts']}?output_format=mp3_44100_128", headers=H,
                       files={"audio": open(f"{EP}/voice/raw/{name}.mp3", "rb")},
                       data={"model_id": "eleven_multilingual_sts_v2", "remove_background_noise": "false",
                             "voice_settings": json.dumps({"stability": 0.4, "similarity_boost": 0.95, "style": 0.0})}, timeout=180)
@@ -74,16 +83,16 @@ for name, text in lines:
     print("recorded", name, flush=True)
 
 # tighten pauses, pace up 7%, then lay the lines end to end with 0.25s gaps
-def af(tempo):
+def af(tempo, pitch=None):
     return (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
             "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
             f"silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26," +
-            _pitch_tempo(tempo))
+            _pitch_tempo(tempo, pitch))
 
 
-def _pitch_tempo(tempo):
+def _pitch_tempo(tempo, pitch=None):
     """optional pitch drop (voice.json "pitch": 0.89 = ~2 semitones deeper) with the net speed still = tempo"""
-    p = float(CFG.get("pitch", 1.0))
+    p = float(CFG.get("pitch", 1.0) if pitch is None else pitch)
     pre = f"aresample=44100,asetrate={int(44100 * p)},aresample=44100," if p != 1.0 else ""
     t = tempo / p
     chain = []
@@ -97,9 +106,11 @@ AF = (f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,a
       "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
       f"silenceremove=stop_periods=-1:stop_threshold=-35dB:stop_duration=0.32:stop_silence=0.26,atempo={CFG.get('tempo', 1.07)}")
 t = 0.2; timing = []; parts = []
-for name, text in lines:
+for row in lines:
+    name, text = row[0], row[1]; C_ = spk_cfg(row)
     w = f"{EP}/voice/tight/{name}.wav"
-    sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"{EP}/voice/{name}.mp3", "-af", af(CFG.get("line_tempo", {}).get(name, CFG.get("tempo", 1.07))), "-ar", "44100", "-ac", "1", w)
+    sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"{EP}/voice/{name}.mp3", "-af",
+       af(CFG.get("line_tempo", {}).get(name, C_.get("tempo", 1.07)), C_.get("pitch", 1.0)), "-ar", "44100", "-ac", "1", w)
     d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", w).stdout)
     err = subprocess.run(["ffmpeg", "-i", w, "-af", "silencedetect=n=-35dB:d=0.18", "-f", "null", "-"], capture_output=True, text=True).stderr
     ss = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]; se = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
