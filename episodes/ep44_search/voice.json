@@ -2,25 +2,40 @@
  "audition_text": "Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!",
  "audition": [
   {
-   "name": "A_quibble",
-   "voice": "RDSy0QN68yhrjuOgqzQ4",
-   "pitch": 1.08,
-   "tempo": 1.05,
-   "eq": "highpass=f=280,equalizer=f=1300:t=q:w=1.1:g=9,equalizer=f=2800:t=q:w=1.2:g=4,equalizer=f=250:t=q:w=1:g=-6,lowpass=f=7000"
-  },
-  {
-   "name": "B_eddie",
+   "name": "D_eddie_nose",
    "voice": "OTMqA7lryJHXgAnPIQYt",
-   "pitch": 1.1,
+   "pitch": 0.97,
    "tempo": 1.05,
-   "eq": "highpass=f=280,equalizer=f=1300:t=q:w=1.1:g=9,equalizer=f=2800:t=q:w=1.2:g=4,equalizer=f=250:t=q:w=1:g=-6,lowpass=f=7000"
+   "eq": "highpass=f=360,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1100:t=q:w=0.8:g=13,equalizer=f=1900:t=q:w=1:g=6,lowpass=f=4300,asoftclip=type=tanh,volume=1.4"
   },
   {
-   "name": "C_goofy",
-   "voice": "BRruTxiLM2nszrcCIpz1",
+   "name": "E_quibble_nose",
+   "voice": "RDSy0QN68yhrjuOgqzQ4",
+   "pitch": 0.97,
+   "tempo": 1.05,
+   "eq": "highpass=f=360,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1100:t=q:w=0.8:g=13,equalizer=f=1900:t=q:w=1:g=6,lowpass=f=4300,asoftclip=type=tanh,volume=1.4"
+  },
+  {
+   "name": "F_gilbert_nose",
+   "voice": "CGOMbDUL52Yuc7oiDIm8",
+   "pitch": 0.98,
+   "tempo": 1.08,
+   "eq": "highpass=f=360,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1100:t=q:w=0.8:g=13,equalizer=f=1900:t=q:w=1:g=6,lowpass=f=4300,asoftclip=type=tanh,volume=1.4"
+  },
+  {
+   "name": "G_joseph_nose",
+   "voice": "J5iaaqzR5zn6HFG4jV3b",
    "pitch": 1.0,
-   "tempo": 1.0,
-   "eq": "highpass=f=280,equalizer=f=1300:t=q:w=1.1:g=9,equalizer=f=2800:t=q:w=1.2:g=4,equalizer=f=250:t=q:w=1:g=-6,lowpass=f=7000"
+   "tempo": 1.08,
+   "eq": "highpass=f=360,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1100:t=q:w=0.8:g=13,equalizer=f=1900:t=q:w=1:g=6,lowpass=f=4300,asoftclip=type=tanh,volume=1.4"
+  },
+  {
+   "name": "H_eddie_froggy_tag",
+   "voice": "OTMqA7lryJHXgAnPIQYt",
+   "pitch": 0.97,
+   "tempo": 1.05,
+   "eq": "highpass=f=360,equalizer=f=650:t=q:w=1:g=-5,equalizer=f=1100:t=q:w=0.8:g=13,equalizer=f=1900:t=q:w=1:g=6,lowpass=f=4300,asoftclip=type=tanh,volume=1.4",
+   "text": "[in a nasal, croaky little frog voice] Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!"
   }
  ]
 }

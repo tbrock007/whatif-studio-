@@ -35,7 +35,7 @@ if CFG.get("audition"):                       # short samples to pick a voice by
     os.makedirs(f"{EP}/audition", exist_ok=True)
     for a_ in CFG["audition"]:
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{a_['voice']}?output_format=mp3_44100_128", headers=H,
-                          json={"text": CFG["audition_text"], "model_id": "eleven_v3", "voice_settings": {"stability": a_.get("stability", 0.0)}}, timeout=180)
+                          json={"text": a_.get("text", CFG["audition_text"]), "model_id": "eleven_v3", "voice_settings": {"stability": a_.get("stability", 0.0)}}, timeout=180)
         print("audition", a_["name"], r.status_code, r.text[:200] if not r.ok else "", flush=True)
         if not r.ok:
             continue
