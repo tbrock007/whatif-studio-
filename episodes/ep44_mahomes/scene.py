@@ -463,9 +463,10 @@ DX_, DY_ = 450.0, 0.0
 DB2 = STR.Batch("dentist")
 DB2.box((30, 30, 0.2), (DX_, DY_, -0.1), M("dfloor", (0.85, 0.88, 0.9)))
 DB2.box((10, 0.3, 5), (DX_, DY_ + 3.5, 2.5), M("dwall", (0.7, 0.88, 0.9)))
-DB2.box((0.8, 2.0, 0.4), (DX_, DY_ + 0.6, 0.65), M("dchair", (0.3, 0.6, 0.7)))
-DB2.box((0.8, 0.3, 1.0), (DX_, DY_ + 1.6, 1.1), M("dchair", (0.3, 0.6, 0.7)))
-DB2.cyl(0.2, 0.45, (DX_, DY_ + 0.6, 0.22), STEEL, seg=10)
+DB2.box((0.95, 2.3, 0.22), (DX_, DY_ + 0.55, 0.62), M("dchair", (0.3, 0.6, 0.7)))          # one long recliner cushion
+DB2.box((0.6, 0.35, 0.16), (DX_, DY_ + 1.55, 0.79), M("dchair2", (0.25, 0.5, 0.6)))          # headrest
+DB2.box((0.12, 1.4, 0.08), (DX_ - 0.52, DY_ + 0.5, 0.78), STEEL); DB2.box((0.12, 1.4, 0.08), (DX_ + 0.52, DY_ + 0.5, 0.78), STEEL)
+DB2.cyl(0.2, 0.5, (DX_, DY_ + 0.55, 0.25), STEEL, seg=10)
 DB2.cyl(0.25, 0.08, (DX_ + 0.6, DY_ + 0.8, 2.1), STR.glow("dlamp", (1.0, 0.98, 0.9), 4.0), seg=12)
 DENTIST = DB2.done()
 # pool at x=500
@@ -616,10 +617,10 @@ def s05_sleep(t):
             b.location = hd + V(0.15 * math.sin(k * 2.1), -0.2, 0.05 + a * 0.9)
         cam(V(QX + 0.8, QY - 1.6, 1.25), hd + V(0, 0, 0.05), 30)
     else:                                                    # through a whole root canal
-        sit_at(PM, V(DX_, DY_ + 0.8, 0.85), 180, "shocked", lean=-30, armL=(10, 20), armR=(10, 20), elL=20, elR=20)
+        lie_up(PM, DX_, DY_ + 0.45, 0, "shocked", arms=(10, 15), z=0.73)
         PM.set_face("shocked" if (t * 6.5) % 1 < 0.5 else "hyped")
-        stand(DOC, V(DX_ + 0.9, DY_ + 0.3), -110, "stare", armR=(80, -10), elR=40, armL=(50, 0), elL=60)
-        cam(V(DX_ - 1.6, DY_ - 2.0, 1.8), V(DX_, DY_ + 0.7, 1.2), 26)
+        stand(DOC, V(DX_ + 0.85, DY_ + 1.1), -90, "stare", armR=(80, -10), elR=40, armL=(50, 0), elL=60, lean=18)
+        cam(V(DX_ - 1.3, DY_ - 0.6, 2.4), V(DX_ + 0.1, DY_ + 0.9, 0.9), 26)
 
 
 def s06_bye(t):

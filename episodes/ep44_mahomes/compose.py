@@ -103,7 +103,7 @@ def title(img, t):
         return
     a = fade(t, -1, end, 0.25)
     L_, d = layer()
-    rows = [("WHAT IF", WHITE, 0.1, 96), ("MAHOMES' VOICE", (250, 205, 40), Wt("00_hook", "patrick"), 92),
+    rows = [("WHAT IF", WHITE, 0.1, 96), ("MAHOMO'S VOICE", (250, 205, 40), Wt("00_hook", "patrick"), 92),
             ("HELD THE UNIVERSE", WHITE, Wt("00_hook", "holding"), 80), ("TOGETHER?", (235, 60, 60), Wt("00_hook", "together"), 96)]
     for i, (txt, col, t0, sz) in enumerate(rows):
         p = pop(t, t0, 0.3)
