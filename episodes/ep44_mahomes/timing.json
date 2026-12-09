@@ -10,178 +10,166 @@
   "id": "01_pm",
   "text": "Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...",
   "start": 7.046,
-  "end": 14.21,
+  "end": 14.122,
   "pauses": [
    [
-    8.06,
-    8.37
+    7.76,
+    8.02
    ],
    [
-    9.43,
-    9.69
-   ],
-   [
-    11.83,
-    12.11
+    8.83,
+    9.06
    ]
   ]
  },
  {
   "id": "02_glitch",
   "text": "But the second he takes a breath... the sky turns into a loading screen. The stadium flips inside out. Travis Kelce turns into a lamp!",
-  "start": 14.46,
-  "end": 22.937,
+  "start": 14.372,
+  "end": 22.849,
   "pauses": [
    [
-    16.09,
-    16.29
+    16.0,
+    16.2
    ],
    [
-    18.93,
-    19.15
+    18.84,
+    19.06
    ]
   ]
  },
  {
   "id": "03_hire",
   "text": "So the Chiefs hire a guy. One job. Keep Mahomo talking. Twenty four seven.",
-  "start": 23.187,
-  "end": 28.748,
+  "start": 23.099,
+  "end": 28.66,
   "pauses": [
    [
-    24.63,
-    24.9
+    24.54,
+    24.81
    ],
    [
-    25.6,
-    25.87
+    25.51,
+    25.79
    ],
    [
-    27.14,
-    27.36
+    27.06,
+    27.28
    ]
   ]
  },
  {
   "id": "04_pm2",
   "text": "So yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?",
-  "start": 28.998,
-  "end": 35.838,
+  "start": 28.91,
+  "end": 35.595,
   "pauses": [
    [
-    29.59,
-    30.04
+    29.49,
+    29.95
    ],
    [
-    30.83,
-    31.27
+    30.75,
+    31.09
    ],
    [
-    32.09,
-    32.43
+    31.52,
+    31.93
    ],
    [
-    33.8,
-    34.29
+    33.52,
+    33.72
    ],
    [
-    35.04,
-    35.4
+    34.43,
+    34.9
    ]
   ]
  },
  {
   "id": "05_sleep",
   "text": "He talks in his sleep. He talks underwater. He talks through a whole root canal.",
-  "start": 36.088,
-  "end": 41.095,
+  "start": 35.845,
+  "end": 40.852,
   "pauses": [
    [
-    37.32,
-    37.63
+    37.08,
+    37.39
    ],
    [
-    38.69,
-    38.98
+    38.45,
+    38.74
    ]
   ]
  },
  {
   "id": "06_bye",
   "text": "Then... the bye week. The guy goes on vacation. Mahomo lays down. Just one nap...",
-  "start": 41.345,
-  "end": 48.876,
+  "start": 41.102,
+  "end": 48.633,
   "pauses": [
    [
-    41.81,
-    42.11
+    41.57,
+    41.86
    ],
    [
-    42.11,
-    42.31
+    41.86,
+    42.07
    ],
    [
-    43.21,
-    43.71
+    42.96,
+    43.47
    ],
    [
-    45.37,
-    45.91
+    45.12,
+    45.66
    ],
    [
-    47.29,
-    47.52
+    47.05,
+    47.27
    ]
   ]
  },
  {
   "id": "07_grav",
   "text": "And gravity quits! Cows are floating! Linemen are floating! Andy Reid is floating and still calling plays!",
-  "start": 49.126,
-  "end": 55.805,
+  "start": 48.883,
+  "end": 55.562,
   "pauses": []
  },
  {
   "id": "08_pm3",
   "text": "Whoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!",
-  "start": 56.055,
-  "end": 63.259,
+  "start": 55.812,
+  "end": 62.979,
   "pauses": [
    [
-    56.1,
-    56.67
+    60.42,
+    60.82
    ],
    [
-    58.61,
-    59.06
-   ],
-   [
-    60.91,
-    61.11
-   ],
-   [
-    62.05,
-    62.45
+    61.84,
+    62.29
    ]
   ]
  },
  {
   "id": "09_end",
   "text": "Everything slams back down. And that's why he never stops talking. Ever.",
-  "start": 63.509,
-  "end": 69.011,
+  "start": 63.229,
+  "end": 68.73,
   "pauses": [
    [
-    65.21,
-    65.43
+    64.93,
+    65.15
    ],
    [
-    68.05,
-    68.26
+    67.77,
+    67.98
    ],
    [
-    68.26,
-    68.46
+    67.98,
+    68.18
    ]
   ]
  }
