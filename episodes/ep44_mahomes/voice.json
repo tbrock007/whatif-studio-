@@ -9,10 +9,12 @@
    "tempo": 1.06,
    "pitch": 1.0,
    "stability": 0.0,
-   "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.8482:formant=preserved,vibrato=f=6.5:d=0.18,aformat=sample_fmts=s16,aformat=sample_fmts=fltp,highpass=f=380,equalizer=f=650:t=q:w=1:g=-7,equalizer=f=1150:t=q:w=0.7:g=15,equalizer=f=2400:t=q:w=1:g=6,lowpass=f=4300,asoftclip=type=tanh,volume=1.25",
+   "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.8482:formant=preserved,vibrato=f=6.5:d=0.18,aformat=sample_fmts=s16,aformat=sample_fmts=fltp,highpass=f=380,equalizer=f=650:t=q:w=1:g=-7,equalizer=f=1150:t=q:w=0.7:g=15,equalizer=f=2400:t=q:w=1:g=6,lowpass=f=4300,volume=0.7,asoftclip=type=tanh",
    "prefix": "[frantic, flailing, wavering, extremely nasal Kermit the Frog impression] ",
-   "takes": 5,
-   "match": "episodes/ep44_search/audition/Q_warble_light.mp3"
+   "takes": 4,
+   "match": "episodes/ep44_search/audition/Q_warble_light.mp3",
+   "batch": true,
+   "match_line": "08_pm3"
   }
  }
 }

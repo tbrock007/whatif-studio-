@@ -133,11 +133,63 @@ def profile_gap(p, ref):
             + abs(p["nasal"] - ref["nasal"]) / 0.04)
 
 
+def split_take(path, rows, outs):
+    """cut one long take into its lines at the silences nearest each line's expected (by length) boundary"""
+    d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).stdout)
+    err = subprocess.run(["ffmpeg", "-i", path, "-af", "silencedetect=n=-38dB:d=0.22", "-f", "null", "-"], capture_output=True, text=True).stderr
+    ss = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]; se = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
+    gaps = [((a + b) / 2, b - a) for a, b in zip(ss, se)]
+    L_ = [len(r[1]) for r in rows]; tot = sum(L_); cuts = [0.0]; acc = 0
+    for k in range(len(rows) - 1):
+        acc += L_[k]; exp = d * acc / tot
+        near = [g for g in gaps if abs(g[0] - exp) < d * 0.18 and g[0] > cuts[-1] + 0.5] or gaps
+        cuts.append(max(near, key=lambda g: g[1] - abs(g[0] - exp) * 0.6)[0])
+    cuts.append(d)
+    for k, o in enumerate(outs):
+        sh("ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ss", f"{cuts[k]:.3f}", "-to", f"{cuts[k + 1]:.3f}", "-b:a", "192k", o)
+    return cuts
+
+
+for spk, sc in CFG.get("speakers", {}).items():
+    if not sc.get("batch"):
+        continue
+    rows = [r for r in lines if len(r) > 2 and r[2] == spk]
+    if not rows or (all(os.path.exists(f"{EP}/voice/{r[0]}.mp3") for r in rows) and not (ONLY and any(r[0] in ONLY for r in rows))):
+        continue
+    C_ = spk_cfg(rows[0]); TTS_ = C_["voice"]
+    text_ = C_.get("prefix", "") + "\n\n".join(r[1] for r in rows)
+    ref = voice_profile(C_["match"]) if C_.get("match") else None
+    pre = f"atempo={C_.get('tempo', 1.0)}," + C_.get("eq", "anull")
+    best = None
+    for k in range(C_.get("takes", 1)):
+        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{TTS_}?output_format=mp3_44100_128", headers=H,
+                          json={"text": text_, "model_id": "eleven_v3", "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=240)
+        if not r.ok:
+            print("batch take failed", spk, k, r.status_code, r.text[:200], flush=True); continue
+        tp = f"/tmp/batch_{spk}_{k}.mp3"; open(tp, "wb").write(r.content)
+        outs = [f"/tmp/batch_{spk}_{k}_{i}.mp3" for i in range(len(rows))]
+        split_take(tp, rows, outs)
+        mi = next((i for i, r_ in enumerate(rows) if r_[0] == C_.get("match_line")), len(rows) - 1)
+        pr = voice_profile(outs[mi], pre); gap = profile_gap(pr, ref) if ref else 0
+        print(f"batch take {spk} {k}: line {rows[mi][0]} pitch {pr['pitch']:.0f} spread {pr['spread']:.0f} nasal {pr['nasal']:.2f} gap {gap:.2f}", flush=True)
+        if best is None or gap < best[0]:
+            best = (gap, tp, outs)
+    if best is None:
+        sys.exit(f"no usable batch take for {spk}")
+    os.makedirs(f"{EP}/voice/raw", exist_ok=True)
+    open(f"{EP}/voice/raw/batch_{spk}.mp3", "wb").write(open(best[1], "rb").read())
+    for r_, o in zip(rows, best[2]):
+        data = open(o, "rb").read(); open(f"{EP}/voice/{r_[0]}.mp3", "wb").write(data); open(f"{EP}/voice/raw/{r_[0]}.mp3", "wb").write(data)
+    print("batch recorded", spk, [r_[0] for r_ in rows], "gap", round(best[0], 2), flush=True)
+
+
 for row in lines:
     name, text = row[0], row[1]
     C_ = spk_cfg(row); TTS_ = C_.get("voice", TTS) if C_ is not CFG else TTS
     out = f"{EP}/voice/{name}.mp3"
     if os.path.exists(out) and not (ONLY and name in ONLY):
+        continue
+    if C_ is not CFG and C_.get("batch"):
         continue
     if C_.get("takes", 1) > 1 and C_.get("match") and not C_.get("sts"):
         # record several takes and keep the one that sounds most like the approved audition
@@ -206,12 +258,13 @@ for row in lines:
     eq_ = C_.get("eq") if C_ is not CFG else None
     tempo_ = CFG.get("line_tempo", {}).get(name, C_.get("tempo", 1.07))
     if C_ is not CFG and C_.get("match") and C_.get("normalize", True):
-        # every line lands on the approved audition's pitch and nasal colour, whatever the take did
+        # one correction for the whole performance (the batch take), so every line keeps the same voice
         ref = voice_profile(C_["match"])
-        cur = voice_profile(f"{EP}/voice/{name}.mp3", af(tempo_, C_.get("pitch", 1.0), eq_))
+        src_ = f"{EP}/voice/raw/batch_{row[2]}.mp3" if C_.get("batch") and os.path.exists(f"{EP}/voice/raw/batch_{row[2]}.mp3") else f"{EP}/voice/{name}.mp3"
+        cur = voice_profile(src_, af(tempo_, C_.get("pitch", 1.0), eq_))
         ratio = max(0.7, min(1.45, ref["pitch"] / max(60.0, cur["pitch"])))
-        g = max(0.0, min(9.0, 30 * math.log10(ref["nasal"] / max(0.05, cur["nasal"]))))
-        eq_ = f"rubberband=pitch={ratio:.4f}:formant=preserved," + (eq_ or "anull") + f",equalizer=f=1150:t=q:w=0.8:g={g:.1f}"
+        g = max(0.0, min(4.0, 30 * math.log10(ref["nasal"] / max(0.05, cur["nasal"]))))
+        eq_ = f"rubberband=pitch={ratio:.4f}:formant=preserved," + (eq_ or "anull") + f",equalizer=f=1150:t=q:w=0.8:g={g:.1f},volume=-4dB,alimiter=limit=0.89:level=false"
         print(f"normalize {name}: pitch {cur['pitch']:.0f}->{ref['pitch']:.0f} (x{ratio:.3f}) nasal {cur['nasal']:.2f}->{ref['nasal']:.2f} (+{g:.1f}dB)", flush=True)
     sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"{EP}/voice/{name}.mp3", "-af", af(tempo_, C_.get("pitch", 1.0), eq_), "-ar", "44100", "-ac", "1", w)
     d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", w).stdout)
