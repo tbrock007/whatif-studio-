@@ -109,11 +109,56 @@ def spk_cfg(row):
     return CFG
 
 
+def voice_profile(path, pre=""):
+    """pitch median, pitch spread, brightness and the nasal-band share of a take (after `pre` ffmpeg filters)"""
+    import numpy as np
+    cmd = ["ffmpeg", "-loglevel", "error", "-i", path] + (["-af", pre] if pre else []) + ["-ac", "1", "-ar", "16000", "-f", "f32le", "-"]
+    a = np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.float32); f0 = []
+    for i in range(0, len(a) - 1024, 400):
+        x = a[i:i + 1024]
+        if np.sqrt((x ** 2).mean()) < 0.03:
+            continue
+        x = x - x.mean(); c = np.correlate(x, x, "full")[1023:]; lo, hi = 16000 // 500, 16000 // 70
+        k = lo + int(np.argmax(c[lo:hi]))
+        if c[k] > 0.3 * c[0]:
+            f0.append(16000 / k)
+    sp = np.abs(np.fft.rfft(a)); fr = np.fft.rfftfreq(len(a), 1 / 16000)
+    f0 = np.array(f0 or [0])
+    return dict(pitch=float(np.median(f0)), spread=float(np.percentile(f0, 90) - np.percentile(f0, 10)),
+                bright=float((sp * fr).sum() / sp.sum()), nasal=float(sp[(fr > 900) & (fr < 1500)].sum() / sp.sum()))
+
+
+def profile_gap(p, ref):
+    return (abs(p["pitch"] - ref["pitch"]) / 40 + abs(p["spread"] - ref["spread"]) / 120 + abs(p["bright"] - ref["bright"]) / 250
+            + abs(p["nasal"] - ref["nasal"]) / 0.04)
+
+
 for row in lines:
     name, text = row[0], row[1]
     C_ = spk_cfg(row); TTS_ = C_.get("voice", TTS) if C_ is not CFG else TTS
     out = f"{EP}/voice/{name}.mp3"
     if os.path.exists(out) and not (ONLY and name in ONLY):
+        continue
+    if C_.get("takes", 1) > 1 and C_.get("match") and not C_.get("sts"):
+        # record several takes and keep the one that sounds most like the approved audition
+        ref = voice_profile(C_["match"]); best = None
+        pre = f"atempo={C_.get('tempo', 1.0)}," + C_.get("eq", "anull")
+        for k in range(C_["takes"]):
+            r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{TTS_}?output_format=mp3_44100_128", headers=H,
+                              json={"text": C_.get("prefix", "") + text, "model_id": "eleven_v3",
+                                    "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=180)
+            if not r.ok:
+                print("take failed", name, k, r.status_code, r.text[:200], flush=True); continue
+            tp = f"/tmp/take_{name}_{k}.mp3"; open(tp, "wb").write(r.content)
+            pr = voice_profile(tp, pre); gap = profile_gap(pr, ref)
+            print(f"take {name} {k}: pitch {pr['pitch']:.0f} spread {pr['spread']:.0f} bright {pr['bright']:.0f} nasal {pr['nasal']:.2f} gap {gap:.2f}", flush=True)
+            if best is None or gap < best[0]:
+                best = (gap, tp)
+        if best is None:
+            sys.exit(f"no usable take for {name}")
+        data = open(best[1], "rb").read()
+        open(f"{EP}/voice/raw/{name}.mp3", "wb").write(data); open(out, "wb").write(data)
+        print("recorded", name, "best gap", round(best[0], 2), "ref", {k: round(v, 2) for k, v in ref.items()}, flush=True)
         continue
     r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{TTS_}?output_format=mp3_44100_128", headers=H,
                       json={"text": C_.get("prefix", "") + text, "model_id": "eleven_v3", "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=180)
