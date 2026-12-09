@@ -1,7 +1,7 @@
 """Records an episode's voiceover: Sam's delivery re-voiced as Atlas (the show voice), then trims dead air,
 builds voice.wav and timing.json.   python pipeline/voice.py episodes/<ep> [line_id ...]
 Needs ELEVENLABS_API_KEY. Re-records only lines without an mp3 unless line ids are given."""
-import json, os, re, subprocess, sys, requests
+import json, math, os, re, subprocess, sys, requests
 
 SAM, ATLAS = "gnPxliFHTp6OK6tcoA6i", "zfWx5IjUaWGWTId9hv9t"
 EP = sys.argv[1]; ONLY = sys.argv[2:]
@@ -112,8 +112,8 @@ def spk_cfg(row):
 def voice_profile(path, pre=""):
     """pitch median, pitch spread, brightness and the nasal-band share of a take (after `pre` ffmpeg filters)"""
     import numpy as np
-    cmd = ["ffmpeg", "-loglevel", "error", "-i", path] + (["-af", pre] if pre else []) + ["-ac", "1", "-ar", "16000", "-f", "f32le", "-"]
-    a = np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.float32); f0 = []
+    cmd = ["ffmpeg", "-loglevel", "error", "-i", path] + (["-af", pre] if pre else []) + ["-ac", "1", "-ar", "16000", "-f", "s16le", "-"]
+    a = np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.int16).astype(np.float32) / 32768.0; f0 = []   # s16: float output can carry NaNs
     for i in range(0, len(a) - 1024, 400):
         x = a[i:i + 1024]
         if np.sqrt((x ** 2).mean()) < 0.03:
@@ -203,8 +203,17 @@ t = 0.2; timing = []; parts = []
 for row in lines:
     name, text = row[0], row[1]; C_ = spk_cfg(row)
     w = f"{EP}/voice/tight/{name}.wav"
-    sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"{EP}/voice/{name}.mp3", "-af",
-       af(CFG.get("line_tempo", {}).get(name, C_.get("tempo", 1.07)), C_.get("pitch", 1.0), C_.get("eq") if C_ is not CFG else None), "-ar", "44100", "-ac", "1", w)
+    eq_ = C_.get("eq") if C_ is not CFG else None
+    tempo_ = CFG.get("line_tempo", {}).get(name, C_.get("tempo", 1.07))
+    if C_ is not CFG and C_.get("match") and C_.get("normalize", True):
+        # every line lands on the approved audition's pitch and nasal colour, whatever the take did
+        ref = voice_profile(C_["match"])
+        cur = voice_profile(f"{EP}/voice/{name}.mp3", af(tempo_, C_.get("pitch", 1.0), eq_))
+        ratio = max(0.7, min(1.45, ref["pitch"] / max(60.0, cur["pitch"])))
+        g = max(0.0, min(9.0, 30 * math.log10(ref["nasal"] / max(0.05, cur["nasal"]))))
+        eq_ = f"rubberband=pitch={ratio:.4f}:formant=preserved," + (eq_ or "anull") + f",equalizer=f=1150:t=q:w=0.8:g={g:.1f}"
+        print(f"normalize {name}: pitch {cur['pitch']:.0f}->{ref['pitch']:.0f} (x{ratio:.3f}) nasal {cur['nasal']:.2f}->{ref['nasal']:.2f} (+{g:.1f}dB)", flush=True)
+    sh("ffmpeg", "-y", "-loglevel", "error", "-i", f"{EP}/voice/{name}.mp3", "-af", af(tempo_, C_.get("pitch", 1.0), eq_), "-ar", "44100", "-ac", "1", w)
     d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", w).stdout)
     err = subprocess.run(["ffmpeg", "-i", w, "-af", "silencedetect=n=-35dB:d=0.18", "-f", "null", "-"], capture_output=True, text=True).stderr
     ss = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]; se = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
