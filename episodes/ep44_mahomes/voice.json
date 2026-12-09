@@ -4,15 +4,15 @@
  "tempo": 1.07,
  "speakers": {
   "pm": {
-   "voice": "J5iaaqzR5zn6HFG4jV3b",
+   "voice": "iP95p4xoKVk53GoZ742B",
    "sts": null,
    "tempo": 1.06,
    "pitch": 1.0,
    "stability": 0.0,
    "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.8482:formant=preserved,vibrato=f=6.5:d=0.18,aformat=sample_fmts=s16,aformat=sample_fmts=fltp,highpass=f=90,equalizer=f=480:t=q:w=1.4:g=-6,equalizer=f=1000:t=q:w=2.2:g=9,equalizer=f=2600:t=q:w=1.6:g=3,equalizer=f=6500:t=h:w=2000:g=-2,volume=-3dB,alimiter=limit=0.89:level=false",
-   "prefix": "[frantic, flailing, wavering, extremely nasal Kermit the Frog impression] ",
+   "prefix": "[neutral Midwestern American accent, high-strung, very nasal, wavering Kermit the Frog impression] ",
    "takes": 4,
-   "match": "episodes/ep44_search/audition/Q_warble_light.mp3",
+   "match": "episodes/ep44_search/audition/V3_chris.mp3",
    "batch": true,
    "match_line": "08_pm3",
    "normalize": false
