@@ -176,6 +176,10 @@ def overlays(img, t):
     stamp(img, t, Wt("00_hook", "brick"), LS["01_first"] - 0.15, "BRICK", XRED, y=640, size=170, rot=-5)
     for k, tb in enumerate(bricks()):
         stamp(img, t, tb, tb + 0.9, "BRICK", XRED, y=640, size=170, rot=-5 if k % 2 else 5)
+    for lid, n in (("00_hook", 1), ("01_first", 2)):               # the narrator's CLANKs
+        for k in range(n):
+            tc = Wt(lid, "clank", k)
+            stamp(img, t, tc, tc + 0.7, "CLANK!", (185, 120, 255), y=900, size=120, rot=6 if k % 2 else -6)
     stamp(img, t, Wt("03_hack", "hack-a-shaq"), Wt("03_hack", "they") - 0.1, "HACK-A-SHAQ", XRED, y=640, size=140, rot=-4)
     stamp(img, t, Wt("04_kid", "kids"), LS["05_shoe"] - 0.15, "KIDS TABLE", GOLDY2, y=640, size=140, rot=4)
     stamp(img, t, Wt("05_shoe", "three"), LS["06_finals"] - 0.15, "3 BED / 2 BATH", GOLDY2, y=640, size=120, rot=-4)
