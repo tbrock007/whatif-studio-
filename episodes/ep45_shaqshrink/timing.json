@@ -1,135 +1,152 @@
 [
  {
   "id": "00_hook",
-  "text": "What if Shaq shrank an inch every time he missed a free throw? Every! Single! Brick!",
+  "text": "What if Shaq shrank an inch every time he missed a free throw? Every! Single! Brick! CLANK!",
   "start": 0.2,
-  "end": 5.742,
-  "pauses": []
+  "end": 6.386,
+  "pauses": [
+   [
+    3.38,
+    3.67
+   ]
+  ]
  },
  {
   "id": "01_first",
-  "text": "Game one. Seven foot one. He steps up. Brick. Seven foot. Brick! Six eleven! Brick! Six ten!",
-  "start": 5.992,
-  "end": 15.055,
+  "text": "Game one. Seven foot one. He steps up. Brick. CLANK! Seven foot. Brick! CLANK! Six eleven! Brick! Six ten!",
+  "start": 6.636,
+  "end": 17.432,
   "pauses": [
    [
-    6.6,
-    6.8
+    8.46,
+    8.7
    ],
    [
-    8.74,
-    9.01
+    9.5,
+    9.76
    ],
    [
-    9.6,
-    10.0
+    10.31,
+    10.6
    ],
    [
-    10.81,
-    11.2
+    11.12,
+    11.43
    ],
    [
-    11.82,
-    12.19
+    12.41,
+    12.84
    ],
    [
-    13.81,
-    14.16
+    13.34,
+    13.69
+   ],
+   [
+    14.21,
+    14.5
+   ],
+   [
+    15.35,
+    15.59
+   ],
+   [
+    16.31,
+    16.49
    ]
   ]
  },
  {
   "id": "02_season",
   "text": "By Christmas he's six feet even. He's still dunking. He just brings a stepladder.",
-  "start": 15.305,
-  "end": 20.269,
+  "start": 17.682,
+  "end": 22.646,
   "pauses": []
  },
  {
   "id": "03_hack",
   "text": "Then the league figures it out. Hack-a-Shaq! Every possession! They foul him walking to the bus! They foul him at the drive thru!",
-  "start": 20.519,
-  "end": 28.761,
+  "start": 22.896,
+  "end": 31.138,
   "pauses": [
    [
-    22.49,
-    22.76
+    24.87,
+    25.13
    ],
    [
-    23.64,
-    23.89
+    26.02,
+    26.26
    ]
   ]
  },
  {
   "id": "04_kid",
   "text": "By the All-Star break he's four foot two. He gets carded at his own arena. They sit him at the kids table.",
-  "start": 29.011,
-  "end": 35.98,
+  "start": 31.388,
+  "end": 38.357,
   "pauses": [
    [
-    31.44,
-    31.83
+    33.81,
+    34.21
    ]
   ]
  },
  {
   "id": "05_shoe",
   "text": "By the playoffs he's living inside his own shoe. Size twenty two. Three bedrooms.",
-  "start": 36.23,
-  "end": 41.632,
+  "start": 38.607,
+  "end": 44.009,
   "pauses": [
    [
-    39.15,
-    39.57
+    41.53,
+    41.94
    ],
    [
-    40.52,
-    40.8
+    42.9,
+    43.18
    ]
   ]
  },
  {
   "id": "06_finals",
   "text": "The Finals. Shaq is three inches tall. So he coaches. From inside Kobe's pocket! Kobe drops fifty and Shaq is screaming plays through the stitching!",
-  "start": 41.882,
-  "end": 52.386,
+  "start": 44.259,
+  "end": 54.763,
   "pauses": [
    [
-    42.66,
-    42.97
+    45.04,
+    45.35
    ],
    [
-    45.01,
-    45.4
+    47.39,
+    47.78
    ],
    [
-    46.21,
-    46.68
+    48.59,
+    49.06
    ]
   ]
  },
  {
   "id": "07_goose",
   "text": "Game seven. Shaq finally hits one. Swish! He grows an inch! And the goose ref calls a lane violation. It doesn't count.",
-  "start": 52.636,
-  "end": 61.54,
+  "start": 55.013,
+  "end": 63.917,
   "pauses": [
    [
-    53.51,
-    53.7
+    55.89,
+    56.08
    ],
    [
-    56.23,
-    56.44
+    58.61,
+    58.82
    ],
    [
-    57.64,
-    57.92
+    60.02,
+    60.3
    ],
    [
-    60.18,
-    60.41
+    62.55,
+    62.79
    ]
   ]
  }
