@@ -242,8 +242,38 @@ KIDS = [BG(f"kid{k}", 1.15, dict(jersey=c, trim=c, shorts=(0.25, 0.3, 0.5), sock
         for k, c in enumerate(((0.95, 0.4, 0.4), (0.4, 0.7, 0.95), (0.5, 0.85, 0.45)))]
 PEOPLE = [SHAQ, KOBE, SEC] + OPP + KIDS
 WD.settle()
+
+
+def jersey_numbers(g, txt, col):
+    """the blocky torso covers the kit's own numbers: put real ones on its front and back"""
+    g.pose(0, 0, 0); WD.settle()
+    Ti = g.torso.matrix_world.inverted()
+    pts = [Ti @ (o.matrix_world @ Vector(c)) for o in g.torso.children if o.type == "MESH" for c in o.bound_box]
+    xs, ys, zs = [q.x for q in pts], [q.y for q in pts], [q.z for q in pts]
+    zc = min(zs) + (max(zs) - min(zs)) * 0.55; size = (max(xs) - min(xs)) * 0.42
+    for y_, rz in ((max(ys) + 0.004, math.pi), (min(ys) - 0.004, 0.0)):
+        f = sign_text(txt, size, col, (0, 0, 0)); f.parent = g.torso; f.matrix_parent_inverse = Matrix.Identity(4)
+        f.location = (0, y_, zc); f.rotation_euler = (math.pi / 2, 0, rz)
+
+
+jersey_numbers(SHAQ, "34", PUR)
+jersey_numbers(KOBE, "8", PUR)
 TPL = goose_template(); REFT = goose_template("refgoose_tpl", ref=True)
 REF = hero_goose(REFT, "ref_goose")
+_bk = M("refstripe", (0.04, 0.04, 0.05))
+for k in range(9):                                                 # black bands across the white body = ref stripes
+    y_ = -0.36 + k * 0.09
+    f = max(0.0, 1 - (y_ / 0.44) ** 2) ** 0.5
+    if f <= 0.05:
+        continue
+    d = cyl(1.0, 0.045, (0, y_, 0.58), _bk, REF, 16); d.rotation_euler = (math.pi / 2, 0, 0); d.scale = (0.262 * f + 0.006, 0.242 * f + 0.006, 1.0)
+WHISTLE = empty("whistle"); WHISTLE.parent = REF
+_wm = M("whistlem", (0.82, 0.83, 0.86))
+cyl(0.032, 0.13, (0, 0.0, 0.0), _wm, WHISTLE, 10).rotation_euler = (math.pi / 2, 0, 0)
+sphere(0.045, (0, -0.02, -0.03), _wm, WHISTLE)
+cube((0.01, 0.01, 0.2), (0, -0.06, -0.12), M("lanyard", (0.9, 0.1, 0.1)), WHISTLE)
+WHISTLE.location = (0, 0.66, 1.1)
+TOOT = [cube((0.06, 0.015, 0.015), (0, -3000, -500), M("toot", (0.98, 0.98, 1.0))) for _ in range(3)]
 for _o in (TPL, REFT):
     _o.location = (0, -3000, -500)
 FLAG = cube((0.18, 0.18, 0.04), (0, -3000, -500), M("flag", (1.0, 0.85, 0.05)))
@@ -282,7 +312,14 @@ cube((0.004, 0.035, 0.05), (0.077, 0.15, 0.08), M("shoedoor", (0.45, 0.28, 0.15)
 cube((0.03, 0.02, 0.003), (0.08, 0.15, 0.004), M("doormat", (0.6, 0.2, 0.2)), SHOE)
 SHOE.location = (0, -3000, -500)
 # the pocket on Kobe's shorts
-POCKET = cube((0.16, 0.03, 0.14), (0, -3000, -500), M("pocket", (0.92, 0.7, 0.1)))
+POCKET = empty("pocket")
+_pm = M("pocketm", (0.88, 0.66, 0.08)); _ps = M("pocketstitch", PUR)
+cube((0.012, 0.15, 0.11), (0.035, 0, 0), _pm, POCKET)                  # outer panel (local +x = away from the leg)
+for _sy in (-1, 1):
+    cube((0.035, 0.012, 0.11), (0.018, _sy * 0.075, 0), _pm, POCKET)
+cube((0.035, 0.15, 0.012), (0.018, 0, -0.055), _pm, POCKET)
+cube((0.014, 0.152, 0.008), (0.042, 0, 0.052), _ps, POCKET)            # stitched hem
+POCKET_LOCAL = None
 # concourse (x=300): ID check and the kids table
 CX, CY = 300.0, 0.0
 CB_ = STR.Batch("concourse")
@@ -307,13 +344,16 @@ DB2.box((6, 4, 3.4), (DX_ + 3.5, DY_ + 2.0, 1.7), M("dtbuild", (0.95, 0.85, 0.6)
 DB2.box((6.2, 4.2, 0.5), (DX_ + 3.5, DY_ + 2.0, 3.6), M("dtroof", RED_))
 DB2.box((0.12, 1.4, 1.0), (DX_ + 0.44, DY_ + 1.6, 1.4), M("dtwindow", (0.35, 0.55, 0.7)))
 DT = DB2.done()
-DTCAR = STR.Car("dtcar", "sedan", color=(0.2, 0.25, 0.6))
+DTCAR = STR.Car("dtcar", "sedan", color=(0.2, 0.25, 0.6), roof=False)
+for _o in DTCAR.root.children_recursive:                           # no glass at all: you see straight in
+    if _o.type == "MESH" and _o.data.materials and "carglass" in _o.data.materials[0].name:
+        _o.hide_render = True
 DTCAR.root.location = (0, -3000, -500)
 STABLE = empty("scorerstable")
 cube((0.9, 3.0, 0.74), (0, 0, 0.37), M("stable", (0.12, 0.12, 0.14)), STABLE)
 cube((0.92, 3.02, 0.03), (0, 0, 0.755), M("stabletop", GLD), STABLE)
 STABLE.location = (0, -3000, -500)
-PROPS = [FLAG, TINYBALL, LADDER, TREE, SHOE, POCKET, IDCARD, STABLE, POW, *SMOKE, *STARS]
+PROPS = [FLAG, *TOOT, TINYBALL, LADDER, TREE, SHOE, POCKET, IDCARD, STABLE, POW, *SMOKE, *STARS]
 BASESC = {o.name: tuple(o.scale) for o in PROPS}
 
 FT = V(0.0, 7.85)                                                 # the free throw line, facing the hoop (+y)
@@ -337,6 +377,20 @@ def size_shaq(t, extra=1.0):
     return k
 
 
+def mesh_z(g):
+    WD.settle()
+    zs = [(o.matrix_world @ Vector(c)).z for o in g.root.children_recursive if o.type == "MESH" and not o.hide_render for c in o.bound_box]
+    return min(zs), max(zs)
+
+
+def put_on(g, z):
+    """stand a (possibly tiny) character exactly on a surface at height z"""
+    WD.settle()
+    lo = min((o.matrix_world @ Vector(c)).z for o in g.root.children_recursive if o.type == "MESH" and not o.hide_render for c in o.bound_box)
+    g.root.location.z += z - lo
+    WD.settle()
+
+
 def head_pos(g):
     WD.settle(); return head_of(g)
 
@@ -350,32 +404,38 @@ def palm(g, side="R"):
 
 
 def shoot(g, p, face, t, t_rel, ball, brick=True, ex="determined", scale=1.0, ball_obj=None):
-    """free throw: set (t_rel<0), release at 0, ball flies 0..0.9, brick bounces off the rim"""
+    """Shaq's free throw: ball up on the right hand by his ear, left hand guiding, pushed off the right hand at 0"""
     bo = ball_obj or BALL
+    r_ = 0.12 * scale
     if t_rel < 0:
         g.set_face(ex)
-        g.pose(p.x, p.y, face, armL=(120, -10), armR=(125, 5), elL=70, elR=75, knL=10 + 20 * clamp(1 + t_rel), knR=10 + 20 * clamp(1 + t_rel))
+        dip = clamp(1 + t_rel)                                    # knees bend into the shot
+        g.pose(p.x, p.y, face, armR=(150, 12), elR=105, armL=(115, -28), elL=75, knL=10 + 22 * dip, knR=10 + 22 * dip)
         if ball:
-            WD.settle(); bo.location = (palm(g, "L") + palm(g, "R")) / 2 + V(0, 0, 0.12 * scale)
+            WD.settle(); bo.location = palm(g, "R") + V(0, 0, r_ * 1.05)
         return
     g.set_face(ex if t_rel < 0.8 else ("shocked" if brick else "hyped"))
-    g.pose(p.x, p.y, face, armL=(160, -5), armR=(165, 5), elL=10, elR=10)
+    u = clamp(t_rel / 0.18)                                        # the push: right arm snaps straight, left falls away
+    g.pose(p.x, p.y, face, armR=(lerp(150, 172, u), lerp(12, 4, u)), elR=lerp(105, 6, u), armL=(lerp(115, 70, u), -28), elL=lerp(75, 30, u))
     if not ball:
         return
     WD.settle()
-    start = (palm(g, "L") + palm(g, "R")) / 2 + V(0, 0, 0.12 * scale)
     rim = RIM_
-    if t_rel < 0.9:
-        bo.location = WD.ball_arc(start, rim + V(0, -0.05, 0.15 if brick else 0.0), t_rel / 0.9, 1.6 * max(0.4, scale) + 0.3)
-    elif brick:                                                    # off the rim, out toward the corner
-        a = t_rel - 0.9
+    if t_rel < 0.12:
+        bo.location = palm(g, "R") + V(0, 0, r_ * 1.05); return
+    start = palm(g, "R") + V(0, 0, r_ * 1.05)
+    tt = t_rel - 0.12
+    if tt < 0.9:
+        bo.location = WD.ball_arc(start, rim + V(0, -0.05, 0.15 if brick else 0.0), tt / 0.9, 1.6 * max(0.4, scale) + 0.3)
+    elif brick:
+        a = tt - 0.9
         bo.location = rim + V(1.6 * a, -2.2 * a, 0.15 + 2.5 * a - 4.9 * a * a)
         if bo.location.z < 0.12:
             bo.location.z = 0.12 + abs(math.sin(a * 9)) * 0.3
-    else:                                                          # swish
-        a = t_rel - 0.9
+    else:
+        a = tt - 0.9
         bo.location = rim + V(0, 0, -min(3.0, 3.5 * a + 4.9 * a * a))
-    bo.rotation_euler = (t_rel * 12, 0, 0)
+    bo.rotation_euler = (-t_rel * 14, 0, 0)                        # backspin
 
 
 def rim_cam(t):
@@ -395,7 +455,7 @@ def s00_hook(t):
     tb = W("00_hook", "brick")
     shoot(SHAQ, FT, 0, t, t - (tb - 0.9), True, True, "determined")
     rel = t - (tb - 0.9)
-    if 0.6 < rel < 1.5:
+    if 0.72 < rel < 1.6:
         rim_cam(t)
     elif t < W("00_hook", "every", 1) - 0.1:
         u = ease(t / 3.0)
@@ -414,7 +474,7 @@ def s01_first(t):
     if t > b[0] + 0.35:
         puffs(t, max(x + 0.35 for x in b if x + 0.35 <= t), V(FT.x, FT.y, 0.2), 8, 0.5, 0.6, 0.5)
     rel = t - (tb - 0.9)
-    if 0.6 < rel < 1.4:
+    if 0.72 < rel < 1.5:
         rim_cam(t)
     elif t < W("01_first", "steps") - 0.1:
         cam(V(4.5, FT.y - 3.5, 1.7), V(0, FT.y, 1.4), 24)
@@ -437,39 +497,68 @@ def s02_season(t):
         a = (t - tdunk) % 1.6
         up = a > 0.5
         SHAQ.set_face("hyped" if up else "determined")
-        SHAQ.pose(lp.x, lp.y, 0, armL=(175 if up else 120, 0), armR=(175 if up else 120, 0), elL=10, elR=10)
+        if not up:                                                 # ball cradled at the chest
+            SHAQ.pose(lp.x, lp.y, 0, armL=(70, -20), armR=(70, -20), elL=90, elR=90, twL=40, twR=40)
+        else:                                                      # both hands on it, up and through
+            w_ = clamp((a - 0.5) / 0.3)
+            SHAQ.pose(lp.x, lp.y, 0, armL=(lerp(70, 170, w_), lerp(-20, -10, w_)), armR=(lerp(70, 170, w_), lerp(-20, -10, w_)),
+                      elL=lerp(90, 25, w_), elR=lerp(90, 25, w_), twL=40, twR=40)
         WD.settle(); SHAQ._z = 1.0; SHAQ.root.location.z = top + (0.25 * math.sin(clamp((a - 0.5) / 0.4) * math.pi) if up else 0)
         WD.settle()
-        BALL.location = (RIM_ + V(0, -0.05, 0.25)) if a > 0.75 else (palm(SHAQ, "L") + palm(SHAQ, "R")) / 2 + V(0, 0, 0.1)
-        if a > 0.95:
+        mid = (palm(SHAQ, "L") + palm(SHAQ, "R")) / 2
+        BALL.location = mid + fwd(0) * 0.1 * k
+        if a > 0.95:                                               # hands let go above the rim, ball through the net
             BALL.location = RIM_ + V(0, 0, -min(2.5, (a - 0.95) * 5))
-        cam(V(2.6, RIM_.y - 4.4, 2.3), V(0, RIM_.y - 0.4, 2.6), 22)
+        cam(V(3.6, RIM_.y - 1.6, 2.5), V(0, RIM_.y - 0.4, 2.7), 22)
 
 
 def s03_hack(t):
     reset(t)
     tbus, tdrive = W("03_hack", "bus"), W("03_hack", "drive")
     k = size_shaq(t)
-    if t < tbus - 0.9:                                             # hack-a-shaq on the court
+    if t < tbus - 0.9:                                             # hack-a-shaq: chops, slaps, a bear hug
         p = V(0, 3.0)
-        walk(SHAQ, p + V(0, (t % 2.0) * 0.6), 0, t, "shocked", speed=5)
-        for j, g in enumerate(OPP):
-            q = p + V((-1) ** j * 0.6, -0.4 + j * 0.4)
-            arms_up(g, q, 0 if j else 180, "smug", t)
-            point_dir = SHAQ.root.location
-        cam(V(4.0, -1.0, 1.8), V(0, 3.6, 1.2), 22, amp=0.04, t=t)
+        hits = [L("03_hack") + 0.25 + j * 0.33 for j in range(40)]
+        last = max([h for h in hits if h <= t] or [hits[0]])
+        jolt = math.exp(-(t - last) * 9) if t >= hits[0] else 0
+        SHAQ.set_face("shocked" if int((t - L("03_hack")) * 3) % 2 else "scared")
+        SHAQ.pose(p.x, p.y, 0, armL=(60, 30), armR=(60, -30), elL=50, elR=50, lean=-8 - 14 * jolt, knL=25, knR=25)
+        WD.settle()
+        hd = head_pos(SHAQ)
+        # 0: punches at his head from the front-left, 1: karate-chops his arm from the right, 2: bear hug from behind
+        ph = (t * 3.0) % 1
+        g = OPP[0]; q = p + V(-0.75, 0.55)
+        g.set_face("smug"); g.pose(q.x, q.y, 130, armR=(90 if ph < 0.5 else 60, 0), elR=5 if ph < 0.5 else 100,
+                                   armL=(90 if ph >= 0.5 else 60, 0), elL=5 if ph >= 0.5 else 100, lean=10)
+        g = OPP[1]; q = p + V(0.8, 0.3); ch = (t * 2.6) % 1
+        g.set_face("stern"); g.pose(q.x, q.y, -110, armR=(lerp(170, 70, clamp(ch * 3)), 0), elR=10, armL=(30, 10), lean=12 * clamp(ch * 3))
+        g = OPP[2]; q = p + V(0.05, -0.55)
+        g.set_face("smug"); g.pose(q.x, q.y, 0, armL=(85, 25), armR=(85, -25), elL=70, elR=70, twL=30, twR=30, lean=15)
+        for j, h in enumerate(hits[:12]):
+            impact(t, h, hd + V((-0.3, 0.35, 0.0)[j % 3], 0.1, (0.0, -0.45, -0.8)[j % 3]), 0.7, 0.18)
+        if t > hits[6]:
+            ko_stars(t, hd)
+        cam(p + V(1.6, 4.2, 2.1), p + V(0, 0, 1.0), 22, amp=0.05 if jolt > 0.3 else 0.0, t=t)
     elif t < tdrive - 0.2:                                         # they foul him walking to the bus
         p = V(-4.5 + (t - tbus) * 1.2, -11.0)
-        walk(SHAQ, p, 270, t, "sad", speed=4)
-        walk(OPP[0], p + V(0.5, -0.4), 270, t, "smug", speed=4)
+        walk(SHAQ, p, 90, t, "sad", speed=4)
+        walk(OPP[0], p + V(-0.55, 0.4), 90, t, "smug", speed=4)
         OPP[0].limbs["R"]["sh"].rotation_euler = (math.radians(80), 0, math.radians(-30))
-        cam(p + V(-3.0, -2.5, 1.3), p + V(0, 0, 0.8), 24)
+        cam(p + V(0.6, -3.6, 1.3), p + V(0, 0.2, 0.8), 24)
     else:                                                          # at the drive thru
         cp = V(DX_ - 0.9, DY_ + 1.6)
         DTCAR.root.location = cp; DTCAR.root.rotation_euler = (0, 0, 0)
-        sit_at(SHAQ, cp + V(0.35, 0.1, 0.55), 0, "shocked")
-        stand(OPP[1], V(DX_ - 0.05, DY_ + 2.9), 200, "smug", armR=(90, 0), elR=10)
-        cam(V(DX_ - 4.5, DY_ - 1.2, 1.6), V(DX_ - 0.4, DY_ + 1.6, 1.2), 24)
+        WD.settle()
+        sit_at(SHAQ, DTCAR.world_seat() + V(0, 0, 0.18), 0, "shocked", armL=(70, 10), armR=(70, 10))
+        wl = max(DTCAR.wheels, key=lambda o: (o.matrix_world.translation.y, -o.matrix_world.translation.x))   # front, driver side
+        wp = wl.matrix_world.translation
+        kp = V(wp.x - 0.75, wp.y + 0.1)
+        kk = (t * 2.2) % 1
+        OPP[1].set_face("smug")
+        OPP[1].pose(kp.x, kp.y, 90, legR=lerp(-30, 70, clamp(kk * 4)) if kk < 0.4 else -30, knR=10, armL=(40, 20), armR=(40, 20), lean=-6)
+        impact(t, math.floor(t * 2.2) / 2.2 + 0.11, V(wp.x - 0.2, wp.y, 0.35), 0.6, 0.15)
+        mid = (V(kp.x, kp.y) + SHAQ.root.location) / 2
+        cam(V(mid.x - 4.6, mid.y - 2.4, 2.4), V(mid.x, mid.y, 0.7), 22)
 
 
 def s04_kid(t):
@@ -515,8 +604,9 @@ def s06_finals(t):
     k = size_shaq(t)
     if t < tpocket - 0.2:                                          # three inches tall at the scorer's table
         STABLE.location = V(6.5, 0.2, 0)
-        stand(SHAQ, V(6.5, 0.2), 270, "stern", z=0.76, armL=(15, 10), armR=(80, 10))
-        cam(V(6.15, 0.02, 0.86), V(6.5, 0.2, 0.8), 30)
+        stand(SHAQ, V(6.5, 0.2), 270, "stern", armL=(15, 10), armR=(80, 10))
+        put_on(SHAQ, 0.772)
+        cam(V(6.18, 0.08, 0.82), V(6.5, 0.2, 0.808), 30)
     else:                                                          # from inside Kobe's pocket
         if t < tfifty - 0.1:
             kp = V(1.0, -2.0); walk(KOBE, kp, 0, t, "determined", run=False, speed=4)
@@ -529,18 +619,33 @@ def s06_finals(t):
             WD.settle()
             BALL.location = WD.ball_arc((palm(KOBE, "L") + palm(KOBE, "R")) / 2, RIM_, clamp((a - 0.3) / 0.9), 2.2) if a > 0.3 else (palm(KOBE, "L") + palm(KOBE, "R")) / 2
         WD.settle()
-        hip = KOBE.limbs["R"]["hp"].matrix_world.translation.copy()
-        f = fwd(0)
-        pk = hip + V(0.17, 0.02, -0.12)
-        POCKET.location = pk; POCKET.rotation_euler = (0, 0, 0)
+        thigh = KOBE.limbs["R"]["hp"]
+        Ti = thigh.matrix_world.inverted()                         # sew it on: outside of the right thigh, at the top of the shorts
+        pts = [Ti @ (o.matrix_world @ Vector(c)) for o in thigh.children if o.type == "MESH" and o is not POCKET for c in o.bound_box]
+        if True:
+            POCKET.parent = thigh; POCKET.matrix_parent_inverse = Matrix.Identity(4)
+            POCKET.location = (max(q.x for q in pts), 0, max(q.z for q in pts) - 0.07); POCKET.rotation_euler = (0, 0, 0); POCKET.scale = (0.8, 0.8, 0.8)
+        WD.settle()
+        PW = POCKET.matrix_world
+        out = (PW.to_3x3() @ Vector((1, 0, 0))).normalized()
+        pk = PW @ Vector((0.018, 0, -0.05))                         # pocket floor
+        face_out = math.degrees(math.atan2(out.x, out.y))
         SHAQ.set_face("hyped" if (t * 6) % 1 < 0.5 else "shocked")
-        SHAQ.pose(pk.x, pk.y - 0.03, 180, armL=(150, 10), armR=(150 + 20 * math.sin(t * 14), -10), elL=20, elR=20)
-        WD.settle(); SHAQ._z = 1.0; SHAQ.root.location.z = pk.z + 0.01
+        SHAQ.pose(pk.x, pk.y, face_out, armL=(150 + 15 * math.sin(t * 11), 25), armR=(150 + 25 * math.sin(t * 14 + 1), -25), elL=25, elR=25)
+        hem = (PW @ Vector((0.035, 0, 0.055))).z
+        put_on(SHAQ, pk.z + 0.004)
+        lo, hi = mesh_z(SHAQ)
+        SHAQ.root.location.z += max(0.0, hem + 0.6 * (hi - lo) - hi)  # head and waving arms clear the hem
+        WD.settle()
+        if os.environ.get("DBG"):
+            print("DBG", t, tuple(round(v,2) for v in KOBE.root.location), tuple(round(v,2) for v in out), KOBE.root.rotation_euler[:], tuple(round(v, 3) for v in SHAQ.root.location), mesh_z(SHAQ), hem, tuple(round(v,3) for v in pk), SHAQ.root.scale[:])
+        pk = PW @ Vector((0.0, 0, 0.0))
         hd = head_pos(SHAQ)
+        side = V(out.x, out.y, 0).normalized()
         if t < tscream - 0.1:
-            cam(pk + V(0.55, -1.1, 0.25), pk + V(0, 0, 0.1), 24)
+            cam(pk + side * 0.7 + fwd(0) * 0.9 + V(0, 0, 0.3), pk + V(0, 0, 0.05), 28)
         else:
-            cam(pk + V(0.12, -0.28, 0.05), pk + V(0, 0, 0.03), 30)
+            cam(pk + side * 0.22 + fwd(0) * 0.32 + V(0, 0, 0.12), pk + V(0, 0, 0.06), 28)
 
 
 def s07_goose(t):
@@ -560,9 +665,18 @@ def s07_goose(t):
     else:                                                          # the goose ref: lane violation
         stand(SHAQ, FT, 180 if t < tcount else 200, "shocked" if t < tcount else "sad", armL=(15, 10), armR=(15, 10))
         gp = V(FT.x + 0.55, FT.y - 0.35)
-        waddle(REF, t, gp.x, gp.y, -60, speed=0.15, s=1.0, honk=(t * 3) % 1 < 0.4)
-        fu = clamp((t - (tlane - 0.6)) / 0.7)
-        FLAG.location = WD.ball_arc(V(FT.x + 1.5, FT.y - 1.5, 0.8), V(FT.x + 0.15, FT.y - 0.1, 0.02), fu, 0.6) if fu < 1 else V(FT.x + 0.15, FT.y - 0.1, 0.02)
+        blows = [tlane - 0.35, tlane + 0.25, tcount - 0.3]
+        blowing = any(0 <= t - b_ < 0.3 for b_ in blows)
+        waddle(REF, t, gp.x, gp.y, -60, speed=0.15, s=1.0, honk=blowing)
+        WHISTLE.scale = (1.0, 1.0, 1.0) if not blowing else (1.15, 1.0, 1.15)
+        WD.settle()
+        wp = WHISTLE.matrix_world @ Vector((0, 0.08, 0))
+        wd = (WHISTLE.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()
+        for j, o in enumerate(TOOT):                                # blast lines fanning out of the whistle
+            if blowing:
+                b0 = max(b_ for b_ in blows if b_ <= t); a_ = (t - b0) / 0.3
+                sp_ = Matrix.Rotation(math.radians((-25, 0, 25)[j]), 3, "Z") @ wd
+                o.location = wp + sp_ * (0.05 + 0.25 * a_); o.rotation_euler = (0, 0, math.atan2(sp_.y, sp_.x)); o.scale = (0.06 * (1.0 + a_), 0.015, 0.015)
         cam(V(FT.x + 2.4, FT.y - 2.8, 0.9), V(FT.x + 0.3, FT.y - 0.2, 0.55), 24)
 
 
