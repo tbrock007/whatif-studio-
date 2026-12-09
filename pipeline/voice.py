@@ -55,7 +55,7 @@ if CFG.get("audition"):                       # short samples to pick a voice by
         print("audition", a_["name"], r.status_code, r.text[:200] if not r.ok else "", flush=True)
         if not r.ok:
             continue
-        raw_ = f"/tmp/aud_{a_['name']}.mp3"; open(raw_, "wb").write(r.content)
+        raw_ = f"{EP}/audition/raw_{a_['name']}.mp3"; open(raw_, "wb").write(r.content)
         p_ = float(a_.get("pitch", 1.0)); t_ = float(a_.get("tempo", 1.0)) / p_
         af_ = (f"aresample=44100,asetrate={int(44100 * p_)},aresample=44100," if p_ != 1.0 else "") + f"atempo={t_:.4f}" + ("," + a_["eq"] if a_.get("eq") else "")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw_, "-af", af_, f"{EP}/audition/{a_['name']}.mp3"], check=True)
