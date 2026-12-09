@@ -1,0 +1,136 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Shaq shrank an inch every time he missed a free throw? Every! Single! Brick!",
+  "start": 0.2,
+  "end": 5.742,
+  "pauses": []
+ },
+ {
+  "id": "01_first",
+  "text": "Game one. Seven foot one. He steps up. Brick. Seven foot. Brick! Six eleven! Brick! Six ten!",
+  "start": 5.992,
+  "end": 15.055,
+  "pauses": [
+   [
+    6.6,
+    6.8
+   ],
+   [
+    8.74,
+    9.01
+   ],
+   [
+    9.6,
+    10.0
+   ],
+   [
+    10.81,
+    11.2
+   ],
+   [
+    11.82,
+    12.19
+   ],
+   [
+    13.81,
+    14.16
+   ]
+  ]
+ },
+ {
+  "id": "02_season",
+  "text": "By Christmas he's six feet even. He's still dunking. He just brings a stepladder.",
+  "start": 15.305,
+  "end": 20.269,
+  "pauses": []
+ },
+ {
+  "id": "03_hack",
+  "text": "Then the league figures it out. Hack-a-Shaq! Every possession! They foul him walking to the bus! They foul him at the drive thru!",
+  "start": 20.519,
+  "end": 28.761,
+  "pauses": [
+   [
+    22.49,
+    22.76
+   ],
+   [
+    23.64,
+    23.89
+   ]
+  ]
+ },
+ {
+  "id": "04_kid",
+  "text": "By the All-Star break he's four foot two. He gets carded at his own arena. They sit him at the kids table.",
+  "start": 29.011,
+  "end": 35.98,
+  "pauses": [
+   [
+    31.44,
+    31.83
+   ]
+  ]
+ },
+ {
+  "id": "05_shoe",
+  "text": "By the playoffs he's living inside his own shoe. Size twenty two. Three bedrooms.",
+  "start": 36.23,
+  "end": 41.632,
+  "pauses": [
+   [
+    39.15,
+    39.57
+   ],
+   [
+    40.52,
+    40.8
+   ]
+  ]
+ },
+ {
+  "id": "06_finals",
+  "text": "The Finals. Shaq is three inches tall. So he coaches. From inside Kobe's pocket! Kobe drops fifty and Shaq is screaming plays through the stitching!",
+  "start": 41.882,
+  "end": 52.386,
+  "pauses": [
+   [
+    42.66,
+    42.97
+   ],
+   [
+    45.01,
+    45.4
+   ],
+   [
+    46.21,
+    46.68
+   ]
+  ]
+ },
+ {
+  "id": "07_goose",
+  "text": "Game seven. Shaq finally hits one. Swish! He grows an inch! And the goose ref calls a lane violation. It doesn't count.",
+  "start": 52.636,
+  "end": 61.54,
+  "pauses": [
+   [
+    53.51,
+    53.7
+   ],
+   [
+    56.23,
+    56.44
+   ],
+   [
+    57.64,
+    57.92
+   ],
+   [
+    60.18,
+    60.41
+   ]
+  ]
+ }
+]
