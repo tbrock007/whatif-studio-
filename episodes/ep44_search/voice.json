@@ -2,36 +2,36 @@
  "audition_text": "Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...\n\nSo yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?\n\nWhoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!",
  "audition": [
   {
-   "name": "T1",
-   "voice": "J5iaaqzR5zn6HFG4jV3b",
+   "name": "V1_liam",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
    "pitch": 1.0,
    "tempo": 1.06,
    "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.8482:formant=preserved,vibrato=f=6.5:d=0.18,aformat=sample_fmts=s16,aformat=sample_fmts=fltp,highpass=f=90,equalizer=f=480:t=q:w=1.4:g=-6,equalizer=f=1000:t=q:w=2.2:g=9,equalizer=f=2600:t=q:w=1.6:g=3,equalizer=f=6500:t=h:w=2000:g=-2,volume=-3dB,alimiter=limit=0.89:level=false",
-   "text": "[plain General American accent, no Southern drawl, high-strung, nasal, wavering Kermit the Frog impression] Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...\n\nSo yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?\n\nWhoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!"
+   "text": "[neutral Midwestern American accent, high-strung, very nasal, wavering Kermit the Frog impression] Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...\n\nSo yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?\n\nWhoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!"
   },
   {
-   "name": "T2",
-   "voice": "J5iaaqzR5zn6HFG4jV3b",
+   "name": "V2_will",
+   "voice": "bIHbv24MWmeRgasZH58o",
    "pitch": 1.0,
    "tempo": 1.06,
    "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.8482:formant=preserved,vibrato=f=6.5:d=0.18,aformat=sample_fmts=s16,aformat=sample_fmts=fltp,highpass=f=90,equalizer=f=480:t=q:w=1.4:g=-6,equalizer=f=1000:t=q:w=2.2:g=9,equalizer=f=2600:t=q:w=1.6:g=3,equalizer=f=6500:t=h:w=2000:g=-2,volume=-3dB,alimiter=limit=0.89:level=false",
-   "text": "[plain General American accent, no Southern drawl, high-strung, nasal, wavering Kermit the Frog impression] Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...\n\nSo yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?\n\nWhoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!"
+   "text": "[neutral Midwestern American accent, high-strung, very nasal, wavering Kermit the Frog impression] Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...\n\nSo yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?\n\nWhoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!"
   },
   {
-   "name": "T3",
-   "voice": "J5iaaqzR5zn6HFG4jV3b",
+   "name": "V3_chris",
+   "voice": "iP95p4xoKVk53GoZ742B",
    "pitch": 1.0,
    "tempo": 1.06,
    "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.8482:formant=preserved,vibrato=f=6.5:d=0.18,aformat=sample_fmts=s16,aformat=sample_fmts=fltp,highpass=f=90,equalizer=f=480:t=q:w=1.4:g=-6,equalizer=f=1000:t=q:w=2.2:g=9,equalizer=f=2600:t=q:w=1.6:g=3,equalizer=f=6500:t=h:w=2000:g=-2,volume=-3dB,alimiter=limit=0.89:level=false",
-   "text": "[plain General American accent, no Southern drawl, high-strung, nasal, wavering Kermit the Frog impression] Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...\n\nSo yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?\n\nWhoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!"
+   "text": "[neutral Midwestern American accent, high-strung, very nasal, wavering Kermit the Frog impression] Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...\n\nSo yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?\n\nWhoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!"
   },
   {
-   "name": "T4",
-   "voice": "J5iaaqzR5zn6HFG4jV3b",
+   "name": "V4_quibble",
+   "voice": "RDSy0QN68yhrjuOgqzQ4",
    "pitch": 1.0,
    "tempo": 1.06,
    "eq": "asetrate=49392,aresample=44100,rubberband=pitch=0.8482:formant=preserved,vibrato=f=6.5:d=0.18,aformat=sample_fmts=s16,aformat=sample_fmts=fltp,highpass=f=90,equalizer=f=480:t=q:w=1.4:g=-6,equalizer=f=1000:t=q:w=2.2:g=9,equalizer=f=2600:t=q:w=1.6:g=3,equalizer=f=6500:t=h:w=2000:g=-2,volume=-3dB,alimiter=limit=0.89:level=false",
-   "text": "[plain General American accent, no Southern drawl, high-strung, nasal, wavering Kermit the Frog impression] Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...\n\nSo yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?\n\nWhoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!"
+   "text": "[neutral Midwestern American accent, high-strung, very nasal, wavering Kermit the Frog impression] Hey everybody! Big win today. Shoutout the O-line, shoutout the fans, shoutout this microphone, love this microphone...\n\nSo yeah... ketchup on steak? Huge fan. Have you ever really looked at a cloud? Like really looked?\n\nWhoa whoa whoa, I'm up! I'm up! Uhhh, two plus two is four, frogs are cool, hi mom!"
   }
  ]
 }
