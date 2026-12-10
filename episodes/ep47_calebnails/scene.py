@@ -348,7 +348,7 @@ def chair(at, face, parent):
 
 T1 = table((0, 0, 0), SALON)
 T2 = table((0, 3.2, 0), SALON)
-CH = {k: chair(p, f, SALON) for k, (p, f) in dict(c1=((0, -0.46, 0), 0), k1=((0, 0.46, 0), 180), c2=((0, 2.74, 0), 0), k2=((0, 3.66, 0), 180)).items()}
+CH = {k: chair(p, f, SALON) for k, (p, f) in dict(c1=((0, -0.56, 0), 0), k1=((0, 0.46, 0), 180), c2=((0, 2.64, 0), 0), k2=((0, 3.66, 0), 180)).items()}
 LAMP = empty("lamp"); LAMP.parent = T1; LAMP.location = (-0.13, 0.02, 0.78); LAMP.scale = (0.8, 0.8, 0.8)
 cube((0.36, 0.3, 0.04), (0, 0, 0.2), M("lampb", (0.95, 0.95, 0.97)), LAMP)
 for sx in (-1, 1):
@@ -391,8 +391,8 @@ SALON.location = (0, 0, 0)
 POPS = sorted([c for c in SALON.children], key=lambda o: (-o.location.x, o.location.y))   # pieces pop in back-to-front
 POPBASE = {o.name: tuple(o.scale) for o in POPS}
 
-SEAT_C1, SEAT_K1 = V(0, -0.46, 0.55), V(0, 0.46, 0.55)
-SEAT_C2, SEAT_K2 = V(0, 2.74, 0.55), V(0, 3.66, 0.55)
+SEAT_C1, SEAT_K1 = V(0, -0.56, 0.55), V(0, 0.46, 0.55)
+SEAT_C2, SEAT_K2 = V(0, 2.64, 0.55), V(0, 3.66, 0.55)
 QUEUE = [V(-1.75, 1.3 + k * 0.95) for k in range(7)]
 
 
@@ -460,7 +460,7 @@ def reach(g, side, target, key, dab=0.0):
 def paint(g, seat, face, t, on=True, who=None):
     """Caleb at the table: left hand cradles the client's fingers, right hand dabs the brush on their nails"""
     s_ = math.sin(t * 9) if on else 0.0
-    sit_at(g, seat, face, "determined", armL=(62, -10), elL=35, armR=(70, 12), elR=40, lean=18)
+    sit_at(g, seat, face, "determined", armL=(62, -10), elL=35, armR=(70, 12), elR=40, lean=24)
     if who is not None:
         WD.settle()
         tR = palm(who, "L") + V(0, -0.02, 0.08); tL = palm(who, "R") + V(0, -0.02, -0.04)
@@ -474,8 +474,8 @@ def client(g, seat, face, ex):
     """hands laid out on the middle of the table, fingers toward Caleb"""
     sit_at(g, seat, face, ex, armL=(65, 8), armR=(65, -8), elL=15, elR=15, lean=8)
     tc = V(seat.x, seat.y - 0.46, 0.8)
-    reach(g, "L", tc + V(0.17, 0.03, 0.02), (tuple(round(c, 2) for c in seat), g.root.name, "cL"))
-    reach(g, "R", tc + V(-0.17, 0.03, 0.02), (tuple(round(c, 2) for c in seat), g.root.name, "cR"))
+    reach(g, "L", tc + V(0.17, 0.02, 0.02), (tuple(round(c, 2) for c in seat), g.root.name, "cL"))
+    reach(g, "R", tc + V(-0.17, 0.02, 0.02), (tuple(round(c, 2) for c in seat), g.root.name, "cR"))
 
 
 def formation(t, ex="determined", caleb=True):
@@ -487,6 +487,25 @@ def formation(t, ex="determined", caleb=True):
         hold(BALL, CALEB, "R", off=(0, 0.03, -0.05), rot=(math.pi / 2, 0, 0))
     for g, p in ((LB, V(0, -4.8)), (D2, V(1.4, -6.8)), (D3, V(-1.5, -6.6))):
         stand(g, p, 180, "stern", crouch=0.3, lean=22, armL=(35, 10), armR=(35, 10), knL=35, knR=35)
+
+
+def feet_of(g):
+    """centre of the two feet (the lowest bits of each shin) in world space"""
+    WD.settle()
+    pts = []
+    for side in ("L", "R"):
+        ps = [(o.matrix_world @ Vector(c)) for o in g.limbs[side]["kn"].children_recursive if o.type == "MESH" and not o.hide_render for c in o.bound_box]
+        zmin = min(q.z for q in ps)
+        low = [q for q in ps if q.z < zmin + 0.08]
+        pts.append(sum(low, Vector()) / len(low))
+    return (pts[0] + pts[1]) / 2, pts
+
+
+def tub_on_feet(fe, depth=0.14):
+    """put the tub around the feet, tall enough that the water line sits `depth` above the soles"""
+    c, _ = fe
+    TUB.location = (c.x, c.y, 0)
+    TUB.scale = (1.0, 1.0, max(1.0, (c.z + depth) / 0.32))
 
 
 def toot(t, blowing, t0):
@@ -581,13 +600,12 @@ def s02_line(t):
 def s03_chaos(t):
     reset(t)
     tped, tkick, tcoach, tnob = W("03_chaos", "pedicure"), W("03_chaos", "kicker"), W("03_chaos", "coach"), W("03_chaos", "nobody")
-    sit_at(KICK, V(0.05, -4.0, 0.62), 90, "hyped" if t > tkick else "bored", armL=(20, 30), armR=(20, 30), elL=10, elR=10, legs=-75, lean=-15)
-    WD.settle()
-    fz = [(o.matrix_world @ Vector(c)) for o in KICK.root.children_recursive if o.type == "MESH" and not o.hide_render for c in o.bound_box]
-    low = [q for q in fz if q.z < 0.12]
-    if low:
-        cx = sum(q.x for q in low) / len(low); cy = sum(q.y for q in low) / len(low)
-        TUB.location = (cx, cy, 0)                          # the tub goes where his feet are: they're in the water
+    # thighs flat on the seat, shins straight down off the front edge, both feet in the water
+    KICK.set_face("hyped" if t > tkick else "bored")
+    _kp = V(-0.08, -4.0, 0.64)
+    KICK.pose(_kp.x, _kp.y, 90, z=0.5, legL=-88, legR=-88, knL=90, knR=90, lean=-12, armL=(20, 30), armR=(20, 30), elL=10, elR=10)
+    seat_hips(KICK, _kp)
+    tub_on_feet(feet_of(KICK))
     client(COACH, SEAT_K2, 180, "smug")
     paint(CALEB, SEAT_C2, 0, t, who=COACH)
     stand(REFH, V(1.1, -1.2), 200, "hyped", armL=(60, 10), armR=(60, -10), elL=40, elR=40)   # admiring his gel
@@ -713,10 +731,10 @@ def s06_end(t):
     MW = REF.matrix_world
     fL, fR = MW @ Vector((-0.08, 0.06, 0.01)), MW @ Vector((0.08, 0.06, 0.01))
     fc = (fL + fR) / 2
-    TUB.location = (fc.x, fc.y, 0); TUB.scale = (1.0, 1.0, (fc.z + 0.1) / 0.32)   # tall enough that the water covers his feet
+    TUB.location = (fc.x, fc.y, 0); TUB.scale = (1.0, 1.0, (fc.z + 0.12) / 0.32)   # tall enough that the water covers his feet
     k_ = math.sin(t * 8)
     CALEB.set_face("sad")
-    CALEB.pose(fc.x + 0.38, fc.y, 270, legL=-80, legR=10, knL=90, knR=100, crouch=0.35, lean=38)
+    CALEB.pose(fc.x + 0.52, fc.y, 270, legL=-80, legR=10, knL=90, knR=100, crouch=0.35, lean=48)
     WD.settle()
     reach(CALEB, "L", fL + V(0, 0, 0.12), ("pedi", "L"))
     reach(CALEB, "R", fR + V(0, 0, 0.16), ("pedi", "R"), dab=k_)
