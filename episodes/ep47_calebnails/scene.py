@@ -326,13 +326,13 @@ CHAIRM = M("chair", (0.95, 0.95, 0.96)); LEGM = M("tableleg", (0.75, 0.76, 0.8))
 
 def table(at, parent):
     t_ = empty("table"); t_.parent = parent; t_.location = at
-    cube((0.75, 1.3, 0.06), (0, 0, 0.75), PINK, t_)
+    cube((0.75, 0.72, 0.06), (0, 0, 0.75), PINK, t_)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            cube((0.05, 0.05, 0.72), (sx * 0.32, sy * 0.58, 0.36), LEGM, t_)
+            cube((0.05, 0.05, 0.72), (sx * 0.32, sy * 0.3, 0.36), LEGM, t_)
     for k, col in enumerate([(0.95, 0.2, 0.5), (0.85, 0.1, 0.1), (0.55, 0.2, 0.85), (0.98, 0.75, 0.1), (0.3, 0.8, 0.9)]):
-        cyl(0.035, 0.09, (0.27, -0.45 + k * 0.1, 0.83), M("pol" + str(k), col), t_, 8)
-        cyl(0.02, 0.05, (0.27, -0.45 + k * 0.1, 0.9), INK, t_, 6)
+        cyl(0.035, 0.09, (-0.3, -0.3 + k * 0.06, 0.83), M("pol" + str(k), col), t_, 8)
+        cyl(0.02, 0.05, (-0.3, -0.3 + k * 0.06, 0.9), INK, t_, 6)
     return t_
 
 
@@ -348,8 +348,8 @@ def chair(at, face, parent):
 
 T1 = table((0, 0, 0), SALON)
 T2 = table((0, 3.2, 0), SALON)
-CH = {k: chair(p, f, SALON) for k, (p, f) in dict(c1=((0, -0.95, 0), 0), k1=((0, 0.95, 0), 180), c2=((0, 2.25, 0), 0), k2=((0, 4.15, 0), 180)).items()}
-LAMP = empty("lamp"); LAMP.parent = T1; LAMP.location = (0, 0.35, 0.78)
+CH = {k: chair(p, f, SALON) for k, (p, f) in dict(c1=((0, -0.46, 0), 0), k1=((0, 0.46, 0), 180), c2=((0, 2.74, 0), 0), k2=((0, 3.66, 0), 180)).items()}
+LAMP = empty("lamp"); LAMP.parent = T1; LAMP.location = (-0.13, 0.02, 0.78); LAMP.scale = (0.8, 0.8, 0.8)
 cube((0.36, 0.3, 0.04), (0, 0, 0.2), M("lampb", (0.95, 0.95, 0.97)), LAMP)
 for sx in (-1, 1):
     cube((0.04, 0.3, 0.2), (sx * 0.17, 0, 0.1), M("lampb", (0.95, 0.95, 0.97)), LAMP)
@@ -360,8 +360,9 @@ cube((0.75, 0.7, 0.5), (0, 0, 0.25), M("pchair", (0.2, 0.2, 0.25)), PCH)
 cube((0.2, 0.7, 0.8), (-0.33, 0, 0.85), M("pchair", (0.2, 0.2, 0.25)), PCH)
 for sy in (-1, 1):
     cube((0.7, 0.12, 0.25), (0, sy * 0.36, 0.62), M("pchair", (0.2, 0.2, 0.25)), PCH)
-cyl(0.36, 0.32, (1.0, -4.0, 0.16), M("tub", (0.97, 0.97, 0.98)), SALON, 18)
-cyl(0.31, 0.02, (1.0, -4.0, 0.31), M("water", (0.35, 0.75, 0.95)), SALON, 18)
+TUB = empty("tub"); TUB.parent = SALON; TUB.location = (1.0, -4.0, 0)
+cyl(0.36, 0.32, (0, 0, 0.16), M("tub", (0.97, 0.97, 0.98)), TUB, 18)
+TUBW = cyl(0.31, 0.02, (0, 0, 0.31), M("water", (0.35, 0.75, 0.95)), TUB, 18)
 DOORF = empty("doorframe"); DOORF.parent = SALON; DOORF.location = (-3.6, 0.0, 0)      # a door, standing alone on the field
 _dfm = M("dframe", (0.98, 0.98, 0.98))
 for sy in (-1, 1):
@@ -387,9 +388,11 @@ for k in range(5):                                                   # velvet ro
     if k < 4:
         r_ = cyl(0.025, 1.2, (-1.15, 1.8 + k * 1.2, 0.8), M("rope", (0.75, 0.1, 0.15)), SALON, 6); r_.rotation_euler = (math.pi / 2, 0, 0)
 SALON.location = (0, 0, 0)
+POPS = sorted([c for c in SALON.children], key=lambda o: (-o.location.x, o.location.y))   # pieces pop in back-to-front
+POPBASE = {o.name: tuple(o.scale) for o in POPS}
 
-SEAT_C1, SEAT_K1 = V(0, -0.95, 0.55), V(0, 0.95, 0.55)
-SEAT_C2, SEAT_K2 = V(0, 2.25, 0.55), V(0, 4.15, 0.55)
+SEAT_C1, SEAT_K1 = V(0, -0.46, 0.55), V(0, 0.46, 0.55)
+SEAT_C2, SEAT_K2 = V(0, 2.74, 0.55), V(0, 3.66, 0.55)
 QUEUE = [V(-1.75, 1.3 + k * 0.95) for k in range(7)]
 
 
@@ -403,6 +406,9 @@ def reset(t):
         o.scale = BASESC[o.name]; o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, 0)
     SALON.scale = (1, 1, 1); SALON.location = (0, 0, 0)
     T1.location = (0, 0, 0); T1.rotation_euler = (0, 0, 0); T1.hide_render = False
+    for o in POPS:
+        o.scale = POPBASE[o.name]
+    TUB.location = (1.0, -4.0, 0); TUB.scale = (1, 1, 1)
     DOORP.rotation_euler = (0, 0, 0)
     STR.set_glow(LAMPGLOW.data.materials[0], 0.5)
 
@@ -423,15 +429,53 @@ def face_to(a, b):
     return math.degrees(math.atan2(b.x - a.x, b.y - a.y))
 
 
-def paint(g, seat, face, t, on=True):
-    """Caleb at the table: left hand holds the client's fingers, right hand dabs the brush"""
+_REACH = {}
+
+
+def reach(g, side, target, key, dab=0.0):
+    """aim one arm so its hand lands on `target`: a coarse-to-fine search over shoulder (x, y, z) and elbow angles,
+    solved once per (pose, target) and cached; `dab` wiggles it a few degrees around the solution"""
+    sh, el = g.limbs[side]["sh"], g.limbs[side]["el"]
+
+    def setp(f, sd, z, e):
+        sh.rotation_euler = (math.radians(f), math.radians(sd), math.radians(z)); el.rotation_euler = (math.radians(e), 0, 0)
+
+    if key not in _REACH:
+        def ev(p):
+            setp(*p); WD.settle()
+            return (g.limbs[side]["hand"].matrix_world.translation - target).length
+        best = min((ev(p), p) for p in ((f, 0, z, e) for f in range(-20, 181, 20) for z in range(-80, 81, 20) for e in range(0, 151, 25)))
+        for step in (10, 4, 2):
+            p0 = best[1]
+            cands = [(p0[0] + a * step, p0[1] + b * step, p0[2] + c * step, max(0, p0[3] + d * step))
+                     for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1) for d in (-1, 0, 1)]
+            best = min([best] + [(ev(p), p) for p in cands])
+        _REACH[key] = best[1]
+        if os.environ.get("DBG"):
+            print("DBGREACH", key, round(best[0], 3), best[1])
+    f, sd, z, e = _REACH[key]
+    setp(f + 4 * dab, sd, z + 2 * dab, e + 6 * dab); WD.settle()
+
+
+def paint(g, seat, face, t, on=True, who=None):
+    """Caleb at the table: left hand cradles the client's fingers, right hand dabs the brush on their nails"""
     s_ = math.sin(t * 9) if on else 0.0
-    sit_at(g, seat, face, "determined", armL=(62, -10), elL=35, armR=(70 + 6 * s_, 12 + 4 * s_), elR=40 + 8 * s_, lean=12)
-    hold(BRUSH, g, "R", off=(0, 0, -0.06), rot=(math.radians(30), 0, 0))
+    sit_at(g, seat, face, "determined", armL=(62, -10), elL=35, armR=(70, 12), elR=40, lean=18)
+    if who is not None:
+        WD.settle()
+        tR = palm(who, "L") + V(0, -0.02, 0.08); tL = palm(who, "R") + V(0, -0.02, -0.04)
+        k_ = (tuple(round(c, 2) for c in seat), who.root.name)
+        reach(g, "L", tL, k_ + ("L",))
+        reach(g, "R", tR, k_ + ("R",), dab=s_)
+    hold(BRUSH, g, "R", off=(0, 0, -0.06), rot=(math.radians(150), 0, 0))
 
 
 def client(g, seat, face, ex):
-    sit_at(g, seat, face, ex, armL=(65, 8), armR=(65, -8), elL=15, elR=15, lean=6)
+    """hands laid out on the middle of the table, fingers toward Caleb"""
+    sit_at(g, seat, face, ex, armL=(65, 8), armR=(65, -8), elL=15, elR=15, lean=8)
+    tc = V(seat.x, seat.y - 0.46, 0.8)
+    reach(g, "L", tc + V(0.17, 0.03, 0.02), (tuple(round(c, 2) for c in seat), g.root.name, "cL"))
+    reach(g, "R", tc + V(-0.17, 0.03, 0.02), (tuple(round(c, 2) for c in seat), g.root.name, "cR"))
 
 
 def formation(t, ex="determined", caleb=True):
@@ -460,24 +504,30 @@ def toot(t, blowing, t0):
 def s00_hook(t):
     reset(t)
     tdur, tmid = W("00_hook", "during"), W("00_hook", "mid")
-    pop_ = clamp((t - tdur + 0.15) / 0.3)
-    SALON.scale = (pop_ * (1 + 0.15 * math.sin(pop_ * math.pi)),) * 3
-    if pop_ <= 0:
+    t0 = tdur - 0.1
+    if t < t0:
         SALON.location = (0, -3000, -500)
-    formation(t, caleb=t < tmid - 0.1)
-    if t >= tmid - 0.1:                                     # Caleb bails on the play and jogs over to his table
-        u = clamp((t - tmid + 0.1) / 1.1)
-        p = V(0, -10.5).lerp(V(0.6, -1.4), ease(u))
-        if u < 1:
-            walk(CALEB, p, face_to(p, V(0.6, -1.4)), t, "hyped", run=True)
-            hold(BALL, CALEB, "R", off=(0, 0.03, -0.05), rot=(math.pi / 2, 0, 0))
-        else:
-            paint(CALEB, SEAT_C1, 0, t, on=False)
-    if t < tdur - 0.2:                                      # Soldier Field, the offense lined up
+        formation(t)
         u = ease(clamp(t / 2.5))
         cam(V(lerp(5.5, 4.0, u), -16.0, lerp(3.6, 2.6, u)), V(0, -6.0, 1.0), 24)
-    else:                                                   # a whole nail salon just appeared on the fifty
-        cam(V(6.5, -11.5, 3.2), V(0, -1.5, 1.0), 22, amp=0.03 if pop_ < 1 else 0.0, t=t)
+        return
+    n = len(POPS)
+    for k, o in enumerate(POPS):                            # each piece pops in place, back to front, with a puff
+        a = (t - t0 - k * (0.9 / n)) / 0.22
+        sc = 0.0 if a <= 0 else (1.0 if a >= 1 else math.sin(a * math.pi * 0.75) / math.sin(math.pi * 0.75))
+        b0 = POPBASE[o.name]
+        o.scale = (b0[0] * max(1e-4, sc), b0[1] * max(1e-4, sc), b0[2] * max(1e-4, sc))
+        if k < len(SMOKE) and 0 <= a < 1.4:
+            p_ = o.matrix_world.translation if o.parent else o.location
+            SMOKE[k].location = V(p_.x, p_.y, 0.5); SMOKE[k].scale = ((0.4 + 1.2 * min(a, 1.0)) * (1.4 - a),) * 3
+    if t >= tmid - 0.1:                                     # Caleb leaves the huddle and jogs to his station
+        u = clamp((t - tmid + 0.1) / 1.0)
+        p = V(1.2, -6.5).lerp(V(0.6, -1.5), ease(u))
+        if u < 1:
+            walk(CALEB, p, face_to(p, V(0.6, -1.5)), t, "hyped", run=True)
+        else:
+            paint(CALEB, SEAT_C1, 0, t, on=False)
+    cam(V(6.4, 0.6, 2.6), V(-1.2, -0.3, 0.9), 22)
 
 
 def s01_open(t):
@@ -494,13 +544,13 @@ def s01_open(t):
             hd = head_pos(CALEB)
             cam(hd + V(1.8, -2.8, -0.3), hd + V(0, 0, -0.35), 28)
         return
-    paint(CALEB, SEAT_C1, 0, t)
     client(LB, SEAT_K1, 180, "smug" if t < tfr else "hyped")
+    paint(CALEB, SEAT_C1, 0, t, who=LB)
     stand(D2, QUEUE[0], 180, "bored", armL=(10, 10), armR=(10, 10))
     if t < tfr - 0.2:
         cam(V(4.2, 0.3, 1.7), V(0, 0, 0.95), 24)
     else:                                                   # french tip, close
-        cam(V(1.7, -0.1, 1.55), V(0, 0.3, 0.85), 28)
+        cam(V(1.5, -0.15, 1.3), V(0, -0.05, 0.85), 24)
 
 
 def s02_line(t):
@@ -511,13 +561,14 @@ def s02_line(t):
     if t > tbook - 0.2:                                     # booking: phones out
         for g in (D2, D3):
             WD.settle(); g.limbs["R"]["sh"].rotation_euler = (math.radians(70), 0, 0); g.limbs["R"]["el"].rotation_euler = (math.radians(80), 0, 0)
-    paint(CALEB, SEAT_C1, 0, t)
     if t > trefs - 0.3:
         client(REFH, SEAT_K1, 180, "hyped")
         WD.settle()
         STR.set_glow(LAMPGLOW.data.materials[0], 6.0 if t > tlamp - 0.2 else 0.5)
+        paint(CALEB, SEAT_C1, 0, t, who=REFH)
     else:
         client(OL[0], SEAT_K1, 180, "smug")
+        paint(CALEB, SEAT_C1, 0, t, who=OL[0])
     if t < tbook + 0.6:                                     # the line, from the front of it
         cam(V(1.4, 9.5, 2.0), V(-1.5, 2.5, 1.2), 22)
     elif t < tlamp - 0.3:
@@ -531,10 +582,15 @@ def s03_chaos(t):
     reset(t)
     tped, tkick, tcoach, tnob = W("03_chaos", "pedicure"), W("03_chaos", "kicker"), W("03_chaos", "coach"), W("03_chaos", "nobody")
     sit_at(KICK, V(0.05, -4.0, 0.62), 90, "hyped" if t > tkick else "bored", armL=(20, 30), armR=(20, 30), elL=10, elR=10, legs=-75, lean=-15)
-    paint(CALEB, SEAT_C2, 0, t)
+    WD.settle()
+    fz = [(o.matrix_world @ Vector(c)) for o in KICK.root.children_recursive if o.type == "MESH" and not o.hide_render for c in o.bound_box]
+    low = [q for q in fz if q.z < 0.12]
+    if low:
+        cx = sum(q.x for q in low) / len(low); cy = sum(q.y for q in low) / len(low)
+        TUB.location = (cx, cy, 0)                          # the tub goes where his feet are: they're in the water
     client(COACH, SEAT_K2, 180, "smug")
+    paint(CALEB, SEAT_C2, 0, t, who=COACH)
     stand(REFH, V(1.1, -1.2), 200, "hyped", armL=(60, 10), armR=(60, -10), elL=40, elR=40)   # admiring his gel
-    lie(LB, -2.4, -1.8, 90, "smug", arms=(160, 30))
     stand(D2, QUEUE[1], 180, "bored", armL=(10, 10), armR=(10, 10)); stand(D3, QUEUE[2], 180, "stare", armL=(10, 10), armR=(10, 10))
     if t < tkick - 0.2:                                     # the fifty yard line, halftime
         cam(V(7.5, -3.5, 3.6), V(0, -0.5, 0.6), 22)
@@ -562,7 +618,7 @@ def s04_fans(t):
             stand(g, tgt, 180, "stare", armL=(10, 10), armR=(10, 10))
     client(COACH, SEAT_K1, 180, "smug")
     if t < tbooked - 0.2:
-        paint(CALEB, SEAT_C1, 0, t)
+        paint(CALEB, SEAT_C1, 0, t, who=COACH)
     else:                                                   # Caleb shows us the book: FULL
         stand(CALEB, V(1.0, -1.3), 120, "smug", armL=(45, -20), elL=70, armR=(45, 20), elR=70)
         WD.settle()
@@ -585,7 +641,7 @@ def goose_scene(t, door_t, enter_t):
     DOORP.rotation_euler = (0, 0, -math.radians(105) * ease(a))
     impact(t, door_t, V(-3.4, 0.0, 1.2), 1.2)
     u = clamp((t - enter_t) / 1.2)
-    gp = V(-3.8, 0.0).lerp(GOOSE_IN, ease(u))
+    gp = V(-3.75, 0.0).lerp(GOOSE_IN, ease(u))
     return gp, u
 
 
@@ -597,6 +653,8 @@ def s05_goose(t):
     blowing = (twh - 0.05 < t < twh + 0.45) or (tshut < t < tshut + 0.5)
     tb = twh - 0.05 if t < tshut else tshut
     waddle(REF, t, gp.x, gp.y, 90, speed=0.5 if u < 1 else 0.0, s=1.4, honk=blowing or (tutah < t < tutah + 0.5))
+    if t < tdoor + 0.35:                                    # behind the closed door: nobody sees him until it bursts
+        REF.location = (0, -3000, -500)
     WHISTLE.scale = (1.15, 1.0, 1.15) if blowing else (1.0, 1.0, 1.0)
     toot(t, blowing, tb)
     froze = t > tdoor + 0.3
@@ -608,8 +666,8 @@ def s05_goose(t):
         hold(BRUSH, CALEB, "R", off=(0, 0, -0.06))
         stand(LB, V(0.6, 1.4), face_to(V(0.6, 1.4), gp), "scared", armL=(70, 10), armR=(70, -10), elL=20, elR=20)
     else:
-        paint(CALEB, SEAT_C1, 0, t)
         client(LB, SEAT_K1, 180, "smug")
+        paint(CALEB, SEAT_C1, 0, t, who=LB)
     if t < tgo - 0.2:                                       # the door
         cam(V(1.5, 0.4, 1.7), V(-3.6, 0.0, 1.4), 24, amp=0.04 if t > tdoor + 0.2 else 0.0, t=t)
     elif t < twh - 0.3:                                     # it's the goose ref. in a Utes shirt.
@@ -650,11 +708,19 @@ def s06_end(t):
             cam(V(5.5, -6.0, 2.6), V(0, 4.0, 1.0), 22)
         return
     # he sits down in the pedicure chair, webbed feet in the tub, and Caleb kneels at the tub
-    waddle(REF, t, 0.25, -4.0, 90, speed=0.0, s=1.4, z=0.42, honk=tped < t < tped + 0.4)
+    waddle(REF, t, 0.6, -4.0, 90, speed=0.0, s=1.4, z=0.42, honk=tped < t < tped + 0.4)
+    WD.settle()
+    MW = REF.matrix_world
+    fL, fR = MW @ Vector((-0.08, 0.06, 0.01)), MW @ Vector((0.08, 0.06, 0.01))
+    fc = (fL + fR) / 2
+    TUB.location = (fc.x, fc.y, 0); TUB.scale = (1.0, 1.0, (fc.z + 0.1) / 0.32)   # tall enough that the water covers his feet
     k_ = math.sin(t * 8)
     CALEB.set_face("sad")
-    CALEB.pose(1.75, -4.0, 270, legL=-80, legR=10, knL=90, knR=100, crouch=0.45, lean=25, armR=(70 + 8 * k_, 10), elR=40, armL=(60, -10), elL=40)
-    hold(BRUSH, CALEB, "R", off=(0, 0, -0.06), rot=(math.radians(30), 0, 0))
+    CALEB.pose(fc.x + 0.38, fc.y, 270, legL=-80, legR=10, knL=90, knR=100, crouch=0.35, lean=38)
+    WD.settle()
+    reach(CALEB, "L", fL + V(0, 0, 0.12), ("pedi", "L"))
+    reach(CALEB, "R", fR + V(0, 0, 0.16), ("pedi", "R"), dab=k_)
+    hold(BRUSH, CALEB, "R", off=(0, 0, -0.06), rot=(math.radians(150), 0, 0))
     if t < tped - 0.2:
         cam(V(3.6, -1.2, 1.6), V(0.8, -4.0, 0.8), 26)
     else:
