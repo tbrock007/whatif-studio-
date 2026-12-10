@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: for i in 1 2 3 4; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; echo "apt retry $i"; sleep 15; done
       - run: pip install requests numpy
       - run: python pipeline/voice.py "episodes/${{ inputs.episode }}" ${{ inputs.lines }}
         env:

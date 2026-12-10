@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: for i in 1 2 3 4; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; echo "apt retry $i"; sleep 15; done
       - run: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install num2words numpy
       - name: force-align the script to the voice -> words.json, then sync report
         run: python pipeline/align.py "episodes/${{ inputs.episode }}"
