@@ -1,0 +1,104 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if the Eagles' tush push never stopped? Fourth and inches! Push! Push! PUSH!",
+  "start": 0.2,
+  "end": 5.884,
+  "pauses": []
+ },
+ {
+  "id": "01_snap",
+  "text": "Hurts takes the snap. Touchdown! But nobody told them to stop. They're still pushing!",
+  "start": 6.134,
+  "end": 13.23,
+  "pauses": [
+   [
+    7.23,
+    7.63
+   ]
+  ]
+ },
+ {
+  "id": "02_stadium",
+  "text": "Through the goal post. Through the wall! Security runs over to stop it. Security is in the pile now!",
+  "start": 13.48,
+  "end": 19.824,
+  "pauses": [
+   [
+    15.54,
+    15.78
+   ],
+   [
+    17.59,
+    17.94
+   ]
+  ]
+ },
+ {
+  "id": "03_street",
+  "text": "Broad Street. They push right through a hoagie shop. Hurts grabs a hoagie. Still pushing!",
+  "start": 20.074,
+  "end": 26.562,
+  "pauses": []
+ },
+ {
+  "id": "04_ocean",
+  "text": "Then they hit the Atlantic. Holy shit, they're pushing underwater! A shark tries to stop it. The shark is in the pile now!",
+  "start": 26.812,
+  "end": 34.749,
+  "pauses": [
+   [
+    28.4,
+    28.7
+   ]
+  ]
+ },
+ {
+  "id": "05_portugal",
+  "text": "Three days later. Portugal. A whole soccer team lines up to stop them. Absolutely not! They're in the pile too!",
+  "start": 34.999,
+  "end": 41.93,
+  "pauses": [
+   [
+    35.98,
+    36.5
+   ],
+   [
+    37.06,
+    37.4
+   ],
+   [
+    39.49,
+    39.69
+   ]
+  ]
+ },
+ {
+  "id": "06_goose",
+  "text": "Then the goose ref rows up. In a rowboat. On grass. Holding! Ten yards! So they push him back ten yards... into Spain.",
+  "start": 42.18,
+  "end": 52.457,
+  "pauses": [
+   [
+    44.31,
+    44.56
+   ],
+   [
+    45.3,
+    45.56
+   ],
+   [
+    46.51,
+    46.87
+   ],
+   [
+    48.75,
+    48.96
+   ],
+   [
+    51.21,
+    51.72
+   ]
+  ]
+ }
+]
