@@ -514,7 +514,7 @@ def s02_season(t):
 
 def s03_hack(t):
     reset(t)
-    tbus, tdrive = W("03_hack", "bus"), W("03_hack", "drive")
+    tbus, tdrive = W("03_hack", "bus"), W("03_hack", "they", 1) + 0.1   # drive-thru starts on the second "They foul him"
     k = size_shaq(t)
     if t < tbus - 0.9:                                             # hack-a-shaq: chops, slaps, a bear hug
         p = V(0, 3.0)
@@ -557,8 +557,8 @@ def s03_hack(t):
         OPP[1].set_face("smug")
         OPP[1].pose(kp.x, kp.y, 90, legR=lerp(-30, 70, clamp(kk * 4)) if kk < 0.4 else -30, knR=10, armL=(40, 20), armR=(40, 20), lean=-6)
         impact(t, math.floor(t * 2.2) / 2.2 + 0.11, V(wp.x - 0.2, wp.y, 0.35), 0.6, 0.15)
-        mid = (V(kp.x, kp.y) + SHAQ.root.location) / 2
-        cam(V(mid.x - 4.6, mid.y - 2.4, 2.4), V(mid.x, mid.y, 0.7), 22)
+        mid = V(cp.x - 0.35, cp.y + 0.6)                           # whole car, the kicker and Shaq in the seat
+        cam(V(mid.x - 6.2, mid.y - 1.2, 2.6), V(mid.x, mid.y, 0.7), 20)
 
 
 def s04_kid(t):
