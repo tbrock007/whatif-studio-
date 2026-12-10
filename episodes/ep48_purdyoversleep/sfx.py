@@ -227,7 +227,6 @@ def engine(t0, dur, f=55, gain=0.08):
 
 for k in range(3):
     snore(0.3 + k * 1.6)
-noise(Wt("01_wake", "fuck") - 0.05, 0.5, 300, 3000, 0.0, 0.0, 0.0)
 crunch(Wt("01_wake", "falls") + 0.3, 0.8)
 tone(Wt("02_uber", "calls") - 0.1, 1400, 0.12, 0.05); tone(Wt("02_uber", "calls") + 0.1, 1400, 0.12, 0.05)
 engine(Wt("02_uber", "calls") + 0.5, LS["03_greenbay"] - Wt("02_uber", "calls") - 0.6, 50, 0.06)
