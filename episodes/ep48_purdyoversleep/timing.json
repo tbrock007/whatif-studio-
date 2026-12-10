@@ -1,0 +1,129 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Brock Purdy overslept on Super Bowl Sunday? Kickoff is in thirty minutes!",
+  "start": 0.2,
+  "end": 5.393,
+  "pauses": [
+   [
+    3.39,
+    3.65
+   ]
+  ]
+ },
+ {
+  "id": "01_wake",
+  "text": "His alarm never went off. He opens one eye. Looks at the clock. Oh, fuck! He falls out of bed!",
+  "start": 5.643,
+  "end": 12.782,
+  "pauses": [
+   [
+    7.37,
+    7.9
+   ],
+   [
+    8.88,
+    9.19
+   ],
+   [
+    10.2,
+    10.61
+   ]
+  ]
+ },
+ {
+  "id": "02_uber",
+  "text": "No time to change. He calls an Uber. The driver is a fucking raccoon. And the raccoon takes him to the wrong stadium.",
+  "start": 13.032,
+  "end": 20.966,
+  "pauses": [
+   [
+    14.07,
+    14.26
+   ],
+   [
+    15.32,
+    15.63
+   ],
+   [
+    18.99,
+    19.2
+   ]
+  ]
+ },
+ {
+  "id": "03_greenbay",
+  "text": "Green Bay. In a blizzard. This isn't even the right fucking state! The cheeseheads are just staring at him.",
+  "start": 21.216,
+  "end": 28.172,
+  "pauses": [
+   [
+    21.88,
+    22.28
+   ],
+   [
+    23.08,
+    23.6
+   ],
+   [
+    25.96,
+    26.35
+   ]
+  ]
+ },
+ {
+  "id": "04_plow",
+  "text": "So he steals a snow plow. Ninety miles an hour on the highway! Snow everywhere! He takes out a billboard!",
+  "start": 28.422,
+  "end": 35.547,
+  "pauses": [
+   [
+    30.2,
+    30.39
+   ]
+  ]
+ },
+ {
+  "id": "05_goose",
+  "text": "Then, sirens. Oh no. The goose is a cop now! Ticket for speeding, littering and being a Niner!",
+  "start": 35.797,
+  "end": 43.138,
+  "pauses": [
+   [
+    36.22,
+    36.48
+   ],
+   [
+    37.19,
+    37.46
+   ],
+   [
+    38.15,
+    38.45
+   ]
+  ]
+ },
+ {
+  "id": "06_tunnel",
+  "text": "He bursts out of the tunnel at kickoff. Holy shit, he's in his pajamas! He's playing the Super Bowl in fucking Crocs!",
+  "start": 43.388,
+  "end": 50.41,
+  "pauses": []
+ },
+ {
+  "id": "07_end",
+  "text": "First play. He runs it in. Touchdown! Then he lies down in the end zone and goes back to sleep.",
+  "start": 50.66,
+  "end": 57.166,
+  "pauses": [
+   [
+    51.35,
+    51.58
+   ],
+   [
+    53.67,
+    53.92
+   ]
+  ]
+ }
+]
