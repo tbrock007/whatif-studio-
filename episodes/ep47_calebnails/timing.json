@@ -1,0 +1,92 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Caleb Williams opened a nail salon inside Soldier Field? During games! Mid drive!",
+  "start": 0.2,
+  "end": 6.146,
+  "pauses": [
+   [
+    3.89,
+    4.14
+   ]
+  ]
+ },
+ {
+  "id": "01_open",
+  "text": "Second and eight. Caleb calls timeout. He's got a client. The middle linebacker wants a French tip.",
+  "start": 6.396,
+  "end": 13.066,
+  "pauses": [
+   [
+    7.08,
+    7.37
+   ],
+   [
+    8.62,
+    8.93
+   ]
+  ]
+ },
+ {
+  "id": "02_line",
+  "text": "Next drive, there's a line. The whole defense is booking appointments. The refs want gel! The ref is under the lamp!",
+  "start": 13.316,
+  "end": 20.305,
+  "pauses": [
+   [
+    14.9,
+    15.11
+   ],
+   [
+    18.66,
+    18.85
+   ]
+  ]
+ },
+ {
+  "id": "03_chaos",
+  "text": "By halftime there's a pedicure tub on the fifty. The kicker is soaking his feet! The coach is getting acrylics! Nobody is playing football!",
+  "start": 20.555,
+  "end": 29.024,
+  "pauses": []
+ },
+ {
+  "id": "04_fans",
+  "text": "Fans are coming down from the stands. The wait is three quarters long. Caleb is booked through the playoffs.",
+  "start": 29.274,
+  "end": 35.67,
+  "pauses": []
+ },
+ {
+  "id": "05_goose",
+  "text": "Then the salon door flies open. It's the goose ref. In a Utah Utes shirt! He blows the whistle! He shuts the whole damn thing down!",
+  "start": 35.92,
+  "end": 46.419,
+  "pauses": [
+   [
+    42.1,
+    42.31
+   ]
+  ]
+ },
+ {
+  "id": "06_end",
+  "text": "He flips the polish table. Everybody back on the field. Then he sits down... and asks Caleb for a pedicure.",
+  "start": 46.669,
+  "end": 55.355,
+  "pauses": [
+   [
+    49.83,
+    50.38
+   ],
+   [
+    51.84,
+    52.09
+   ],
+   [
+    54.0,
+    54.19
+   ]
+  ]
+ }
+]
