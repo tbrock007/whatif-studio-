@@ -1,0 +1,113 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Lane Kiffin called every play on Twitter? During the game!",
+  "start": 0.2,
+  "end": 4.176,
+  "pauses": [
+   [
+    2.81,
+    3.19
+   ]
+  ]
+ },
+ {
+  "id": "01_tweet1",
+  "text": "First down. He pulls out his phone. Tweets: running back, up the middle. The whole defense reads it. Stuffed.",
+  "start": 4.426,
+  "end": 12.137,
+  "pauses": [
+   [
+    5.05,
+    5.29
+   ],
+   [
+    6.26,
+    6.57
+   ],
+   [
+    7.08,
+    7.46
+   ],
+   [
+    8.08,
+    8.27
+   ],
+   [
+    8.88,
+    9.09
+   ]
+  ]
+ },
+ {
+  "id": "02_tweet2",
+  "text": "Second down. He tweets: deep ball. Six guys are already standing in the end zone! Picked off!",
+  "start": 12.387,
+  "end": 19.099,
+  "pauses": [
+   [
+    13.04,
+    13.28
+   ],
+   [
+    13.89,
+    14.09
+   ],
+   [
+    14.88,
+    15.07
+   ],
+   [
+    17.92,
+    18.11
+   ]
+  ]
+ },
+ {
+  "id": "03_subtweet",
+  "text": "So he starts subtweeting the defense. Some linebackers can't read. The linebacker reads it! He's crying on the field!",
+  "start": 19.349,
+  "end": 27.34,
+  "pauses": [
+   [
+    23.45,
+    23.92
+   ]
+  ]
+ },
+ {
+  "id": "04_ratio",
+  "text": "Then the defensive coordinator quote tweets him. Kiffin gets ratioed! In his own fucking stadium!",
+  "start": 27.59,
+  "end": 34.569,
+  "pauses": []
+ },
+ {
+  "id": "05_leave",
+  "text": "Fourth quarter, down three. One more tweet. Thank you, LSU. He's leaving! Mid game! For another school!",
+  "start": 34.819,
+  "end": 43.343,
+  "pauses": [
+   [
+    37.4,
+    37.83
+   ],
+   [
+    39.0,
+    39.33
+   ]
+  ]
+ },
+ {
+  "id": "06_end",
+  "text": "He walks across the field and starts coaching the other team. Then the goose ref slaps the phone right out of his hand.",
+  "start": 43.593,
+  "end": 50.235,
+  "pauses": [
+   [
+    46.39,
+    46.6
+   ]
+  ]
+ }
+]
