@@ -307,7 +307,8 @@ cube((0.3, 0.06, 0.07), (0, 0.18, 0.66), _rd, RAC)
 for sx in (-1, 1):
     sphere(0.03, (sx * 0.06, 0.21, 0.665), WHT, RAC); sphere(0.016, (sx * 0.06, 0.235, 0.665), INK, RAC)
     cyl(0.05, 0.1, (sx * 0.1, 0.03, 0.8), _rg, RAC, 6)
-    sphere(0.05, (sx * 0.15, 0.32, 0.46), _rd, RAC)                                      # little black hands on the wheel
+    sphere(0.05, (sx * 0.14, 0.4, 0.72), _rd, RAC)                                       # little black paws up on the wheel
+    a_ = cyl(0.035, 0.36, (sx * 0.15, 0.24, 0.6), _rg, RAC, 6); a_.rotation_euler = (math.radians(-50), 0, 0)
 sphere(0.07, (0, 0.2, 0.58), _rl, RAC); sphere(0.025, (0, 0.27, 0.6), INK, RAC)
 for k in range(5):
     c_ = cyl(0.07, 0.12, (0, -0.2 - 0.11 * k, 0.15 + 0.03 * k), (_rg, _rd)[k % 2], RAC, 8); c_.rotation_euler = (math.radians(70), 0, 0)
@@ -401,7 +402,10 @@ PLOW_PARK = V(GX + 6.5, GY + 2.0)
 
 # ================================================================ vehicles
 UBER = STR.Car("uber", "sedan", color=(0.12, 0.12, 0.14))
-STR.wheel(UBER)
+UWHEEL = STR.wheel(UBER)                                            # raccoon-sized: down and in, right at his paws
+_sx, _sy, _sz = UBER.seat
+UWHEEL.location = (_sx, _sy + 0.33, _sz + 0.6); UWHEEL.scale = (0.85, 0.85, 0.85); UWHEEL.rotation_euler = (math.radians(60), 0, 0)
+_col = cyl(0.025, 0.45, (_sx, _sy + 0.55, _sz + 0.5), M("column", (0.06, 0.06, 0.07)), UBER.root, 8); _col.rotation_euler = (math.radians(-60), 0, 0)
 PLOW = STR.Car("plow", "truck", color=(0.95, 0.5, 0.08))
 STR.wheel(PLOW)
 _bl = empty("blade"); _bl.parent = PLOW.root; _bl.location = (0, PLOW.L / 2 + 0.55, 0)
@@ -499,12 +503,29 @@ def on_back(g, top_z):
     WD.settle()
 
 
+def head_box(g):
+    WD.settle()
+    ps = [(o.matrix_world @ Vector(c)) for o in [g.head] + list(g.head.children_recursive) if o.type == "MESH" and not o.hide_render for c in o.bound_box]
+    return ps
+
+
 def in_bed(g, ex):
     lie(g, BRX - 0.55, BRY + 2.2, 270, ex, arms=(10, 20))
     on_back(g, 0.63)
-    hd = head_pos(g)
-    g.root.location.x += (BRX - 1.62) - hd.x                       # head on the pillow, clear of the headboard
+    back_of_head = min(q.x for q in head_box(g))                  # the real head mesh, not a standing-height guess
+    g.root.location.x += (BRX - 1.9) - back_of_head                # crown on the pillow, a clear gap to the headboard (x=-1.99)
     WD.settle()
+
+
+def one_eye(g, base="flop", open_="shocked", side=1):
+    """closed face, except the eye on `side` (+1 = his left on screen) pops open"""
+    g.set_face(base)
+    for o in g.faces[base]:
+        if "_eye" in o.name and o.location.x * side > 0:
+            o.hide_render = True
+    for o in g.faces[open_]:
+        if "_eye" in o.name and o.location.x * side > 0:
+            o.hide_render = False
 
 
 def zzz(t, p):
@@ -531,7 +552,9 @@ def s01_wake(t):
     reset(t)
     teye, tclock, tfuck, tfall = W("01_wake", "eye"), W("01_wake", "clock"), W("01_wake", "fuck"), W("01_wake", "falls")
     if t < tfuck - 0.15:
-        in_bed(PURDY, "shocked" if t > teye else "flop")
+        in_bed(PURDY, "flop")
+        if t > teye:
+            one_eye(PURDY)                                          # just the one eye
         if t < teye:
             zzz(t, head_pos(PURDY))
         if t < tclock - 0.2:
@@ -570,7 +593,7 @@ def s02_uber(t):
     if t < trac - 0.3:                                      # the car pulls up the road
         cam(V(HX + 4.5, y + 7.0, 1.4), V(HX - 2.0, y, 1.0), 24)
     elif t < twrong - 0.2:                                  # the driver: a fucking raccoon
-        cam(sp + V(-2.6, 0.9, 0.6), sp + V(0.4, 0.0, 0.5), 30)          # through the open driver's window
+        cam(sp + V(-2.3, 1.1, 1.05), sp + V(0.3, 0.2, 0.45), 30)         # through the open driver window, a touch above
     else:
         cam(V(HX + 5.0, y - 3.0, 2.0), V(HX - 2.0, y + 2.0, 1.0), 24)
 
