@@ -292,7 +292,7 @@ cube((0.34, 0.2, 0.025), (0, 0.2, -0.02), _vm, VISOR)
 on_head(KIFF, VISOR, V(0, 0.03, -0.09))                                 # band round the crown, brim out front
 RVIS = empty("rvisor")                                                   # the other team's visor he puts on at the end
 cyl(0.2, 0.06, (0, 0, 0), M("rvisorm", ORD), RVIS, 18); cube((0.34, 0.2, 0.025), (0, 0.2, -0.02), M("rvisorm", ORD), RVIS)
-RVIS.location = (0, -3000, -500)
+on_head(KIFF, RVIS, V(0, 0.03, -0.09))
 
 TPL = goose_template(); REFT = goose_template("refgoose_tpl", ref=True)
 GOOSE = hero_goose(REFT, "goose")
@@ -330,11 +330,13 @@ BASESC = {o.name: tuple(o.scale) for o in PROPS}
 def reset(t):
     for p in PEOPLE:
         p.root.location = (0, -3000, -500); p.root.rotation_mode = "XYZ"; p.root.rotation_euler = (0, 0, 0); p.root.scale = (1, 1, 1)
-    park(*PROPS, GOOSE, KPHONE, RVIS, *DPHONES)
+    park(*PROPS, GOOSE, KPHONE, *DPHONES)
     for o in PROPS:
         o.scale = BASESC[o.name]; o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, 0)
     for o in [VISOR] + list(VISOR.children):
         o.hide_render = False
+    for o in [RVIS] + list(RVIS.children):
+        o.hide_render = True
 
 
 def fwd(face):
@@ -421,7 +423,7 @@ def offense(t):
 
 def kiff_cam(t, back=1.8):
     hd = head_pos(KIFF)
-    cam(hd + V(-back, -0.9, 0.0), hd + V(0, 0, -0.3), 28)
+    cam(hd + V(-back * 1.4, -1.2, 0.2), hd + V(0, 0, 0.25), 28)
 
 
 # ================================================================ shots
@@ -541,17 +543,17 @@ def s06_end(t):
     sp = V(-HW + 0.6, -2.0)                                  # the other sideline now, in the other team's visor
     for o in [VISOR] + list(VISOR.children):
         o.hide_render = True
+    for o in [RVIS] + list(RVIS.children):
+        o.hide_render = False
     if t < tslap - 0.1:
         kiff_phone(t, "smug", at=sp, face=90)
     else:
         KIFF.set_face("shocked"); KIFF.pose(sp.x, sp.y, 90, armL=(60, 30), armR=(60, -30), elL=40, elR=40)
     WD.settle()
-    top, wid = head_top(KIFF)
-    RVIS.location = top + V(0, 0, -0.09); RVIS.rotation_euler = (0, 0, math.radians(-90)); RVIS.scale = (wid / 0.4 * 1.08, wid / 0.4 * 1.08, 1.0)
-    DC.set_face("shocked"); DC.pose(sp.x, sp.y + 1.2, 90, armL=(40, 30), armR=(40, -30), elL=60, elR=60)
+    DC.set_face("shocked"); DC.pose(sp.x - 0.9, sp.y + 1.1, 90, armL=(40, 30), armR=(40, -30), elL=60, elR=60)
     if t > tgoose - 0.4:
         u = clamp((t - tgoose + 0.4) / 1.0)
-        gp = V(sp.x + 3.5, sp.y - 1.5).lerp(V(sp.x + 0.75, sp.y - 0.15), ease(u))
+        gp = V(sp.x + 3.5, sp.y - 1.5).lerp(V(sp.x + 0.75, sp.y - 1.15), ease(u))
         slapping = 0 <= t - tslap < 0.35
         waddle(GOOSE, t, gp.x, gp.y, face_to(gp, sp), speed=0.5 if u < 1 else 0.0, s=1.4, honk=slapping or t > tslap + 0.6)
         if slapping:
@@ -564,7 +566,7 @@ def s06_end(t):
     if t < tgoose - 0.4:
         cam(V(sp.x + 3.5, sp.y - 2.5, 1.9), V(sp.x, sp.y + 0.5, 1.3), 24)
     else:
-        cam(V(sp.x + 3.2, sp.y - 2.2, 1.6), V(sp.x + 0.4, sp.y, 1.1), 24, amp=0.05 if t > tslap else 0.0, t=t)
+        cam(V(sp.x + 3.8, sp.y + 1.4, 1.7), V(sp.x + 0.2, sp.y - 0.25, 1.1), 22, amp=0.05 if t > tslap else 0.0, t=t)
 
 
 SHOTS_ = [("s00_hook", None, s00_hook), ("s01_tweet1", "01_tweet1", s01_tweet1), ("s02_tweet2", "02_tweet2", s02_tweet2),
