@@ -239,7 +239,7 @@ class Car:
             for sx in (-1, 1):
                 for sy in (-1, 1):
                     cube((0.09, 0.09, CH), (sx * W * 0.43, CO + sy * CL * 0.47, zc + CH / 2), body, r)
-            rw = cube((W * 0.84, 0.05, CH * 0.95), (0, CO - CL / 2 - 0.05, zc + CH / 2), glass, r); rw.rotation_euler = (math.radians(25), 0, 0)
+            rw = cube((W * 0.84, 0.05, CH * 0.95), (0, CO - CL / 2 - 0.05, zc + CH / 2), glass, r); rw.rotation_euler = (math.radians(-25), 0, 0)   # top leans in (+y) toward the cabin
             if tint:   # background traffic: dark side glass so the empty cabins don't read
                 dk = smat("tint", (0.08, 0.1, 0.13), ST, gloss=True)
                 for sx in (-1, 1):
@@ -250,7 +250,7 @@ class Car:
                 cube((W * 0.32, 0.35, 0.5), (sx * W * 0.22, CO - 0.45, zc + 0.12), trim, r)
             cube((W * 0.84, 0.9, 0.35), (0, CO - CL / 2 + 0.2, zc + 0.05), trim, r)
         ws = cube((W * 0.84, 0.05, CH * (1.05 if roof else 0.75)), (0, CO + CL / 2 + 0.05, zc + CH * (0.5 if roof else 0.36)), glass, r)
-        ws.rotation_euler = (math.radians(-28), 0, 0)
+        ws.rotation_euler = (math.radians(28), 0, 0)    # top leans back (-y) into the roof, like a real windshield
         self.wheels = []
         for sx in (-1, 1):
             for sy in (-1, 1):

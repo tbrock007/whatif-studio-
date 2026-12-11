@@ -269,17 +269,34 @@ CHZ = [BG(f"chz{k}", 1.78, dict(jersey=(OGR, OGD, OGR)[k], trim=(OGD, OGR, OGD)[
        for k in range(3)]
 PEOPLE = [PURDY] + TM + OPP + CHZ
 WD.settle()
-_cheese = M("cheese", (1.0, 0.8, 0.15))
-for g in CHZ:                                                   # cheese wedge hats, riding on the head
-    g.pose(0, 0, 0); WD.settle()
-    hp = head_of(g)
-    anchor = getattr(g, "head", None) or g.torso
-    w_ = cyl(0.28, 0.2, (0, 0, 0), _cheese, None, 3)
-    w_.matrix_world = Matrix.Translation(hp + V(0, 0, 0.22)) @ Matrix.Rotation(math.pi / 2, 4, "X")
+_cheese = M("cheese", (1.0, 0.8, 0.15)); _hole = M("cheesehole", (0.85, 0.62, 0.08))
+
+
+def wedge(name, w, d, h, mat):
+    """a cheese wedge: triangle cross-section in y-z (flat base, peak up), extruded along x"""
+    me = bpy.data.meshes.new(name)
+    v = [(-w / 2, -d / 2, 0), (-w / 2, d / 2, 0), (-w / 2, -d * 0.1, h), (w / 2, -d / 2, 0), (w / 2, d / 2, 0), (w / 2, -d * 0.1, h)]
+    f = [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]
+    me.from_pydata(v, [], f); me.update(); me.materials.append(mat)
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def head_top(g):
     WD.settle()
-    mw = w_.matrix_world.copy(); w_.parent = anchor; w_.matrix_parent_inverse = anchor.matrix_world.inverted(); w_.matrix_world = mw
-    for k in range(3):
-        sphere(0.035, (0.05 * (k - 1), 0.1, 0.02 * k), M("cheesehole", (0.85, 0.62, 0.08)), w_)
+    ps = [(o.matrix_world @ Vector(c)) for o in [g.head] + list(g.head.children_recursive) if o.type == "MESH" and not o.hide_render for c in o.bound_box]
+    return Vector((sum(q.x for q in ps) / len(ps), sum(q.y for q in ps) / len(ps), max(q.z for q in ps))), max(q.x for q in ps) - min(q.x for q in ps)
+
+
+for k, g in enumerate(CHZ):                                         # cheesehead hats, fitted to each head and riding on it
+    g.pose(0, 0, 0); WD.settle()
+    top, wid = head_top(g)
+    w_ = wedge(f"cheesehat{k}", wid * 1.15, wid * 0.95, wid * 0.55, _cheese)
+    w_.location = top - Vector((0, 0, wid * 0.12))
+    for j in range(3):
+        sphere(0.03, (wid * (0.3 * (j - 1)), -wid * 0.3, wid * 0.12 + 0.03 * j), _hole, w_)
+    WD.settle()
+    mw = w_.matrix_world.copy(); w_.parent = g.head; w_.matrix_parent_inverse = g.head.matrix_world.inverted(); w_.matrix_world = mw
 
 # ---- the raccoon (Uber driver)
 RAC = empty("raccoon")
@@ -301,8 +318,8 @@ RAC.location = (0, -3000, -500)
 TPL = goose_template(); COP = hero_goose(TPL, "cop_goose")
 TPL.location = (0, -3000, -500)
 _navy = M("copnavy", (0.08, 0.1, 0.25))
-CAP = empty("copcap"); CAP.parent = COP; CAP.location = (0, 0.43, 1.33)
-cyl(0.13, 0.1, (0, 0, 0.0), _navy, CAP, 12); cube((0.2, 0.14, 0.02), (0, 0.13, -0.04), _navy, CAP)
+CAP = empty("copcap"); CAP.parent = COP; CAP.location = (0, 0.42, 1.3)
+cyl(0.125, 0.09, (0, 0, 0.0), _navy, CAP, 12); cube((0.2, 0.12, 0.02), (0, 0.13, -0.035), _navy, CAP); cube((0.255, 0.255, 0.025), (0, 0, -0.04), M("capband", (0.05, 0.05, 0.08)), CAP)
 sphere(0.03, (0, 0.13, 0.03), M("badge", (0.95, 0.8, 0.2)), CAP)
 _bd = cube((0.08, 0.02, 0.1), (0, 0.42, 0.78), M("badge", (0.95, 0.8, 0.2)), COP)
 TICKET = cube((0.12, 0.01, 0.2), (0, -3000, -500), M("ticket", (0.98, 0.98, 0.95)))
@@ -396,6 +413,8 @@ for sx in (-1, 1):
 LBR = cube((0.5, 0.25, 0.14), (-0.27, -0.15, 1.6), STR.glow("lbr", (1.0, 0.05, 0.05), 4.0), COPCAR.root)
 LBB = cube((0.5, 0.25, 0.14), (0.27, -0.15, 1.6), STR.glow("lbb", (0.1, 0.3, 1.0), 4.0), COPCAR.root)
 CARS = [UBER, PLOW, COPCAR]
+_K = STR.CAR_KINDS
+CAR_DIMS = {k: (_K[k][3][0], _K[k][3][1], _K[k][5] + _K[k][2] + _K[k][3][1]) for k in ("sedan", "truck")}   # cabin length, cabin height, roof underside z
 
 # --- the inflatable tunnel at the +y end of the Super Bowl field, mouth facing -y
 TUN = empty("tunnel"); TUN.location = (0, ENDY + 1.0, 0)
@@ -445,6 +464,20 @@ def seat_side(person, car, side=1, ex=None, **kw):
         person.set_face(ex)
     a = dict(armL=(70, 10), armR=(70, 10), elL=40, elR=40, lean=0.0); a.update(kw)
     person.pose(p.x, p.y, face, z=p.z + 0.12 - person.base_h, legL=-85, legR=-85, knL=80, knR=80, **a)
+    fit_in_car(person, car)
+
+
+def fit_in_car(g, car):
+    """if a seated person's head would poke through the roof, sink them into the seat until it clears"""
+    if car.kind not in ("sedan", "truck"):
+        return
+    WD.settle()
+    _, CH_, _ = CAR_DIMS[car.kind]
+    roof_z = car.root.location.z + CAR_DIMS[car.kind][2] - 0.07
+    top = max((o.matrix_world @ Vector(c)).z for o in g.root.children_recursive if o.type == "MESH" and not o.hide_render for c in o.bound_box)
+    if top > roof_z - 0.04:
+        g.root.location.z -= top - (roof_z - 0.04)
+        WD.settle()
 
 
 def snowfall(t, c, w=9.0, h=6.0, d=9.0):
@@ -466,6 +499,14 @@ def on_back(g, top_z):
     WD.settle()
 
 
+def in_bed(g, ex):
+    lie(g, BRX - 0.55, BRY + 2.2, 270, ex, arms=(10, 20))
+    on_back(g, 0.63)
+    hd = head_pos(g)
+    g.root.location.x += (BRX - 1.62) - hd.x                       # head on the pillow, clear of the headboard
+    WD.settle()
+
+
 def zzz(t, p):
     for k, o in enumerate(ZZ):
         a = (t * 0.6 + k / 3) % 1.0
@@ -477,8 +518,7 @@ def zzz(t, p):
 def s00_hook(t):
     reset(t)
     tk = W("00_hook", "kickoff")
-    lie(PURDY, BRX - 0.55, BRY + 2.2, 270, "flop", arms=(10, 20))     # asleep on his back
-    on_back(PURDY, 0.63)
+    in_bed(PURDY, "flop")                                           # asleep on his back
     zzz(t, head_pos(PURDY))
     if t < tk - 0.2:
         u = ease(clamp(t / 3.0))
@@ -491,13 +531,12 @@ def s01_wake(t):
     reset(t)
     teye, tclock, tfuck, tfall = W("01_wake", "eye"), W("01_wake", "clock"), W("01_wake", "fuck"), W("01_wake", "falls")
     if t < tfuck - 0.15:
-        lie(PURDY, BRX - 0.55, BRY + 2.2, 270, "stare" if t > teye else "flop", arms=(10, 20))
-        on_back(PURDY, 0.63)
+        in_bed(PURDY, "shocked" if t > teye else "flop")
         if t < teye:
             zzz(t, head_pos(PURDY))
         if t < tclock - 0.2:
             hd = head_pos(PURDY)
-            cam(hd + V(0.5, -0.9, 1.1), hd, 28)
+            cam(hd + V(0.35, -0.25, 1.25), hd, 30)                   # straight down onto his face: eyes snap open
         else:
             cam(CLOCK_AT + V(0.15, -0.65, 0.1), CLOCK_AT, 30)
     elif t < tfall - 0.1:                                    # OH FUCK: bolt upright
@@ -531,7 +570,7 @@ def s02_uber(t):
     if t < trac - 0.3:                                      # the car pulls up the road
         cam(V(HX + 4.5, y + 7.0, 1.4), V(HX - 2.0, y, 1.0), 24)
     elif t < twrong - 0.2:                                  # the driver: a fucking raccoon
-        cam(sp + V(-1.7, 0.7, 0.55), sp + V(0.35, 0.0, 0.5), 26)
+        cam(sp + V(-2.6, 0.9, 0.6), sp + V(0.4, 0.0, 0.5), 30)          # through the open driver's window
     else:
         cam(V(HX + 5.0, y - 3.0, 2.0), V(HX - 2.0, y + 2.0, 1.0), 24)
 
@@ -625,14 +664,20 @@ def s05_goose(t):
     if t < tcop - 0.3:                                       # sirens behind him
         cam(V(HX - 4.0, yP + 6.0, 2.0), V(HX + 3.2, yP - 5.0, 1.2), 22)
         return
-    u = clamp((t - tcop + 0.3) / 0.9)
+    # he struts up from the cruiser, stops at the window, and honks out each charge as the ticket gets longer
+    u = clamp((t - tcop + 0.3) / 1.1)
     q = V(HX + 1.0, yP - 6.0).lerp(gp, ease(u))
-    waddle(COP, t, q.x, q.y, face_to(q, sp) if u < 1 else 90, speed=0.5 if u < 1 else 0.0, s=1.35, honk=tniner - 0.1 < t < tniner + 0.5)
-    if t > tticket - 0.2:                                    # the ticket: and it keeps on printing
+    charges = [W("05_goose", "speeding"), W("05_goose", "littering"), tniner]
+    honking = any(c - 0.05 < t < c + 0.35 for c in charges)
+    waddle(COP, t, q.x, q.y, face_to(q, sp) if u < 1 else 90, speed=0.7 if u < 1 else 0.0, s=1.35, honk=honking)
+    if u >= 1 and not honking:                               # little head-bob nod while he writes
+        COP.rotation_euler.x = math.radians(6 * math.sin(t * 7))
+    if t > tticket - 0.2:
         WD.settle()
-        a = clamp((t - tticket + 0.2) / 2.0)
-        bp = COP.matrix_world @ Vector((0, 0.6, 0.95))
-        TICKET.location = bp + V(0.05, 0, -0.12 * (1 + 6 * a)); TICKET.scale = (0.12, 0.01, 0.2 * (1 + 6 * a))
+        n = 1 + sum(1 for c in charges if t > c)
+        ln = 0.2 * (1 + 2.2 * (n - 1) + 0.6 * clamp((t - tticket) / 0.6))
+        bp = COP.matrix_world @ Vector((0.12, 0.62, 0.98))      # held out in front of the beak
+        TICKET.location = bp + V(0, 0, -ln / 2 + 0.1); TICKET.scale = (0.12, 0.01, ln)
     if t < tticket - 0.2:
         cam(V(sp.x - 1.5, sp.y + 3.6, 1.7), V(sp.x - 1.0, sp.y - 0.3, 1.2), 24)
     else:                                                    # side-on: the cop goose, the ticket, Purdy in the cab
