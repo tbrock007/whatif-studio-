@@ -471,7 +471,7 @@ def s03_goat(t):
         else:
             BALL.location = SCRIM + V(0, 0.45, 0.2); BALL.rotation_euler = (math.pi / 2, 0, 0)
         if t < treal + 0.4:
-            cam(V(QBSPOT.x + 2.3, QBSPOT.y + 0.4, 1.3), V(QBSPOT.x, QBSPOT.y - 0.2, 0.9), 28)    # a real goat, side-on
+            cam(V(QBSPOT.x + 3.4, QBSPOT.y + 1.2, 1.4), V(QBSPOT.x, QBSPOT.y - 0.3, 0.9), 26)    # a real goat, side-on
         else:
             side_cam(t, d=4.5, h=2.0)
     else:
@@ -495,7 +495,7 @@ def s04_robot(t):
     if t < thits:
         stand(ROBOT, QBSPOT, 180, "stare", crouch=0.1, armL=(50, 10), armR=(50, -10), elL=40, elR=40)
         if t < tten + 0.5:
-            hd = head_pos(ROBOT); cam(hd + V(1.9, -2.3, 0.5), hd + V(0, 0, -0.35), 28)
+            hd = head_pos(ROBOT); park(CTR.root, *[o.root for o in OL]); cam(hd + V(1.9, -2.3, 0.5), hd + V(0, 0, -0.35), 28)
         else:
             side_cam(t)
         return
@@ -516,6 +516,7 @@ def s04_robot(t):
         BALL.location = WD.ball_arc(head_pos(ROBOT) + V(0, 0.2, 0.2), cp + V(0, 0, 2.0), u, 2.5)
     for k, o in enumerate(SPARK):
         o.location = head_pos(ROBOT) + V(0.3 * math.sin(t * 20 + k), 0.3 * math.cos(t * 17 + k), 0.2 + 0.2 * math.sin(t * 13 + k))
+    park(CTR.root, *[o.root for o in OL])
     cam(V(QBSPOT.x - 2.2, QBSPOT.y - 3.2, 2.6), V(QBSPOT.x + 1.0, QBSPOT.y + 4.5, 1.3), 22)    # over his shoulder: straight to the other team
 
 
@@ -535,7 +536,8 @@ def s05_goose(t):
     if t < tcrowd - 0.3:
         cam(hp + V(5.5, -7.5, 2.2), hp + V(0, 0, 3.6), 18)                       # the goose under the cloud
     else:                                                    # the goose, honking at the sky, untouchable
-        cam(hp + V(1.4, -1.9, 1.3), hp + V(0, 0, -0.1), 26, amp=0.03, t=t)
+        park(CTR.root, *[o.root for o in OL])                # line out of the close-up so they don't block the goose
+        cam(hp + V(1.4, -1.9, 1.0), hp + V(0, 0, -0.15), 26, amp=0.03, t=t)
 
 
 def s06_end(t):
@@ -557,7 +559,8 @@ def s06_end(t):
         cam(V(QBSPOT.x + 6.0, QBSPOT.y + 3.0, 3.4), V(QBSPOT.x, QBSPOT.y - 4.5, 1.0), 22)
     else:
         hp = goose_head()
-        cam(hp + V(1.4, -2.0, 1.3), hp + V(0, 0, -0.1), 26)
+        park(CTR.root, *[o.root for o in OL])
+        cam(hp + V(1.4, -2.0, 1.0), hp + V(0, 0, -0.15), 26)
 
 
 SHOTS_ = [("s00_hook", None, s00_hook), ("s01_qb1", "01_qb1", s01_qb1), ("s02_qb2", "02_qb2", s02_qb2), ("s03_goat", "03_goat", s03_goat),
