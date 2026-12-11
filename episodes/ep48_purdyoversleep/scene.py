@@ -401,11 +401,46 @@ _gbs = sign_text("GREEN BAY", 1.5, (1.0, 0.8, 0.15), (GX, GY + 13.45, 5.2))
 PLOW_PARK = V(GX + 6.5, GY + 2.0)
 
 # ================================================================ vehicles
-UBER = STR.Car("uber", "sedan", color=(0.12, 0.12, 0.14))
-UWHEEL = STR.wheel(UBER)                                            # raccoon-sized: down and in, right at his paws
+UBER = STR.Car("uber", "sedan", color=(0.12, 0.12, 0.14), roof=False)       # open top: you can see right in
+_uw = STR.wheel(UBER)
+for _o in [_uw] + list(_uw.children_recursive):                       # replaced by a cleaner raccoon-sized wheel below
+    _o.hide_render = True
 _sx, _sy, _sz = UBER.seat
-UWHEEL.location = (_sx, _sy + 0.33, _sz + 0.6); UWHEEL.scale = (0.85, 0.85, 0.85); UWHEEL.rotation_euler = (math.radians(60), 0, 0)
-_col = cyl(0.025, 0.45, (_sx, _sy + 0.55, _sz + 0.5), M("column", (0.06, 0.06, 0.07)), UBER.root, 8); _col.rotation_euler = (math.radians(-60), 0, 0)
+_wm, _hm = M("swheel", (0.08, 0.08, 0.09)), M("swhub", (0.55, 0.56, 0.6))
+UWHEEL = empty("uwheel"); UWHEEL.parent = UBER.root
+UWHEEL.location = (_sx, _sy + 0.42, _sz + 0.5); UWHEEL.rotation_euler = (math.radians(60), 0, 0)   # faces the driver, top tipped back
+bpy.ops.mesh.primitive_torus_add(major_radius=0.16, minor_radius=0.02, major_segments=28, minor_segments=8)
+_ring = bpy.context.active_object; _ring.name = "uwheel_ring"; _ring.data.materials.append(_wm); _ring.parent = UWHEEL
+cyl(0.04, 0.04, (0, 0, 0), _hm, UWHEEL, 12)
+for _a in (90, 210, 330):                                             # three spokes
+    _sp = cube((0.16, 0.025, 0.015), (0.08 * math.cos(math.radians(_a)), 0.08 * math.sin(math.radians(_a)), 0), _wm, UWHEEL)
+    _sp.rotation_euler = (0, 0, math.radians(_a))
+_col = cyl(0.022, 0.4, (0, 0, -0.2), _wm, UWHEEL, 8)                   # column runs from the hub into the dash
+RAC.parent = UBER.root; RAC.matrix_parent_inverse = Matrix.Identity(4)
+RAC.location = (_sx, _sy - 0.04, _sz + 0.05); RAC.rotation_euler = (0, 0, 0)
+cube((0.42, 0.42, 0.14), (_sx, _sy - 0.02, _sz + 0.0), M("booster", (0.2, 0.45, 0.9)), UBER.root)   # booster seat
+
+
+def _limb(parent, a, b, r, mat):
+    """a cylinder from a to b (parent-local)"""
+    d = b - a
+    o = cyl(r, d.length, (0, 0, 0), mat, parent, 8)
+    o.location = (a + b) / 2
+    o.rotation_mode = "QUATERNION"; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized())
+    return o
+
+
+WD.settle()
+_Wm = UWHEEL.matrix_local                                               # paws at ten and two on the rim, arms from the shoulders
+for _side in (-1, 1):
+    a_ = math.radians(52)
+    paw = _Wm @ Vector((_side * 0.16 * math.sin(a_), 0.16 * math.cos(a_), 0.0))
+    sh = Vector(RAC.location) + Vector((_side * 0.15, 0.1, 0.5))
+    _limb(UBER.root, sh, paw, 0.035, _rg)
+    sphere(0.045, paw, _rd, UBER.root)
+for _o in list(RAC.children):                                         # drop the old hands-and-arms that were built for the old wheel
+    if _o.type == "MESH" and _o.location.y > 0.2 and _o.location.z < 0.8 and _o.location.z > 0.45 and abs(_o.location.x) > 0.1:
+        _o.hide_render = True
 PLOW = STR.Car("plow", "truck", color=(0.95, 0.5, 0.08))
 STR.wheel(PLOW)
 _bl = empty("blade"); _bl.parent = PLOW.root; _bl.location = (0, PLOW.L / 2 + 0.55, 0)
@@ -437,7 +472,7 @@ _ts.location = (0, -0.34, 3.25); _ts.rotation_euler = (math.pi / 2, 0, 0)
 def reset(t):
     for p in PEOPLE:
         p.root.location = (0, -3000, -500); p.root.rotation_mode = "XYZ"; p.root.rotation_euler = (0, 0, 0); p.root.scale = (1, 1, 1)
-    park(*PROPS, RAC, COP)
+    park(*PROPS, COP)
     for o in PROPS:
         o.scale = BASESC[o.name]; o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, 0)
     for c in CARS:
@@ -472,16 +507,20 @@ def seat_side(person, car, side=1, ex=None, **kw):
 
 
 def fit_in_car(g, car):
-    """if a seated person's head would poke through the roof, sink them into the seat until it clears"""
-    if car.kind not in ("sedan", "truck"):
-        return
+    """keep a seated person inside the car: feet never below the floor; under a roof, curl them (lean back, knees up)
+    rather than sinking them through the floor"""
     WD.settle()
-    _, CH_, _ = CAR_DIMS[car.kind]
-    roof_z = car.root.location.z + CAR_DIMS[car.kind][2] - 0.07
-    top = max((o.matrix_world @ Vector(c)).z for o in g.root.children_recursive if o.type == "MESH" and not o.hide_render for c in o.bound_box)
-    if top > roof_z - 0.04:
-        g.root.location.z -= top - (roof_z - 0.04)
+    _, W_, BH_, (CL_, CH_, CO_), WR_, RIDE_ = STR.CAR_KINDS[car.kind]
+    floor = car.root.location.z + RIDE_ + 0.06
+    pts = [(o.matrix_world @ Vector(c)).z for o in g.root.children_recursive if o.type == "MESH" and not o.hide_render for c in o.bound_box]
+    if min(pts) < floor:
+        g.root.location.z += floor - min(pts)
         WD.settle()
+    if car.has_roof if hasattr(car, "has_roof") else car.kind in ("truck",):
+        roof = car.root.location.z + RIDE_ + BH_ + CH_ - 0.07
+        pts = [(o.matrix_world @ Vector(c)).z for o in g.root.children_recursive if o.type == "MESH" and not o.hide_render for c in o.bound_box]
+        if max(pts) > roof - 0.03 and os.environ.get("DBG"):
+            print("DBGROOF", g.root.name, car.kind, round(max(pts) - roof, 3))
 
 
 def snowfall(t, c, w=9.0, h=6.0, d=9.0):
@@ -588,12 +627,11 @@ def s02_uber(t):
     UBER.drive(HX - 2.0, y, 0, dist=y)
     WD.settle()
     sp = UBER.world_seat()
-    RAC.location = sp + V(0, -0.05, -0.08); RAC.rotation_euler = (0, 0, 0)
     seat_side(PURDY, UBER, 1, "scared" if t < twrong else "shocked", armL=(40, 40), armR=(40, -40), elL=50, elR=50)
     if t < trac - 0.3:                                      # the car pulls up the road
         cam(V(HX + 4.5, y + 7.0, 1.4), V(HX - 2.0, y, 1.0), 24)
     elif t < twrong - 0.2:                                  # the driver: a fucking raccoon
-        cam(sp + V(-2.3, 1.1, 1.05), sp + V(0.3, 0.2, 0.45), 30)         # through the open driver window, a touch above
+        cam(sp + V(-0.6, 1.05, 2.55), sp + V(0.28, 0.0, 0.42), 26)       # from above the open top: raccoon at the wheel, Purdy beside him
     else:
         cam(V(HX + 5.0, y - 3.0, 2.0), V(HX - 2.0, y + 2.0, 1.0), 24)
 
@@ -603,7 +641,7 @@ def s03_greenbay(t):
     tbliz, tstate, tchz = W("03_greenbay", "blizzard"), W("03_greenbay", "state"), W("03_greenbay", "cheeseheads")
     UBER.drive(GX - 3.0, GY + 1.0, 90, dist=0)
     WD.settle()
-    sp = UBER.world_seat(); RAC.location = sp + V(0.05, 0, -0.08); RAC.rotation_euler = (0, 0, -math.pi / 2)
+    sp = UBER.world_seat()
     pp = V(GX - 2.2, GY - 0.6)
     shiver = 0.04 * math.sin(t * 40)
     stand(PURDY, pp + V(shiver, 0), 0 if t < tstate else 200, "shocked" if t < tchz else "sad",
@@ -666,7 +704,7 @@ def s04_plow(t):
         cam(V(x + 6.0, y + 9.0, 2.2), V(x, y, 1.2), 22, amp=0.03, t=t)
     elif t < tbill - 0.6:                                   # in the cab: PURDY FLOORING IT
         sp = PLOW.world_seat()
-        cam(sp + V(-2.4, 1.8, 0.9), sp + V(0, 0, 0.7), 26, amp=0.03, t=t)
+        cam(sp + V(-3.4, 2.4, 1.3), sp + V(0, 0, 0.7), 28, amp=0.03, t=t)
     else:
         cam(V(HX - 2.0, BILLY + 9.0, 3.0), V(HX + 3.0, BILLY, 1.8), 22, amp=0.04 if t > tbill else 0.0, t=t)
 
