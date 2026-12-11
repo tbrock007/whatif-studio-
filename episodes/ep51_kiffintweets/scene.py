@@ -494,7 +494,7 @@ def s03_subtweet(t):
     lb = DEF[0]; lp = V(-3.0, 0.0)
     if t < tcry - 0.2:
         def_reading(lb, lp, 90, t, "stare", 0)
-        hd = head_pos(lb); cam(hd + V(1.6, -1.2, -0.1), hd + V(0, 0, -0.3), 28)
+        hd = head_pos(lb); cam(hd + V(2.2, -1.6, 0.1), hd + V(0, 0, 0.15), 28)
     else:                                                     # on his knees, sobbing
         lb.set_face("sad")
         lb.pose(lp.x, lp.y, 90, knL=90, knR=90, legL=10, legR=10, crouch=0.5, lean=20, armL=(80, 20), armR=(80, -20), elL=120, elR=120)
@@ -514,7 +514,7 @@ def s04_ratio(t):
         DC.set_face("smug")
         DC.pose(dcp.x, dcp.y, 90, head=14)
         phone_up(DC, 90, ("dc", 90), DPHONES[5], dab=math.sin(t * 22))
-        hd = head_pos(DC); cam(hd + V(1.8, -0.9, 0.0), hd + V(0, 0, -0.3), 28)
+        hd = head_pos(DC); cam(hd + V(2.5, -1.2, 0.2), hd + V(0, 0, 0.25), 28)
     else:                                                    # Kiffin sees the ratio
         kiff_phone(t, "shocked", typing=False)
         kiff_cam(t, back=1.5)
