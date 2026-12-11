@@ -1,0 +1,155 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Kirko Chainz could only say one thing? For the rest of his life!",
+  "start": 0.2,
+  "end": 5.153,
+  "pauses": [
+   [
+    3.35,
+    3.53
+   ]
+  ]
+ },
+ {
+  "id": "01_k1",
+  "text": "YOU LIKE THAT!",
+  "start": 5.403,
+  "end": 6.559,
+  "pauses": []
+ },
+ {
+  "id": "02_cop",
+  "text": "He gets pulled over doing ninety. The cop leans in. Sir, do you know how fast you were going?",
+  "start": 6.809,
+  "end": 12.676,
+  "pauses": [
+   [
+    8.68,
+    9.05
+   ],
+   [
+    10.1,
+    10.49
+   ]
+  ]
+ },
+ {
+  "id": "03_k2",
+  "text": "YOU LIKE THAT!",
+  "start": 12.926,
+  "end": 14.248,
+  "pauses": []
+ },
+ {
+  "id": "04_dentist",
+  "text": "He gets tased. Next day, the dentist. Kirk, does this hurt?",
+  "start": 14.498,
+  "end": 19.983,
+  "pauses": [
+   [
+    19.06,
+    19.25
+   ]
+  ]
+ },
+ {
+  "id": "05_k3",
+  "text": "YOU LIKE THAT!",
+  "start": 20.233,
+  "end": 22.074,
+  "pauses": []
+ },
+ {
+  "id": "06_funeral",
+  "text": "Then Uncle Gary's funeral. Would anybody like to say a few words?",
+  "start": 22.324,
+  "end": 26.465,
+  "pauses": [
+   [
+    24.14,
+    24.68
+   ]
+  ]
+ },
+ {
+  "id": "07_k4",
+  "text": "YOU LIKE THAT!",
+  "start": 26.715,
+  "end": 28.701,
+  "pauses": [
+   [
+    27.9,
+    28.11
+   ]
+  ]
+ },
+ {
+  "id": "08_gary",
+  "text": "Kirk, buddy, it's a fucking funeral! Then the casket opens. Uncle Gary sits up. Gary liked that.",
+  "start": 28.951,
+  "end": 37.844,
+  "pauses": [
+   [
+    30.08,
+    30.27
+   ],
+   [
+    31.97,
+    32.22
+   ],
+   [
+    34.51,
+    34.79
+   ],
+   [
+    36.32,
+    36.7
+   ]
+  ]
+ },
+ {
+  "id": "09_game",
+  "text": "Sunday. Fourth quarter, down six. The coach grabs him. Kirk, what's the play?",
+  "start": 38.094,
+  "end": 42.759,
+  "pauses": [
+   [
+    38.53,
+    38.82
+   ],
+   [
+    41.83,
+    42.03
+   ]
+  ]
+ },
+ {
+  "id": "10_k5",
+  "text": "YOU LIKE THAT!",
+  "start": 43.009,
+  "end": 45.172,
+  "pauses": [
+   [
+    44.96,
+    45.17
+   ]
+  ]
+ },
+ {
+  "id": "11_end",
+  "text": "He throws it to the goose. Touchdown! The goose turns to the crowd... and honks.",
+  "start": 45.422,
+  "end": 51.531,
+  "pauses": [
+   [
+    49.81,
+    50.13
+   ],
+   [
+    50.13,
+    50.32
+   ]
+  ]
+ }
+]
