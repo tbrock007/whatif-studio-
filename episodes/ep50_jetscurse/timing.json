@@ -1,0 +1,104 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if the Jets' quarterback spot was literally cursed? Like, actually fucking cursed!",
+  "start": 0.2,
+  "end": 5.079,
+  "pauses": []
+ },
+ {
+  "id": "01_qb1",
+  "text": "First snap. The quarterback touches the ball. Lightning! He's fried! His helmet is smoking!",
+  "start": 5.329,
+  "end": 10.88,
+  "pauses": [
+   [
+    7.61,
+    7.96
+   ]
+  ]
+ },
+ {
+  "id": "02_qb2",
+  "text": "Backup comes in. Same thing. Struck again! The third-stringer just walks into the tunnel and leaves.",
+  "start": 11.13,
+  "end": 18.407,
+  "pauses": [
+   [
+    12.01,
+    12.26
+   ],
+   [
+    13.04,
+    13.29
+   ]
+  ]
+ },
+ {
+  "id": "03_goat",
+  "text": "So they try a goat. A real goat. It takes the snap... Lightning! Now it's a cooked goat!",
+  "start": 18.657,
+  "end": 25.975,
+  "pauses": [
+   [
+    19.94,
+    20.27
+   ],
+   [
+    21.34,
+    21.57
+   ],
+   [
+    24.8,
+    24.98
+   ]
+  ]
+ },
+ {
+  "id": "04_robot",
+  "text": "Then a robot quarterback. Ten million dollars. Lightning hits it. Now it's throwing to the other team on purpose!",
+  "start": 26.225,
+  "end": 33.622,
+  "pauses": [
+   [
+    27.65,
+    28.05
+   ],
+   [
+    29.26,
+    29.77
+   ],
+   [
+    30.89,
+    31.18
+   ]
+  ]
+ },
+ {
+  "id": "05_goose",
+  "text": "Last option. The goose. No lightning! The curse can't touch him! The crowd goes insane!",
+  "start": 33.872,
+  "end": 40.895,
+  "pauses": [
+   [
+    34.66,
+    34.89
+   ],
+   [
+    35.68,
+    35.93
+   ],
+   [
+    35.98,
+    36.19
+   ]
+  ]
+ },
+ {
+  "id": "06_end",
+  "text": "Then he throws four interceptions. The curse was never the problem. It's the fucking Jets.",
+  "start": 41.145,
+  "end": 47.524,
+  "pauses": []
+ }
+]
