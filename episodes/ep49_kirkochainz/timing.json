@@ -13,142 +13,217 @@
  },
  {
   "id": "01_k1",
-  "text": "YOU LIKE THAT!",
+  "text": "You! Like! THAT!",
   "start": 5.403,
-  "end": 6.559,
-  "pauses": []
+  "end": 11.51,
+  "pauses": [
+   [
+    5.83,
+    6.02
+   ],
+   [
+    7.66,
+    7.87
+   ],
+   [
+    9.31,
+    9.88
+   ],
+   [
+    10.64,
+    10.83
+   ]
+  ]
  },
  {
   "id": "02_cop",
   "text": "He gets pulled over doing ninety. The cop leans in. Sir, do you know how fast you were going?",
-  "start": 6.809,
-  "end": 12.676,
+  "start": 11.76,
+  "end": 17.627,
   "pauses": [
    [
-    8.68,
-    9.05
+    13.63,
+    14.0
    ],
    [
-    10.1,
-    10.49
+    15.05,
+    15.45
    ]
   ]
  },
  {
   "id": "03_k2",
-  "text": "YOU LIKE THAT!",
-  "start": 12.926,
-  "end": 14.248,
-  "pauses": []
+  "text": "You! Like! THAT!",
+  "start": 17.877,
+  "end": 24.557,
+  "pauses": [
+   [
+    20.01,
+    20.27
+   ],
+   [
+    21.77,
+    22.35
+   ],
+   [
+    22.76,
+    23.0
+   ],
+   [
+    23.44,
+    23.67
+   ]
+  ]
  },
  {
   "id": "04_dentist",
   "text": "He gets tased. Next day, the dentist. Kirk, does this hurt?",
-  "start": 14.498,
-  "end": 19.983,
+  "start": 24.807,
+  "end": 30.292,
   "pauses": [
    [
-    19.06,
-    19.25
+    29.37,
+    29.56
    ]
   ]
  },
  {
   "id": "05_k3",
-  "text": "YOU LIKE THAT!",
-  "start": 20.233,
-  "end": 22.074,
-  "pauses": []
+  "text": "You! Like! THAT!",
+  "start": 30.542,
+  "end": 38.267,
+  "pauses": [
+   [
+    31.73,
+    31.99
+   ],
+   [
+    33.04,
+    33.35
+   ],
+   [
+    35.39,
+    35.95
+   ],
+   [
+    37.15,
+    37.71
+   ]
+  ]
  },
  {
   "id": "06_funeral",
   "text": "Then Uncle Gary's funeral. Would anybody like to say a few words?",
-  "start": 22.324,
-  "end": 26.465,
+  "start": 38.517,
+  "end": 42.658,
   "pauses": [
    [
-    24.14,
-    24.68
+    40.33,
+    40.87
    ]
   ]
  },
  {
   "id": "07_k4",
-  "text": "YOU LIKE THAT!",
-  "start": 26.715,
-  "end": 28.701,
+  "text": "You! Like! THAT!",
+  "start": 42.908,
+  "end": 48.983,
   "pauses": [
    [
-    27.9,
-    28.11
+    45.33,
+    45.55
+   ],
+   [
+    47.04,
+    47.59
+   ],
+   [
+    47.9,
+    48.13
+   ],
+   [
+    48.49,
+    48.69
    ]
   ]
  },
  {
   "id": "08_gary",
   "text": "Kirk, buddy, it's a fucking funeral! Then the casket opens. Uncle Gary sits up. Gary liked that.",
-  "start": 28.951,
-  "end": 37.844,
+  "start": 49.233,
+  "end": 58.126,
   "pauses": [
    [
-    30.08,
-    30.27
+    50.36,
+    50.55
    ],
    [
-    31.97,
-    32.22
+    52.26,
+    52.5
    ],
    [
-    34.51,
-    34.79
+    54.79,
+    55.07
    ],
    [
-    36.32,
-    36.7
+    56.6,
+    56.98
    ]
   ]
  },
  {
   "id": "09_game",
   "text": "Sunday. Fourth quarter, down six. The coach grabs him. Kirk, what's the play?",
-  "start": 38.094,
-  "end": 42.759,
+  "start": 58.376,
+  "end": 63.04,
   "pauses": [
    [
-    38.53,
-    38.82
+    58.81,
+    59.1
    ],
    [
-    41.83,
-    42.03
+    62.11,
+    62.31
    ]
   ]
  },
  {
   "id": "10_k5",
-  "text": "YOU LIKE THAT!",
-  "start": 43.009,
-  "end": 45.172,
+  "text": "You! Like! THAT!",
+  "start": 63.29,
+  "end": 69.712,
   "pauses": [
    [
-    44.96,
-    45.17
+    64.26,
+    64.46
+   ],
+   [
+    65.45,
+    65.7
+   ],
+   [
+    67.29,
+    67.86
+   ],
+   [
+    68.81,
+    69.13
    ]
   ]
  },
  {
   "id": "11_end",
   "text": "He throws it to the goose. Touchdown! The goose turns to the crowd... and honks.",
-  "start": 45.422,
-  "end": 51.531,
+  "start": 69.962,
+  "end": 76.07,
   "pauses": [
    [
-    49.81,
-    50.13
+    74.35,
+    74.67
    ],
    [
-    50.13,
-    50.32
+    74.67,
+    74.86
    ]
   ]
  }
