@@ -397,7 +397,7 @@ def snap_to(qpos, t, tsnap):
 
 def side_cam(t, amp=0.0, d=5.5, h=2.6, aim_y=0.3, lens=24):
     """from the side and a step behind the QB spot, up high: the line is in front of him, never between"""
-    cam(V(QBSPOT.x + d, QBSPOT.y + 1.6, h), V(QBSPOT.x, QBSPOT.y - aim_y, 1.1), lens, amp=amp, t=t)
+    cam(V(QBSPOT.x + d, QBSPOT.y - 2.4, h + 1.2), V(QBSPOT.x, QBSPOT.y, 1.2), lens, amp=amp, t=t)   # front-side and high, over the line
 
 
 def goose_head():
@@ -438,7 +438,7 @@ def s02_qb2(t):
     tback, tstruck, tthird, tleaves = W("02_qb2", "backup"), W("02_qb2", "struck"), W("02_qb2", "third"), W("02_qb2", "leaves")
     formation(t)
     cloud_over(QBSPOT, t)
-    lie(QB[0], QBSPOT.x + 3.0, QBSPOT.y + 1.0, 90, "flop", arms=(170, 40))
+    lie(QB[0], QBSPOT.x - 3.0, QBSPOT.y + 1.5, 90, "flop", arms=(170, 40))
     puffs(t, L("02_qb2"), head_pos(QB[0]) + V(0, 0, 0.2), n=5, spread=0.4, life=2.5, size=0.5)
     if t < tstruck:
         u = clamp((t - tback) / 1.0)
@@ -495,7 +495,7 @@ def s04_robot(t):
     if t < thits:
         stand(ROBOT, QBSPOT, 180, "stare", crouch=0.1, armL=(50, 10), armR=(50, -10), elL=40, elR=40)
         if t < tten + 0.5:
-            hd = head_pos(ROBOT); cam(hd + V(2.2, 0.6, 0.3), hd + V(0, -0.2, -0.35), 28)
+            hd = head_pos(ROBOT); cam(hd + V(1.9, -2.3, 0.5), hd + V(0, 0, -0.35), 28)
         else:
             side_cam(t)
         return
@@ -516,7 +516,7 @@ def s04_robot(t):
         BALL.location = WD.ball_arc(head_pos(ROBOT) + V(0, 0.2, 0.2), cp + V(0, 0, 2.0), u, 2.5)
     for k, o in enumerate(SPARK):
         o.location = head_pos(ROBOT) + V(0.3 * math.sin(t * 20 + k), 0.3 * math.cos(t * 17 + k), 0.2 + 0.2 * math.sin(t * 13 + k))
-    cam(V(QBSPOT.x + 7.0, QBSPOT.y + 3.0, 2.4), V(QBSPOT.x + 0.8, QBSPOT.y + 3.0, 1.2), 22)
+    cam(V(QBSPOT.x - 2.2, QBSPOT.y - 3.2, 2.6), V(QBSPOT.x + 1.0, QBSPOT.y + 4.5, 1.3), 22)    # over his shoulder: straight to the other team
 
 
 def s05_goose(t):
@@ -533,9 +533,9 @@ def s05_goose(t):
             o.location = (p0 + p1) / 2; o.scale = (0.12, 0.12, 1.0 * (1 - a))
     hp = goose_head()
     if t < tcrowd - 0.3:
-        cam(hp + V(3.0, 2.2, 0.0), hp + V(0, -0.5, 3.2), 22)                     # low, looking up past him at the cloud
+        cam(hp + V(5.5, -7.5, 2.2), hp + V(0, 0, 3.6), 18)                       # the goose under the cloud
     else:                                                    # the goose, honking at the sky, untouchable
-        cam(hp + V(2.0, 0.8, 0.2), hp + V(0, -0.2, -0.2), 26, amp=0.03, t=t)
+        cam(hp + V(1.4, -1.9, 1.3), hp + V(0, 0, -0.1), 26, amp=0.03, t=t)
 
 
 def s06_end(t):
@@ -557,7 +557,7 @@ def s06_end(t):
         cam(V(QBSPOT.x + 6.0, QBSPOT.y + 3.0, 3.4), V(QBSPOT.x, QBSPOT.y - 4.5, 1.0), 22)
     else:
         hp = goose_head()
-        cam(hp + V(2.4, 0.6, 0.5), hp + V(0, -0.3, -0.1), 26)
+        cam(hp + V(1.4, -2.0, 1.3), hp + V(0, 0, -0.1), 26)
 
 
 SHOTS_ = [("s00_hook", None, s00_hook), ("s01_qb1", "01_qb1", s01_qb1), ("s02_qb2", "02_qb2", s02_qb2), ("s03_goat", "03_goat", s03_goat),
