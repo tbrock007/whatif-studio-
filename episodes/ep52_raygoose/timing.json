@@ -1,0 +1,111 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Ray Lewis hit the goose ref so fucking hard... it broke the graphics?",
+  "start": 0.2,
+  "end": 4.947,
+  "pauses": []
+ },
+ {
+  "id": "01_flag",
+  "text": "Clank League. The goose throws a flag on Ray Lewis. The penalty? Being too scary.",
+  "start": 5.197,
+  "end": 11.267,
+  "pauses": [
+   [
+    5.99,
+    6.42
+   ],
+   [
+    8.65,
+    8.86
+   ],
+   [
+    9.38,
+    9.94
+   ]
+  ]
+ },
+ {
+  "id": "02_dance",
+  "text": "Ray doesn't argue. Ray just does the dance. The goose should've ran.",
+  "start": 11.517,
+  "end": 17.077,
+  "pauses": [
+   [
+    14.28,
+    14.58
+   ],
+   [
+    15.62,
+    15.8
+   ]
+  ]
+ },
+ {
+  "id": "03_hit",
+  "text": "Next play, Ray hits him so fucking hard... reality cracks!",
+  "start": 17.327,
+  "end": 22.653,
+  "pauses": []
+ },
+ {
+  "id": "04_real",
+  "text": "And now... everything's real. The goose has pores. The goose has a fucking soul.",
+  "start": 22.903,
+  "end": 29.136,
+  "pauses": [
+   [
+    23.58,
+    23.96
+   ],
+   [
+    25.11,
+    25.52
+   ],
+   [
+    26.92,
+    27.17
+   ]
+  ]
+ },
+ {
+  "id": "05_hands",
+  "text": "Ray's staring at his hands like he just found out he's in a video game.",
+  "start": 29.386,
+  "end": 32.55,
+  "pauses": []
+ },
+ {
+  "id": "06_flag2",
+  "text": "The goose gets up. Limps over. Throws the flag right at him. Fifteen yards! Illegal graphics upgrade!",
+  "start": 32.8,
+  "end": 40.912,
+  "pauses": [
+   [
+    34.12,
+    34.35
+   ],
+   [
+    35.13,
+    35.42
+   ],
+   [
+    37.03,
+    37.59
+   ]
+  ]
+ },
+ {
+  "id": "07_end",
+  "text": "Welcome to the Clank League. It's real now. Nobody's safe.",
+  "start": 41.162,
+  "end": 45.279,
+  "pauses": [
+   [
+    43.6,
+    44.1
+   ]
+  ]
+ }
+]
