@@ -394,6 +394,13 @@ for r in range(3):                                                    # pews
     for sx in (-1, 1):
         FB_.box((3.2, 0.45, 0.45), (FX + sx * 2.0, FY + 1.0 - r * 1.3, 0.225), M("pew", (0.4, 0.24, 0.15)))
         FB_.box((3.2, 0.1, 0.55), (FX + sx * 2.0, FY + 0.78 - r * 1.3, 0.72), M("pew", (0.4, 0.24, 0.15)))
+for sx in (-1, 1):
+    FB_.box((0.2, 12, 5.0), (FX + sx * 5.0, FY, 2.5), M("cwall", (0.88, 0.84, 0.76)))
+FB_.box((10, 0.2, 5.0), (FX, FY - 6.0, 2.5), M("cwall", (0.88, 0.84, 0.76)))
+FB_.box((10.4, 12.4, 0.2), (FX, FY, 5.0), M("cceiling", (0.8, 0.76, 0.68)))
+for sx in (-1, 1):                                                    # side windows so the walls aren't blank
+    for k in range(3):
+        FB_.box((0.06, 0.9, 1.8), (FX + sx * 4.88, FY - 3.0 + k * 3.0, 2.8), STR.glow("sidewin" + str(k), [(0.85, 0.2, 0.25), (0.25, 0.45, 0.9), (0.95, 0.8, 0.2)][k], 1.2))
 CHAPEL = FB_.done()
 _ft = sign_text("UNCLE GARY 1951-2026", 0.2, (0.95, 0.9, 0.7), (FX, FY + 5.36, 4.4))
 PEWSEATS = [V(FX + x, FY + 1.05 - r * 1.3, 0.55) for r, x in ((0, -2.8), (0, -1.6), (0, 1.4), (0, 2.6), (1, -2.2), (1, 1.9))]
@@ -691,10 +698,25 @@ def s05_k3(t):
     cam(V(DX_ + 2.3, DY_ - 2.2, 1.7), hd + V(0.8, 0.2, -0.5), 24, amp=0.05, t=t)
 
 
+def look_round(g, target, seat_face=0.0, share=0.45):
+    """stay seated facing forward; twist the upper body and neck toward target (no whole-body spin through the pew)"""
+    WD.settle()
+    me = g.root.location
+    a = face_to(V(me.x, me.y), V(target.x, target.y)) - seat_face
+    a = (a + 180) % 360 - 180
+    a = max(-85.0, min(85.0, a))
+    r = math.radians
+    tx = g.torso.rotation_euler.x; nx = g.neck.rotation_euler.x
+    g.torso.rotation_euler = (tx, 0, r(-a * share)); g.neck.rotation_euler = (nx, 0, r(-a * (1 - share)))
+    WD.settle()
+
+
 def chapel(t, kirk_up=False, turned=False, gary_up=0.0, ex_m="sad"):
+    kp = V(PEWSEATS[0].x, PEWSEATS[0].y + 0.35)
     for k, g in enumerate(MOURN):
-        sit_at(g, PEWSEATS[k + 2 if k >= 1 else k + 1], 0 if not turned else 180 + (k - 1.5) * 15, "shocked" if turned else ex_m,
-               armL=(20, 10), armR=(20, -10))
+        sit_at(g, PEWSEATS[k + 2 if k >= 1 else k + 1], 0, "shocked" if turned else ex_m, armL=(20, 10), armR=(20, -10))
+        if turned:
+            look_round(g, kp)
     if not kirk_up:
         sit_at(KIRKC, PEWSEATS[0], 0, "stare", armL=(20, 10), armR=(20, -10))
     PASTOR.set_face("shocked" if turned else "sad")
@@ -716,7 +738,7 @@ def s06_funeral(t):
     chapel(t)
     if t < twords - 0.6:
         u = ease(clamp((t - L("06_funeral") + 0.12) / 3.0))
-        cam(V(FX + lerp(1.0, 0.3, u), FY - 6.5, lerp(3.2, 2.4, u)), V(FX, FY + 3.0, 1.2), 22)
+        cam(V(FX + lerp(1.0, 0.3, u), FY - 5.3, lerp(3.2, 2.4, u)), V(FX, FY + 3.0, 1.2), 20)
     else:                                                      # the pastor asks. Kirk perks up.
         hd = head_pos(KIRKC)
         cam(hd + V(1.4, 1.7, 0.1), hd + V(0, 0, -0.25), 28)
@@ -742,7 +764,7 @@ def s08_gary(t):
     KIRKC.set_face("smug" if t < tsits else "shocked")
     KIRKC.pose(p.x, p.y, 0 if t < tcask else 30, armL=(20, 10), armR=(20, -10))
     if t < tcask - 0.2:                                        # the room, dead silent, everyone staring at him
-        cam(V(FX + 4.6, FY - 1.4, 3.4), V(FX - 1.0, FY + 1.6, 0.9), 24)
+        cam(V(FX + 4.2, FY - 1.6, 3.4), V(FX - 1.0, FY + 1.6, 0.9), 22)
     elif t < tliked - 0.3:                                     # the casket
         cam(V(FX + 1.5, FY + 0.6, 1.9), V(FX - 0.4, FY + 3.6, 1.3), 26, amp=0.03 if up > 0 else 0.0, t=t)
     else:                                                      # Gary liked that

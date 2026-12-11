@@ -1,14 +1,55 @@
 [
- ["00_hook", "What if Kirko Chainz could only say one thing? [shouting] For the rest of his life!"],
- ["01_k1", "YOU LIKE THAT!", "kirk"],
- ["02_cop", "He gets pulled over doing ninety. The cop leans in. [whispers] Sir, do you know how fast you were going?"],
- ["03_k2", "YOU LIKE THAT!", "kirk"],
- ["04_dentist", "[laughs] He gets tased. Next day, the dentist. Kirk, does this hurt?"],
- ["05_k3", "YOU LIKE THAT!", "kirk"],
- ["06_funeral", "Then Uncle Gary's funeral. [whispers] Would anybody like to say a few words?"],
- ["07_k4", "YOU LIKE THAT!", "kirk"],
- ["08_gary", "[shouting] Kirk, buddy, it's a fucking funeral! [laughs] Then the casket opens. Uncle Gary sits up. Gary liked that."],
- ["09_game", "Sunday. Fourth quarter, down six. The coach grabs him. Kirk, what's the play?"],
- ["10_k5", "YOU LIKE THAT!", "kirk"],
- ["11_end", "He throws it to the goose. [shouting] Touchdown! The goose turns to the crowd... and honks."]
+ [
+  "00_hook",
+  "What if Kirko Chainz could only say one thing? [shouting] For the rest of his life!"
+ ],
+ [
+  "01_k1",
+  "You! Like! THAT!",
+  "kirk"
+ ],
+ [
+  "02_cop",
+  "He gets pulled over doing ninety. The cop leans in. [whispers] Sir, do you know how fast you were going?"
+ ],
+ [
+  "03_k2",
+  "You! Like! THAT!",
+  "kirk"
+ ],
+ [
+  "04_dentist",
+  "[laughs] He gets tased. Next day, the dentist. Kirk, does this hurt?"
+ ],
+ [
+  "05_k3",
+  "You! Like! THAT!",
+  "kirk"
+ ],
+ [
+  "06_funeral",
+  "Then Uncle Gary's funeral. [whispers] Would anybody like to say a few words?"
+ ],
+ [
+  "07_k4",
+  "You! Like! THAT!",
+  "kirk"
+ ],
+ [
+  "08_gary",
+  "[shouting] Kirk, buddy, it's a fucking funeral! [laughs] Then the casket opens. Uncle Gary sits up. Gary liked that."
+ ],
+ [
+  "09_game",
+  "Sunday. Fourth quarter, down six. The coach grabs him. Kirk, what's the play?"
+ ],
+ [
+  "10_k5",
+  "You! Like! THAT!",
+  "kirk"
+ ],
+ [
+  "11_end",
+  "He throws it to the goose. [shouting] Touchdown! The goose turns to the crowd... and honks."
+ ]
 ]
