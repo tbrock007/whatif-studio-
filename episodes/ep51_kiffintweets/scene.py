@@ -271,9 +271,17 @@ PEOPLE = [KIFF, QB, RB, DC] + DEF
 WD.settle()
 
 
+def head_top(g):
+    WD.settle()
+    ps = [(o.matrix_world @ Vector(c)) for o in [g.head] + list(g.head.children_recursive) if o.type == "MESH" and not o.hide_render for c in o.bound_box]
+    return Vector((sum(q.x for q in ps) / len(ps), sum(q.y for q in ps) / len(ps), max(q.z for q in ps))), max(q.x for q in ps) - min(q.x for q in ps)
+
+
 def on_head(g, obj, off):
     g.pose(0, 0, 0); WD.settle()
-    obj.location = head_of(g) + off
+    top, wid = head_top(g)
+    obj.location = top + off
+    obj.scale = (wid / 0.4 * 1.08,) * 2 + (1.0,)
     WD.settle(); mw = obj.matrix_world.copy(); obj.parent = g.head; obj.matrix_parent_inverse = g.head.matrix_world.inverted(); obj.matrix_world = mw
 
 
@@ -281,8 +289,7 @@ VISOR = empty("visor")                                                  # Kiffin
 _vm = M("visorm", LPU)
 cyl(0.2, 0.06, (0, 0, 0), _vm, VISOR, 18)
 cube((0.34, 0.2, 0.025), (0, 0.2, -0.02), _vm, VISOR)
-VISOR.scale = (1.05, 1.05, 1.0)
-on_head(KIFF, VISOR, V(0, 0.02, 0.06))
+on_head(KIFF, VISOR, V(0, 0.03, -0.09))                                 # band round the crown, brim out front
 RVIS = empty("rvisor")                                                   # the other team's visor he puts on at the end
 cyl(0.2, 0.06, (0, 0, 0), M("rvisorm", ORD), RVIS, 18); cube((0.34, 0.2, 0.025), (0, 0.2, -0.02), M("rvisorm", ORD), RVIS)
 RVIS.location = (0, -3000, -500)
@@ -350,22 +357,62 @@ SL = V(HW - 0.6, -2.0)                     # LSU sideline spot (+x side); the fi
 SCRIM = V(0, -6.0)                         # LSU goes +y
 
 
+_REACH = {}
+
+
+def reach(g, side, target, key, dab=0.0):
+    """aim one arm so its hand lands on `target`: a coarse-to-fine search over shoulder (x, y, z) and elbow angles,
+    solved once per (pose, target) and cached; `dab` wiggles it a few degrees around the solution"""
+    sh, el = g.limbs[side]["sh"], g.limbs[side]["el"]
+
+    def setp(f, sd, z, e):
+        sh.rotation_euler = (math.radians(f), math.radians(sd), math.radians(z)); el.rotation_euler = (math.radians(e), 0, 0)
+
+    if key not in _REACH:
+        def ev(p):
+            setp(*p); WD.settle()
+            return (g.limbs[side]["hand"].matrix_world.translation - target).length
+        best = min((ev(p), p) for p in ((f, 0, z, e) for f in range(-20, 181, 20) for z in range(-80, 81, 20) for e in range(0, 151, 25)))
+        for step in (10, 4, 2):
+            p0 = best[1]
+            cands = [(p0[0] + a * step, p0[1] + b * step, p0[2] + c * step, max(0, p0[3] + d * step))
+                     for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1) for d in (-1, 0, 1)]
+            best = min([best] + [(ev(p), p) for p in cands])
+        _REACH[key] = best[1]
+        if os.environ.get("DBG"):
+            print("DBGREACH", key, round(best[0], 3), best[1])
+    f, sd, z, e = _REACH[key]
+    setp(f + 4 * dab, sd, z + 2 * dab, e + 6 * dab); WD.settle()
+
+
+
+
+
+
+def phone_up(g, face, key, phone_obj, dab=0.0, dist=0.32, two=True):
+    """hold a phone up in front of the face, screen toward him: both hands on it (or just the right)"""
+    WD.settle()
+    hd = head_pos(g); f = fwd(face); r = V(f.y, -f.x, 0)
+    c = hd + f * dist + V(0, 0, -0.42)
+    reach(g, "R", c + r * 0.05, (key, "R"), dab=dab)
+    if two:
+        reach(g, "L", c - r * 0.05, (key, "L"))
+    phone_obj.location = c + V(0, 0, 0.06); phone_obj.rotation_euler = (math.radians(-20), 0, math.radians(-face))
+
+
 def kiff_phone(t, ex="smug", typing=True, at=None, face=270):
     """Kiffin, phone up in front of his face, thumbs going"""
     p = at or SL
     KIFF.set_face(ex)
     s_ = math.sin(t * 22) if typing else 0
-    KIFF.pose(p.x, p.y, face, armL=(75, 15), elL=95, armR=(75, -15), elR=95 + 6 * s_, head=12)
-    WD.settle()
-    m = (palm(KIFF, "L") + palm(KIFF, "R")) / 2
-    KPHONE.location = m + V(0, 0, 0.04); KPHONE.rotation_euler = (math.radians(70), 0, math.radians(-face) + math.pi)
+    KIFF.pose(p.x, p.y, face, head=14)
+    phone_up(KIFF, face, ("kiff", round(face)), KPHONE, dab=s_)
 
 
 def def_reading(g, p, face, t, ex="smug", k=0):
     g.set_face(ex)
-    g.pose(p.x, p.y, face, armR=(70, -10), elR=100, armL=(10, 10), head=15)
-    WD.settle()
-    DPHONES[k].location = palm(g, "R") + V(0, 0, 0.05); DPHONES[k].rotation_euler = (math.radians(70), 0, math.radians(-face) + math.pi)
+    g.pose(p.x, p.y, face, armL=(10, 10), head=15)
+    phone_up(g, face, (g.root.name, round(face)), DPHONES[k], two=False)
 
 
 def offense(t):
@@ -463,8 +510,8 @@ def s04_ratio(t):
     dcp = V(-HW + 0.6, -2.0)
     if t < tratio - 0.2:                                     # the DC on the far sideline, typing
         DC.set_face("smug")
-        DC.pose(dcp.x, dcp.y, 90, armL=(75, 15), elL=95, armR=(75, -15), elR=95 + 6 * math.sin(t * 22), head=12)
-        WD.settle(); DPHONES[5].location = (palm(DC, "L") + palm(DC, "R")) / 2 + V(0, 0, 0.04); DPHONES[5].rotation_euler = (math.radians(70), 0, math.radians(-90) + math.pi)
+        DC.pose(dcp.x, dcp.y, 90, head=14)
+        phone_up(DC, 90, ("dc", 90), DPHONES[5], dab=math.sin(t * 22))
         hd = head_pos(DC); cam(hd + V(1.8, -0.9, 0.0), hd + V(0, 0, -0.3), 28)
     else:                                                    # Kiffin sees the ratio
         kiff_phone(t, "shocked", typing=False)
@@ -485,7 +532,7 @@ def s05_leave(t):
     p = SL.lerp(V(-HW + 1.0, SL.y), u)
     walk(KIFF, p, 270, t, "smug")
     stand(QB, SCRIM + V(0, -1.2), 90, "shocked", armL=(40, 30), armR=(40, -30), elL=60, elR=60)
-    cam(V(p.x - 1.5, p.y - 7.5, 2.4), V(p.x, p.y, 1.1), 24)
+    cam(V(p.x - 2.6, p.y - 4.2, 1.9), V(p.x, p.y, 1.2), 26)
 
 
 def s06_end(t):
@@ -499,7 +546,8 @@ def s06_end(t):
     else:
         KIFF.set_face("shocked"); KIFF.pose(sp.x, sp.y, 90, armL=(60, 30), armR=(60, -30), elL=40, elR=40)
     WD.settle()
-    RVIS.location = head_pos(KIFF) + V(0, 0, 0.14); RVIS.rotation_euler = (0, 0, math.radians(-90))
+    top, wid = head_top(KIFF)
+    RVIS.location = top + V(0, 0, -0.09); RVIS.rotation_euler = (0, 0, math.radians(-90)); RVIS.scale = (wid / 0.4 * 1.08, wid / 0.4 * 1.08, 1.0)
     DC.set_face("shocked"); DC.pose(sp.x, sp.y + 1.2, 90, armL=(40, 30), armR=(40, -30), elL=60, elR=60)
     if t > tgoose - 0.4:
         u = clamp((t - tgoose + 0.4) / 1.0)
