@@ -355,13 +355,12 @@ def s01_flag(t):
 
 
 def ray_dance(t, t0):
-    """big shimmy: alternating knees, arms pumping, hips low"""
+    """the shimmy: knees pumping in place, arms flapping, torso twisting, little hops"""
     a = (t - t0) * 9.0
     sw = math.sin(a); sw2 = math.sin(a * 2)
     RAY.set_face("hyped")
-    RAY.pose(RP.x + 0.08 * sw, RP.y, 0 + 18 * sw, crouch=0.35 + 0.1 * sw2, lean=15,
-             legL=25 + 20 * sw, legR=25 - 20 * sw, knL=50 + 30 * max(0, sw), knR=50 + 30 * max(0, -sw),
-             armL=(70 + 40 * sw, 40), armR=(70 - 40 * sw, -40), elL=90, elR=90, head=10 * sw2)
+    RAY.pose(RP.x, RP.y, 25 * sw, crouch=0.18 + 0.08 * abs(sw2), lean=8,
+             armL=(60 + 40 * sw, 35), armR=(60 - 40 * sw, -35), elL=100, elR=100, head=10 * sw2)
 
 
 def s02_dance(t):
