@@ -1,0 +1,149 @@
+[
+ {
+  "id": "00_rule",
+  "text": "In this town, there's one rule. The giant goose dances first. Then he points at someone, and they copy it. Perfectly.",
+  "start": 0.2,
+  "end": 8.22,
+  "pauses": [
+   [
+    2.13,
+    2.4
+   ],
+   [
+    7.23,
+    7.58
+   ]
+  ]
+ },
+ {
+  "id": "01_cheese",
+  "text": "Fuck it up, he eats you. First up, a cheesehead. Slipped on his own beer. Gone.",
+  "start": 8.47,
+  "end": 14.105,
+  "pauses": [
+   [
+    12.85,
+    13.25
+   ]
+  ]
+ },
+ {
+  "id": "02_driver",
+  "text": "Then Donald Driver. The man won Dancing with the Stars. Perfect. Fucking perfect.",
+  "start": 14.355,
+  "end": 21.464,
+  "pauses": [
+   [
+    14.86,
+    15.17
+   ],
+   [
+    16.05,
+    16.37
+   ],
+   [
+    18.45,
+    18.71
+   ],
+   [
+    19.3,
+    19.65
+   ],
+   [
+    20.38,
+    20.75
+   ]
+  ]
+ },
+ {
+  "id": "03_favre",
+  "text": "Then Brett Favre. Threw a pick in the middle of the dance. Gone.",
+  "start": 21.714,
+  "end": 25.478,
+  "pauses": [
+   [
+    22.7,
+    22.95
+   ],
+   [
+    24.61,
+    25.02
+   ]
+  ]
+ },
+ {
+  "id": "04_clay",
+  "text": "Then Clay Matthews. Whipped his hair so hard it slapped the goose in the face. Somehow... perfect.",
+  "start": 25.728,
+  "end": 32.61,
+  "pauses": [
+   [
+    27.04,
+    27.25
+   ],
+   [
+    30.46,
+    30.83
+   ],
+   [
+    31.49,
+    32.04
+   ]
+  ]
+ },
+ {
+  "id": "05_cheddar",
+  "text": "Then I noticed something. He never picks anyone holding cheese. So I yelled, everybody grab a fucking cheese! Whole town's holding cheddar. Except me.",
+  "start": 32.86,
+  "end": 43.502,
+  "pauses": [
+   [
+    33.92,
+    34.29
+   ],
+   [
+    41.93,
+    42.49
+   ]
+  ]
+ },
+ {
+  "id": "06_me",
+  "text": "He pointed at me. Good thing I practiced. Every. Single. Fucking. Night.",
+  "start": 43.752,
+  "end": 49.648,
+  "pauses": [
+   [
+    44.65,
+    45.0
+   ],
+   [
+    47.05,
+    47.23
+   ]
+  ]
+ },
+ {
+  "id": "07_rodgers",
+  "text": "The goose smiled. Then he turned toward the stadium. Aaron Rodgers just walked out of a porta potty.",
+  "start": 49.898,
+  "end": 55.764,
+  "pauses": []
+ },
+ {
+  "id": "08_end",
+  "text": "And Aaron Rodgers cannot dance. The goose eats first tonight.",
+  "start": 56.014,
+  "end": 60.89,
+  "pauses": [
+   [
+    57.15,
+    57.36
+   ],
+   [
+    58.28,
+    58.82
+   ]
+  ]
+ }
+]
