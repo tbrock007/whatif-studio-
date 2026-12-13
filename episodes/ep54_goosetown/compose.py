@@ -126,7 +126,7 @@ def clamp(u):
 
 
 def title(img, t):
-    end = Wt("00_rule", "the", 0) + 0.3
+    end = LS["00_rule"] + 2.15
     if t >= end:
         return
     a = fade(t, -1, end, 0.25)
@@ -139,7 +139,7 @@ def title(img, t):
 
 
 def rule(img, t):
-    t0, t1 = Wt("00_rule", "the", 0), LS["01_cheese"] - 0.15
+    t0, t1 = LS["00_rule"] + 2.15, LS["01_cheese"] - 0.15
     if not (t0 <= t < t1):
         return
     L_, d = layer()
