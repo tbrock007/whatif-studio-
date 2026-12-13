@@ -22,7 +22,7 @@ def Wt(lid, word, nth=0):
 DUR = TM[-1]["end"] + 0.6
 from edl import EDL
 E = EDL(BASE, DUR)
-SHOTS = []
+SHOTS = [(n, a_) for n, a_, b_ in json.load(open(f"{BASE}/shots.json"))]
 AI = json.load(open(f"{BASE}/ai.json"))
 AIN = {n for n, *_ in AI}
 SHOTS = sorted(SHOTS + [(n, a_) for n, a_, c_, i_ in AI], key=lambda x: x[1])
@@ -100,7 +100,7 @@ def base_frame(t, T=None):
         return im
     while i > 0 and not os.path.exists(f"{d}/{i:04d}.{ext}"):
         i -= 1
-    return pixelate(load(f"{d}/{i:04d}.{ext}"))
+    return load(f"{d}/{i:04d}.{ext}").resize((W, H), Image.LANCZOS)            # PS2 Cycles renders: upscale, no pixel filter
 
 
 PIX_W, PIX_COLORS = int(os.environ.get("PIX_W", "0")), int(os.environ.get("PIX_COLORS", "64"))
