@@ -1,0 +1,102 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if LeBron James' hairline grew legs... and ran the fuck away?",
+  "start": 0.2,
+  "end": 4.458,
+  "pauses": []
+ },
+ {
+  "id": "01_night",
+  "text": "Three a.m. LeBron's asleep. His hairline peels off his forehead like a band-aid... and tiptoes out the window.",
+  "start": 4.708,
+  "end": 11.221,
+  "pauses": [
+   [
+    6.53,
+    6.81
+   ],
+   [
+    9.39,
+    9.62
+   ]
+  ]
+ },
+ {
+  "id": "02_hitch",
+  "text": "It hitchhikes across America. Truckers pick it up. Nobody asks a single fucking question.",
+  "start": 11.471,
+  "end": 16.896,
+  "pauses": []
+ },
+ {
+  "id": "03_utah",
+  "text": "It ends up in Utah. Gets a job as a ref. Tiny striped shirt. Tiny whistle.",
+  "start": 17.146,
+  "end": 22.752,
+  "pauses": [
+   [
+    19.72,
+    20.04
+   ],
+   [
+    21.37,
+    21.7
+   ]
+  ]
+ },
+ {
+  "id": "04_game",
+  "text": "Next Lakers game, LeBron catches the ball. Traveling! Every. Single. Fucking. Play.",
+  "start": 23.002,
+  "end": 28.548,
+  "pauses": []
+ },
+ {
+  "id": "05_chase",
+  "text": "LeBron loses it. Chases his own hairline across the court with a bottle of hair growth shit, screaming come home!",
+  "start": 28.798,
+  "end": 34.753,
+  "pauses": []
+ },
+ {
+  "id": "06_goose",
+  "text": "The goose ref steps in. Looks at LeBron. Looks at the hairline. And sides with the hairline.",
+  "start": 35.003,
+  "end": 40.716,
+  "pauses": [
+   [
+    36.22,
+    36.53
+   ],
+   [
+    37.35,
+    37.6
+   ],
+   [
+    38.71,
+    38.97
+   ],
+   [
+    39.07,
+    39.25
+   ]
+  ]
+ },
+ {
+  "id": "07_end",
+  "text": "Technical foul. LeBron's ejected. And his hairline? Never coming back.",
+  "start": 40.966,
+  "end": 45.596,
+  "pauses": [
+   [
+    43.16,
+    43.41
+   ],
+   [
+    44.22,
+    44.66
+   ]
+  ]
+ }
+]
