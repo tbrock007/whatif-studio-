@@ -1,0 +1,107 @@
+[
+ {
+  "id": "00_open",
+  "text": "BREAKING NEWS out of Dallas! The Cowboys just agreed to play a team of BABIES, and folks, I am NOT making this shit up!",
+  "start": 0.2,
+  "end": 8.054,
+  "pauses": []
+ },
+ {
+  "id": "01_scout",
+  "text": "Let's look at the tape. Average height? Two foot one. Forty yard dash? Nine minutes. But these little bastards are fourteen and OH!",
+  "start": 8.304,
+  "end": 17.19,
+  "pauses": [
+   [
+    10.36,
+    10.64
+   ],
+   [
+    11.52,
+    11.89
+   ],
+   [
+    12.84,
+    13.06
+   ]
+  ]
+ },
+ {
+  "id": "02_kick",
+  "text": "Opening kickoff, a baby crawls straight through the coverage team. Nobody wants to tackle him! TOUCHDOWN, BABIES!",
+  "start": 17.44,
+  "end": 23.729,
+  "pauses": [
+   [
+    18.27,
+    18.47
+   ],
+   [
+    20.67,
+    20.93
+   ]
+  ]
+ },
+ {
+  "id": "03_qb",
+  "text": "Dallas drops back to pass, and a baby bites the quarterback right on the ankle! He's down! He's crying! The BABY isn't crying, the QUARTERBACK is crying!",
+  "start": 23.979,
+  "end": 34.723,
+  "pauses": [
+   [
+    28.8,
+    29.1
+   ]
+  ]
+ },
+ {
+  "id": "04_half",
+  "text": "Halftime. Three babies shit themselves at the same time, and the ref calls an official diaper timeout. It smells like the Cowboys' playoff history out there!",
+  "start": 34.973,
+  "end": 43.953,
+  "pauses": [
+   [
+    35.53,
+    35.82
+   ],
+   [
+    40.85,
+    41.25
+   ]
+  ]
+ },
+ {
+  "id": "05_sim",
+  "text": "So we simmed this game ten thousand times. Regular season? Cowboys win sixty one percent.",
+  "start": 44.203,
+  "end": 50.909,
+  "pauses": []
+ },
+ {
+  "id": "06_twist",
+  "text": "Playoffs? TWELVE PERCENT! Because it's DALLAS, baby!",
+  "start": 51.159,
+  "end": 55.938,
+  "pauses": []
+ },
+ {
+  "id": "07_out",
+  "text": "I'm being told the babies have already been offered contracts. Back to you. God help us.",
+  "start": 56.188,
+  "end": 62.897,
+  "pauses": [
+   [
+    59.73,
+    60.08
+   ],
+   [
+    60.83,
+    61.36
+   ],
+   [
+    61.81,
+    62.03
+   ]
+  ]
+ }
+]
