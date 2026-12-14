@@ -440,7 +440,7 @@ def s02_run(t):
     telite, tsnap, thit, tfold = W("02_run", "elite"), W("02_run", "running"), W("02_run", "hits"), W("02_run", "folds")
     tball, ttd = W("02_run", "ball"), W("02_run", "touchdown")
     formation(t, rb=False)
-    start = SCRIM + V(0.65, -4.0); stop = V(0.65, BUMPER_Y - 0.45)
+    start = SCRIM + V(0.65, -4.0); stop = V(0.65, BUMPER_Y - 0.6)
     if t < tsnap - 0.35:
         stand(RB, start, 0, "smug", crouch=0.15, lean=10, armL=(20, 10), armR=(20, 10))
         BALL.location = SCRIM + V(0, 0.35, 0.2); BALL.rotation_euler = (math.pi / 2, 0, 0)
@@ -461,11 +461,19 @@ def s02_run(t):
         return
     a = t - thit
     impact(t, thit, V(0.65, BUMPER_Y - 0.2, 1.0), 1.3)
-    if t < tfold:                                                  # stuck to the bumper, bent over it
+    back = V(stop.x, stop.y - 0.9)                                 # bounces off the bumper, away from the car
+    if t < tfold:
+        u = ease(clamp(a / 0.22))
+        p = stop.lerp(back, u)
         RB.set_face("shocked")
-        RB.pose(stop.x, stop.y, 0, lean=75, armL=(90, 20), armR=(90, -20), elL=10, elR=10)
-    else:                                                          # folds up like a lawn chair
-        tuck(RB, V(stop.x, stop.y - 0.4, 0.45), 0, rot=math.radians(-90 * clamp((t - tfold) / 0.3)))
+        RB.pose(p.x, p.y, 0, lean=-22 * u, armL=(140, 35), armR=(140, -35), elL=20, elR=20, legL=-15 * u, legR=10 * u)
+    else:                                                          # folds like a lawn chair: falls on his back, pikes shut
+        u = ease(clamp((t - tfold) / 0.35))
+        RB.set_face("flop" if u > 0.6 else "shocked")
+        RB.pose(0, 0, 0, lean=0, armL=(90 * u + 140 * (1 - u), 10), armR=(90 * u + 140 * (1 - u), -10), elL=10, elR=10,
+                legL=-95 * u, legR=-95 * u, knL=5, knR=5)
+        r = RB.root; r.rotation_mode = "XYZ"; r.rotation_euler = (math.radians(50) * u, 0, 0)   # torso ends ~50 deg back: a V
+        r.location = (back.x, back.y, 0)
         floor_snap(RB)
     if t < tball - 0.05:
         hold(BALL, RB, "R", off=(0, 0.05, -0.05), rot=(math.pi / 2, 0, 0))
@@ -481,7 +489,7 @@ def s02_run(t):
     elif t < ttd - 0.15:                                           # ground level: ball under the car
         cam(V(3.2, BUMPER_Y - 2.4, 0.35), V(0.2, CARY - 0.6, 0.25), 24)
     else:
-        cam(V(5.0, BUMPER_Y - 7.0, 2.6), V(-0.8, BUMPER_Y + 0.3, 0.9), 22)
+        cam(V(7.0, BUMPER_Y - 2.4, 2.4), V(-0.8, BUMPER_Y - 0.7, 0.8), 22)
 
 
 def s03_pass(t):
