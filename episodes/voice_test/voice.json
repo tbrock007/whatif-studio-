@@ -1,0 +1,8 @@
+{
+ "audition_text": "[excited] Breaking news out of Dallas, folks! [shouting] The Cowboys just lost to a team of BABIES! Two to nothing! [laughs] These babies don't even know what a football IS, and they still beat the absolute SHIT out of them! [shouting] OH MY GOODNESS! What the FUCK is happening in Dallas?!",
+ "audition": [
+  {"name": "current_hyped", "voice": "gnPxliFHTp6OK6tcoA6i", "stability": 0.0, "tempo": 1.07},
+  {"name": "hype_pbp", "design": "An explosive, high-energy American basketball play-by-play announcer in his 40s. Raspy, booming baritone voice with huge enthusiasm, rapid-fire delivery, and his voice cracks into a scream on big moments. Sounds like he is calling a game-winning buzzer beater live on national TV."},
+  {"name": "hype_anchor", "design": "A hyped-up American sports TV anchor in his 40s with a deep, gravelly voice. Loud, fast and wildly enthusiastic, like a late-night highlights host who can't contain his excitement. Punchy, theatrical delivery with big emphasis on key words."}
+ ]
+}
