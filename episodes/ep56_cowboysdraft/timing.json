@@ -1,0 +1,109 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Jerry Jones got so sick of losing... he wiped out the whole fucking Cowboys roster for a disaster draft?",
+  "start": 0.2,
+  "end": 8.07,
+  "pauses": []
+ },
+ {
+  "id": "01_jumbo",
+  "text": "Step one. The kicker and the punter get sucked into the giant jumbotron. They live in the replay now. Fifty one.",
+  "start": 8.32,
+  "end": 14.829,
+  "pauses": [
+   [
+    12.42,
+    12.71
+   ],
+   [
+    13.82,
+    14.03
+   ]
+  ]
+ },
+ {
+  "id": "02_oil",
+  "text": "The receivers? Jerry strikes oil on the fifty yard line and the gusher launches all six of them into fucking Oklahoma. Forty five.",
+  "start": 15.079,
+  "end": 23.189,
+  "pauses": [
+   [
+    15.89,
+    16.28
+   ],
+   [
+    22.22,
+    22.46
+   ]
+  ]
+ },
+ {
+  "id": "03_horns",
+  "text": "The O-line gets trampled by three hundred longhorns he bought on a Tuesday. Holy shit! Thirty five.",
+  "start": 23.439,
+  "end": 30.501,
+  "pauses": [
+   [
+    27.61,
+    27.92
+   ]
+  ]
+ },
+ {
+  "id": "04_trade",
+  "text": "The whole defense? Traded to a gas station for one brisket sandwich. Jerry eats it on the fifty. Ten.",
+  "start": 30.751,
+  "end": 37.212,
+  "pauses": [
+   [
+    31.82,
+    32.13
+   ]
+  ]
+ },
+ {
+  "id": "05_tornado",
+  "text": "Everybody else gets sucked up by a tornado he ordered off the internet. Zero! Roster's empty!",
+  "start": 37.462,
+  "end": 43.907,
+  "pauses": [
+   [
+    41.08,
+    41.44
+   ],
+   [
+    42.16,
+    42.54
+   ]
+  ]
+ },
+ {
+  "id": "06_draft",
+  "text": "First pick? The goose. Second pick? Another goose. Jerry drafts fifty three fucking geese.",
+  "start": 44.157,
+  "end": 50.556,
+  "pauses": [
+   [
+    45.56,
+    45.74
+   ]
+  ]
+ },
+ {
+  "id": "07_end",
+  "text": "They go seventeen and oh. Then lose in the wild card round. Some shit never changes.",
+  "start": 50.806,
+  "end": 56.803,
+  "pauses": [
+   [
+    52.17,
+    52.59
+   ],
+   [
+    54.32,
+    54.84
+   ]
+  ]
+ }
+]
