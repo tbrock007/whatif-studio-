@@ -1,0 +1,103 @@
+[
+ {
+  "id": "00_open",
+  "text": "BREAKING NEWS out of Green Bay! The Packers were up SEVENTEEN, Sunday night, at Lambeau, and they STILL found a way to shit the bed!",
+  "start": 0.2,
+  "end": 8.182,
+  "pauses": [
+   [
+    2.15,
+    2.37
+   ]
+  ]
+ },
+ {
+  "id": "01_lead",
+  "text": "Third quarter, Green Bay's up thirty to thirteen. Cheeseheads are already planning the parade.",
+  "start": 8.432,
+  "end": 13.678,
+  "pauses": [
+   [
+    9.05,
+    9.24
+   ],
+   [
+    10.96,
+    11.28
+   ]
+  ]
+ },
+ {
+  "id": "02_fg",
+  "text": "Then Matt LaFleur sends a rookie out for a fifty nine yard field goal instead of punting. He MISSES! Buffalo gets the ball at midfield!",
+  "start": 13.928,
+  "end": 21.553,
+  "pauses": []
+ },
+ {
+  "id": "03_allen",
+  "text": "Josh Allen turns into a fucking freight train. Five touchdowns. Buffalo scores on five straight drives.",
+  "start": 21.803,
+  "end": 28.838,
+  "pauses": []
+ },
+ {
+  "id": "04_sneak",
+  "text": "Twenty one seconds left, Allen sneaks it in from the one!",
+  "start": 29.088,
+  "end": 32.418,
+  "pauses": []
+ },
+ {
+  "id": "05_leap",
+  "text": "Then he runs at the wall, FAKES the Lambeau Leap, and gives the whole stadium two thumbs down! Savage!",
+  "start": 32.668,
+  "end": 40.274,
+  "pauses": [
+   [
+    33.79,
+    34.04
+   ]
+  ]
+ },
+ {
+  "id": "06_pat",
+  "text": "Buffalo even MISSED the extra point, and Green Bay STILL couldn't win! Forty to thirty seven.",
+  "start": 40.524,
+  "end": 47.024,
+  "pauses": [
+   [
+    42.64,
+    42.87
+   ]
+  ]
+ },
+ {
+  "id": "07_stat",
+  "text": "Green Bay had won EIGHTY straight home games when up seventeen. Streak's dead!",
+  "start": 47.274,
+  "end": 53.649,
+  "pauses": [
+   [
+    51.68,
+    51.91
+   ]
+  ]
+ },
+ {
+  "id": "08_out",
+  "text": "Packers are seven and six, a game out of the playoffs. Cheeseheads, put the hat back on. Or don't.",
+  "start": 53.899,
+  "end": 61.422,
+  "pauses": [
+   [
+    57.04,
+    57.26
+   ],
+   [
+    60.38,
+    60.81
+   ]
+  ]
+ }
+]
