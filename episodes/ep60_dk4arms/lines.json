@@ -1,10 +1,34 @@
 [
- ["00_hook", "[excited] What if DK Metcalf had four arms? Steelers doctors bolt on two more, and now the man looks like half a fucking octopus."],
- ["01_scouts", "Scouts are crying. [shouting] Four hands! He's unguardable!"],
- ["02_drop", "First target. Ball hits all four hands. [shouting] And he drops it! Four fucking hands and he dropped it with all of them!"],
- ["03_two", "So Rodgers throws him two balls at once. He drops both."],
- ["04_hotdog", "But a fan throws a hot dog? One hand. Perfect catch. Eats it on the sideline."],
- ["05_catches", "Then he catches a penalty flag, a seagull, and his NFL fine letter. Mid route."],
- ["06_boos", "[shouting] The crowd boos, so DK tries to fight the whole fucking stadium. Four fists, swinging at nothing."],
- ["07_end", "Then the new arms turn on him. [shouting] I didn't ask for y'all! [laughs] They beat his ass, then high five each other."]
+ [
+  "00_hook",
+  "[excited] What if DK Metcalf had four arms? Steelers doctors bolt on two more, and now the man looks like half a fucking octopus."
+ ],
+ [
+  "01_scouts",
+  "Scouts are crying. [shouting] Four hands! He's unguardable!"
+ ],
+ [
+  "02_drop",
+  "First target. Ball hits all four hands. [shouting] And he drops it! Four fucking hands and he dropped it with all of them!"
+ ],
+ [
+  "03_two",
+  "So Rodgers throws him two balls at once. He drops both."
+ ],
+ [
+  "04_hotdog",
+  "But a fan throws a hot dog? One hand. Perfect catch. Eats it on the sideline."
+ ],
+ [
+  "05_catches",
+  "Then he catches a penalty flag, a seagull, and his NFL fine letter. Mid route."
+ ],
+ [
+  "06_fight",
+  "[shouting] The crowd boos, so DK tries to fight the whole fucking stadium. He knocks out the hot dog mascot. Folds a security guard in half."
+ ],
+ [
+  "07_kid",
+  "Then a fat kid with nacho cheese on his face steps up and beats his ass. [shouting] And the new arms help the kid! [laughs] They high five him after."
+ ]
 ]
