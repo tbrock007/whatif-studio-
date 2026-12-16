@@ -155,7 +155,7 @@ def overlays(img, t):
     ts, tf, tu = Wt("01_scouts", "scouts"), Wt("01_scouts", "four"), Wt("01_scouts", "unguardable")
     card(img, t, ts - 0.05, LS["02_drop"] - 0.15, "SCOUTING REPORT", BLK_,
          [(ts, "ARMS", "4"), (tf, "HANDS", "4"), (tu, "GRADE", "A++")])
-    stamp(img, t, Wt("00_hook", "bolt"), Wt("00_hook", "now") - 0.05, "+2 ARMS", GOLD_, y=640, size=150, rot=-4)
+    stamp(img, t, Wt("00_hook", "bolt"), Wt("00_hook", "now") - 0.05, "+2 ARMS", GOLD_, y=1120, size=150, rot=-4)
     stamp(img, t, Wt("02_drop", "drops"), Wt("02_drop", "four", 1) - 0.05, "DROPPED", RED_, y=640, size=170, rot=4)
     stamp(img, t, Wt("03_two", "drops"), LS["04_hotdog"] - 0.15, "DROPPED x2", RED_, y=640, size=150, rot=-4)
     stamp(img, t, Wt("04_hotdog", "perfect"), Wt("04_hotdog", "eats") - 0.05, "CAUGHT", GRN_, y=640, size=170, rot=4)
