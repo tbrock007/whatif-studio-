@@ -1,0 +1,91 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if DK Metcalf had four arms? Steelers doctors bolt on two more, and now the man looks like half a fucking octopus.",
+  "start": 0.2,
+  "end": 7.286,
+  "pauses": []
+ },
+ {
+  "id": "01_scouts",
+  "text": "Scouts are crying. Four hands! He's unguardable!",
+  "start": 7.536,
+  "end": 11.667,
+  "pauses": [
+   [
+    9.09,
+    9.38
+   ]
+  ]
+ },
+ {
+  "id": "02_drop",
+  "text": "First target. Ball hits all four hands. And he drops it! Four fucking hands and he dropped it with all of them!",
+  "start": 11.917,
+  "end": 20.024,
+  "pauses": [
+   [
+    12.59,
+    12.86
+   ]
+  ]
+ },
+ {
+  "id": "03_two",
+  "text": "So Rodgers throws him two balls at once. He drops both.",
+  "start": 20.274,
+  "end": 24.198,
+  "pauses": []
+ },
+ {
+  "id": "04_hotdog",
+  "text": "But a fan throws a hot dog? One hand. Perfect catch. Eats it on the sideline.",
+  "start": 24.448,
+  "end": 29.246,
+  "pauses": [
+   [
+    25.9,
+    26.23
+   ],
+   [
+    26.87,
+    27.08
+   ]
+  ]
+ },
+ {
+  "id": "05_catches",
+  "text": "Then he catches a penalty flag, a seagull, and his NFL fine letter. Mid route.",
+  "start": 29.496,
+  "end": 34.813,
+  "pauses": [
+   [
+    31.08,
+    31.27
+   ],
+   [
+    33.73,
+    34.14
+   ]
+  ]
+ },
+ {
+  "id": "06_boos",
+  "text": "The crowd boos, so DK tries to fight the whole fucking stadium. Four fists, swinging at nothing.",
+  "start": 35.063,
+  "end": 41.084,
+  "pauses": []
+ },
+ {
+  "id": "07_end",
+  "text": "Then the new arms turn on him. I didn't ask for y'all! They beat his ass, then high five each other.",
+  "start": 41.334,
+  "end": 48.036,
+  "pauses": [
+   [
+    42.95,
+    43.49
+   ]
+  ]
+ }
+]
