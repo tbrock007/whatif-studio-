@@ -70,21 +70,21 @@
   ]
  },
  {
-  "id": "06_boos",
-  "text": "The crowd boos, so DK tries to fight the whole fucking stadium. Four fists, swinging at nothing.",
+  "id": "06_fight",
+  "text": "The crowd boos, so DK tries to fight the whole fucking stadium. He knocks out the hot dog mascot. Folds a security guard in half.",
   "start": 35.063,
-  "end": 41.084,
+  "end": 44.22,
   "pauses": []
  },
  {
-  "id": "07_end",
-  "text": "Then the new arms turn on him. I didn't ask for y'all! They beat his ass, then high five each other.",
-  "start": 41.334,
-  "end": 48.036,
+  "id": "07_kid",
+  "text": "Then a fat kid with nacho cheese on his face steps up and beats his ass. And the new arms help the kid! They high five him after.",
+  "start": 44.47,
+  "end": 52.834,
   "pauses": [
    [
-    42.95,
-    43.49
+    49.27,
+    49.6
    ]
   ]
  }
