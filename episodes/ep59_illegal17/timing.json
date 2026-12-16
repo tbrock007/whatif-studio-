@@ -1,0 +1,104 @@
+[
+ {
+  "id": "00_hook",
+  "text": "In this town, a seventeen point lead is fucking illegal. Go up seventeen, and the cops storm the field.",
+  "start": 0.2,
+  "end": 6.684,
+  "pauses": []
+ },
+ {
+  "id": "01_up",
+  "text": "Sunday night, the Packers go up thirty to thirteen. Sirens! Helicopters! Somebody tased the mascot!",
+  "start": 6.934,
+  "end": 13.227,
+  "pauses": [
+   [
+    9.58,
+    9.8
+   ]
+  ]
+ },
+ {
+  "id": "02_kick",
+  "text": "Matt LaFleur panics. Sends a rookie out for a fifty nine yard field goal, just to get rid of the fucking ball.",
+  "start": 13.477,
+  "end": 19.622,
+  "pauses": [
+   [
+    14.99,
+    15.3
+   ],
+   [
+    17.83,
+    18.02
+   ]
+  ]
+ },
+ {
+  "id": "03_fans",
+  "text": "Cheeseheads start throwing their hats at the Bills. Score! Please! We have kids!",
+  "start": 19.872,
+  "end": 24.749,
+  "pauses": []
+ },
+ {
+  "id": "04_allen",
+  "text": "Josh Allen goes off for five touchdowns. The cops salute him. Hero of the people.",
+  "start": 24.999,
+  "end": 30.462,
+  "pauses": [
+   [
+    27.51,
+    27.78
+   ],
+   [
+    28.97,
+    29.32
+   ]
+  ]
+ },
+ {
+  "id": "05_final",
+  "text": "Forty to thirty seven, Buffalo. Up three. Totally legal. Green Bay celebrates the loss like they won the Super Bowl.",
+  "start": 30.712,
+  "end": 37.897,
+  "pauses": [
+   [
+    31.84,
+    32.02
+   ],
+   [
+    32.44,
+    32.64
+   ],
+   [
+    33.2,
+    33.5
+   ],
+   [
+    34.41,
+    34.84
+   ]
+  ]
+ },
+ {
+  "id": "06_me",
+  "text": "Then I checked my fantasy league. I'm up seventeen. There's a cop at my window. And he's wearing a cheese hat.",
+  "start": 38.147,
+  "end": 45.379,
+  "pauses": [
+   [
+    39.6,
+    39.92
+   ],
+   [
+    41.23,
+    41.74
+   ],
+   [
+    43.07,
+    43.5
+   ]
+  ]
+ }
+]
