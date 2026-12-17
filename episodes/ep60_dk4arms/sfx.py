@@ -262,15 +262,19 @@ for k in range(6):
 whistle(W("05_catches", "penalty") - 0.2)
 gull(W("05_catches", "seagull"))
 pop_(W("05_catches", "fine"), 0.22)
-noise(W("06_boos", "boos"), 3.0, 150, 1800, 0.3, 0.1, 2.0)               # boos
-for k in range(10):
-    at(W("06_boos", "four") + k * 0.14, whoosh(0.12, 900, 4000), 0.12)
-for k in range(8):
-    punch(W("07_end", "turn") + 0.1 + k * 0.3, 0.7)
+noise(W("06_fight", "boos"), 2.5, 150, 1800, 0.3, 0.1, 1.8)              # boos
+for k, h in enumerate((W("06_fight", "knocks") + 0.05, W("06_fight", "knocks") + 0.5, W("06_fight", "mascot") - 0.05)):
+    punch(h, 1.0)
+at(W("06_fight", "mascot") + 0.45, thump(60, 0.25), 0.8)                  # timber
+punch(W("06_fight", "folds") + 0.05, 1.2); at(W("06_fight", "folds") + 0.35, thump(70, 0.2), 0.7)
+noise(W("06_fight", "half"), 1.2, 300, 3500, 0.2, 0.02, 0.8)              # crowd ooh
+for k in range(int((W("07_kid", "help") - 0.35 - W("07_kid", "beats")) / 0.27) + 1):
+    punch(W("07_kid", "beats") - 0.05 + k * 0.27, 0.7)
+at(W("07_kid", "help") - 0.3, thump(55, 0.3), 0.9)                        # DK hits the turf
 for k in range(6):
-    punch(W("07_end", "beat") + k * 0.12, 1.0)
-at(W("07_end", "high") + 0.2, thump(900, 0.02), 0.6); noise(W("07_end", "high") + 0.2, 0.15, 2000, 8000, 0.15, 0.001, 0.05)   # clap
-airhorn(W("07_end", "high") + 0.3, 0.8, 0.05)
+    punch(W("07_kid", "help") - 0.24 + k * 0.22, 0.8)
+at(W("07_kid", "high"), thump(900, 0.02), 0.6); noise(W("07_kid", "high"), 0.15, 2000, 8000, 0.15, 0.001, 0.05)
+airhorn(W("07_kid", "high") + 0.15, 0.8, 0.05)
 out = out / max(1.0, np.abs(out).max() / 0.9)
 sf.write(os.path.join(HERE, "sfx.wav"), out.astype(np.float32), SR)
 print("sfx", len(out) / SR)

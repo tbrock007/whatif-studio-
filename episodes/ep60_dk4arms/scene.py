@@ -265,7 +265,10 @@ SCOUTS = [BG(f"scout{k}", 1.8, dict(jersey=(0.15, 0.15, 0.2), trim=(0.9, 0.9, 0.
              dict(skin=SKINS[(4, 2, 1)[k]], build=1.2 + 0.1 * k, hair=(0.3, 0.25, 0.2), hair_style="short")) for k in range(3)]
 REF = BG("ref", 1.82, dict(jersey=WHT_, stripes=True, trim=BLK, pants=WHT_, shoes=BLK, sleeves=True), dict(skin=SKINS[1], build=1.15, hair=(0.3, 0.3, 0.3), hair_style="short"))
 FAN = BG("fan", 1.8, dict(jersey=SGD, trim=STL, pants=(0.2, 0.22, 0.35), shoes=BLK, sleeves=True), dict(skin=SKINS[4], build=1.35, hair=(0.25, 0.18, 0.1), hair_style="short"))
-PEOPLE = [DK, DK2, QB, DB, *DOCS, *SCOUTS, REF, FAN]
+MASC = BG("masc", 1.95, dict(jersey=(0.78, 0.33, 0.16), trim=(0.95, 0.75, 0.2), pants=(0.78, 0.33, 0.16), shoes=BLK, sleeves=True), dict(skin=SKINS[1], build=1.4))
+SEC = BG("sec", 1.9, dict(jersey=(0.98, 0.85, 0.1), trim=BLK, pants=(0.1, 0.1, 0.12), shoes=BLK, sleeves=True), dict(skin=SKINS[2], build=1.45, hair=(0.08, 0.06, 0.05), hair_style="buzz"))
+KID = BG("kid", 1.25, dict(jersey=SGD, trim=STL, pants=(0.25, 0.28, 0.45), shoes=WHT_, sleeves=False), dict(skin=SKINS[4], build=2.1, hair=(0.55, 0.35, 0.15), hair_style="short"))
+PEOPLE = [DK, DK2, QB, DB, *DOCS, *SCOUTS, REF, FAN, MASC, SEC, KID]
 WD.settle()
 
 # hide everything on DK2 except the two arms
@@ -301,6 +304,15 @@ def sync2(arms2, kw):
 
 def hide2():
     DK2.root.location = (0, -3000, -500)
+
+
+for _sx in (-1, 1):                                   # bun halves either side of the body
+    _bh = cyl(0.36, 1.5, (0, 0, 0), M("bunc", (0.88, 0.62, 0.3)), MASC.torso, verts=8)
+    _bh.location = (_sx * 0.33 * MASC.s, -0.1 * MASC.s, 0.2 * MASC.s); _bh.scale = (0.35, 0.8, 0.8)
+cube((0.5, 0.06, 0.08), (0, MASC.hd * 1.5, 0.6 * MASC.s), M("mustard", (1.0, 0.85, 0.1)), MASC.torso)
+cube((0.16, 0.03, 0.06), (0, KID.fy + 0.03, 0.16 * KID.s), M("nacho", (1.0, 0.6, 0.05)), KID.neck)
+cube((0.07, 0.03, 0.09), (0.09, KID.fy + 0.03, 0.12 * KID.s), M("nacho", (1.0, 0.6, 0.05)), KID.neck)
+WD.settle()
 
 
 # ================================================================ props
@@ -383,8 +395,39 @@ def cry(g, t):
         o.location = hd + V(sx * 0.16 + sx * 0.3 * u, 0.1, 0.05 - 0.9 * u * u)
 
 
-FLEX = dict(armL=(0, 100), armR=(0, 100), elL=120, elR=120)
-FLEX2 = dict(armL=(10, 70), armR=(10, 70), elL=110, elR=110)
+REST = dict(armL=(4, 12), armR=(4, 12), elL=15, elR=15)
+REST2 = dict(armL=(14, 6), armR=(14, 6), elL=30, elR=30)
+FLEX = dict(armL=(0, 150), armR=(0, 150), elL=40, elR=40)
+FLEX2 = dict(armL=(0, 115), armR=(0, 115), elL=60, elR=60)
+GUARD = dict(armL=(55, 15), armR=(55, -15), elL=115, elR=115)
+GUARD2 = dict(armL=(45, 18), armR=(45, -18), elL=105, elR=105)
+
+
+def punch_arm(t, t_hit, side="R", base=GUARD):
+    """wind-up -> snap extension at t_hit -> recover. returns pose dict for that arm"""
+    a = t - t_hit
+    k = dict(base)
+    if -0.28 < a < 0:                                   # cock it back
+        k["arm" + side] = (20, 25 if side == "L" else -25); k["el" + side] = 135
+    elif 0 <= a < 0.16:                                 # full extension
+        k["arm" + side] = (90, 4 if side == "L" else -4); k["el" + side] = 4
+    elif 0.16 <= a < 0.34:
+        u = (a - 0.16) / 0.18
+        k["arm" + side] = (lerp(90, base["arm" + side][0], u), base["arm" + side][1]); k["el" + side] = lerp(4, base["el" + side], u)
+    return k
+
+
+def jolt(t, hits, rate=9.0):
+    past = [h for h in hits if h <= t]
+    return math.exp(-(t - max(past)) * rate) if past else 0.0
+
+
+def fold(g, p, face, u, ex="flop"):
+    """jackknife: legs up, torso back -> a V on the ground"""
+    g.set_face(ex)
+    g.pose(0, 0, 0, armL=(90 * u + 40 * (1 - u), 10), armR=(90 * u + 40 * (1 - u), -10), elL=10, elR=10, legL=-95 * u, legR=-95 * u, knL=5, knR=5)
+    r = g.root; r.rotation_mode = "XYZ"; r.rotation_euler = (math.radians(50) * u, 0, -math.radians(face)); r.location = (p.x, p.y, 0)
+    floor_snap(g)
 REACH = dict(armL=(85, 12), armR=(85, -12), elL=10, elR=10)
 REACH2 = dict(armL=(70, 25), armR=(70, -25), elL=10, elR=10)
 CENTER = V(0, 0)
@@ -404,8 +447,7 @@ def s00_hook(t):
     if t < tnow - 0.1:                                             # the doctors bolt on two more
         a = t - tbolt + 0.1
         grow = ease(clamp(a / 0.9))
-        dk(p, 180, "shocked", arms2=dict(armL=(0, 80 * grow), armR=(0, 80 * grow), elL=20, elR=20), armL=(0, 20), armR=(0, 20))
-        DK2.root.scale = (1, 1, 1)
+        dk(p, 180, "shocked", arms2=dict(armL=(14, 6 + 40 * (1 - grow)), armR=(14, 6 + 40 * (1 - grow)), elL=30, elR=30), **REST)
         for k, g in enumerate(DOCS):
             q = p + V((-0.8, 0.8)[k], -0.3)
             stand(g, q, face_to(q, p), "determined", armR=(80, (-10, 10)[k]), elR=30, armL=(60, 10), elL=40, lean=10)
@@ -418,8 +460,8 @@ def s00_hook(t):
         cam(p + V(0.4, -3.0, 1.5), p + V(0, 0, 1.2), 28, amp=0.02, t=t)
         return
     # flexing all four
-    w = 6 * math.sin(t * 8)
-    dk(p, 180, "hyped", arms2=dict(armL=(10, 70 + w), armR=(10, 70 - w), elL=110, elR=110), armL=(0, 100 - w), armR=(0, 100 + w), elL=120, elR=120)
+    w = 8 * math.sin(t * 8)
+    dk(p, 180, "hyped", arms2=dict(armL=(0, 115 + w), armR=(0, 115 - w), elL=60, elR=60), armL=(0, 150 - w), armR=(0, 150 + w), elL=40, elR=40)
     if t < toct - 0.15:
         cam(p + V(0.0, -3.4, 1.4), p + V(0, 0, 1.3), 26)
     else:
@@ -527,23 +569,29 @@ def s04_hotdog(t):
         else:
             u = clamp((t - tthrows - 0.15) / (tc - tthrows - 0.15))
             HOTDOG.location = WD.ball_arc(palm(FAN, "R"), rp + V(0.6, 0, 2.2), u, 1.2); HOTDOG.rotation_euler = (u * 8, 0, u * 3)
-        dk(rp, 90, "stare", arms2=dict(armL=(10, 10), armR=(10, 10)), armL=(10, 8), armR=(10, 8))
+        dk(rp, 90, "stare", arms2=REST2, **REST)
         cam(rp + V(-2.4, -1.6, 1.7), V(RAILX + 0.8, 0.5, 2.1), 30)
         return
     if t < teats - 0.1:                                            # one hand. perfect.
-        dk(rp, 90, "smug", arms2=dict(armL=(10, 10), armR=(10, 10)), armR=(0, 170), elR=5, armL=(10, 8))
+        dk(rp, 90, "smug", arms2=REST2, armR=(0, 170), elR=5, armL=(4, 12), elL=15)
         HOTDOG.location = palm(DK, "R") + V(0, 0, 0.1); HOTDOG.rotation_euler = (0, 0, math.pi / 2)
         stamp_t = t - tc
         hd = head_of(DK)
         cam(hd + V(1.9, -1.4, -0.1), hd + V(0, 0, 0.3), 26)
         return
-    # eats it on the bench side, all four hands helping
+    # eats it on the sideline: hand to mouth, bite, chew, again
     sp = V(-SIDEX + 2.5, -2.0)
-    chew = math.sin(t * 14)
-    dk(sp, 180, "hyped", arms2=dict(armL=(70, -10), armR=(70, 10), elL=90, elR=90), armR=(100, -25), elR=130 + 8 * chew, armL=(60, 10), elL=60)
+    a = t - teats + 0.1
+    cyc = (a * 1.4) % 1                                            # one bite every ~0.7s
+    up = cyc < 0.45
+    bites = int(a * 1.4)
+    dk(sp, 180, "hyped" if up else "smug", arms2=REST2,
+       armR=(75, 10) if up else (45, 12), elR=140 if up else 105, armL=(4, 12), elL=15, head=-6 if up else 4)
+    hp = palm(DK, "R")
+    HOTDOG.location = hp + V(0.0, -0.06, 0.06); HOTDOG.rotation_euler = (0, 0, 0)
+    HOTDOG.scale = (max(0.25, 1 - 0.28 * bites), 1, 1)
     hd = head_of(DK)
-    HOTDOG.location = hd + V(0.05, -0.32, -0.12); HOTDOG.rotation_euler = (0, 0, 0); HOTDOG.scale = (max(0.2, 1 - (t - teats) * 0.5),) * 3
-    cam(hd + V(0.6, -2.2, -0.3), hd + V(0, 0, -0.4), 28)
+    cam(hd + V(0.7, -2.3, -0.35), hd + V(0, 0, -0.45), 28)
 
 
 def s05_catches(t):
@@ -577,62 +625,125 @@ def s05_catches(t):
     cam(rp + V(1.2, -2.4, 1.3), rp + V(0.2, 0, 1.4), 28)
 
 
-def s06_boos(t):
+def s06_fight(t):
     reset(t)
-    tdk, tfour = W("06_boos", "dk"), W("06_boos", "four")
-    rp = V(SIDEX - 0.8, 0.0)
-    if t < tdk - 0.1:                                              # boo: the crowd behind the rail
+    tdk, tknock, tmasc, tfold, thalf = W("06_fight", "dk"), W("06_fight", "knocks"), W("06_fight", "mascot"), W("06_fight", "folds"), W("06_fight", "half")
+    if t < tdk - 0.1:                                              # boo
         FAN.set_face("stern"); FAN.pose(RAILX + 0.8, 0.5, -90, armL=(60, -20), armR=(60, 20), elL=10, elR=10)
         FAN.root.location.z += 0.3; WD.settle()
-        dk(V(rp.x - 2.0, rp.y), 90, "sad", arms2=dict(armL=(5, 5), armR=(5, 5)), armL=(5, 5), armR=(5, 5), head=10)
-        cam(V(rp.x - 4.2, -1.8, 1.5), V(RAILX, 0.6, 1.9), 26)
+        dp = V(SIDEX - 2.0, 0.0)
+        dk(dp, 90, "sad", arms2=REST2, **REST, head=10)
+        cam(V(dp.x - 2.6, -2.0, 1.5), V(RAILX, 0.6, 1.9), 26)
         return
-    # windmill: all four arms spinning, punching nothing
-    a = t - tdk
-    ph = t * 14
-    dk(rp + V(0.25 * math.sin(t * 6), 0), 90, "stern",
-       arms2=dict(armL=(90 * math.sin(ph + 1.5), 60), armR=(90 * math.sin(ph + 3.0), 60), elL=20, elR=20),
-       armL=(120 * math.sin(ph), 40), armR=(120 * math.sin(ph + 3.14), 40), elL=20, elR=20, lean=10)
-    if t < tfour - 0.1:
-        cam(rp + V(2.2, -3.4, 1.5), rp + V(0, 0, 1.5), 24)
+    if t < tfold - 0.15:                                           # round 1: the hot dog mascot
+        dp = V(0.0, 0.0); mp = V(0.0, 1.05)
+        hits = [tknock + 0.05, tknock + 0.5, tmasc - 0.05]
+        pose = dict(GUARD)
+        for k_, h in enumerate(hits):
+            pose = punch_arm(t, h, "R" if k_ % 2 == 0 else "L", pose) if abs(t - h) < 0.4 else pose
+        p2 = dict(GUARD2)
+        for k_, h in enumerate(hits):
+            if abs(t - h - 0.1) < 0.4:
+                p2 = punch_arm(t, h + 0.1, "L" if k_ % 2 == 0 else "R", p2)
+        dk(dp, 0, "stern", arms2=p2, lean=8, **pose)
+        if t < tknock - 0.3:                                       # boxer bounce while he sizes him up
+            DK.root.location.z += 0.06 * abs(math.sin(t * 9)); sync2(p2, dict(lean=8, **pose))
+        last = hits[-1]
+        if t < last + 0.05:
+            jl = jolt(t, hits)
+            MASC.set_face("shocked" if jl > 0.2 else "smug")
+            MASC.pose(mp.x, mp.y + 0.25 * jl, 180, armL=(40, 30), armR=(40, -30), elL=40, elR=40, lean=-28 * jl, head=-20 * jl)
+        else:                                                      # timber
+            u = ease(clamp((t - last) / 0.35))
+            lie(MASC, mp.x, mp.y + 0.9 * u + 0.6, 0, "flop") if u >= 1 else None
+            if u < 1:
+                MASC.set_face("flop"); MASC.pose(mp.x, mp.y + 0.6 * u, 180, armL=(30, 60), armR=(30, 60), lean=-80 * u)
+            else:
+                ko_stars(t, head_of(MASC))
+        for h in hits:
+            impact(t, h + 0.03, mp + V(0, -0.1, 1.75), 0.8, 0.2)
+        shake = jolt(t, hits, 14) > 0.3
+        cam((dp + mp) / 2 + V(3.1, 1.3, 1.3), (dp + mp) / 2 + V(0, 0, 1.2), 26, amp=0.05 if shake else 0.0, t=t)
+        return
+    # round 2: the security guard, gut shot, folds like a lawn chair
+    dp = V(4.0, 3.0); gp = V(4.0, 4.0)
+    th = tfold + 0.05
+    pose = punch_arm(t, th, "R", GUARD)
+    p2 = punch_arm(t, th + 0.08, "L", GUARD2)
+    p2 = punch_arm(t, th + 0.08, "R", p2)
+    dk(dp, 0, "stern", arms2=p2, lean=10, **pose)
+    if t < th:
+        SEC.set_face("stern"); SEC.pose(gp.x, gp.y, 180, armL=(60, 20), armR=(60, -20), elL=60, elR=60)
     else:
-        hd = head_of(DK)
-        cam(hd + V(2.0, -1.4, -0.2), hd + V(0, 0, -0.4), 26, amp=0.03, t=t)
+        u = ease(clamp((t - th) / 0.3))
+        fold(SEC, gp + V(0, 0.5 * u), 180, u, "shocked" if u < 0.6 else "flop")
+        if u >= 1:
+            ko_stars(t, head_of(SEC))
+    impact(t, th + 0.03, gp + V(0, -0.2, 1.05), 1.0, 0.22)
+    cam((dp + gp) / 2 + V(3.1, 1.2, 1.2), (dp + gp) / 2 + V(0, 0, 1.0), 26, amp=0.06 if 0 <= t - th < 0.3 else 0.0, t=t)
 
 
-def s07_end(t):
+def s07_kid(t):
     reset(t)
-    tturn, tdidnt, tbeat, thigh = W("07_end", "turn"), W("07_end", "didn't"), W("07_end", "beat"), W("07_end", "high")
-    p = CENTER
-    if t < tbeat - 0.05:                                           # the new arms slap him around
-        ph = t * 12
-        slap = t > tturn - 0.05
-        dk(p, 180, "scared" if t < tdidnt else "shocked",
-           arms2=dict(armL=(120 + 25 * math.sin(ph), -30), armR=(120 + 25 * math.sin(ph + 3.1), -30), elL=100, elR=100) if slap else None,
-           armL=(60, 40), armR=(60, 40), elL=90, elR=90, head=12 * math.sin(ph) if slap else 0)
-        if slap:
-            impact(t, tturn + 0.1 + 0.3 * int((t - tturn) / 0.3), head_of(DK) + V(0, -0.2, 0), 0.6, 0.15)
-        hd = head_of(DK)
-        cam(hd + V(0.3, -2.4, -0.2), hd + V(0, 0, -0.35), 26, amp=0.03 if slap else 0, t=t)
+    tsteps, tbeats, thelp, thigh = W("07_kid", "steps"), W("07_kid", "beats"), W("07_kid", "help"), W("07_kid", "high")
+    dp = V(0.0, 0.0); kp0 = V(3.0, 1.6); kp = V(0.0, 0.85)
+    if t < tbeats - 0.1:                                           # the kid walks up, cheese face, dead calm
+        u = clamp((t - L("07_kid")) / max(0.6, tbeats - 0.3 - L("07_kid")))
+        if u < 1:
+            walk(KID, kp0.lerp(kp, u), face_to(kp0, kp), t, "stare", speed=5)
+        else:
+            stand(KID, kp, 180, "stare", **GUARD)
+        dk(dp, 0, "smug", arms2=REST2, **GUARD)
+        if t < tsteps - 0.1:
+            hd = head_of(KID)
+            cam(hd + V(-1.3, -1.1, 0.0), hd + V(0, 0, -0.15), 28)       # meet the kid
+        else:
+            cam((dp + kp) / 2 + V(2.8, 1.0, 1.0), (dp + kp) / 2 + V(0, 0, 0.9), 26)
         return
-    # beat down, then the extra arms high five over him
-    DK.set_face("flop")
+    hits = [tbeats - 0.05 + k * 0.27 for k in range(14)]
+    down = thelp - 0.35                                           # DK goes down before the arms join in
+    if t < down:
+        jl = jolt(t, hits)
+        kpose = punch_arm(t, max([h for h in hits if h <= t + 0.28] or [hits[0]]), "R" if int((t - hits[0]) / 0.27) % 2 == 0 else "L", GUARD)
+        stand(KID, kp, 180, "stern", lean=12, **kpose)
+        DK.set_face("shocked" if jl > 0.3 else "scared")
+        dk(dp + V(0, -0.15 * jl), 0, "shocked" if jl > 0.3 else "scared", arms2=REST2, armL=(40, 40), armR=(40, 40), elL=60, elR=60,
+           lean=-22 * jl, head=-18 * jl, crouch=0.15)
+        for h in hits:
+            impact(t, h + 0.03, dp + V(0, 0.2, 1.05 + 0.25 * ((hits.index(h)) % 2)), 0.7, 0.16)
+        cam((dp + kp) / 2 + V(2.8, 1.0, 1.0), (dp + kp) / 2 + V(0, 0, 0.9), 26, amp=0.05 if jl > 0.4 else 0.0, t=t)
+        return
+    # on his back; kid stomps, the bolted-on arms punch his own face, then high five the kid
+    DK.set_face("flop" if t > thigh else "shocked")
     DK.pose(0, 0, 0, armL=(10, 70), armR=(10, 70), elL=10, elR=10)
     DK._z = 1.0
-    r = DK.root; r.rotation_mode = "XYZ"; r.rotation_euler = (math.pi / 2 * 0.985, 0, 0); r.location = (p.x, p.y, 0)
+    r = DK.root; r.rotation_mode = "XYZ"; r.rotation_euler = (math.pi / 2 * 0.985, 0, 0); r.location = (dp.x, dp.y, 0)
     floor_snap(DK)
-    up = t > thigh - 0.1
-    pun = math.sin(t * 14)
-    sync2(dict(armL=(90, -28) if up else (70, 10), armR=(90, 28) if up else (70, -10), elL=0 if up else 60 + 40 * pun, elR=0 if up else 60 - 40 * pun), {})
-    ko_stars(t, head_of(DK))
-    if up and t - thigh < 0.25:
-        impact(t, thigh, (palm(DK2, "L") + palm(DK2, "R")) / 2, 0.7, 0.25)
-    cam(p + V(0.9, 2.1, 1.5), p + V(0, 0.2, 0.8), 28)
+    hd = head_of(DK)
+    if t < thigh - 0.1:
+        ph = int((t - down) / 0.22) % 2
+        sync2(dict(armL=(150, 20) if ph else (95, 25), armR=(95, -25) if ph else (150, -20), elL=60, elR=60), {})
+        for k in range(12):
+            impact(t, down + 0.11 + k * 0.22, hd + V(0, 0, 0.15), 0.6, 0.14)
+        kq = V(hd.x + 0.75, hd.y - 0.1)
+        KID.set_face("hyped"); KID.pose(kq.x, kq.y, -90, armL=(0, 150), armR=(0, 150), elL=20, elR=20)   # cheering them on
+        cam(hd + V(-2.2, -0.7, 0.9), hd + V(0.3, -0.5, 0.35), 26, amp=0.04, t=t)
+        return
+    # high five: one bolted arm up, the kid slaps it
+    sync2(dict(armL=(95, 0), armR=(90, -35), elL=5, elR=10), {})
+    WD.settle()
+    hand = palm(DK2, "L")
+    kq = V(hand.x + 0.55, hand.y)
+    KID.set_face("hyped"); KID.pose(kq.x, kq.y, -90, armR=(0, 150), elR=10, armL=(0, 20), elL=20)
+    WD.settle()
+    impact(t, thigh, (hand + palm(KID, "R")) / 2, 0.9, 0.25)
+    ko_stars(t, hd)
+    cam(hd + V(-2.2, -0.8, 0.9), (hd + hand) / 2 + V(0.2, 0, 0.2), 26)
 
 
 SIDEX = HW - 1.5
 SHOTS_ = [("s00_hook", None, s00_hook), ("s01_scouts", "01_scouts", s01_scouts), ("s02_drop", "02_drop", s02_drop), ("s03_two", "03_two", s03_two),
-          ("s04_hotdog", "04_hotdog", s04_hotdog), ("s05_catches", "05_catches", s05_catches), ("s06_boos", "06_boos", s06_boos), ("s07_end", "07_end", s07_end)]
+          ("s04_hotdog", "04_hotdog", s04_hotdog), ("s05_catches", "05_catches", s05_catches), ("s06_fight", "06_fight", s06_fight), ("s07_kid", "07_kid", s07_kid)]
 _st = [0.0 if l is None else L(l) - 0.12 for n, l, f in SHOTS_]
 SHOTS = [(n, _st[i], _st[i + 1] if i + 1 < len(_st) else DUR, f, False) for i, (n, l, f) in enumerate(SHOTS_)]
 if __name__ == "__main__":

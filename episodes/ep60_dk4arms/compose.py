@@ -120,7 +120,7 @@ def title(img, t):
 
 def tracker(img, t):
     """running stat bug: hands / catches / drops"""
-    if t < LS["02_drop"] - 0.1 or t >= LS["07_end"] - 0.1:
+    if t < LS["02_drop"] - 0.1 or t >= LS["07_kid"] - 0.1:
         return
     drops = 0
     for w_t, v in ((Wt("02_drop", "drops"), 1), (Wt("03_two", "drops"), 3)):
@@ -162,10 +162,11 @@ def overlays(img, t):
     stamp(img, t, Wt("05_catches", "penalty"), Wt("05_catches", "seagull") - 0.05, "FLAG: CAUGHT", GOLD_, y=640, size=120, rot=-4)
     stamp(img, t, Wt("05_catches", "seagull"), Wt("05_catches", "and") - 0.05, "SEAGULL: CAUGHT", WHITE, y=640, size=110, rot=4)
     stamp(img, t, Wt("05_catches", "fine"), LS["06_boos"] - 0.15, "FINED $$$", RED_, y=640, size=150, rot=-4)
-    stamp(img, t, Wt("06_boos", "four"), LS["07_end"] - 0.15, "0 PUNCHES LANDED", SIL, y=640, size=100, rot=4)
-    stamp(img, t, Wt("07_end", "turn"), Wt("07_end", "beat") - 0.05, "BETRAYED", RED_, y=640, size=160, rot=-4)
-    stamp(img, t, Wt("07_end", "high"), DUR, "HIGH FIVE", GOLD_, y=640, size=170, rot=4)
-
+    stamp(img, t, Wt("06_fight", "mascot"), Wt("06_fight", "folds") - 0.05, "MASCOT: KO", RED_, y=640, size=150, rot=4)
+    stamp(img, t, Wt("06_fight", "half"), LS["07_kid"] - 0.15, "FOLDED", GOLD_, y=640, size=170, rot=-4)
+    stamp(img, t, Wt("07_kid", "ass"), Wt("07_kid", "help") - 0.05, "LOST TO A KID", RED_, y=640, size=130, rot=4)
+    stamp(img, t, Wt("07_kid", "help"), Wt("07_kid", "high") - 0.05, "BETRAYED", RED_, y=640, size=160, rot=-4)
+    stamp(img, t, Wt("07_kid", "high"), DUR, "HIGH FIVE", GOLD_, y=640, size=170, rot=4)
 
 def frame(T):
     t = E.new_to_old(T)
