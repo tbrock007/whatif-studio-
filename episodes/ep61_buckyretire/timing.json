@@ -1,0 +1,104 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Bucky Irving actually retired at twenty four? He posts seven out, salute emoji, and checks into a real fucking retirement home.",
+  "start": 0.2,
+  "end": 9.0,
+  "pauses": [
+   [
+    3.74,
+    4.05
+   ]
+  ]
+ },
+ {
+  "id": "01_home",
+  "text": "Shuffleboard. Jell-O. Dinner at four PM. Bucky is the youngest guy here by sixty years.",
+  "start": 9.25,
+  "end": 16.285,
+  "pauses": [
+   [
+    9.95,
+    10.31
+   ],
+   [
+    10.81,
+    11.15
+   ],
+   [
+    12.48,
+    12.89
+   ]
+  ]
+ },
+ {
+  "id": "02_walker",
+  "text": "First day, a ninety one year old on a walker stiff arms him in the cafeteria line. He fumbles his Jell-O!",
+  "start": 16.535,
+  "end": 22.674,
+  "pauses": []
+ },
+ {
+  "id": "03_luck",
+  "text": "Andrew Luck is already here. Retired at twenty nine. Does crosswords all day. Never been happier.",
+  "start": 22.924,
+  "end": 29.301,
+  "pauses": [
+   [
+    26.26,
+    26.48
+   ],
+   [
+    27.69,
+    27.89
+   ]
+  ]
+ },
+ {
+  "id": "04_ab",
+  "text": "Then Antonio Brown sprints down the hallway, rips his shirt off, and quits bingo halfway through the game.",
+  "start": 29.551,
+  "end": 35.198,
+  "pauses": []
+ },
+ {
+  "id": "05_gronk",
+  "text": "Gronk is here too. He's retired twice. He checks in and out like it's a fucking hotel.",
+  "start": 35.448,
+  "end": 40.574,
+  "pauses": [
+   [
+    36.6,
+    36.97
+   ]
+  ]
+ },
+ {
+  "id": "06_escape",
+  "text": "So Bucky tries to unretire. The nurses tackle him at the door! Nobody leaves!",
+  "start": 40.824,
+  "end": 46.241,
+  "pauses": [
+   [
+    42.78,
+    43.04
+   ]
+  ]
+ },
+ {
+  "id": "07_barry",
+  "text": "That night, he finds a hidden room in the back. It's Barry Sanders. He's been here since nineteen ninety nine. And he's still faster than all of them!",
+  "start": 46.491,
+  "end": 58.128,
+  "pauses": [
+   [
+    49.76,
+    50.15
+   ],
+   [
+    51.88,
+    52.4
+   ]
+  ]
+ }
+]
