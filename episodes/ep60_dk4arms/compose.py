@@ -164,7 +164,7 @@ def overlays(img, t):
     stamp(img, t, Wt("05_catches", "fine"), LS["06_fight"] - 0.15, "FINED $$$", RED_, y=640, size=150, rot=-4)
     stamp(img, t, Wt("06_fight", "mascot"), Wt("06_fight", "folds") - 0.05, "MASCOT: KO", RED_, y=640, size=150, rot=4)
     stamp(img, t, Wt("06_fight", "half"), LS["07_kid"] - 0.15, "FOLDED", GOLD_, y=640, size=170, rot=-4)
-    stamp(img, t, Wt("07_kid", "ass"), Wt("07_kid", "help") - 0.05, "LOST TO A KID", RED_, y=640, size=130, rot=4)
+    stamp(img, t, Wt("07_kid", "ass"), Wt("07_kid", "help") - 0.05, "LOST TO A KID", RED_, y=640, size=100, rot=4)
     stamp(img, t, Wt("07_kid", "help"), Wt("07_kid", "high") - 0.05, "BETRAYED", RED_, y=640, size=160, rot=-4)
     stamp(img, t, Wt("07_kid", "high"), DUR, "HIGH FIVE", GOLD_, y=640, size=170, rot=4)
 

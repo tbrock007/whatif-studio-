@@ -696,7 +696,7 @@ def s07_kid(t):
         dk(dp, 0, "smug", arms2=REST2, **GUARD)
         if t < tsteps - 0.1:
             hd = head_of(KID)
-            cam(hd + V(-1.3, -1.1, 0.0), hd + V(0, 0, -0.15), 28)       # meet the kid
+            cam(hd + V(-0.8, 1.3, 0.05), hd + V(0, 0, -0.15), 28)       # meet the kid (from the side away from DK)
         else:
             cam((dp + kp) / 2 + V(2.8, 1.0, 1.0), (dp + kp) / 2 + V(0, 0, 0.9), 26)
         return
