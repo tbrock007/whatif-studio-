@@ -674,7 +674,7 @@ def s07_barry(t):
             hd = head_of(BARRY)
             cam(hd + V(-0.4, -2.0, -0.1), hd + V(0, 0, -0.2), 28)
         else:
-            cam(V(RX - 2.4, -3.6, 1.6), bp + V(-0.8, 0, 1.1), 24)
+            cam(V(RX - 0.6, -3.0, 1.6), bp + V(-0.8, 0, 1.1), 24)
         return
     # still faster than all of them: he blows through the main room, everyone spins
     a = t - tstill + 0.1

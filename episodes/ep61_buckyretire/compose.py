@@ -160,9 +160,9 @@ def overlays(img, t):
     stamp(img, t, Wt("02_walker", "fumbles"), LS["03_luck"] - 0.15, "FUMBLE", RED_, y=640, size=180, rot=-4)
     stamp(img, t, Wt("04_ab", "rips"), Wt("04_ab", "quits") - 0.05, "SHIRT: OFF", GOLD_, y=640, size=150, rot=4)
     stamp(img, t, Wt("04_ab", "quits"), LS["05_gronk"] - 0.15, "BINGO: QUIT", RED_, y=640, size=140, rot=-4)
-    stamp(img, t, Wt("05_gronk", "checks"), LS["06_escape"] - 0.15, "CHECKED IN / OUT", GOLD_, y=640, size=100, rot=4)
+    stamp(img, t, Wt("05_gronk", "checks"), LS["06_escape"] - 0.15, "CHECKED IN / OUT", GOLD_, y=640, size=90, rot=4)
     stamp(img, t, Wt("06_escape", "tackle"), Wt("06_escape", "nobody") - 0.05, "TACKLED", RED_, y=640, size=170, rot=-4)
-    stamp(img, t, Wt("06_escape", "nobody"), LS["07_barry"] - 0.15, "NOBODY LEAVES", RED_, y=640, size=120, rot=4)
+    stamp(img, t, Wt("06_escape", "nobody"), LS["07_barry"] - 0.15, "NOBODY LEAVES", RED_, y=640, size=95, rot=4)
     card(img, t, Wt("07_barry", "barry") - 0.05, Wt("07_barry", "and") - 0.1, "RESIDENT SINCE 1999", (0, 110, 175),
          [(Wt("07_barry", "barry"), "BARRY SANDERS", "STILL HERE")])
     stamp(img, t, Wt("07_barry", "still"), DUR, "STILL HIM", GOLD_, y=640, size=170, rot=-4)
