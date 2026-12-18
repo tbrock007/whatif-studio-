@@ -33,7 +33,16 @@
  ],
  [
   "06_review",
-  "The officials reviewed it for four minutes. He was short."
+  "The officials reviewed it for four minutes."
+ ],
+ [
+  "06b_ref",
+  "After review... it's fourth and inches. Laterally.",
+  "ref"
+ ],
+ [
+  "06c_short",
+  "He was short."
  ],
  [
   "07_wife",
