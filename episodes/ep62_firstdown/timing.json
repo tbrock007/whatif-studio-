@@ -3,81 +3,77 @@
   "id": "00_hook",
   "text": "How does the yellow first down line show up on TV?",
   "start": 0.2,
-  "end": 3.377,
+  "end": 3.37,
   "pauses": []
  },
  {
   "id": "01_paint",
   "text": "It's not on the field. A computer paints it onto the broadcast, sixty times a second.",
-  "start": 3.627,
-  "end": 9.006,
+  "start": 3.62,
+  "end": 8.614,
   "pauses": [
    [
-    4.66,
-    5.13
+    4.74,
+    5.03
    ],
    [
-    7.14,
-    7.64
+    7.11,
+    7.34
    ]
   ]
  },
  {
   "id": "02_green",
   "text": "It's told every shade of green in the grass. It only paints over green pixels.",
-  "start": 9.256,
-  "end": 14.328,
+  "start": 8.864,
+  "end": 13.917,
   "pauses": [
    [
-    11.99,
-    12.44
+    11.31,
+    11.79
    ]
   ]
  },
  {
   "id": "03_body",
   "text": "Players aren't green. So when one runs across it, the line goes behind him.",
-  "start": 14.578,
-  "end": 19.562,
+  "start": 14.167,
+  "end": 18.652,
   "pauses": [
    [
-    15.71,
-    16.18
+    15.38,
+    15.64
    ],
    [
-    17.77,
-    18.29
+    16.97,
+    17.37
    ]
   ]
  },
  {
   "id": "04_fan",
   "text": "In 2014, a fan painted his entire body green and ran onto the field.",
-  "start": 19.812,
-  "end": 24.995,
+  "start": 18.902,
+  "end": 24.183,
   "pauses": [
    [
-    20.87,
-    21.13
-   ],
-   [
-    23.48,
-    23.87
+    22.64,
+    23.07
    ]
   ]
  },
  {
   "id": "05_dick",
   "text": "The broadcast drew the first down line straight across his dick.",
-  "start": 25.245,
-  "end": 28.75,
+  "start": 24.433,
+  "end": 27.925,
   "pauses": []
  },
  {
   "id": "06_review",
   "text": "The officials reviewed it for four minutes. He was short.",
-  "start": 29.0,
-  "end": 32.358,
+  "start": 28.175,
+  "end": 30.905,
   "pauses": []
  }
 ]
