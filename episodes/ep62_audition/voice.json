@@ -1,0 +1,35 @@
+{
+ "audition_text": "How does the yellow first down line show up on TV? It's not on the field. A computer paints it onto the broadcast, sixty times a second. It only paints over green pixels. ... In 2014, a fan painted his entire body green and ran onto the field. The broadcast drew the first down line straight across his dick. ... The officials reviewed it for four minutes. ... He was short.",
+ "audition": [
+  {
+   "name": "A_daniel",
+   "voice": "onwK4e9ZLuTAKqWW03F9",
+   "stability": 0.5
+  },
+  {
+   "name": "B_bill",
+   "voice": "pqHfZKP75CyOlwmvUXUO",
+   "stability": 0.5
+  },
+  {
+   "name": "C_brian",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "stability": 0.5
+  },
+  {
+   "name": "D_george",
+   "voice": "JBFqnCBsd6RMkjVDRZzb",
+   "stability": 0.5
+  },
+  {
+   "name": "E_pbs",
+   "design": "A calm, dry American male narrator in his 40s with a clear, precise mid-low voice. Speaks like a public television science host explaining how machines work: steady pace, crisp diction, completely flat and deadpan, never excited, never laughs.",
+   "text": "How does the yellow first down line show up on TV? It's not on the field. A computer paints it onto the broadcast, sixty times a second. It only paints over green pixels. ... In 2014, a fan painted his entire body green and ran onto the field. The broadcast drew the first down line straight across his dick. ... The officials reviewed it for four minutes. ... He was short."
+  },
+  {
+   "name": "F_films",
+   "design": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring.",
+   "text": "How does the yellow first down line show up on TV? It's not on the field. A computer paints it onto the broadcast, sixty times a second. It only paints over green pixels. ... In 2014, a fan painted his entire body green and ran onto the field. The broadcast drew the first down line straight across his dick. ... The officials reviewed it for four minutes. ... He was short."
+  }
+ ]
+}
