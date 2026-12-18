@@ -35,7 +35,7 @@ env = np.ones(N, np.float32)
 cut0, back = dick0 - 0.12, S["05b_ads"][0]
 env[(tt >= cut0) & (tt < back)] = 0.0
 f = (tt >= back) & (tt < back + 0.6); env[f] = (tt[f] - back) / 0.6
-env[tt >= px.T_HE - 0.6] = 0.0
+env[tt >= S["06_review"][0] - 0.3] = 0.0
 env[tt < 0.4] = tt[tt < 0.4] / 0.4
 out += mus * env
 # --- caption blips per word (quiet)
@@ -69,7 +69,10 @@ put(px.T_DICK, noise(0.4, 0.07, 2, 3))                          # marker squeak
 for k in range(3): put(px.T_DICK + 0.42 + k * 0.08, sq(1800, 0.04, 0.25, 0.05))
 # --- 06 review: clock ticks, SHORT buzzer, end sting
 r0 = S["06_review"][0]
-for k in range(int((px.T_HE - 0.55 - r0) * 8)): put(r0 + k / 8, sq(3000, 0.01, 0.5, 0.04))
+for k in range(int((S["06b_ref"][0] - 0.3 - r0) * 8)): put(r0 + k / 8, sq(3000, 0.01, 0.5, 0.04))
+rf = S["06b_ref"][0]
+put(rf - 0.25, noise(0.04, 0.35, 60)); put(rf - 0.2, sq(2600, 0.5, 0.5, 0.018) * np.linspace(0, 1, int(0.5 * SR)))   # mic click + feedback
+put(rf - 0.3, noise(S["06c_short"][0] - rf + 0.3, 0.06, 0.0, 50))                                                     # crowd murmur
 put(px.T_SHORT, sq(110, 0.55, 0.5, 0.12) + sq(116, 0.55, 0.5, 0.08))
 # --- ads: register ding per logo
 a0 = S["05b_ads"][0]; af = S["05c_pile"][0] - a0

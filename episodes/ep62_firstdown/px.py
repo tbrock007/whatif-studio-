@@ -37,7 +37,7 @@ def wt(word, after=0.0):
     for w_ in (WORDS or []):
         if w_["word"].lower().strip(".,?") == word and w_["start"] >= after: return w_["start"], w_["end"]
     return None
-_r = SPANS["06_review"]; _sh = wt("short", _r[0]); _he = wt("he", _r[0]); _dk = wt("dick", SPANS["05_dick"][0])
+_r = SPANS["06c_short"] if "06c_short" in SPANS else SPANS["06_review"]; _sh = wt("short", _r[0]); _he = wt("he", _r[0]); _dk = wt("dick", SPANS["05_dick"][0])
 T_SHORT = _sh[0] if _sh else _r[1] - 0.5
 T_HE = _he[0] if _he else T_SHORT - 0.3
 T_DICK = _dk[0] if _dk else SPANS["05_dick"][0] + 2.0

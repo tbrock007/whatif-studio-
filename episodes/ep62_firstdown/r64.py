@@ -306,42 +306,55 @@ def sc_dick(t, lt_, u):
     return render(cam, ps1.fan_still, flash=6, t=t, extra=ex, focus=float(YF - FCAM[1]))
 
 def sc_review(t, lt_, u):
-    if t < T_HE - 0.55:
-        e_ = ease(u * 1.6)
-        cam = Cam((-3.6 + 1.0 * e_, -42.6 + 0.3 * e_, 2.4 - 0.2 * e_), (0.5, -39.6, 1.25), 36 - 6 * e_)
-        def room(m):
-            m.quad([(-6, -46, 0), (6, -46, 0), (6, -34, 0), (-6, -34, 0)], (84, 84, 104), (0, 0, 1))
-            m.quad([(-6, -38.6, 0), (6, -38.6, 0), (6, -38.6, 4), (-6, -38.6, 4)], (62, 66, 94), (0, -1, 0))
-            cuboid(m, T(0.9, -39.2, 0), (1.6, 0.9, 1.05), (40, 40, 46), (0, 0, 0.52))
-            cuboid(m, T(0.9, -39.3, 1.05), (1.5, 0.3, 1.0), (12, 12, 16), (0, 0, 0.5))
-            m.quad([(0.2, -39.46, 1.12), (1.6, -39.46, 1.12), (1.6, -39.46, 1.98), (0.2, -39.46, 1.98)], (120, 200, 255), (0, -1, 0), EMIT)
-            person(m, "ref", 0.0, -40.0, 0.0, 0, "reach", bend=0.55)
-            cuboid(m, T(0.0, -39.75, 1.55), (0.62, 0.62, 0.62), (16, 16, 20))
-        img = render(cam, room, world=False, bg=(40, 42, 60), dof=0.6)
-        im = Image.fromarray(img); d = ImageDraw.Draw(im)
-        uu, vv, _ = cam.proj([[0.2, -39.46, 1.98], [1.6, -39.46, 1.12]])
-        x0, y0, x1, y1 = int(min(uu)), int(min(vv)), int(max(uu)), int(max(vv))
-        if x1 - x0 > 20 and y1 - y0 > 20:
-            mon = render(Cam(FCAM, (0, YF, 1.0), 30), lambda m: ps1.fan_still(m, False), W=x1 - x0, H=y1 - y0, dof=0)
-            im.paste(Image.fromarray(mon), (x0, y0))
-        sec_ = int(ease(lt_ / max(0.5, T_HE - 0.7 - SPANS["06_review"][0])) * 240)
-        d.rounded_rectangle([32, 32, 368, 136], 12, fill=(6, 6, 10)); d.text((56, 44), "REVIEW", font=F32, fill=(255, 60, 60)); d.text((56, 92), f"{sec_ // 60}:{sec_ % 60:02d}", font=F32, fill=(255, 214, 20))
-        return np.asarray(im)
-    return ps1.sc_review.__wrapped__(t, lt_, u) if hasattr(ps1.sc_review, "__wrapped__") else _outdoor_review(t, lt_, u)
+    e_ = ease(u)
+    cam = Cam((-2.6 + 0.8 * e_, -42.9 + 0.4 * e_, 1.9), (0.5, -39.7, 1.35), 40 - 6 * e_)
+    def room(m):
+        m.quad([(-6, -46, 0), (6, -46, 0), (6, -34, 0), (-6, -34, 0)], (52, 120, 60), (0, 0, 1))          # sideline turf
+        cuboid(m, T(0.9, -39.1, 0), (2.0, 1.1, 1.0), (40, 42, 52), (0, 0, 0.5))                           # booth cart
+        cuboid(m, T(0.9, -38.65, 1.0), (2.0, 0.12, 1.4), (26, 28, 36), (0, 0, 0.7))                       # back panel
+        for sx in (-0.05, 1.85): cuboid(m, T(sx, -39.2, 1.0), (0.08, 1.2, 1.4), (34, 36, 46), (0, 0, 0.7))  # side panels
+        cuboid(m, T(0.9, -39.25, 2.4), (2.1, 1.3, 0.08), (34, 36, 46), (0, 0, 0))                        # canopy
+        m.quad([(-0.1, -39.85, 2.36), (1.9, -39.85, 2.36), (1.9, -39.85, 2.1), (-0.1, -39.85, 2.1)], (210, 210, 220), (0, -1, 0))
+        cuboid(m, T(0.9, -38.85, 1.0), (1.3, 0.12, 0.8), (12, 12, 16), (0, 0, 0.42))                     # monitor
+        m.quad([(0.33, -38.92, 1.08), (1.47, -38.92, 1.08), (1.47, -38.92, 1.74), (0.33, -38.92, 1.74)], (120, 200, 255), (0, -1, 0), EMIT)
+        person(m, "ref", 0.9, -39.75, 0.0, 0, "reach", bend=0.18)
+        cuboid(m, T(0.9, -39.75, 0), (0.42, 0.06, 0.08), (20, 20, 22), (0, 0, 1.9))                     # headset band
+    img = render(cam, room, world=False, bg=(24, 28, 52), dof=0.5)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    uu, vv, _ = cam.proj(np.array([[0.33, -38.92, 1.74], [1.47, -38.92, 1.08]], np.float32))
+    x0, y0, x1, y1 = int(min(uu)), int(min(vv)), int(max(uu)), int(max(vv))
+    if x1 - x0 > 20 and y1 - y0 > 20:
+        mon = render(Cam(FCAM, (0, YF, ZCR), 24), lambda m: ps1.fan_still(m, False), W=x1 - x0, H=y1 - y0, dof=0)
+        im.paste(Image.fromarray(mon), (x0, y0))
+    sec_ = int(ease(lt_ / max(0.5, SPANS["06b_ref"][0] - 0.3 - SPANS["06_review"][0])) * 240)
+    d.rounded_rectangle([32, 32, 368, 136], 12, fill=(6, 6, 10)); d.text((56, 44), "REVIEW", font=F32, fill=(255, 60, 60)); d.text((56, 92), f"{sec_ // 60}:{sec_ % 60:02d}", font=F32, fill=(255, 214, 20))
+    return np.asarray(im)
+
+def sc_ref(t, lt_, u):
+    yr = YF - 2.6
+    cam = Cam((0.35 * math.sin(lt_ * 0.6), yr - 4.4 + 0.6 * ease(u), 1.65), (0, yr, 1.45), 38)
+    def act(m):
+        person(m, "ref", 0, yr, math.pi, 0, "inch")
+        cuboid(m, T(0, yr, 0), (0.07, 0.05, 0.05), (16, 16, 18), (-0.12, -0.15, 1.68))                    # lapel mic
+        person(m, "fan", 0.6, YF, math.pi, 0, "up")
+        for xo in (-2.4, 2.1):
+            person(m, "chain", xo, YF + 0.8, math.pi, 0, "pole")
+            prism(m, T(xo + 0.35, YF + 0.55, 0), 0.05, 2.8, (255, 140, 30), (0, 0, 1.4), 6)
+    return render(cam, act, flash=10, t=t, focus=4.4)
 
 def _outdoor_review(t, lt_, u):
-    push = ease((t - (T_HE - 0.55)) / 3.0)
+    push = ease((t - SPANS["06c_short"][0]) / 2.5)
     shake = max(0, 1 - (t - T_SHORT) / 0.35) * 0.06 * math.sin(t * 90) if t > T_SHORT else 0
-    cam = Cam(FCAM, (-0.6 + shake, YF, 1.1 + shake), 44 - 6 * push)
+    cam = Cam(FCAM, (-0.3 + shake, YF, 1.15 + shake), 52 - 6 * push)
     def act(m):
         person(m, "fan", 0, YF, math.pi, 0, "up")
         person(m, "ref", -1.15, YF + 0.35, math.pi - 0.3, 0, "inch")
-        for xo in (-3.0, 2.4):
+        for xo in (-2.3, 1.9):
             person(m, "chain", xo, YF + 0.8, math.pi, 0, "pole")
             prism(m, T(xo + 0.35, YF + 0.55, 0), 0.05, 2.8, (255, 140, 30), (0, 0, 1.4), 6)
             cuboid(m, T(xo + 0.35, YF + 0.55, 2.8), (0.4, 0.12, 0.3), (255, 214, 20), (0, 0, 0.15))
         for i in range(27):
-            cuboid(m, T(-2.65 + i * 0.2, YF + 0.5, ZCR + 0.02), (0.12, 0.03, 0.05), (200, 200, 212))
+            cuboid(m, T(-1.95 + i * 0.155, YF + 0.5, ZCR + 0.02), (0.1, 0.03, 0.05), (200, 200, 212))
     return render(cam, act, flash=8 + (60 if t > T_SHORT else 0), t=t, focus=float(YF - FCAM[1]))
 
 # ---------------- escalation scenes ----------------
@@ -444,6 +457,13 @@ def hud_x(k, t, lt_, u):
         sl, hd, hl, g, lv = HUD_X[k]
         if k == "05c_pile" and lt_ > 2.0: sl = None
         return sl, hd, hl, g, lv
+    if k == "06_review": return None, ["UNDER REVIEW"], (0,) if int(lt_ * 4) % 2 else (), None, False
+    if k == "06b_ref":
+        lw_ = px.wt("laterally", SPANS["06b_ref"][0]); tl = lw_[0] if lw_ else SPANS["06b_ref"][1] - 0.8
+        return None, (["4TH & INCHES", "(LATERALLY)"] if t > tl else ["AFTER REVIEW"]), ((1,) if t > tl else ()), (0.83, "10 YDS"), True
+    if k == "06c_short":
+        g = (0.83 * (1 - ease((t - T_SHORT + 0.1) / 0.6)) + 0.02, "INCHES" if t > T_SHORT + 0.2 else "10 YDS")
+        return None, (["4TH & INCHES"] if t > T_SHORT + 0.6 else ["RULING"]), (0,), g, True
     if k == "07_wife":
         off_t = SPANS["07_wife"][1] + 0.25
         return None, (["NO REVIEW", "NEEDED."] if t > off_t else ["HOME", "VIEWING"]), (0, 1) if t > off_t else (), None, False
@@ -454,7 +474,7 @@ def wrap(f):
         r = f(t, lt_, u); return np.asarray(r) if not isinstance(r, np.ndarray) else r
     return g
 SCENES = {"00_hook": wrap(ps1.sc_hook), "01_paint": sc_paint, "02_green": sc_green, "03_body": wrap(ps1.sc_body),
-          "04_fan": wrap(ps1.sc_fan), "05_dick": sc_dick, "05b_ads": sc_ads, "05c_pile": sc_pile, "06_review": sc_review, "07_wife": sc_wife}
+          "04_fan": wrap(ps1.sc_fan), "05_dick": sc_dick, "05b_ads": sc_ads, "05c_pile": sc_pile, "06_review": sc_review, "06b_ref": sc_ref, "06c_short": _outdoor_review, "07_wife": sc_wife}
 
 def frame64(t):
     k = px.which(t); s0 = SPANS[k][0]; lt_ = t - s0
@@ -475,7 +495,7 @@ def frame64(t):
         if int(t * 2) % 2: od.ellipse([9, 59, 13, 63], fill=px.RED)
         txt(od, (16, 58), "LIVE", px.WHITE)
     if g: px.gauge(od, 28, 194, *g)
-    if k == "06_review" and t > T_SHORT:
+    if k == "06c_short" and t > T_SHORT:
         sz = "SHORT."; bw = tw(sz) + 12; jit = int(2 * max(0, 1 - (t - T_SHORT) / 0.3) * math.sin(t * 80))
         box(od, 90 - bw // 2 + jit, 74, 90 + bw // 2 + jit, 92, px.RED, px.WHITE); txt(od, (90 + jit, 79), sz, px.WHITE, "ma")
     ovb = cv2.resize(np.asarray(ov), (1080, 1920), interpolation=cv2.INTER_NEAREST)
