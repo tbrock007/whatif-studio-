@@ -60,6 +60,25 @@ if CFG.get("audition"):                       # short samples to pick a voice by
         af_ = (f"aresample=44100,asetrate={int(44100 * p_)},aresample=44100," if p_ != 1.0 else "") + f"atempo={t_:.4f}" + ("," + a_["eq"] if a_.get("eq") else "")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw_, "-af", af_, f"{EP}/audition/{a_['name']}.mp3"], check=True)
     sys.exit(0)
+if CFG.get("from_preview"):                   # save a designed preview voice to the account (once, by name) and use it
+    a_ = CFG["from_preview"]
+    try:
+        vs = requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=30).json().get("voices", [])
+    except Exception as e:
+        print("voice list", e); vs = []
+    hit = [v["voice_id"] for v in vs if v["name"] == a_["name"]]
+    if hit:
+        TTS = hit[0]
+    else:
+        body = {"voice_name": a_["name"], "voice_description": a_["desc"], "generated_voice_id": a_["id"]}
+        rr = requests.post("https://api.elevenlabs.io/v1/text-to-voice", headers=H, json=body, timeout=120)
+        if not rr.ok:
+            rr = requests.post("https://api.elevenlabs.io/v1/text-to-voice/create-voice-from-preview", headers=H, json=body, timeout=120)
+        print("from_preview", rr.status_code, rr.text[:300], flush=True)
+        if not rr.ok:
+            sys.exit("could not save the preview voice")
+        TTS = rr.json()["voice_id"]
+    print("preview voice", TTS, flush=True)
 if CFG.get("add_shared"):                     # add a shared-library voice to the account (once) and use it
     a_ = CFG["add_shared"]
     rr = requests.post(f"https://api.elevenlabs.io/v1/voices/add/{a_['owner']}/{a_['id']}", headers=H, json={"new_name": a_["name"]}, timeout=60)
