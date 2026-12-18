@@ -25,22 +25,21 @@ def put(t, s):
 
 S = px.SPANS; L = px.LINES
 dick0 = S["05_dick"][0]
-# --- music bed: bass + arp, 112 bpm, cuts dead at the fan line, back for the end card
-beat = 60 / 112 / 2
-prog = [(55, [220, 277, 330]), (49, [196, 247, 294]), (41.2, [165, 208, 247]), (46.25, [185, 233, 277])]
-t = 0.0; i = 0
-while t < px.TOTAL:
-    bar = (i // 8) % 4; root, arp = prog[bar]
-    live = t < dick0 - 0.15 or t > px.T_SHORT + 0.5
-    if live:
-        if i % 2 == 0: put(t, tri(root * 2, beat * 0.9, 0.16))
-        put(t, sq(arp[i % 3] * 2, beat * 0.45, 0.25, 0.035))
-        if i % 4 == 2: put(t, noise(0.05, 0.06, 60))
-    t += beat; i += 1
-
+# --- music bed: original smooth 90s menu track, cut dead at the fan line, back after SHORT
+_m = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(px.EP, "..", "ep62_music", "music.mp3"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
+mus = np.frombuffer(_m, np.float32).copy()
+mus = mus / (np.sqrt((mus ** 2).mean()) + 1e-6) * 0.045
+tt = np.arange(N) / SR
+mus = np.resize(mus, N) if len(mus) < N else mus[:N]
+env = np.ones(N, np.float32)
+cut0, back = dick0 - 0.12, px.T_SHORT + 0.55
+env[(tt >= cut0) & (tt < back)] = 0.0
+f = (tt >= back) & (tt < back + 0.6); env[f] = (tt[f] - back) / 0.6
+env[tt < 0.4] = tt[tt < 0.4] / 0.4
+out += mus * env
 # --- caption blips per word (quiet)
 for w in (px.WORDS or []):
-    put(w["start"], sq(1400, 0.018, 0.5, 0.025))
+    put(w["start"], sq(1400, 0.018, 0.5, 0.012))
 # --- 00 line paints on
 s0 = S["00_hook"][0]
 for k in range(4): put(s0 + 0.6 + k * 0.1, sq(600 + 300 * k, 0.05, 0.25, 0.07))
