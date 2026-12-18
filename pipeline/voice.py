@@ -64,6 +64,10 @@ if CFG.get("list"):                            # print the account's own (non-pr
     for v in requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=30).json().get("voices", []):
         if v.get("category") != "premade": print("VOICE", v["name"], "|", v.get("category"), "|", v["voice_id"], flush=True)
     sys.exit(0)
+if CFG.get("delete_voice"):                    # one-time: free a custom voice slot (only ids the user named)
+    for vid in CFG["delete_voice"]:
+        rr = requests.delete(f"https://api.elevenlabs.io/v1/voices/{vid}", headers=H, timeout=30)
+        print("delete_voice", vid, rr.status_code, rr.text[:200], flush=True)
 if CFG.get("from_preview"):                   # save a designed preview voice to the account (once, by name) and use it
     a_ = CFG["from_preview"]
     try:
