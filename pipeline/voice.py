@@ -60,6 +60,12 @@ if CFG.get("audition"):                       # short samples to pick a voice by
         af_ = (f"aresample=44100,asetrate={int(44100 * p_)},aresample=44100," if p_ != 1.0 else "") + f"atempo={t_:.4f}" + ("," + a_["eq"] if a_.get("eq") else "")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw_, "-af", af_, f"{EP}/audition/{a_['name']}.mp3"], check=True)
     sys.exit(0)
+if CFG.get("music"):                           # generate an original instrumental track: <ep>/music.mp3
+    m_ = CFG["music"]
+    rr = requests.post("https://api.elevenlabs.io/v1/music", headers=H, json={"prompt": m_["prompt"], "music_length_ms": m_.get("ms", 40000)}, timeout=600)
+    print("music", rr.status_code, rr.text[:300] if not rr.ok else len(rr.content), flush=True)
+    if rr.ok: open(f"{EP}/music.mp3", "wb").write(rr.content)
+    sys.exit(0)
 if CFG.get("list"):                            # print the account's own (non-premade) voices and exit
     for v in requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=30).json().get("voices", []):
         if v.get("category") != "premade": print("VOICE", v["name"], "|", v.get("category"), "|", v["voice_id"], flush=True)
@@ -212,6 +218,7 @@ for spk, sc in CFG.get("speakers", {}).items():
 
 for row in lines:
     name, text = row[0], row[1]
+    text = CFG.get("tts_text", {}).get(name, text)      # voice-only rewrite (emotion tags), captions keep lines.json
     C_ = spk_cfg(row); TTS_ = C_.get("voice", TTS) if C_ is not CFG else TTS
     out = f"{EP}/voice/{name}.mp3"
     if os.path.exists(out) and not (ONLY and name in ONLY):

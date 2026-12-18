@@ -6,5 +6,14 @@
  },
  "sts": null,
  "tempo": 1.0,
- "stability": 0.5
+ "stability": 0.0,
+ "tts_text": {
+  "00_hook": "[curious] How does the yellow first down line show up on TV?",
+  "01_paint": "[matter-of-fact] It's not on the field. A computer paints it onto the broadcast... sixty times a second.",
+  "02_green": "It's told every shade of green in the grass. [slightly impressed] It only paints over green pixels.",
+  "03_body": "Players aren't green. So when one runs across it... the line goes behind him.",
+  "04_fan": "[serious] In 2014, a fan painted his entire body green... and ran onto the field.",
+  "05_dick": "[dry] The broadcast drew the first down line... straight across his dick.",
+  "06_review": "[sighs] The officials reviewed it for four minutes. [flatly] He was short."
+ }
 }
