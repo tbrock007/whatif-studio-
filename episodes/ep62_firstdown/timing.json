@@ -70,10 +70,58 @@
   "pauses": []
  },
  {
+  "id": "05b_ads",
+  "text": "The network didn't cut away. The system paints anything green, so they sold the rest of him as ad space.",
+  "start": 28.175,
+  "end": 34.452,
+  "pauses": [
+   [
+    29.56,
+    29.96
+   ],
+   [
+    31.83,
+    32.11
+   ]
+  ]
+ },
+ {
+  "id": "05c_pile",
+  "text": "It took six security guards to bring him down. By the bottom of the pile, three of them were green. The line went through all of them.",
+  "start": 34.702,
+  "end": 42.998,
+  "pauses": [
+   [
+    37.39,
+    37.81
+   ],
+   [
+    39.1,
+    39.41
+   ],
+   [
+    40.63,
+    41.2
+   ]
+  ]
+ },
+ {
   "id": "06_review",
   "text": "The officials reviewed it for four minutes. He was short.",
-  "start": 28.175,
-  "end": 30.905,
+  "start": 43.248,
+  "end": 45.979,
   "pauses": []
+ },
+ {
+  "id": "07_wife",
+  "text": "His wife watched the replay at home. She didn't need four minutes.",
+  "start": 46.229,
+  "end": 50.688,
+  "pauses": [
+   [
+    48.51,
+    49.11
+   ]
+  ]
  }
 ]
