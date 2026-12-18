@@ -6,8 +6,5 @@
  },
  "sts": null,
  "tempo": 1.0,
- "stability": 0.5,
- "delete_voice": [
-  "AJASKgkwqlzkqsioiTIb"
- ]
+ "stability": 0.5
 }
