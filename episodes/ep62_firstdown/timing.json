@@ -107,20 +107,43 @@
  },
  {
   "id": "06_review",
-  "text": "The officials reviewed it for four minutes. He was short.",
+  "text": "The officials reviewed it for four minutes.",
   "start": 43.248,
-  "end": 45.979,
+  "end": 45.249,
+  "pauses": []
+ },
+ {
+  "id": "06b_ref",
+  "text": "After review... it's fourth and inches. Laterally.",
+  "start": 45.499,
+  "end": 50.379,
+  "pauses": [
+   [
+    47.32,
+    47.91
+   ],
+   [
+    48.9,
+    49.49
+   ]
+  ]
+ },
+ {
+  "id": "06c_short",
+  "text": "He was short.",
+  "start": 50.629,
+  "end": 51.312,
   "pauses": []
  },
  {
   "id": "07_wife",
   "text": "His wife watched the replay at home. She didn't need four minutes.",
-  "start": 46.229,
-  "end": 50.688,
+  "start": 51.562,
+  "end": 56.022,
   "pauses": [
    [
-    48.51,
-    49.11
+    53.85,
+    54.44
    ]
   ]
  }
