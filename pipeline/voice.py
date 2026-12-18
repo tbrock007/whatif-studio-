@@ -60,6 +60,10 @@ if CFG.get("audition"):                       # short samples to pick a voice by
         af_ = (f"aresample=44100,asetrate={int(44100 * p_)},aresample=44100," if p_ != 1.0 else "") + f"atempo={t_:.4f}" + ("," + a_["eq"] if a_.get("eq") else "")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw_, "-af", af_, f"{EP}/audition/{a_['name']}.mp3"], check=True)
     sys.exit(0)
+if CFG.get("list"):                            # print the account's own (non-premade) voices and exit
+    for v in requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=30).json().get("voices", []):
+        if v.get("category") != "premade": print("VOICE", v["name"], "|", v.get("category"), "|", v["voice_id"], flush=True)
+    sys.exit(0)
 if CFG.get("from_preview"):                   # save a designed preview voice to the account (once, by name) and use it
     a_ = CFG["from_preview"]
     try:
