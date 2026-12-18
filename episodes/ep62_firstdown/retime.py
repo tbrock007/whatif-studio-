@@ -16,6 +16,11 @@ rv = [w for w in words if st["06_review"]["start"] - 0.1 <= w["start"] <= st["06
 he = [w for w in rv if w["word"].lower().strip(".,") == "he"][-1]
 prev = rv[rv.index(he) - 1]
 cuts.append(((prev["end"] + he["start"]) / 2, 0.75))
+def gap_before(lid, g):
+    prev_end = st[[v["id"] for v in tim][[v["id"] for v in tim].index(lid) - 1]]["end"]
+    cuts.append(((prev_end + st[lid]["start"]) / 2, g))
+for lid, g in (("05b_ads", 0.5), ("05c_pile", 0.25), ("07_wife", 0.8)):
+    if lid in st: gap_before(lid, g)
 cuts.sort()
 def sh(t): return t + sum(g for c, g in cuts if t >= c)
 out = []; last = 0

@@ -32,9 +32,10 @@ mus = mus / (np.sqrt((mus ** 2).mean()) + 1e-6) * 0.045
 tt = np.arange(N) / SR
 mus = np.resize(mus, N) if len(mus) < N else mus[:N]
 env = np.ones(N, np.float32)
-cut0, back = dick0 - 0.12, px.T_SHORT + 0.55
+cut0, back = dick0 - 0.12, S["05b_ads"][0]
 env[(tt >= cut0) & (tt < back)] = 0.0
 f = (tt >= back) & (tt < back + 0.6); env[f] = (tt[f] - back) / 0.6
+env[tt >= px.T_HE - 0.6] = 0.0
 env[tt < 0.4] = tt[tt < 0.4] / 0.4
 out += mus * env
 # --- caption blips per word (quiet)
@@ -70,7 +71,20 @@ for k in range(3): put(px.T_DICK + 0.42 + k * 0.08, sq(1800, 0.04, 0.25, 0.05))
 r0 = S["06_review"][0]
 for k in range(int((px.T_HE - 0.55 - r0) * 8)): put(r0 + k / 8, sq(3000, 0.01, 0.5, 0.04))
 put(px.T_SHORT, sq(110, 0.55, 0.5, 0.12) + sq(116, 0.55, 0.5, 0.08))
-put(px.T_SHORT + 0.75, sq(440, 0.12, 0.5, 0.07)); put(px.T_SHORT + 0.9, sq(330, 0.12, 0.5, 0.07)); put(px.T_SHORT + 1.05, sq(220, 0.5, 0.5, 0.08, 200))
+# --- ads: register ding per logo
+a0 = S["05b_ads"][0]; af = S["05c_pile"][0] - a0
+for uu in (0.28, 0.55):
+    tq = a0 + af * uu; put(tq, sq(1568, 0.08, 0.5, 0.06)); put(tq + 0.07, sq(2093, 0.25, 0.5, 0.06)); put(tq, noise(0.12, 0.08, 30))
+# --- pile: a thud per guard
+p0 = S["05c_pile"][0]
+for i in range(7):
+    tl = p0 + 0.12 + i * 0.22 + 0.25
+    put(tl, tri(70 - 4 * i, 0.18, 0.35) * np.exp(-np.arange(int(0.18 * SR)) / SR * 18)); put(tl, noise(0.15, 0.18, 25, 20))
+# --- wife: muffled tv crowd, then click off and dead air
+w0 = S["07_wife"][0]; off_t = S["07_wife"][1] + 0.25
+tvd = off_t - w0
+put(w0, noise(tvd, 0.05, 0.0, 60))
+put(off_t, noise(0.03, 0.3, 80)); put(off_t, sq(60, 0.08, 0.5, 0.08))
 
 out = np.clip(out, -0.95, 0.95)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", f"{px.EP}/sfx.wav"], input=out.tobytes(), check=True)

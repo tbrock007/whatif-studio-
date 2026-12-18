@@ -51,13 +51,15 @@ def ellip(m, M, rad, col, off=(0, 0, 0), lat=6, lon=10, flag=0):
             m.quad(pts, col, R @ (n / np.array([rx, ry, rz]) / np.linalg.norm(n / np.array([rx, ry, rz]))), flag)
 
 SHADOWS = []
-def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0):
-    k = KINDS[kind]; B = T(x, y, 0) @ RZ(yaw); SHADOWS.append((x, y, 0.42))
+def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0, z0=0.0, base=None, remote=False):
+    k = KINDS[kind]; B = (T(x, y, z0) @ RZ(yaw)) if base is None else base
+    if base is None and z0 == 0.0: SHADOWS.append((x, y, 0.42))
     sw = math.sin(phase) if pose == "run" else 0.0
     for side, a in ((-1, 0.75 * sw), (1, -0.75 * sw)):
         hip = B @ T(side * 0.11, 0, 1.0) @ RX(a)
         prism(m, hip, 0.1, 0.48, k["pants"], (0, 0, -0.23))
         kb = max(0.0, -math.sin(phase + (0 if side < 0 else math.pi))) * 1.1 if pose == "run" else 0.0
+        if pose == "sit": hip = B @ T(side * 0.11, 0, 1.0) @ RX(math.pi / 2); kb = math.pi / 2
         knee = hip @ T(0, 0, -0.46) @ RX(-kb)
         prism(m, knee, 0.08, 0.44, k["sock"], (0, 0, -0.22))
         ellip(m, knee @ T(0, 0, -0.44), (0.09, 0.17, 0.06), k["shoe"], (0, 0.06, -0.02), 4, 8)
@@ -72,6 +74,7 @@ def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0):
     for side in (-1, 1):
         sh = torso @ T(side * (wid + 0.04), 0, 0.68)
         if pose == "run": up = sh @ RX(-0.8 * sw * side); el = up @ T(0, 0, -0.34) @ RX(1.0)
+        elif pose == "sit": up = sh @ RX(0.35); el = up @ T(0, 0, -0.34) @ RX(1.25 if not (remote == "aim" and side > 0) else 0.2)
         elif pose == "up": up = sh @ RY(side * 0.25) @ RX(math.pi); el = up @ T(0, 0, -0.34)
         elif pose == "inch": up = sh @ RX(0.25); el = up @ T(0, 0, -0.34) @ RX(1.35) @ RY(-side * 0.55)
         elif pose == "pole": up = sh @ RX(0.5 if side > 0 else 0.1); el = up @ T(0, 0, -0.34) @ RX(0.9 if side > 0 else 0.2)
@@ -80,6 +83,7 @@ def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0):
         prism(m, up, 0.075, 0.36, k["shirt"] if not k.get("fan") else k["skin"], (0, 0, -0.17), 6)
         prism(m, el, 0.065, 0.32, k["skin"], (0, 0, -0.16), 6)
         ellip(m, el @ T(0, 0, -0.34), 0.07, k["skin"], (0, 0, 0), 4, 6)
+        if remote and side > 0: cuboid(m, el @ T(0, 0, -0.38), (0.06, 0.06, 0.2), (20, 20, 24), (0, 0.02, -0.04))
     nk = torso @ T(0, 0, 0.76)
     prism(m, nk, 0.07, 0.12, k["skin"], (0, 0, 0.05), 6)
     hd = nk @ T(0, 0, 0.1)
@@ -89,6 +93,9 @@ def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0):
         cuboid(m, hd, (0.03, 0.36, 0.03), (240, 240, 240), (0, 0, 0.33))
     else:
         ellip(m, hd, (0.14, 0.145, 0.16), k["skin"], (0, 0, 0.15))
+        if k.get("hair"):
+            ellip(m, hd, (0.155, 0.16, 0.13), k["hair"], (0, -0.02, 0.22), 4, 10)
+            prism(m, hd, 0.15, 0.36, k["hair"], (0, -0.07, 0.05), 8, ry=0.09)
         if k.get("cap"):
             ellip(m, hd, (0.145, 0.15, 0.07), k["cap"], (0, 0, 0.25), 3, 10); cuboid(m, hd, (0.22, 0.14, 0.02), k["cap"], (0, 0.17, 0.24))
         if k.get("fan"):
@@ -137,7 +144,7 @@ def sky():
         _SKY = Image.fromarray(a.astype(np.uint8))
     return _SKY.copy()
 
-def render(cam, actors=None, W=RW, H=RH, line=True, los=False, flash=0, t=0.0, extra=None, world=True, bg=(40, 42, 60), focus=None, dof=1.0):
+def render(cam, actors=None, W=RW, H=RH, line=True, los=False, flash=0, t=0.0, extra=None, world=True, bg=(40, 42, 60), focus=None, dof=1.0, post=None):
     global SHADOWS
     small = W != RW or H != RH
     im = sky() if (world and not small) else Image.new("RGB", (W, H), (10, 12, 30) if world else bg)
@@ -171,7 +178,9 @@ def render(cam, actors=None, W=RW, H=RH, line=True, los=False, flash=0, t=0.0, e
         for _ in range(int(flash)):
             fx, fy = rnd.randrange(W), rnd.randrange(int(H * 0.6))
             if a[fy, fx, 2] > a[fy, fx, 1] - 10: a[max(0, fy - 2):fy + 3, max(0, fx - 2):fx + 3] = 255
-    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    a = np.clip(a, 0, 255).astype(np.uint8)
+    if post is not None: a = post(a)
+    im = Image.fromarray(a)
     if extra: extra(ImageDraw.Draw(im))
     out = np.asarray(im).copy(); D = np.asarray(dep)
     if dof and not small:
@@ -335,19 +344,124 @@ def _outdoor_review(t, lt_, u):
             cuboid(m, T(-2.65 + i * 0.2, YF + 0.5, ZCR + 0.02), (0.12, 0.03, 0.05), (200, 200, 212))
     return render(cam, act, flash=8 + (60 if t > T_SHORT else 0), t=t, focus=float(YF - FCAM[1]))
 
+# ---------------- escalation scenes ----------------
+KINDS["secg"] = dict(KINDS["fan"], vest=True)
+KINDS["wife"] = dict(skin=(214, 164, 120), shirt=(128, 72, 150), pants=(60, 70, 112), sock=(214, 164, 120), shoe=(60, 40, 40), hair=(64, 38, 24), face="man")
+FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+def logo(lines_, bg, fg, w=520, h=260):
+    im = Image.new("RGBA", (w, h), bg + (255,)); d = ImageDraw.Draw(im)
+    d.rectangle([8, 8, w - 9, h - 9], outline=fg + (255,), width=8)
+    n = len(lines_)
+    for i, (txt_, sz) in enumerate(lines_):
+        f = ImageFont.truetype(FB, sz); d.text((w // 2, h * (i + 0.5) / n + 4), txt_, font=f, fill=fg + (255,), anchor="mm")
+    return np.asarray(im)
+LOGO_A = logo([("DALE'S", 64), ("MATTRESS WORLD", 52), ("FIRM. AFFORDABLE.", 28)], (30, 60, 170), (255, 255, 255))
+LOGO_B = logo([("PREMIUM", 46), ("PORTA-JOHNS", 60), ("WE HANDLE IT", 26)], (220, 40, 40), (255, 236, 120))
+
+def key_logo(a, cam, corners, lg, alpha):
+    """chroma-key a logo onto green pixels, like a virtual ad. corners: 4 world pts TL,TR,BR,BL"""
+    if alpha <= 0: return a
+    u, v, dp = cam.proj(np.array(corners, np.float32))
+    if (dp <= 0.3).any(): return a
+    H_, W_ = a.shape[:2]; h, w = lg.shape[:2]
+    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), np.float32(list(zip(u, v))))
+    wl = cv2.warpPerspective(lg, M, (W_, H_), flags=cv2.INTER_LINEAR)
+    g = a.astype(np.int16)
+    green = (g[..., 1] > g[..., 0] + 14) & (g[..., 1] > g[..., 2] + 14)
+    al = (wl[..., 3:4].astype(np.float32) / 255) * green[..., None] * alpha
+    return (a * (1 - al) + wl[..., :3] * al).astype(np.uint8)
+
+def sc_ads(t, lt_, u):
+    a_ = -1.25 + 1.35 * ease(u * 1.15); r = 4.2
+    cam = Cam((r * math.sin(a_ + math.pi), YF - r * math.cos(a_ + math.pi), 1.45), (0, YF, 1.05), 40)
+    sway = 0.15 * math.sin(lt_ * 4)
+    def act(m): person(m, "fan", 0, YF, math.pi + sway, 0, "up")
+    pa = min(1, max(0, (u - 0.28) / 0.06)); pb = min(1, max(0, (u - 0.55) / 0.06))
+    def post(a):
+        R = RZ(math.pi + sway)
+        def W(x, z, y=0.16): return (T(0, YF, 0) @ R @ np.array([x, -y, z, 1], np.float32))[:3]
+        a = key_logo(a, cam, [W(-0.26, 1.66), W(0.26, 1.66), W(0.26, 1.16), W(-0.26, 1.16)], LOGO_A, pa)
+        a = key_logo(a, cam, [W(-0.24, 1.08, 0.15), W(0.24, 1.08, 0.15), W(0.24, 0.82, 0.15), W(-0.24, 0.82, 0.15)], LOGO_B, pb)
+        return a
+    return render(cam, act, flash=10, t=t, focus=4.2, post=post)
+
+def lying(m, kind, x, y, z, yaw, ph):
+    B = T(x, y, z) @ RZ(yaw) @ RX(-math.pi / 2) @ T(0, 0, -1.0)
+    person(m, kind, 0, 0, 0, ph, "run", base=B)
+    SHADOWS.append((x, y, 0.7))
+
+PILE = [("fan", 0.0, 0.0, 0.16, 0.2), ("sec", 0.3, -0.4, 0.44, 1.4), ("secg", -0.4, 0.3, 0.72, -0.6), ("sec", 0.2, 0.5, 0.98, 2.6),
+        ("secg", -0.2, -0.3, 1.24, 0.9), ("secg", 0.4, 0.1, 1.5, -1.9), ("sec", -0.1, 0.2, 1.76, 3.6)]
+def sc_pile(t, lt_, u):
+    YP = LZ - 3.2
+    cam = Cam((-1.6 + 1.2 * u, LZ - 12.5, 1.55), (0, YP, 0.7), 34 - 4 * u)
+    def act(m):
+        for i, (k, dx, dy, z, yaw) in enumerate(PILE):
+            land = 0.12 + i * 0.22; p = min(1, max(0, (lt_ - land) / 0.25))
+            if lt_ < land: continue
+            zz = z + (1 - ease(p)) * 3.0
+            lying(m, k, dx, YP + dy, zz, yaw, lt_ * (10 if i == 0 else 3) + i)
+    return render(cam, act, flash=20, t=t, focus=12.5 - 3.2)
+
+def sc_wife(t, lt_, u):
+    s0, e0 = SPANS["07_wife"]; off_t = e0 + 0.25
+    tv_on = t < off_t
+    cam = Cam((-1.3 + 0.3 * ease(u), -62.4 + 0.5 * ease(u), 1.95), (0.55, -57.4, 0.95), 50 - 6 * ease(u))
+    def room(m):
+        m.quad([(-6, -64, 0), (6, -64, 0), (6, -54, 0), (-6, -54, 0)], (96, 70, 52), (0, 0, 1))
+        m.quad([(-6, -55.6, 0), (6, -55.6, 0), (6, -55.6, 3.2), (-6, -55.6, 3.2)], (150, 140, 118), (0, -1, 0))
+        m.quad([(4, -64, 0), (4, -54, 0), (4, -54, 3.2), (4, -64, 3.2)], (138, 128, 108), (-1, 0, 0))
+        cuboid(m, T(0.6, -56.1, 0), (2.2, 0.6, 0.55), (60, 44, 34), (0, 0, 0.27))                 # tv stand
+        cuboid(m, T(0.6, -56.0, 0.55), (1.9, 0.12, 1.1), (14, 14, 16), (0, 0, 0.55))            # tv
+        m.quad([(-0.3, -56.07, 0.62), (1.5, -56.07, 0.62), (1.5, -56.07, 1.58), (-0.3, -56.07, 1.58)],
+               (120, 190, 240) if tv_on else (8, 8, 10), (0, -1, 0), EMIT)
+        cuboid(m, T(0.4, -59.8, 0), (2.6, 0.9, 0.45), (52, 60, 96), (0, 0, 0.22))               # couch
+        cuboid(m, T(0.4, -60.25, 0.45), (2.6, 0.25, 0.65), (46, 54, 88), (0, 0, 0.32))
+        for sx in (-0.95, 1.75): cuboid(m, T(sx, -59.8, 0.45), (0.25, 0.9, 0.3), (46, 54, 88), (0, 0, 0.15))
+        cuboid(m, T(2.9, -59.5, 0), (0.4, 0.4, 0.6), (60, 44, 34), (0, 0, 0.3))                  # lamp table
+        ellip(m, T(2.9, -59.5, 0.95), (0.22, 0.22, 0.25), (255, 230, 170), (0, 0, 0), 4, 8, EMIT)
+        aim = "aim" if (t > off_t - 0.6) else True
+        person(m, "wife", 0.4, -59.75, 0.0, 0, "sit", z0=-0.5, remote=aim)
+    img = render(cam, room, world=False, bg=(30, 26, 30), dof=0.7)
+    im = Image.fromarray(img)
+    uu, vv, dp = cam.proj(np.array([[-0.3, -56.07, 1.58], [1.5, -56.07, 0.62]], np.float32))
+    x0, y0, x1, y1 = int(min(uu)), int(min(vv)), int(max(uu)), int(max(vv))
+    if tv_on and x1 - x0 > 20 and y1 - y0 > 20:
+        mc = Cam(FCAM, (0, YF, ZCR), 22)
+        mon = render(mc, lambda m: ps1.fan_still(m, False), W=x1 - x0, H=y1 - y0, dof=0)
+        mon = cv2.addWeighted(mon, 0.85, np.full_like(mon, (90, 140, 200)), 0.15, 0)
+        im.paste(Image.fromarray(mon), (x0, y0))
+    elif not tv_on and t < off_t + 0.18:
+        d = ImageDraw.Draw(im); cy = (y0 + y1) // 2; k_ = 1 - (t - off_t) / 0.18
+        d.rectangle([x0, cy - int((y1 - y0) * 0.5 * k_), x1, cy + int((y1 - y0) * 0.5 * k_)], fill=(235, 245, 255))
+    return np.asarray(im)
+
+HUD_X = {"05b_ads": (None, ["AD SPACE", "AVAILABLE"], (0, 1), (0.83, "10 YDS"), True),
+         "05c_pile": ("1/8", ["6 GUARDS.", "3 GREEN."], (1,), (0.83, "10 YDS"), True)}
+def hud_x(k, t, lt_, u):
+    if k in HUD_X:
+        sl, hd, hl, g, lv = HUD_X[k]
+        if k == "05c_pile" and lt_ > 2.0: sl = None
+        return sl, hd, hl, g, lv
+    if k == "07_wife":
+        off_t = SPANS["07_wife"][1] + 0.25
+        return None, (["NO REVIEW", "NEEDED."] if t > off_t else ["HOME", "VIEWING"]), (0, 1) if t > off_t else (), None, False
+    return px16.hud_info(k, t, lt_, u)
+
 def wrap(f):
     def g(t, lt_, u):
         r = f(t, lt_, u); return np.asarray(r) if not isinstance(r, np.ndarray) else r
     return g
 SCENES = {"00_hook": wrap(ps1.sc_hook), "01_paint": sc_paint, "02_green": sc_green, "03_body": wrap(ps1.sc_body),
-          "04_fan": wrap(ps1.sc_fan), "05_dick": sc_dick, "06_review": sc_review}
+          "04_fan": wrap(ps1.sc_fan), "05_dick": sc_dick, "05b_ads": sc_ads, "05c_pile": sc_pile, "06_review": sc_review, "07_wife": sc_wife}
 
 def frame64(t):
     k = px.which(t); s0 = SPANS[k][0]; lt_ = t - s0
     i = LINES.index(k); nxt = SPANS[LINES[i + 1]][0] if i + 1 < len(LINES) else TOTAL
     u = lt_ / max(0.1, nxt - s0)
     sc = SCENES[k](t, lt_, u)
-    slow, head, hl, g, live = px16.hud_info(k, t, lt_, u)
+    slow, head, hl, g, live = hud_x(k, t, lt_, u)
     im = px.bg(); d = ImageDraw.Draw(im); d.fontmode = "1"
     box(d, 3, 54, 176, 225, px.INK, px.GREY)
     px.badge(d, slow); px.header(d, head, hl); px.captions(d, t)
