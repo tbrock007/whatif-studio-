@@ -1,0 +1,33 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.0,
+ "stability": 0.0,
+ "tts_text": {
+  "00_hook": "[curious] How do NFL players hear plays inside their helmets?",
+  "01_dot": "[matter-of-fact] Only one player on each side gets a speaker. That's what the green dot on the back of the helmet means.",
+  "02_cutoff": "The coach talks into a radio from the sideline. It cuts off when the play clock hits fifteen seconds.",
+  "03_freq": "[serious] In 2015... a lineman's helmet picked up a different frequency.",
+  "04_god": "[flatly] It was God. ... God had plays.",
+  "05_plays": "[booming, slow] Fart in every huddle. ... Tell the center his wife is lying. ... Run it into the ocean.",
+  "06_ocean": "[dry] He ran every play God called. ... He's in the ocean now. ... He's still in his stance.",
+  "07_hike": "[deadpan] God keeps saying hike on two. ... He's been on one for eleven years.",
+  "08_fish": "[flatly] The fish have started lining up across from him."
+ },
+ "takes": 3,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3",
+ "speakers": {
+  "god": {
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "sts": null,
+   "stability": 0.5,
+   "takes": 1,
+   "match": null,
+   "tempo": 0.92
+  }
+ }
+}
