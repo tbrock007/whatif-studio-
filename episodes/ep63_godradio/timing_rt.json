@@ -1,0 +1,107 @@
+[
+ {
+  "id": "00_hook",
+  "text": "How do NFL players hear plays inside their helmets?",
+  "start": 0.2,
+  "end": 3.3,
+  "pauses": []
+ },
+ {
+  "id": "01_dot",
+  "text": "Only one player on each side gets a speaker. That's what the green dot on the back of the helmet means.",
+  "start": 3.55,
+  "end": 8.985,
+  "pauses": [
+   [
+    5.97,
+    6.34
+   ]
+  ]
+ },
+ {
+  "id": "02_cutoff",
+  "text": "The coach talks into a radio from the sideline. It cuts off when the play clock hits fifteen seconds.",
+  "start": 9.235,
+  "end": 15.413,
+  "pauses": [
+   [
+    11.79,
+    12.02
+   ],
+   [
+    14.94,
+    15.31
+   ]
+  ]
+ },
+ {
+  "id": "03_freq",
+  "text": "In 2015, a lineman's helmet picked up a different frequency.",
+  "start": 15.663,
+  "end": 19.689,
+  "pauses": []
+ },
+ {
+  "id": "04_god",
+  "text": "It was God. God had plays.",
+  "start": 20.339,
+  "end": 24.026999999999997,
+  "pauses": [
+   [
+    21.5,
+    22.07
+   ]
+  ]
+ },
+ {
+  "id": "05_plays",
+  "text": "Fart in every huddle. Tell the center his wife is lying. Run it into the ocean.",
+  "start": 24.776999999999997,
+  "end": 31.494,
+  "pauses": [
+   [
+    25.39,
+    26.03
+   ],
+   [
+    28.14,
+    28.77
+   ]
+  ]
+ },
+ {
+  "id": "06_ocean",
+  "text": "He ran every play God called. He's in the ocean now. He's still in his stance.",
+  "start": 32.344,
+  "end": 38.226,
+  "pauses": [
+   [
+    32.92,
+    33.48
+   ],
+   [
+    34.77,
+    35.37
+   ]
+  ]
+ },
+ {
+  "id": "07_hike",
+  "text": "God keeps saying hike on two. He's been on one for eleven years.",
+  "start": 38.976,
+  "end": 43.444,
+  "pauses": [
+   [
+    39.06,
+    39.39
+   ]
+  ]
+ },
+ {
+  "id": "08_fish",
+  "text": "The fish have started lining up across from him.",
+  "start": 44.394000000000005,
+  "end": 46.779,
+  "pauses": []
+ }
+]
