@@ -1,0 +1,76 @@
+[
+ {
+  "id": "00_hook",
+  "text": "Why does a football have laces?",
+  "start": 0.2,
+  "end": 1.944,
+  "pauses": []
+ },
+ {
+  "id": "01_grip",
+  "text": "For grip. Supposedly.",
+  "start": 2.194,
+  "end": 3.674,
+  "pauses": [
+   [
+    2.65,
+    3.09
+   ]
+  ]
+ },
+ {
+  "id": "02_ref",
+  "text": "In 2008, a ref unlaced one.",
+  "start": 3.924,
+  "end": 6.401,
+  "pauses": []
+ },
+ {
+  "id": "03_ball",
+  "text": "It was full of a smaller football.",
+  "start": 6.651,
+  "end": 8.383,
+  "pauses": []
+ },
+ {
+  "id": "04_man",
+  "text": "That one was full of a man.",
+  "start": 8.633,
+  "end": 10.317,
+  "pauses": []
+ },
+ {
+  "id": "05_hold",
+  "text": "He was holding a smaller football.",
+  "start": 10.567,
+  "end": 12.257,
+  "pauses": []
+ },
+ {
+  "id": "06_down",
+  "text": "It goes all the way down.",
+  "start": 12.507,
+  "end": 13.873,
+  "pauses": []
+ },
+ {
+  "id": "07_ass",
+  "text": "At the bottom, there's just an ass. Nobody knows whose. They retired the number.",
+  "start": 14.123,
+  "end": 19.534,
+  "pauses": [
+   [
+    14.92,
+    15.26
+   ],
+   [
+    16.47,
+    16.88
+   ],
+   [
+    18.02,
+    18.52
+   ]
+  ]
+ }
+]
