@@ -70,6 +70,7 @@ KINDS.update({
     "chain": dict(skin=(150, 100, 70), shirt=(255, 140, 30), pants=(30, 30, 34), sock=(30, 30, 34), shoe=(14, 14, 14), cap=(255, 140, 30)),
     "golfer": dict(skin=(214, 164, 120), shirt=(40, 120, 200), pants=(200, 186, 150), sock=(240, 240, 240), shoe=(240, 240, 240), cap=(240, 240, 240), glove=(250, 250, 250)),
     "mad":   dict(skin=(232, 112, 96), shirt=(230, 60, 140), pants=(240, 240, 236), sock=(240, 240, 240), shoe=(30, 30, 30), cap=(30, 30, 30), glove=(250, 250, 250), angry=True),
+    "dude":  dict(skin=(214, 164, 120), shirt=(130, 134, 144), pants=(50, 70, 120), sock=(50, 70, 120), shoe=(230, 230, 230), hair=None),
     "wife":  dict(skin=(214, 164, 120), shirt=(128, 72, 150), pants=(60, 70, 112), sock=(214, 164, 120), shoe=(60, 40, 40), hair=(64, 38, 24)),
 })
 SHADOWS = []
@@ -109,6 +110,14 @@ def pose_params(pose, phase, bend):
         else: a = -0.2 - 1.6 * min(1, (q - 0.6) / 0.25)                      # follow through
         P.update(bend=0.42, hipz=0.98, kneeL=0.28, kneeR=0.28, hipL=0.18, hipR=0.18, spread=0.06,
                  shL=a, shR=a, rlL=-0.45, rlR=-0.45, elL=0.15, elR=0.35, head=0.35)
+    elif pose == "throw":
+        q = phase % 1.0
+        if q < 0.5: a, e = 2.75, 1.7
+        elif q < 0.65: f = (q - 0.5) / 0.15; a, e = 2.75 - 1.9 * f, 1.7 - 1.5 * f
+        else: f = min(1, (q - 0.65) / 0.25); a, e = 0.85 - 1.3 * f, 0.2
+        P.update(shR=a, elR=e, rlR=0.25, shL=1.1, elL=0.5, rlL=-0.2, bend=0.12, hipL=0.25, kneeL=0.25, hipR=-0.1, kneeR=0.15)
+    elif pose == "holdball":
+        P.update(shL=0.95, shR=0.95, elL=1.35, elR=1.35, rlL=-0.38, rlR=-0.38, head=-0.25)
     elif pose == "huddle":
         P.update(bend=0.75, hipL=0.55, hipR=0.55, kneeL=0.85, kneeR=0.85, hipz=0.9, shL=0.9, shR=0.9, elL=0.6, elR=0.6, rlL=0.2, rlR=0.2, head=0.5)
     return P
@@ -350,3 +359,29 @@ def ball_half(m, M, r, core_open=0.0):
     for k in range(6): disk_ring(m, M, r * (0.6 + 0.05 * k), r * (0.61 + 0.05 * k), (150, 130, 108), -0.001)
     if core_open <= 0: disk_ring(m, M, 0.0, r * 0.58, (220, 70, 40), 0.0)
     else: disk_ring(m, M, r * 0.52, r * 0.58, (220, 70, 40), 0.0); disk_ring(m, M, 0.0, r * 0.52, (40, 14, 10), 0.002)
+
+
+# ---------------- football ----------------
+FB = (124, 62, 32)
+def football(m, M, s=1.0, laces=True):
+    S = M @ np.diag([s, s, s, 1]).astype(np.float32)
+    sph(m, S, (0.095, 0.155, 0.095), FB)
+    if laces:
+        cuboid(m, S, (0.012, 0.13, 0.008), (245, 245, 240), (0, 0, 0.096))
+        for k in range(8): cuboid(m, S, (0.05, 0.008, 0.01), (245, 245, 240), (0, -0.045 + k * 0.0128, 0.097))
+
+def ball_shell(m, M, s, top):
+    S = M @ np.diag([0.095 * s, 0.155 * s, 0.095 * s, 1]).astype(np.float32)
+    if not top: S = S @ RX(math.pi)
+    V = UH.copy(); N = UH / np.array([0.095, 0.155, 0.095], np.float32); N /= np.linalg.norm(N, axis=1, keepdims=True)
+    R = S[:3, :3]; Rn = M[:3, :3] @ (RX(math.pi)[:3, :3] if not top else np.eye(3, dtype=np.float32))
+    add_batch(m, V @ R.T + S[:3, 3], N @ Rn.T, FB)
+
+def pod(m, M, s, openf, inner=None):
+    ball_shell(m, M, s, False)
+    H = M @ T(0, -0.155 * s, 0) @ RX(-openf * 1.95) @ T(0, 0.155 * s, 0)
+    ball_shell(m, H, s, True)
+    S = H @ np.diag([s, s, s, 1]).astype(np.float32)
+    cuboid(m, S, (0.012, 0.13, 0.008), (245, 245, 240), (0, 0, 0.096))
+    for k in range(8): cuboid(m, S, (0.05, 0.008, 0.01), (245, 245, 240), (0, -0.045 + k * 0.0128, 0.097))
+    if inner: inner(m)
