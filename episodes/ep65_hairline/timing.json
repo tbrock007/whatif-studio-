@@ -1,0 +1,102 @@
+[
+ {
+  "id": "00_rick",
+  "text": "This is Rick's hairline. In twenty nineteen, it started backing up. Nobody said shit.",
+  "start": 0.2,
+  "end": 5.447,
+  "pauses": [
+   [
+    4.29,
+    4.51
+   ]
+  ]
+ },
+ {
+  "id": "01_barber",
+  "text": "By spring, it was behind his ears. His barber just charged him for the conversation.",
+  "start": 5.697,
+  "end": 10.433,
+  "pauses": [
+   [
+    7.85,
+    8.22
+   ]
+  ]
+ },
+ {
+  "id": "02_note",
+  "text": "Then one morning, it was gone. It left a note. The note said... it's not you. It's your fucking dad.",
+  "start": 10.683,
+  "end": 18.103,
+  "pauses": [
+   [
+    11.56,
+    11.84
+   ],
+   [
+    12.62,
+    12.96
+   ],
+   [
+    13.85,
+    14.28
+   ],
+   [
+    15.36,
+    15.67
+   ],
+   [
+    16.42,
+    16.92
+   ]
+  ]
+ },
+ {
+  "id": "03_tampa",
+  "text": "It lives in Tampa now. It has a boat. It goes by Steve.",
+  "start": 18.353,
+  "end": 22.545,
+  "pauses": [
+   [
+    19.59,
+    19.92
+   ],
+   [
+    20.77,
+    21.25
+   ]
+  ]
+ },
+ {
+  "id": "04_guy",
+  "text": "Rick flew down to talk. It was on another guy's head. They looked so goddamn happy.",
+  "start": 22.795,
+  "end": 28.577,
+  "pauses": [
+   [
+    24.15,
+    24.56
+   ],
+   [
+    25.89,
+    26.44
+   ]
+  ]
+ },
+ {
+  "id": "05_hat",
+  "text": "So Rick bought a hat. The hat lasted a week. Fuck.",
+  "start": 28.827,
+  "end": 33.532,
+  "pauses": [
+   [
+    30.36,
+    30.64
+   ],
+   [
+    32.43,
+    32.87
+   ]
+  ]
+ }
+]
