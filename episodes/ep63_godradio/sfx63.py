@@ -41,13 +41,22 @@ put(t2 + 0.4, noise(0.35, 0.05, 6, 3))
 for k in range(int((S["06_ocean"][0] - t3) * 6)): put(t3 + k / 6, noise(0.05, 0.12, 40, 12))
 put(S["06_ocean"][0] - 0.3, noise(0.8, 0.25, 3, 30))                                       # splash
 # underwater bed + bubbles from ocean on
-u0 = S["06_ocean"][0]; du = px.TOTAL - u0
+u0 = S["06_ocean"][0]; du = S["09_land"][1] - u0
 bed = noise(du, 0.09, 0.0, 120); put(u0, bed)
 for k in range(int(du * 3)):
     tb = u0 + rng.uniform(0, du); put(tb, sine(rng.uniform(500, 1100), 0.06, 0.03) * np.linspace(1, 0, int(0.06 * SR)))
 # god light hum under hike, fish swooshes
 put(S["07_hike"][0], sine(110, S["07_hike"][1] - S["07_hike"][0] + 0.5, 0.04))
 for i in range(11): put(S["08_fish"][0] + 0.08 * i + 0.3, noise(0.4, 0.06, 6, 25))
+# anthem horn under the hand-holding play
+th = s63.W("hold", p0, p0 + 5.0); dh = t3 - th
+for i, (f, dl) in enumerate(((392, 0.6), (330, 0.6), (262, 0.9), (330, 0.6), (392, 0.6), (523, 1.2))):
+    st_ = th + sum(x[1] for x in ((392, 0.6), (330, 0.6), (262, 0.9), (330, 0.6), (392, 0.6), (523, 1.2))[:i]) * (dh / 4.5)
+    if st_ < t3: put(st_, (sine(f, dl, 0.03) + sine(f * 2, dl, 0.012)) * np.minimum(1, np.linspace(0, 8, int(dl * SR))) * np.linspace(1, 0.6, int(dl * SR)))
+# fish onto land: crowd roar + wet flops
+l0, l1 = S["09_land"]; tg = s63.W("first", l0, l1 - 1.5)
+put(tg, noise(px.TOTAL - tg, 0.12, 0.0, 30) * np.minimum(1, np.linspace(0, 4, int((px.TOTAL - tg) * SR))))
+for k in range(int((px.TOTAL - tg) * 7)): put(tg + k / 7 + rng.uniform(0, 0.05), noise(0.06, 0.25, 50, 6))
 out = np.clip(out, -0.95, 0.95)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", f"{px.EP}/sfx.wav"], input=out.tobytes(), check=True)
 print("sfx ok")

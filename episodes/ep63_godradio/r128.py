@@ -19,6 +19,14 @@ def _quad(self, pts, col, nrm, flag=0, vn=None):
 Mesh.quad = _quad
 
 def tris(m):
+    out = []
+    for (V, N, c, f) in getattr(m, "tb", []):
+        n = len(V); out.append(np.hstack([V, N, np.tile(c, (n, 1)), np.full((n, 1), f, np.float32)]).astype(np.float32))
+    q = _tris_quads(m)
+    if q is not None: out.append(q)
+    return np.vstack(out) if out else None
+
+def _tris_quads(m):
     if not m.q: return None
     Q = np.stack(m.q).astype(np.float32); N = np.asarray(m.n, np.float32); C = np.asarray(m.c, np.float32) / 255.0
     F = np.asarray(m.f, np.float32)
@@ -73,7 +81,7 @@ out vec3 wp; out vec3 wn; out vec3 vc; out float vf; out vec4 lp;
 void main(){ wp=p; wn=n; vc=c; vf=fl; lp=LVP*vec4(p,1.0); gl_Position=VP*vec4(p,1.0); }"""
 FS = """#version 330
 uniform vec3 cam; uniform vec3 key; uniform vec3 fill; uniform vec3 kc; uniform vec3 fc; uniform vec3 fogc;
-uniform vec2 fogr; uniform sampler2D sm; uniform int ground; uniform float useShadow;
+uniform vec2 fogr; uniform sampler2D sm; uniform sampler2D paint; uniform sampler2D scr; uniform int ground; uniform float useShadow;
 in vec3 wp; in vec3 wn; in vec3 vc; in float vf; in vec4 lp;
 layout(location=0) out vec4 o; layout(location=1) out float dep;
 float hash(vec2 q){ return fract(sin(dot(q, vec2(12.9898,78.233)))*43758.5453); }
@@ -85,11 +93,9 @@ vec3 turf(vec2 q){
   if (ax>27.3) return vec3(0.13,0.38,0.17)*(0.92+g);
   if (q.y<0.0||q.y>100.0) col=vec3(0.11,0.16,0.43)*(0.95+g*0.5);
   else col = (mod(floor(q.y/5.0),2.0)>0.5 ? vec3(0.196,0.58,0.235) : vec3(0.165,0.50,0.196))*(0.88+g);
-  float m=0.0;
-  if (ax<26.67 && q.y>=-0.1 && q.y<=100.1) m=max(m, band(q.y-5.0*floor(q.y/5.0+0.5), 0.09));
-  if (q.y>0.5&&q.y<99.5) m=max(m, band(q.y-floor(q.y+0.5),0.05)*band(abs(q.x)-3.1,0.32));
-  m=max(m, band(ax-26.98, 0.32)*step(-10.0,q.y)*step(q.y,110.0));
-  if ((q.y<-0.05||q.y>100.05)&&ax<26.7) m=max(m, band(q.y-(q.y<0.0?-10.0:110.0),0.1));
+  vec4 pt = texture(paint, vec2((q.x+30.0)/60.0, (112.0-q.y)/124.0));
+  col = mix(col, vec3(0.86,0.70,0.22), pt.g*0.95);
+  float m = pt.r;
   return mix(col, vec3(0.93,0.93,0.89), m);
 }
 float shadow(){
@@ -105,6 +111,7 @@ void main(){
   vec3 base = ground==1 ? turf(wp.xy) : vc;
   int f=int(vf+0.5);
   vec3 col;
+  if ((f&16)==16) base=texture(scr, vec2((wp.x+16.0)/32.0, (wp.z-22.6)/11.8)).rgb;
   if ((f&1)==1) col=base;
   else {
     float S = useShadow>0.5 ? shadow() : 1.0;
@@ -173,7 +180,17 @@ def quads_to_data(arr):
     P = Q[:, idx].reshape(-1, 3); NN = np.repeat(N, 6, 0); CC = np.repeat(C / 255.0, 6, 0); FF = np.repeat(F.astype(np.float32), 6)[:, None]
     return np.hstack([P, NN, CC, FF]).astype(np.float32)
 
-STAD = quads_to_data(ps1.STADIUM)
+import world128
+STAD = tris(world128.build_stadium())
+PAINT = CTX.texture(world128.build_paint().shape[1::-1], 3, world128.build_paint().tobytes())
+PAINT.build_mipmaps(); PAINT.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
+try: PAINT.anisotropy = 16.0
+except Exception: pass
+_J = world128.jumbo_texture(); SCR = CTX.texture((_J.shape[1], _J.shape[0]), 3, _J.tobytes()); SCR.build_mipmaps(); SCR.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
+_STATIC = {}
+def static_vao(key, data):
+    if key not in _STATIC: _STATIC[key] = vao_for(data, PROG)
+    return _STATIC[key][0]
 GROUND = np.array([[x, y, 0, 0, 0, 1, 0.3, 0.6, 0.3, 0] for (x, y) in
                    ((-70, -60), (70, -60), (70, 180), (-70, -60), (70, 180), (-70, 180))], np.float32)
 LINEQ = quads_to_data(ps1.LINE); LOSQ = quads_to_data(ps1.LOS)
@@ -186,24 +203,20 @@ def skyimg(W, H):
     return _SKY[(W, H)]
 
 def render(cam, actors=None, W=RW, H=RH, line=True, los=False, flash=0, t=0.0, extra=None, world=True, bg=(40, 42, 60), focus=None, dof=1.0, post=None):
-    r64.SHADOWS = []
+    r64.SHADOWS = []; world128.SHADOWS.clear()
     m = Mesh()
     if actors: actors(m)
     act = tris(m)
-    parts = []
-    if world: parts += [GROUND, STAD]
-    if act is not None: parts.append(act)
-    if not parts: parts = [GROUND]
-    ground_n = len(GROUND) if world else 0
-    data = np.vstack([p for p in parts if p is not None]).astype(np.float32)
+    data = act if act is not None else np.zeros((3, 10), np.float32)
+    ground_n = 0
     VP = look_vp(cam, W, H)
     tgt = cam.p + cam.f * (focus if focus else 10.0); tgt[2] = 0
     LVP = light_vp(tgt)
     # shadow pass (actors + stadium)
     SFBO.use(); SFBO.clear(depth=1.0); CTX.enable(moderngl.DEPTH_TEST); CTX.disable(moderngl.CULL_FACE)
     SPROG["LVP"].write(LVP.T.astype("f4").tobytes())
-    if len(data) > ground_n:
-        sv, sb = vao_for(data[ground_n:], SPROG); sv.render(); sv.release(); sb.release()
+    if act is not None:
+        sv, sb = vao_for(data, SPROG); sv.render(); sv.release(); sb.release()
     # main pass
     ms, rs, mk = fbos(W, H)
     ms.use(); ms.clear(0, 0, 0, 0, depth=1.0)
@@ -214,11 +227,13 @@ def render(cam, actors=None, W=RW, H=RH, line=True, los=False, flash=0, t=0.0, e
     P_["kc"].value = tuple(r64.KC.tolist()); P_["fc"].value = tuple(r64.FC.tolist())
     P_["fogc"].value = tuple((r64.FOG / 255.0).tolist()); P_["fogr"].value = (float(fog[0]), float(fog[1]))
     P_["useShadow"].value = 1.0
-    SMAP.use(0); P_["sm"].value = 0
-    if ground_n:
-        gv, gb = vao_for(data[:ground_n], P_); P_["ground"].value = 1; gv.render(); gv.release(); gb.release()
+    SMAP.use(0); P_["sm"].value = 0; PAINT.use(1); P_["paint"].value = 1; SCR.use(2); P_["scr"].value = 2
+    if world:
+        P_["ground"].value = 1; static_vao("ground", GROUND).render()
+        P_["ground"].value = 0; static_vao("stad", STAD).render()
     P_["ground"].value = 0
-    rv, rb = vao_for(data[ground_n:], P_); rv.render(); rv.release(); rb.release()
+    if act is not None:
+        rv, rb = vao_for(data, P_); rv.render(); rv.release(); rb.release()
     CTX.copy_framebuffer(rs, ms)
     col = np.frombuffer(rs.read(components=4, attachment=0), np.uint8).reshape(H, W, 4)[::-1]
     D = np.frombuffer(rs.read(components=1, attachment=1, dtype="f4"), np.float32).reshape(H, W)[::-1].copy()
@@ -260,7 +275,7 @@ def render(cam, actors=None, W=RW, H=RH, line=True, los=False, flash=0, t=0.0, e
     return out
 
 def install(*mods):
-    """swap the renderer + smooth primitives into already-imported scene modules"""
+    """swap the renderer, smooth primitives and the new people into already-imported scene modules"""
     for mod in (ps1, r64) + mods:
-        for name, fn in (("render", render), ("ellip", ellip), ("prism", prism)):
+        for name, fn in (("render", render), ("ellip", world128.ellip), ("prism", world128.prism), ("person", world128.person)):
             if hasattr(mod, name): setattr(mod, name, fn)

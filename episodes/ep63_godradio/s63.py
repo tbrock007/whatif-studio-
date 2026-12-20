@@ -106,8 +106,8 @@ def sc_cutoff(t, lt_, u):
     d.text((RW - 165, 42), "PLAY CLOCK", font=F24, fill=(160, 170, 200), anchor="ma")
     d.text((RW - 165, 86), f":{clock:02d}", font=F32, fill=(255, 60, 60) if cut else (255, 214, 20), anchor="ma")
     if cut and t < tf + 2.0:
-        x, y = int(uu[1]), int(vv[1]) - 60
-        d.rounded_rectangle([x - 110, y - 40, x + 110, y + 20], 8, fill=(200, 30, 30)); d.text((x, y - 28), "CUT", font=F32, fill=(255, 255, 255), anchor="ma")
+        x, y = RW // 2, 230
+        d.rounded_rectangle([x - 150, y - 50, x + 150, y + 30], 10, fill=(200, 30, 30)); d.text((x, y - 34), "CUT", font=F32, fill=(255, 255, 255), anchor="ma")
     return np.asarray(im)
 
 def lineman_stance(m, x=0.0, y=29.2, yaw=0.0, z0=-0.32):
@@ -149,7 +149,23 @@ def sc_god(t, lt_, u):
 
 def sc_plays(t, lt_, u):
     s0, e0 = span("05_plays")
-    t2 = W("tell", s0, s0 + 2.5); t3 = W("run", s0, s0 + 5.0)
+    t2 = W("tell", s0, s0 + 2.5); th = W("hold", s0, s0 + 5.0); t3 = W("run", s0, s0 + 8.0)
+    if th <= t < t3:                                        # holding the left tackle's hand during the anthem
+        cam = Cam((0.3, 24.5 - 0.8 * ease((t - th) / 3), 1.5), (0.0, 30.0, 1.15), 30)
+        def act(m):
+            for i, xo in enumerate((-4.5, -3.0, -1.5, 1.5, 3.0, 4.5)):
+                person(m, "red", xo, 30, math.pi, 0, "stand")
+            person(m, "lineman", 0.45, 30, math.pi, 0, "stand")
+            person(m, "tackle", -0.45, 30, math.pi, 0, "stand")
+            prism(m, T(0, 36, 0), 0.06, 9, (200, 200, 210), (0, 0, 4.5), 8)
+            cuboid(m, T(0.9, 36, 7.2), (1.8, 0.04, 1.1), (40, 60, 160), (0, 0, 0))
+            for k in range(6): cuboid(m, T(0.9, 35.98, 6.7 + 0.18 * k), (1.8, 0.05, 0.09), (200, 40, 44) if k % 2 == 0 else (240, 240, 240), (0, 0, 0))
+        img = render(cam, act, line=False, flash=6, t=t, focus=8.0)
+        im = Image.fromarray(img); d = ImageDraw.Draw(im)
+        uu, vv, dp = cam.proj(np.array([[0.0, 29.85, 0.95]], np.float32))
+        if dp[0] > 0:
+            x, y = int(uu[0]), int(vv[0]); d.ellipse([x - 34, y - 34, x + 34, y + 34], outline=(255, 214, 20), width=8)
+        return np.asarray(im)
     if t < t2:                                              # fart in the huddle
         cam = Cam((5.5, 31.5, 3.2), (0, 29, 1.0), 44)
         def act(m):
@@ -182,13 +198,15 @@ def sc_plays(t, lt_, u):
     yy = -2 + 13 * p
     cam = Cam((-3.5, yy - 6, 1.7), (0, yy + 6, 0.8), 50)
     def beach(m):
-        m.quad([(-40, -20, 0), (40, -20, 0), (40, 6, 0), (-40, 6, 0)], (176, 150, 104), (0, 0, 1))
+        m.quad([(-40, -20, 0), (40, -20, 0), (40, 6, 0), (-40, 6, 0)], (132, 110, 76), (0, 0, 1))
         for i in range(10):
             z = 0.02 + 0.01 * math.sin(t * 3 + i); yb = 6 + i * 3
-            m.quad([(-40, yb, z), (40, yb, z), (40, yb + 3, z), (-40, yb + 3, z)], (40 + 4 * i, 110 + 3 * i, 170 + 2 * i), (0, 0, 1))
+            m.quad([(-40, yb, z), (40, yb, z), (40, yb + 3, z), (-40, yb + 3, z)], (24 + 3 * i, 74 + 3 * i, 120 + 2 * i), (0, 0, 1))
         m.quad([(-40, 5.5, 0.03), (40, 5.5, 0.03), (40, 6.4, 0.03), (-40, 6.4, 0.03)], (245, 245, 240), (0, 0, 1))
         person(m, "lineman", 0, yy, 0, t * 14, "run", z0=-max(0, yy - 6) * 0.25)
-    return render(cam, beach, world=False, bg=(110, 96, 160), dof=0.35, focus=6.5)
+    underwater(True); r64.FOG[:] = (110, 96, 160); r64.draw.__defaults__ = (None, (12.0, 60.0))
+    img = render(cam, beach, world=False, bg=(110, 96, 160), dof=0.35, focus=6.5)
+    underwater(False); return img
 
 def seafloor(m, t):
     m.quad([(-30, -10, 0), (30, -10, 0), (30, 60, 0), (-30, 60, 0)], (120, 116, 92), (0, 0, 1))
@@ -222,7 +240,8 @@ def sea_scene(t, cam, extra_act=None, god=0.0, dof=0.5, focus=None):
     underwater(True)
     def act(m):
         seafloor(m, t)
-        person(m, "lineman", 0, 8, 0, 0, "stance", bend=1.15, z0=-0.32)
+        person(m, "lineman", 0, 8, 0, 0, "stance_hold")
+        person(m, "tackle", -1.5, 8, 0, 0, "stance_holdR")
         if extra_act: extra_act(m)
     img = render(cam, act, world=False, bg=(10, 50, 90), dof=dof, focus=focus)
     underwater(False)
@@ -232,11 +251,11 @@ def sea_scene(t, cam, extra_act=None, god=0.0, dof=0.5, focus=None):
 
 def sc_ocean(t, lt_, u):
     a = -0.8 + 1.0 * u
-    cam = Cam((4.6 * math.sin(a), 8 - 4.6 * math.cos(a), 1.6), (0, 8, 0.7), 42)
+    cam = Cam((-0.75 + 4.8 * math.sin(a), 8 - 4.8 * math.cos(a), 1.6), (-0.75, 8, 0.7), 44)
     return sea_scene(t, cam, focus=4.6)
 
 def sc_hike(t, lt_, u):
-    cam = Cam((-1.2, 2.2 - 1.0 * u, 3.4 + 1.0 * u), (0, 8, 2.8), 50)
+    cam = Cam((-1.6, 2.4 - 1.0 * u, 3.4 + 1.0 * u), (-0.75, 8, 2.6), 50)
     img = sea_scene(t, cam, god=1.0, focus=6.5)
     im = Image.fromarray(img); d = ImageDraw.Draw(im)
     yrs = 1 + int(ease(min(1, u * 1.2)) * 10)
@@ -259,19 +278,51 @@ def sc_fish(t, lt_, u):
             fish(m, sx, sy, fz + 0.06 * math.sin(t * 2 + i), math.pi + (1 - p) * (0.8 if i % 2 else -0.8), col, t * 9 + i)
     return sea_scene(t, cam, act, god=0.5, focus=5.0)
 
+def fish_helmet(m, x, y, z, yaw, col, ph):
+    fish(m, x, y, z, yaw, col, ph)
+    M = T(x, y, z) @ RZ(yaw) @ np.diag([1.7, 1.7, 1.7, 1]).astype(np.float32)
+    ellip(m, M, (0.2, 0.22, 0.2), (190, 30, 36), (0, 0.18, 0.12))
+    for zz in (0.02, 0.08): cuboid(m, M, (0.3, 0.02, 0.02), (200, 200, 210), (0, 0.42, zz))
+    ellip(m, M, (0.04, 0.012, 0.04), (60, 220, 90), (0, -0.03, 0.3), 3, 6, EMIT)
+
+def sc_land(t, lt_, u):
+    s0, e0 = span("09_land"); tg = W("first", s0, e0 - 1.5)
+    if t < tg:                                               # close-up: the fish in a helmet, god light on it
+        cam = Cam((1.9 - 0.3 * u, 8.6, 0.95), (-0.7, 10.3, 0.65), 34)
+        def act(m):
+            for i, ((fx, fy, fz), col) in enumerate(zip(FORMATION, FCOL)):
+                if i == 1: fish_helmet(m, fx, fy, fz + 0.05 * math.sin(t * 2), math.pi, col, t * 9)
+                else: fish(m, fx, fy, fz + 0.06 * math.sin(t * 2 + i), math.pi, col, t * 9 + i)
+        img = sea_scene(t, cam, act, god=0.6, focus=4.3)
+        return img
+    # run it onto land: fish flopping into the end zone
+    p = (t - tg) / max(0.6, TOTAL - tg)
+    cam = Cam((-7 + 2 * p, 3.5, 4.2), (0, -5.5, 0.3), 44)
+    def act(m):
+        for i, col in enumerate(FCOL):
+            fx = -3.5 + 0.7 * i; fy = -3.0 - 4.0 * ease(min(1, p * 1.6)) - 0.4 * (i % 3)
+            hop = abs(math.sin(t * 7 + i * 1.3)) * 0.45
+            M = T(fx, fy, 0.18 + hop) @ RY(math.sin(t * 9 + i) * 0.9)
+            ellip(m, M, (0.29, 0.71, 0.4), col, (0, 0, 0))
+            if i == 1: ellip(m, M, (0.34, 0.37, 0.34), (190, 30, 36), (0, 0.3, 0.2))
+    return render(cam, act, line=False, flash=30, t=t, focus=5.5)
+
 SCENES = {"00_hook": sc_hook, "01_dot": sc_dot, "02_cutoff": sc_cutoff, "03_freq": sc_freq, "04_god": sc_god,
-          "05_plays": sc_plays, "06_ocean": sc_ocean, "07_hike": sc_hike, "08_fish": sc_fish}
+          "05_plays": sc_plays, "06_ocean": sc_ocean, "07_hike": sc_hike, "08_fish": sc_fish, "09_land": sc_land}
 
 def hud(k, t, lt_, u):
     live = k in ("00_hook", "02_cutoff", "03_freq", "04_god")
     H = {"00_hook": (["HOW DO HELMET", "RADIOS WORK?"], (1,)), "01_dot": (["GREEN DOT", "= SPEAKER"], (0,)),
          "02_cutoff": (["CUTS OFF", "AT :15"], (1,)), "03_freq": (["UNKNOWN", "FREQUENCY"], (1,)),
          "04_god": (["NEW OFFENSIVE", "COORDINATOR"], (0, 1)), "06_ocean": (["STILL IN", "HIS STANCE"], (1,)),
-         "07_hike": (["HIKE ON 2"], (0,)), "08_fish": (["FISH:", "4-3 DEFENSE"], (1,))}
+         "07_hike": (["HIKE ON 2"], (0,)), "08_fish": (["FISH:", "4-3 DEFENSE"], (1,)), "09_land": (["NEW OFFENSIVE", "COORDINATOR"], (0, 1))}
+    if k == "09_land":
+        s0, e0 = span("09_land"); tg = W("first", s0, e0 - 1.5)
+        return None, (["FISH OFFENSE", "PLAY 1"] if t > tg else ["NEW OFFENSIVE", "COORDINATOR"]), (1,) if t > tg else (0, 1), None, t > tg
     if k == "05_plays":
-        s0 = span("05_plays")[0]; t2 = W("tell", s0, s0 + 2.5); t3 = W("run", s0, s0 + 5.0)
-        n = 1 if t < t2 else 2 if t < t3 else 3
-        return None, [f"PLAY {n}"], (0,), None, n < 3
+        s0 = span("05_plays")[0]; t2 = W("tell", s0, s0 + 2.5); th = W("hold", s0, s0 + 5.0); t3 = W("run", s0, s0 + 8.0)
+        n = 1 if t < t2 else 2 if t < th else 3 if t < t3 else 4
+        return None, [f"PLAY {n}"], (0,), None, n < 4
     hd, hl = H[k]
     return None, hd, hl, None, live
 
