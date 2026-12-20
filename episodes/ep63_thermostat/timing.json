@@ -1,0 +1,67 @@
+[
+ {
+  "id": "00_gary",
+  "text": "This is Gary. He set the thermostat to sixty-eight in October, and he's been guarding that little bitch ever since.",
+  "start": 0.2,
+  "end": 6.44,
+  "pauses": []
+ },
+ {
+  "id": "01_son",
+  "text": "His son reaches for it. SMACK! Didn't even look. That's his own fucking kid!",
+  "start": 6.69,
+  "end": 11.953,
+  "pauses": [
+   [
+    7.9,
+    8.16
+   ],
+   [
+    8.84,
+    9.08
+   ],
+   [
+    10.01,
+    10.24
+   ]
+  ]
+ },
+ {
+  "id": "02_replay",
+  "text": "Run that back. Look at the hand speed!",
+  "start": 12.203,
+  "end": 15.156,
+  "pauses": []
+ },
+ {
+  "id": "03_grandma",
+  "text": "Here comes Grandma, army crawling, eighty-one years old. Gary hands her a sweater. Get fucked, Barbara!",
+  "start": 15.406,
+  "end": 22.112,
+  "pauses": [
+   [
+    20.23,
+    20.58
+   ]
+  ]
+ },
+ {
+  "id": "04_wife",
+  "text": "Then his wife walks up, looks him dead in the soul, and cranks it to seventy-four.",
+  "start": 22.362,
+  "end": 28.337,
+  "pauses": []
+ },
+ {
+  "id": "05_end",
+  "text": "And Gary doesn't do shit. Career over.",
+  "start": 28.587,
+  "end": 31.715,
+  "pauses": [
+   [
+    31.07,
+    31.29
+   ]
+  ]
+ }
+]
