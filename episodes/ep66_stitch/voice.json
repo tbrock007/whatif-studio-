@@ -1,0 +1,21 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.08,
+ "stability": 0.0,
+ "tts_text": {
+  "00_hook": "[curious] Why does a baseball have 108 stitches?",
+  "01_reg": "[matter-of-fact] It's regulation. 108 double stitches. Every ball.",
+  "02_illegal": "[serious] Stitch 109 is illegal. ... Nobody's ever sewn it.",
+  "03_1997": "In 1997... a factory worker did.",
+  "04_door": "[flatly] The ball opened. ... There was a door.",
+  "05_dad": "[deadpan] Behind it was your dad. ... He's still getting the milk.",
+  "06_family": "[dry] He has another family in there. ... [flatly] They seem happier."
+ },
+ "takes": 3,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}
