@@ -1,0 +1,89 @@
+[
+ {
+  "id": "00_doug",
+  "text": "This is Doug. Doug hasn't done leg day in eleven fucking years.",
+  "start": 0.2,
+  "end": 5.105,
+  "pauses": [
+   [
+    1.08,
+    1.46
+   ]
+  ]
+ },
+ {
+  "id": "01_left",
+  "text": "So last night, his legs left his ass. Packed a bag and everything.",
+  "start": 5.355,
+  "end": 9.6,
+  "pauses": [
+   [
+    7.97,
+    8.45
+   ]
+  ]
+ },
+ {
+  "id": "02_torso",
+  "text": "Now he's just a torso, dragging himself down the street like a sad piece of shit.",
+  "start": 9.85,
+  "end": 14.698,
+  "pauses": []
+ },
+ {
+  "id": "03_gym",
+  "text": "He finds them at the gym. Squatting four hundred. They look fucking incredible.",
+  "start": 14.948,
+  "end": 21.331,
+  "pauses": [
+   [
+    16.52,
+    16.8
+   ],
+   [
+    16.8,
+    17.07
+   ],
+   [
+    18.79,
+    19.3
+   ]
+  ]
+ },
+ {
+  "id": "04_wedding",
+  "text": "Six months later, his legs marry his wife. Doug's the ring bearer. On a skateboard.",
+  "start": 21.581,
+  "end": 26.607,
+  "pauses": [
+   [
+    24.11,
+    24.32
+   ],
+   [
+    25.25,
+    25.59
+   ]
+  ]
+ },
+ {
+  "id": "05_ass",
+  "text": "That night, he hears another suitcase zip. It's his ass. His ass is leaving too. Fuck.",
+  "start": 26.857,
+  "end": 35.015,
+  "pauses": [
+   [
+    29.18,
+    29.63
+   ],
+   [
+    30.94,
+    31.16
+   ],
+   [
+    33.15,
+    33.46
+   ]
+  ]
+ }
+]
