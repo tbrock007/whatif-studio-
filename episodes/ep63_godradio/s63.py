@@ -17,11 +17,14 @@ def W(word, after=0.0, dflt=None):
 
 def span(k): return SPANS[k]
 
+_KC0, _FC0 = r64.KC.copy(), r64.FC.copy()
 def underwater(on):
     if on:
         r64.FOG[:] = (16, 70, 110); r64.draw.__defaults__ = (None, (3.0, 26.0))
+        r64.KC[:] = _KC0 * np.array([0.42, 0.55, 0.62]); r64.FC[:] = _FC0 * np.array([0.5, 0.75, 0.9])
     else:
         r64.FOG[:] = (44, 54, 92); r64.draw.__defaults__ = (None, (28, 140))
+        r64.KC[:] = _KC0; r64.FC[:] = _FC0
 
 def add_glow_poly(img, pts, col, strength=0.9, blur=25):
     lay = np.zeros(img.shape, np.float32)
@@ -188,7 +191,7 @@ def sc_plays(t, lt_, u):
     return render(cam, beach, world=False, bg=(110, 96, 160), dof=0.35, focus=6.5)
 
 def seafloor(m, t):
-    m.quad([(-30, -10, 0), (30, -10, 0), (30, 60, 0), (-30, 60, 0)], (170, 160, 120), (0, 0, 1))
+    m.quad([(-30, -10, 0), (30, -10, 0), (30, 60, 0), (-30, 60, 0)], (120, 116, 92), (0, 0, 1))
     rnd = random.Random(4)
     for i in range(18):
         x = rnd.uniform(-9, 9); y = rnd.uniform(4, 30)
@@ -224,7 +227,7 @@ def sea_scene(t, cam, extra_act=None, god=0.0, dof=0.5, focus=None):
     img = render(cam, act, world=False, bg=(10, 50, 90), dof=dof, focus=focus)
     underwater(False)
     if god > 0:
-        img = beam(img, cam, (0, 8, 0.0), top_h=30, w0=0.5, w1=3.5, col=(200, 230, 200), s=0.5 * god)
+        img = beam(img, cam, (0, 8, 0.0), top_h=30, w0=0.5, w1=3.5, col=(200, 230, 200), s=0.22 * god)
     return water_post(img, t, cam)
 
 def sc_ocean(t, lt_, u):
