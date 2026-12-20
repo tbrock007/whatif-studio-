@@ -9,14 +9,15 @@
  "stability": 0.0,
  "tts_text": {
   "00_hook": "[curious] How do NFL players hear plays inside their helmets?",
-  "01_dot": "[matter-of-fact] Only one player on each side gets a speaker. That's what the green dot on the back of the helmet means.",
-  "02_cutoff": "The coach talks into a radio from the sideline. It cuts off when the play clock hits fifteen seconds.",
-  "03_freq": "[serious] In 2015... a lineman's helmet picked up a different frequency.",
+  "01_dot": "[matter-of-fact] One player per side gets a speaker. That's the green dot. ... [dry] It means he's the only one allowed to hear voices.",
+  "02_cutoff": "The coach radios in the play. At fifteen seconds on the play clock... the signal cuts off.",
+  "03_freq": "[serious] In 2015... one lineman's helmet didn't cut off.",
   "04_god": "[flatly] It was God. ... God had plays.",
-  "05_plays": "[booming, slow] Fart in every huddle. ... Tell the center his wife is lying. ... Run it into the ocean.",
-  "06_ocean": "[dry] He ran every play God called. ... He's in the ocean now. ... He's still in his stance.",
+  "05_plays": "[booming, slow] Fart in every huddle. ... Tell the center his wife is lying. ... Hold the left tackle's hand during the anthem. ... Never let go. ... Run it into the ocean.",
+  "06_ocean": "[dry] He ran every play. ... The left tackle is in the ocean too. ... [flatly] They're still holding hands.",
   "07_hike": "[deadpan] God keeps saying hike on two. ... He's been on one for eleven years.",
-  "08_fish": "[flatly] The fish have started lining up across from him."
+  "08_fish": "[flatly] The fish have started lining up across from them.",
+  "09_land": "[deadpan] Last week... the fish got a helmet. ... God's on that one too. ... [flatly] First play: run it onto land."
  },
  "takes": 3,
  "match": "episodes/ep62_audition/audition/F_films_1.mp3",
