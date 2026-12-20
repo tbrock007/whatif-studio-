@@ -1,0 +1,22 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.08,
+ "stability": 0.0,
+ "tts_text": {
+  "00_hook": "[curious] Why does a football have laces?",
+  "01_grip": "[matter-of-fact] For grip. ... [dry] Supposedly.",
+  "02_ref": "In 2008... a ref unlaced one.",
+  "03_ball": "[flatly] It was full of a smaller football.",
+  "04_man": "That one was full of a man.",
+  "05_hold": "He was holding a smaller football.",
+  "06_down": "[deadpan] It goes all the way down.",
+  "07_ass": "[flatly] At the bottom... there's just an ass. ... Nobody knows whose. ... [dry] They retired the number."
+ },
+ "takes": 3,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}
