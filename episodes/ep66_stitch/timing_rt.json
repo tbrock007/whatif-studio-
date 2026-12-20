@@ -1,0 +1,81 @@
+[
+ {
+  "id": "00_hook",
+  "text": "Why does a baseball have 108 stitches?",
+  "start": 0.2,
+  "end": 2.405,
+  "pauses": []
+ },
+ {
+  "id": "01_reg",
+  "text": "It's regulation. 108 double stitches. Every ball.",
+  "start": 2.655,
+  "end": 6.082,
+  "pauses": [
+   [
+    5.02,
+    5.3
+   ]
+  ]
+ },
+ {
+  "id": "02_illegal",
+  "text": "Stitch 109 is illegal. Nobody's ever sewn it.",
+  "start": 6.332,
+  "end": 9.695,
+  "pauses": [
+   [
+    8.14,
+    8.51
+   ]
+  ]
+ },
+ {
+  "id": "03_1997",
+  "text": "In 1997, a factory worker did.",
+  "start": 9.945,
+  "end": 12.839,
+  "pauses": [
+   [
+    11.14,
+    11.66
+   ]
+  ]
+ },
+ {
+  "id": "04_door",
+  "text": "The ball opened. There was a door.",
+  "start": 13.089,
+  "end": 15.155,
+  "pauses": [
+   [
+    13.85,
+    14.39
+   ]
+  ]
+ },
+ {
+  "id": "05_dad",
+  "text": "Behind it was your dad. He's still getting the milk.",
+  "start": 16.205,
+  "end": 19.05,
+  "pauses": [
+   [
+    16.71,
+    17.05
+   ]
+  ]
+ },
+ {
+  "id": "06_family",
+  "text": "He has another family in there. They seem happier.",
+  "start": 19.7,
+  "end": 22.686999999999998,
+  "pauses": [
+   [
+    20.12,
+    20.66
+   ]
+  ]
+ }
+]
