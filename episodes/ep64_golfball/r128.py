@@ -238,7 +238,10 @@ def render(cam, actors=None, W=RW, H=RH, line=True, los=False, flash=0, t=0.0, e
     col = np.frombuffer(rs.read(components=4, attachment=0), np.uint8).reshape(H, W, 4)[::-1]
     D = np.frombuffer(rs.read(components=1, attachment=1, dtype="f4"), np.float32).reshape(H, W)[::-1].copy()
     al = col[..., 3:4].astype(np.float32) / 255
-    bgim = skyimg(W, H) if world else np.full((H, W, 3), bg, np.float32)
+    if world: bgim = skyimg(W, H)
+    elif hasattr(bg[0], "__len__"):
+        g = np.linspace(0, 1, H)[:, None, None]; bgim = (np.array(bg[0], np.float32) * (1 - g) + np.array(bg[1], np.float32) * g) * np.ones((1, W, 1), np.float32)
+    else: bgim = np.full((H, W, 3), bg, np.float32)
     a = (col[..., :3].astype(np.float32) * al + bgim * (1 - al))
     D[al[..., 0] < 0.5] = 900.0
     # chroma key line: footprint mask, painted only on green pixels

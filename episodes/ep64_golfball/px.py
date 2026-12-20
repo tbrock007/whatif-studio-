@@ -32,7 +32,7 @@ try:
     WORDS = json.load(open(f"{EP}/words_rt.json" if os.path.exists(f"{EP}/words_rt.json") else f"{EP}/words.json"))
 except Exception:
     WORDS = None
-END_HOLD = 2.0
+END_HOLD = 2.8
 def wt(word, after=0.0):
     for w_ in (WORDS or []):
         if w_["word"].lower().strip(".,?") == word and w_["start"] >= after: return w_["start"], w_["end"]

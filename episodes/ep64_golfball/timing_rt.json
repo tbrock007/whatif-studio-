@@ -1,0 +1,68 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What's inside a golf ball?",
+  "start": 0.2,
+  "end": 1.423,
+  "pauses": []
+ },
+ {
+  "id": "01_layers",
+  "text": "A rubber core. Wound layers. A dimpled cover.",
+  "start": 1.673,
+  "end": 4.891,
+  "pauses": [
+   [
+    2.57,
+    2.83
+   ],
+   [
+    3.72,
+    3.99
+   ]
+  ]
+ },
+ {
+  "id": "02_core",
+  "text": "Cut the core open, and there's a smaller golfer inside.",
+  "start": 5.141,
+  "end": 8.162,
+  "pauses": [
+   [
+    5.98,
+    6.3
+   ]
+  ]
+ },
+ {
+  "id": "03_mad",
+  "text": "He's furious. He's been hitting a smaller golf ball the whole time.",
+  "start": 8.412,
+  "end": 11.988,
+  "pauses": [
+   [
+    9.22,
+    9.71
+   ]
+  ]
+ },
+ {
+  "id": "04_flies",
+  "text": "That's why it flies.",
+  "start": 12.238,
+  "end": 13.629,
+  "pauses": []
+ },
+ {
+  "id": "05_laid",
+  "text": "Every hole in one is him finally getting laid.",
+  "start": 14.578999999999999,
+  "end": 17.585,
+  "pauses": [
+   [
+    14.93,
+    15.22
+   ]
+  ]
+ }
+]

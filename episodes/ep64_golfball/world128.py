@@ -68,6 +68,8 @@ KINDS.update({
     "ref":   dict(skin=(214, 164, 120), shirt=(240, 240, 236), pants=(26, 26, 30), sock=(26, 26, 30), shoe=(16, 16, 16), stripes=True, cap=(245, 245, 245)),
     "coach": dict(skin=(214, 164, 120), shirt=(190, 30, 36), pants=(170, 150, 110), sock=(40, 40, 40), shoe=(30, 30, 30), cap=(190, 30, 36), headset=True),
     "chain": dict(skin=(150, 100, 70), shirt=(255, 140, 30), pants=(30, 30, 34), sock=(30, 30, 34), shoe=(14, 14, 14), cap=(255, 140, 30)),
+    "golfer": dict(skin=(214, 164, 120), shirt=(40, 120, 200), pants=(200, 186, 150), sock=(240, 240, 240), shoe=(240, 240, 240), cap=(240, 240, 240), glove=(250, 250, 250)),
+    "mad":   dict(skin=(232, 112, 96), shirt=(230, 60, 140), pants=(240, 240, 236), sock=(240, 240, 240), shoe=(30, 30, 30), cap=(30, 30, 30), glove=(250, 250, 250), angry=True),
     "wife":  dict(skin=(214, 164, 120), shirt=(128, 72, 150), pants=(60, 70, 112), sock=(214, 164, 120), shoe=(60, 40, 40), hair=(64, 38, 24)),
 })
 SHADOWS = []
@@ -100,15 +102,23 @@ def pose_params(pose, phase, bend):
         P.update(shR=0.55, elR=1.2, rlR=-0.15, shL=0.1, elL=0.3)
     elif pose == "sit":
         P.update(hipL=1.57, hipR=1.57, kneeL=1.57, kneeR=1.57, shL=0.45, shR=0.45, elL=1.15, elR=1.15, rlL=-0.05, rlR=-0.05)
+    elif pose == "swing":                                   # phase 0..1: address -> top -> impact -> finish
+        q = phase % 1.0
+        if q < 0.45: a = 0.4 + (2.5 - 0.4) * (q / 0.45)                       # backswing
+        elif q < 0.6: a = 2.5 - (2.5 + 0.2) * ((q - 0.45) / 0.15)             # downswing
+        else: a = -0.2 - 1.6 * min(1, (q - 0.6) / 0.25)                      # follow through
+        P.update(bend=0.42, hipz=0.98, kneeL=0.28, kneeR=0.28, hipL=0.18, hipR=0.18, spread=0.06,
+                 shL=a, shR=a, rlL=-0.45, rlR=-0.45, elL=0.15, elR=0.35, head=0.35)
     elif pose == "huddle":
         P.update(bend=0.75, hipL=0.55, hipR=0.55, kneeL=0.85, kneeR=0.85, hipz=0.9, shL=0.9, shR=0.9, elL=0.6, elR=0.6, rlL=0.2, rlR=0.2, head=0.5)
     return P
 
-def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0, z0=0.0, base=None, remote=False):
+def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0, z0=0.0, base=None, remote=False, prop=None, scale=1.0):
     k = KINDS[kind]
     if pose == "stand" and kind in ("red", "white", "lineman", "tackle") and bend > 0.3: pose = "huddle"
     P = pose_params(pose, phase, bend)
     B = (T(x, y, z0) @ RZ(yaw)) if base is None else base
+    if scale != 1.0: B = B @ np.diag([scale, scale, scale, 1]).astype(np.float32)
     if base is None: SHADOWS.append((x, y, 0.45))
     wd = k.get("wide", 1.0)
     # legs
@@ -149,6 +159,7 @@ def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0, z0=0.0, base
         Hd = E @ T(0, 0, -0.27)
         sph(m, Hd, (0.042, 0.03, 0.055), k.get("glove", k["skin"]), (0, 0, -0.03))
         if remote and side > 0: cuboid(m, Hd, (0.05, 0.05, 0.17), (20, 20, 24), (0, 0.03, -0.06))
+        if prop is not None and side > 0: prop(m, Hd)
     # neck + head
     Nk = Pv @ T(0, 0, 0.64) @ RX(P["head"] * 0.5)
     frus(m, Nk, 0.058, 0.052, 0.1, k["skin"], (0, 0, 0.1))
@@ -173,6 +184,8 @@ def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0, z0=0.0, base
         else:
             for sx in (-0.035, 0.035): sph(m, Hh, (0.011, 0.006, 0.011), (20, 20, 20), (sx, 0.1, 0.12), EMIT)
             cuboid(m, Hh, (0.05, 0.006, 0.008), (130, 70, 60), (0, 0.103, 0.05))
+            if k.get("angry"):
+                for sx in (-1, 1): cuboid(m, Hh @ RY(sx * 0.5), (0.05, 0.008, 0.012), (40, 20, 20), (sx * 0.04, 0.104, 0.155))
         if k.get("cap"):
             sph(m, Hh, (0.1, 0.11, 0.06), k["cap"], (0, -0.005, 0.18)); cuboid(m, Hh, (0.16, 0.1, 0.012), k["cap"], (0, 0.12, 0.175))
         if k.get("headset"):
@@ -286,3 +299,54 @@ def jumbo_texture(lines_=("HOME 14   AWAY 10", "3RD & 4")):
     d.rectangle([10, 10, 1013, 373], outline=(255, 210, 40), width=10)
     d.text((512, 120), lines_[0], font=f1, fill=(255, 255, 255), anchor="mm"); d.text((512, 270), lines_[1], font=f2, fill=(255, 210, 40), anchor="mm")
     return np.asarray(im)[::-1].copy()
+
+
+# ---------------- golf ----------------
+def club(m, Hd):
+    frus(m, Hd, 0.012, 0.008, 1.05, (40, 40, 46), (0, 0, -0.03))
+    cuboid(m, Hd, (0.05, 0.12, 0.05), (190, 190, 200), (0, 0.04, -1.08))
+
+def _hemi():
+    keep = []
+    for i in range(0, len(US), 3):
+        tri = US[i:i + 3]
+        if (tri[:, 2] >= -1e-4).all(): keep.append(tri)
+    return np.concatenate(keep)
+UH = _hemi()
+
+def hemi(m, M, r, col, flag=0):
+    V = UH * r; N = UH.copy(); R = M[:3, :3]
+    add_batch(m, V @ R.T + M[:3, 3], N @ R.T, col, flag)
+
+def disk_ring(m, M, r0, r1, col, z=0.0, n=40, flag=0):
+    a = np.linspace(0, 2 * math.pi, n + 1); V = []
+    for i in range(n):
+        p = [(r0 * math.cos(a[i]), r0 * math.sin(a[i])), (r1 * math.cos(a[i]), r1 * math.sin(a[i])),
+             (r1 * math.cos(a[i + 1]), r1 * math.sin(a[i + 1])), (r0 * math.cos(a[i + 1]), r0 * math.sin(a[i + 1]))]
+        for j in (0, 1, 2, 0, 2, 3): V.append((p[j][0], p[j][1], z))
+    V = np.array(V, np.float32); N = np.tile(np.array([0, 0, -1.0], np.float32), (len(V), 1))
+    R = M[:3, :3]; add_batch(m, V @ R.T + M[:3, 3], N @ R.T, col, flag)
+
+_DIMP = None
+def golf_ball(m, M, r, dimples=True):
+    global _DIMP
+    sph(m, M, r, (244, 244, 240))
+    if dimples:
+        if _DIMP is None:
+            g = (1 + 5 ** 0.5) / 2; pts = []
+            n = 160
+            for i in range(n):
+                z = 1 - 2 * (i + 0.5) / n; rr = math.sqrt(1 - z * z); th = 2 * math.pi * i / g
+                pts.append((rr * math.cos(th), rr * math.sin(th), z))
+            _DIMP = np.array(pts, np.float32)
+        for p in _DIMP:
+            sph(m, M, (r * 0.075, r * 0.075, r * 0.075), (214, 214, 210), tuple((p * r * 0.975).tolist()))
+
+def ball_half(m, M, r, core_open=0.0):
+    """a cut golf ball half: shell + cross-section rings (cover, wound layer, core). cut face points -z in M."""
+    hemi(m, M, r, (244, 244, 240))
+    disk_ring(m, M, r * 0.9, r, (250, 250, 246), 0.0)
+    disk_ring(m, M, r * 0.58, r * 0.9, (196, 176, 150), 0.0)
+    for k in range(6): disk_ring(m, M, r * (0.6 + 0.05 * k), r * (0.61 + 0.05 * k), (150, 130, 108), -0.001)
+    if core_open <= 0: disk_ring(m, M, 0.0, r * 0.58, (220, 70, 40), 0.0)
+    else: disk_ring(m, M, r * 0.52, r * 0.58, (220, 70, 40), 0.0); disk_ring(m, M, 0.0, r * 0.52, (40, 14, 10), 0.002)
