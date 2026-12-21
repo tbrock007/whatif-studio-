@@ -180,7 +180,8 @@ def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0, z0=0.0, base
     Hh = Nk @ T(0, 0, 0.12) @ RX(P["head"] * 0.5)
     if k.get("helmet"):
         sph(m, Hh, (0.135, 0.15, 0.14), k["helmet"], (0, -0.005, 0.12))
-        cuboid(m, Hh, (0.035, 0.3, 0.02), k["stripe"], (0, -0.01, 0.262))
+        Sx = Hh @ T(0, -0.005, 0.12) @ np.diag([0.019, 0.1535, 0.1432, 1]).astype(np.float32)
+        add_batch(m, UH @ Sx[:3, :3].T + Sx[:3, 3], UH @ Hh[:3, :3].T, k["stripe"])                  # stripe hugs the shell
         for zz in (0.06, 0.1, 0.14): cuboid(m, Hh, (0.21, 0.012, 0.012), (200, 200, 210), (0, 0.158, zz))
         for xx in (-0.1, 0.1): cuboid(m, Hh, (0.012, 0.06, 0.1), (200, 200, 210), (xx, 0.13, 0.1))
         cuboid(m, Hh, (0.01, 0.012, 0.1), (200, 200, 210), (0, 0.158, 0.1))
