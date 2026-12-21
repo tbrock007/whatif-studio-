@@ -18,6 +18,8 @@ def nxt(k):
 
 _JT = [None]
 def jumbo(l1, l2):
+    import time as _t
+    if random.random() < 0.5: l1, l2 = random.choice([(l1, l2), ("13 - 13", "AGAIN"), ("WHY", "ARE YOU HERE"), ("NOISE", "METER: YES"), (l1, f"OT PLAY {random.randrange(10**6, 10**7):,}")])
     if _JT[0] == (l1, l2): return
     im = Image.new("RGB", (1024, 384), (10, 12, 30)); d = ImageDraw.Draw(im)
     d.rectangle([10, 10, 1013, 373], outline=(255, 210, 40), width=10)
@@ -34,15 +36,15 @@ def lines_of_scrimmage(m, ph=0.0, old=False, snap=0.0, los=40.0):
 
 def sc_tie(t, lt_, u):
     jumbo("PIT 13  BAL 13", "FINAL / OT")
-    cam = Cam((-9 + 3 * u, 30, 5.5 - 1.2 * u), (0, 41, 1.2), 46)
-    return render(cam, lambda m: lines_of_scrimmage(m), line=False, los=True, flash=10, t=t, focus=14, dof=0.5)
+    cam = Cam((-9 + 3 * u, 30, 4.5 - 1.0 * u), (0, 44, 3.2), 54)
+    return render(cam, lambda m: (lines_of_scrimmage(m), chaos_field(m, t)), line=False, los=True, flash=10, t=t, focus=14, dof=0.5)
 
 def sc_still(t, lt_, u):
     n = 1 + int(lt_ * 900 + lt_ ** 2 * 3000)
     jumbo("PIT 13  BAL 13", f"OT PLAY {n:,}")
     cyc = (lt_ * 1.1) % 1.0; snap = max(0, (cyc - 0.25) / 0.75)
-    cam = Cam((7, 32 + 2 * u, 3.2), (0, 40.5, 1.1), 44)
-    return render(cam, lambda m: lines_of_scrimmage(m, t * 12, snap=snap), line=False, los=True, flash=8, t=t, focus=11, dof=0.5)
+    cam = Cam((7, 32 + 2 * u, 2.6), (0, 42, 2.6), 54)
+    return render(cam, lambda m: (lines_of_scrimmage(m, t * 12, snap=snap), chaos_field(m, t)), line=False, los=True, flash=8, t=t, focus=11, dof=0.5)
 
 def arch(m, M):
     for s in (-1, 1): w.frus(m, M @ T(s * 1.1, 0, 0), 0.06, 0.06, 2.6, (240, 240, 240), (0, 0, 2.6))
@@ -54,13 +56,14 @@ def sc_2041(t, lt_, u):
     jumbo("PIT 13  BAL 13", "2041  OT PLAY 4,812,003")
     if t < tm:
         cam = Cam((1.2, 38.3, 1.15), (-0.3, 40.9, 0.85), 34)
-        return render(cam, lambda m: lines_of_scrimmage(m, old=True), line=False, los=True, flash=6, t=t, focus=2.6, dof=0.7)
+        return render(cam, lambda m: (lines_of_scrimmage(m, old=True), chaos_field(m, t)), line=False, los=True, flash=6, t=t, focus=2.6, dof=0.7)
     cam = Cam((0.6, 45.0, 1.7), (0, 50, 1.6), 40)
     def act(m):
         arch(m, T(0, 51.2, 0))
         w.person(m, "ref", -0.45, 50.4, math.pi + 0.5, 0, "inch")
         w.person(m, "ref", 0.45, 50.4, math.pi - 0.5, 0, "inch")
         for i, x in enumerate((-3, -2.2, 2.2, 3)): w.person(m, "pit_old" if x < 0 else "bal_old", x, 49.5, math.pi, 0, "stand")
+        chaos_field(m, t, los=50)
     img = render(cam, act, line=False, flash=20, t=t, focus=5.0, dof=0.6)
     im = Image.fromarray(img); d = ImageDraw.Draw(im, "RGBA"); rnd = random.Random(int(t * 10))
     for k in range(40):
@@ -99,7 +102,7 @@ def sc_noises(t, lt_, u):
     img = render(cam, lambda m: booth(m), line=False, flash=4, t=t, focus=2.8, dof=0.6)
     im = Image.fromarray(img); d = ImageDraw.Draw(im)
     uu, vv, _ = cam.proj(np.array([[BX + 0.75, BY - 1.15, BZ + 1.55]], np.float32))
-    squiggles(d, uu[0], vv[0], t)
+    squiggles(d, uu[0], vv[0], t, n=14, spread=1.4); squiggles(d, uu[0], vv[0] + 60, t * 1.7, n=10, spread=1.1)
     return np.asarray(im)
 
 def humpback(m, M, s, t, headset=False):
@@ -154,6 +157,79 @@ def sc_whale(t, lt_, u):
     if int(t * 3) % 2: d.rounded_rectangle([uu[0] - 120, vv[0] - 160, uu[0] + 120, vv[0] - 80], 18, fill=(250, 250, 250)); d.text((uu[0], vv[0] - 138), "great snap", font=F24, fill=(20, 20, 20), anchor="ma")
     return np.asarray(im)
 
+
+# ---------------- CHAOS LAYER ----------------
+def chaos_field(m, t, los=40.0, whale=True):
+    for k in range(16):                                                          # fans storming
+        x = -26 + ((t * (5 + k % 4) + k * 7.3) % 52); y = los - 14 + (k * 3.7) % 28
+        w.person(m, "fan", x, y, -math.pi / 2, t * 14 + k, "run")
+    for k in range(4): w.person(m, "sec", -30 + ((t * 7 + k * 6) % 52), los - 10 + k * 5, -math.pi / 2, t * 15 + k, "run")
+    for j, (kd, dx) in enumerate((("pit", 0), ("bal", 0.4), ("pit", -0.3), ("bal", 0.2), ("ref", 0), ("fan", 0.3))):
+        w.person(m, kd, 3.5 + dx, los + 3 + 0.2 * j, j * 1.3, 0, "huddle" if j < 5 else "up", z0=0.45 * j)   # dogpile
+    bx = -6 + 3 * math.sin(t * 0.4)                                             # blimp on fire
+    w.sph(m, T(bx, los + 24, 11), (6, 2.2, 2.2), (200, 200, 210))
+    cuboid(m, T(bx, los + 24, 8.6), (2, 0.8, 0.5), (60, 60, 70), (0, 0, 0))
+    rnd = random.Random(int(t * 12))
+    for k in range(9):
+        w.sph(m, T(bx - 4 + k * 1.0, los + 24, 12.8 + rnd.uniform(0, 2)), rnd.uniform(0.5, 1.4), rnd.choice([(255, 140, 20), (255, 210, 60), (255, 80, 10)]), flag=EMIT)
+    if whale: humpback(m, T(16 - (t * 5) % 34, los + 14, 7 + 1.5 * math.sin(t)) @ RZ(math.pi / 2) @ RX(0.2 * math.sin(t * 2)), 0.9, t)
+    for b in range(4):                                                           # fireworks
+        ph = (t * 0.9 + b * 0.27) % 1.0; cx, cy = -12 + b * 8, los + 26; cz = 9 + b * 1.5
+        col = [(255, 60, 60), (80, 255, 120), (255, 214, 20), (120, 180, 255)][b]
+        for a in range(10):
+            ang = a * math.pi / 5; r = 0.5 + 4 * ph
+            w.sph(m, T(cx + r * math.cos(ang), cy, cz + r * math.sin(ang)), 0.5 * (1 - ph) + 0.15, col, flag=EMIT)
+
+ALERTS = ["OT PLAY 4,812,003", "WHALE ON FIELD", "REF PREGNANT", "BLIMP ON FIRE", "FANS ON FIELD: 400", "STILL 13-13",
+          "DO NOT LOOK AT THE WHALE", "FLAG ON THE FLAG", "BREAKING: STILL TIED", "SEISMIC ACTIVITY", "OUT OF NACHOS",
+          "TOUCHDOWN (NO)", "HE'S DOING THE NOISE AGAIN", "SNAP COUNT: YES", "REF #2 ALSO PREGNANT", "WHALE STATS: 0 TKL",
+          "OVERTIME OVERTIME", "PLEASE LEAVE", "KICKOFF IN 2087", "MASCOT MISSING"]
+TICK = "  ///  BREAKING: OVERTIME ENTERS 13TH YEAR  ///  BLIMP STILL ON FIRE  ///  WHALE SIGNS 3 YR EXTENSION  ///  REFS REGISTERED AT TARGET  ///  LINEMAN GROWS BEARD INTO OPPONENT  ///  ALL TICKETS NOW LIFETIME  ///  "
+FA = ImageFont.truetype(FB, 54); FT = ImageFont.truetype(FB, 46)
+
+def chaos_post(big, t):
+    rnd = random.Random(int(t * 30)); H, Wd = big.shape[:2]
+    if int(t * 6) % 7 == 0:                                                      # strobe tint
+        tint = np.array(rnd.choice([(255, 0, 80), (0, 255, 200), (255, 220, 0), (120, 0, 255)]), np.uint8)
+        big = cv2.addWeighted(big, 0.75, np.broadcast_to(tint, big.shape).copy(), 0.25, 0)
+    im = Image.fromarray(big); d = ImageDraw.Draw(im)
+    for row, (y, sp, c) in enumerate(((1610, 420, (255, 214, 20)), (1760, -330, (255, 80, 80)))):   # tickers
+        d.rectangle([0, y, Wd, y + 80], fill=(8, 8, 16)); L = d.textlength(TICK, font=FT); off = (t * abs(sp)) % L
+        x0 = -off if sp > 0 else off - L
+        for q in range(3): d.text((x0 + q * L, y + 14), TICK, font=FT, fill=c)
+    ov = Image.new("RGBA", (Wd, H), (0, 0, 0, 0))
+    for k in range(int(t / 0.33) - 3, int(t / 0.33) + 1):                       # popup alerts
+        if k < 0: continue
+        age = t - k * 0.33
+        if age < 0 or age > 1.25: continue
+        r2 = random.Random(k * 31 + 7); txt = r2.choice(ALERTS)
+        sc = min(1.0, age / 0.08) * (1.15 - 0.15 * min(1, age / 0.2))
+        tw_ = int(d.textlength(txt, font=FA)) + 50; th = 90
+        tile = Image.new("RGBA", (tw_, th), r2.choice([(230, 20, 40, 235), (255, 214, 20, 235), (20, 20, 30, 235), (0, 200, 120, 235)]))
+        td = ImageDraw.Draw(tile); td.rectangle([0, 0, tw_ - 1, th - 1], outline=(255, 255, 255, 255), width=6)
+        td.text((25, 16), txt, font=FA, fill=(255, 255, 255) if tile.getpixel((5, 5))[1] < 150 else (10, 10, 10))
+        tile = tile.resize((max(1, int(tw_ * sc)), max(1, int(th * sc)))).rotate(r2.uniform(-14, 14), expand=True)
+        pk = px.which(t); yy = r2.randrange(340, 1180)
+        if pk in ("04_noises", "06_whale") or (pk == "05_mating" and t > SPANS[pk][0] + 1.5): yy = r2.choice([r2.randrange(330, 420), r2.randrange(1150, 1220)])
+        ov.alpha_composite(tile, (r2.randrange(-40, max(1, Wd - tile.width + 40)), yy))
+    im = im.convert("RGBA"); im.alpha_composite(ov); return np.asarray(im.convert("RGB"))
+
+def shake_zoom(s, t):
+    rnd = random.Random(int(t * 30)); amp = 10
+    z = 1.0
+    for wd in (px.WORDS or []):
+        dt = t - wd["start"]
+        if 0 <= dt < 0.25 and len(wd["word"].strip(".,!?")) > 4: z = max(z, 1 + 0.14 * (1 - dt / 0.25)); amp = 22
+    h, w_ = s.shape[:2]
+    M = np.float32([[z, 0, (1 - z) * w_ / 2 + rnd.uniform(-amp, amp)], [0, z, (1 - z) * h / 2 + rnd.uniform(-amp, amp)]])
+    s = cv2.warpAffine(s, M, (w_, h), borderMode=cv2.BORDER_REFLECT)
+    if int(t * 4) % 3 == 0:                                                      # replay PIP
+        pip = cv2.resize(s[::-1, ::-1], (w_ // 3, h // 3)); pip = pip[..., [2, 0, 1]]
+        s = s.copy(); s[30:30 + h // 3, w_ - w_ // 3 - 30:w_ - 30] = pip
+        cv2.rectangle(s, (w_ - w_ // 3 - 30, 30), (w_ - 30, 30 + h // 3), (255, 255, 255), 5)
+        cv2.putText(s, "REPLAY?", (w_ - w_ // 3 - 10, 80), cv2.FONT_HERSHEY_DUPLEX, 1.3, (255, 214, 20), 3)
+    return s
+
 SCENES = {"00_tie": sc_tie, "01_still": sc_still, "02_2041": sc_2041, "03_booth": sc_booth, "04_noises": sc_noises,
           "05_mating": sc_mating, "06_whale": sc_whale}
 
@@ -172,7 +248,7 @@ def frame68(t):
     box(d, 3, 54, 176, 225, px.INK, px.GREY)
     px.badge(d, slow); px.header(d, head, hl); px.captions(d, t)
     big = cv2.resize(np.asarray(im), (1080, 1920), interpolation=cv2.INTER_NEAREST).copy()
-    s = grade(sc, t)
+    s = shake_zoom(grade(sc, t), t)
     if lt_ < 0.06 and i > 0: s = cv2.addWeighted(s, 0.45, np.full_like(s, 255), 0.55, 0)
     big[OY:OY + RH, OX:OX + RW] = s
     if live:
@@ -182,7 +258,7 @@ def frame68(t):
         px.txt(od, (16, 58), "LIVE", px.WHITE)
         ovb = cv2.resize(np.asarray(ov), (1080, 1920), interpolation=cv2.INTER_NEAREST); al = ovb[..., 3:4].astype(np.float32) / 255
         big = (big * (1 - al) + ovb[..., :3] * al).astype(np.uint8)
-    return big
+    return chaos_post(big, t)
 
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)

@@ -35,7 +35,7 @@ except Exception:
 END_HOLD = 2.2
 def wt(word, after=0.0):
     for w_ in (WORDS or []):
-        if w_["word"].lower().strip(".,?") == word and w_["start"] >= after: return w_["start"], w_["end"]
+        if w_["word"].lower().strip(".,?!") == word and w_["start"] >= after: return w_["start"], w_["end"]
     return None
 _r = SPANS.get("06c_short") or SPANS.get("06_review") or SPANS[LINES[-1]]; _sh = wt("short", _r[0]); _he = wt("he", _r[0]); _dk = wt("dick", SPANS["05_dick"][0]) if "05_dick" in SPANS else None
 T_SHORT = _sh[0] if _sh else _r[1] - 0.5
@@ -280,7 +280,7 @@ def captions(d, t):
         full = " ".join(x[0] for x in row); x = W // 2 - tw(full) // 2
         for w_ in row:
             if w_[1] - 0.04 <= t:
-                key = w_[0].lower().strip(",.?") in {h.strip(",.?") for h in HOT}
+                key = w_[0].lower().strip(",.?!") in {h.strip(",.?!") for h in HOT}
                 txt(d, (x, y0 + r_ * 12), w_[0], YEL if key else WHITE)
             x += tw(w_[0] + " ")
 
