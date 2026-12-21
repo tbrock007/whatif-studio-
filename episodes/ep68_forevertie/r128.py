@@ -106,7 +106,7 @@ float shadow(){
   return sh/9.0;
 }
 void main(){
-  vec3 N=normalize(wn); vec3 V=normalize(cam-wp);
+  vec3 N=normalize(cross(dFdx(wp), dFdy(wp))); if (dot(N,wn)<0.0) N=-N; vec3 V=normalize(cam-wp);
   if (dot(N,V)<0.0 && vf<1.5) N=-N;
   vec3 base = ground==1 ? turf(wp.xy) : vc;
   int f=int(vf+0.5);
@@ -116,7 +116,7 @@ void main(){
   else {
     float S = useShadow>0.5 ? shadow() : 1.0;
     float kd=max(dot(N,key),0.0); float fd=max(dot(N,fill),0.0);
-    vec3 H=normalize(key+V); float sp=pow(max(dot(N,H),0.0), 40.0)*0.25*(ground==1?0.3:1.0);
+    vec3 H=normalize(key+V); float sp=pow(max(dot(N,H),0.0), 40.0)*0.08*(ground==1?0.3:1.0);
     float rim=pow(1.0-max(dot(N,V),0.0),3.0)*0.18;
     vec3 amb=mix(vec3(0.20,0.22,0.30), vec3(0.34,0.36,0.44), N.z*0.5+0.5);
     col = base*(amb + kd*kc*S*0.95 + fd*fc*0.32) + sp*S*kc + rim*vec3(0.5,0.6,0.9);

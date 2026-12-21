@@ -21,7 +21,7 @@ def _unit_sphere(lat=10, lon=18):
             a, b, c, d = P[i, j], P[i + 1, j], P[i + 1, j + 1], P[i, j + 1]
             tri += [a, b, c, a, c, d]
     return np.array(tri, np.float32)
-US = _unit_sphere()
+US = _unit_sphere(5, 7)
 def _unit_ring(sides=16):
     a = np.linspace(0, 2 * math.pi, sides + 1)
     tri = [];
@@ -30,7 +30,7 @@ def _unit_ring(sides=16):
             p = [(a[i], 0.0), (a[i + 1], 0.0), (a[i + 1], 1.0), (a[i], 1.0)]
             tri += [p[0], p[1], p[2], p[0], p[2], p[3]]
     return np.array(tri, np.float32)   # (ang, t)
-UR = _unit_ring()
+UR = _unit_ring(6)
 
 def sph(m, M, rad, col, off=(0, 0, 0), flag=0):
     rad = np.asarray(rad if hasattr(rad, "__len__") else (rad, rad, rad), np.float32)

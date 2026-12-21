@@ -3,78 +3,99 @@
   "id": "00_tie",
   "text": "Last Sunday, the Steelers and Ravens tied, 13 to 13.",
   "start": 0.2,
-  "end": 4.933,
+  "end": 5.835,
   "pauses": [
    [
-    3.22,
-    3.42
+    2.83,
+    3.08
    ]
   ]
  },
  {
   "id": "01_still",
   "text": "Nobody told them overtime was over. They're still playing.",
-  "start": 5.183,
-  "end": 8.559,
+  "start": 6.085,
+  "end": 11.132,
   "pauses": [
    [
-    7.29,
-    7.67
+    9.41,
+    9.92
    ]
   ]
  },
  {
   "id": "02_2041",
   "text": "It's 2041. Still 13 to 13. The refs got married on the 50.",
-  "start": 8.809,
-  "end": 14.939,
+  "start": 11.382,
+  "end": 19.514,
   "pauses": [
    [
-    12.56,
-    13.03
+    12.78,
+    13.0
+   ],
+   [
+    15.13,
+    15.65
+   ],
+   [
+    17.47,
+    17.85
    ]
   ]
  },
  {
   "id": "03_booth",
   "text": "Tom Brady is still in the booth. He stopped using words in 2029.",
-  "start": 15.189,
-  "end": 20.654,
+  "start": 19.764,
+  "end": 23.71,
   "pauses": [
    [
-    17.26,
-    17.7
+    21.11,
+    21.55
    ]
   ]
  },
  {
   "id": "04_noises",
   "text": "Now he only makes the noises.",
-  "start": 20.904,
-  "end": 22.642,
-  "pauses": []
+  "start": 23.96,
+  "end": 26.523,
+  "pauses": [
+   [
+    25.27,
+    25.56
+   ]
+  ]
  },
  {
   "id": "05_mating",
   "text": "Scientists say it's a mating call. A humpback whale answered.",
-  "start": 22.892,
-  "end": 26.988,
+  "start": 29.173,
+  "end": 34.15,
   "pauses": [
    [
-    24.87,
-    25.39
+    28.84,
+    29.37
+   ],
+   [
+    30.81,
+    31.09
    ]
   ]
  },
  {
   "id": "06_whale",
   "text": "She's in the booth now. She does color commentary. She's better than he was.",
-  "start": 27.538,
-  "end": 32.239,
+  "start": 35.4,
+  "end": 40.289,
   "pauses": [
    [
-    29.82,
-    30.33
+    34.59,
+    34.88
+   ],
+   [
+    35.28,
+    35.69
    ]
   ]
  }

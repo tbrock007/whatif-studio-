@@ -7,7 +7,11 @@ import px, px16, ps1, r64, r128, world128 as w
 from r64 import Cam, T, RX, RY, RZ, cuboid, EMIT, NOCULL, F32, F24, RW, RH, OX, OY, grade, ease
 from px import SPANS, LINES, TOTAL, box
 r128.install()
-render = r128.render
+def render(cam, actors=None, **kw):
+    kw['dof'] = 0
+    a = r128.render(cam, actors, W=RW // 3, H=RH // 3, **kw)
+    a = (a // 20) * 20 + 10
+    return cv2.resize(a, (RW, RH), interpolation=cv2.INTER_NEAREST)
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 def W(word, after=0.0, dflt=None):
@@ -19,7 +23,7 @@ def nxt(k):
 _JT = [None]
 def jumbo(l1, l2):
     import time as _t
-    if random.random() < 0.5: l1, l2 = random.choice([(l1, l2), ("13 - 13", "AGAIN"), ("WHY", "ARE YOU HERE"), ("NOISE", "METER: YES"), (l1, f"OT PLAY {random.randrange(10**6, 10**7):,}")])
+    if random.random() < 0.12: l1, l2 = random.choice([(l1, l2), ("13 - 13", "AGAIN"), ("WHY", "ARE YOU HERE"), ("NOISE", "METER: YES"), (l1, f"OT PLAY {random.randrange(10**6, 10**7):,}")])
     if _JT[0] == (l1, l2): return
     im = Image.new("RGB", (1024, 384), (10, 12, 30)); d = ImageDraw.Draw(im)
     d.rectangle([10, 10, 1013, 373], outline=(255, 210, 40), width=10)
@@ -102,12 +106,12 @@ def sc_noises(t, lt_, u):
     img = render(cam, lambda m: booth(m), line=False, flash=4, t=t, focus=2.8, dof=0.6)
     im = Image.fromarray(img); d = ImageDraw.Draw(im)
     uu, vv, _ = cam.proj(np.array([[BX + 0.75, BY - 1.15, BZ + 1.55]], np.float32))
-    squiggles(d, uu[0], vv[0], t, n=14, spread=1.4); squiggles(d, uu[0], vv[0] + 60, t * 1.7, n=10, spread=1.1)
+    squiggles(d, uu[0], vv[0], t, n=8, spread=1.2)
     return np.asarray(im)
 
 def humpback(m, M, s, t, headset=False):
     S = M @ np.diag([s, s, s, 1]).astype(np.float32)
-    w.sph(m, S, (1.2, 4.2, 1.15), (96, 116, 146))
+    w.sph(m, S, (1.2, 4.2, 1.15), (150, 180, 220))
     w.sph(m, S, (1.0, 3.6, 0.7), (190, 196, 206), (0, 0.2, -0.55))
     for sx in (-1, 1):
         w.sph(m, S @ T(sx * 1.1, 1.2, -0.3) @ RY(sx * (0.6 + 0.2 * math.sin(t * 2))), (2.2, 0.5, 0.12), (60, 72, 90), (sx * 1.6, 0, 0))
@@ -160,10 +164,10 @@ def sc_whale(t, lt_, u):
 
 # ---------------- CHAOS LAYER ----------------
 def chaos_field(m, t, los=40.0, whale=True):
-    for k in range(16):                                                          # fans storming
+    for k in range(5):                                                           # fans storming
         x = -26 + ((t * (5 + k % 4) + k * 7.3) % 52); y = los - 14 + (k * 3.7) % 28
         w.person(m, "fan", x, y, -math.pi / 2, t * 14 + k, "run")
-    for k in range(4): w.person(m, "sec", -30 + ((t * 7 + k * 6) % 52), los - 10 + k * 5, -math.pi / 2, t * 15 + k, "run")
+    for k in range(1): w.person(m, "sec", -30 + ((t * 7 + k * 6) % 52), los - 10 + k * 5, -math.pi / 2, t * 15 + k, "run")
     for j, (kd, dx) in enumerate((("pit", 0), ("bal", 0.4), ("pit", -0.3), ("bal", 0.2), ("ref", 0), ("fan", 0.3))):
         w.person(m, kd, 3.5 + dx, los + 3 + 0.2 * j, j * 1.3, 0, "huddle" if j < 5 else "up", z0=0.45 * j)   # dogpile
     bx = -6 + 3 * math.sin(t * 0.4)                                             # blimp on fire
@@ -172,8 +176,8 @@ def chaos_field(m, t, los=40.0, whale=True):
     rnd = random.Random(int(t * 12))
     for k in range(9):
         w.sph(m, T(bx - 4 + k * 1.0, los + 24, 12.8 + rnd.uniform(0, 2)), rnd.uniform(0.5, 1.4), rnd.choice([(255, 140, 20), (255, 210, 60), (255, 80, 10)]), flag=EMIT)
-    if whale: humpback(m, T(16 - (t * 5) % 34, los + 14, 7 + 1.5 * math.sin(t)) @ RZ(math.pi / 2) @ RX(0.2 * math.sin(t * 2)), 0.9, t)
-    for b in range(4):                                                           # fireworks
+    if False: humpback(m, T(16 - (t * 5) % 34, los + 14, 7 + 1.5 * math.sin(t)) @ RZ(math.pi / 2) @ RX(0.2 * math.sin(t * 2)), 0.9, t)
+    for b in range(1):                                                           # fireworks
         ph = (t * 0.9 + b * 0.27) % 1.0; cx, cy = -12 + b * 8, los + 26; cz = 9 + b * 1.5
         col = [(255, 60, 60), (80, 255, 120), (255, 214, 20), (120, 180, 255)][b]
         for a in range(10):
@@ -187,16 +191,19 @@ ALERTS = ["OT PLAY 4,812,003", "WHALE ON FIELD", "REF PREGNANT", "BLIMP ON FIRE"
 TICK = "  ///  BREAKING: OVERTIME ENTERS 13TH YEAR  ///  BLIMP STILL ON FIRE  ///  WHALE SIGNS 3 YR EXTENSION  ///  REFS REGISTERED AT TARGET  ///  LINEMAN GROWS BEARD INTO OPPONENT  ///  ALL TICKETS NOW LIFETIME  ///  "
 FA = ImageFont.truetype(FB, 54); FT = ImageFont.truetype(FB, 46)
 
+_TK = []
 def chaos_post(big, t):
     rnd = random.Random(int(t * 30)); H, Wd = big.shape[:2]
-    if int(t * 6) % 7 == 0:                                                      # strobe tint
+    if False:                                                                    # strobe tint
         tint = np.array(rnd.choice([(255, 0, 80), (0, 255, 200), (255, 220, 0), (120, 0, 255)]), np.uint8)
         big = cv2.addWeighted(big, 0.75, np.broadcast_to(tint, big.shape).copy(), 0.25, 0)
     im = Image.fromarray(big); d = ImageDraw.Draw(im)
-    for row, (y, sp, c) in enumerate(((1610, 420, (255, 214, 20)), (1760, -330, (255, 80, 80)))):   # tickers
-        d.rectangle([0, y, Wd, y + 80], fill=(8, 8, 16)); L = d.textlength(TICK, font=FT); off = (t * abs(sp)) % L
-        x0 = -off if sp > 0 else off - L
-        for q in range(3): d.text((x0 + q * L, y + 14), TICK, font=FT, fill=c)
+    for row, (y, sp, c) in enumerate(((1640, 300, (255, 214, 20)),)):   # tickers
+        if not _TK: 
+            L = int(ImageDraw.Draw(Image.new("RGB", (8, 8))).textlength(TICK, font=FT)); st = Image.new("RGB", (L, 80), (8, 8, 16))
+            ImageDraw.Draw(st).text((0, 14), TICK, font=FT, fill=c); _TK.append(np.asarray(st))
+        strip = np.roll(_TK[0], -int(t * sp) % _TK[0].shape[1], axis=1); strip = np.tile(strip, (1, 2 + Wd // strip.shape[1], 1))[:, :Wd]
+        im.paste(Image.fromarray(strip), (0, y))
     ov = Image.new("RGBA", (Wd, H), (0, 0, 0, 0))
     for k in range(int(t / 0.33) - 3, int(t / 0.33) + 1):                       # popup alerts (off)
         if True: continue
@@ -215,15 +222,15 @@ def chaos_post(big, t):
     im = im.convert("RGBA"); im.alpha_composite(ov); return np.asarray(im.convert("RGB"))
 
 def shake_zoom(s, t):
-    rnd = random.Random(int(t * 30)); amp = 10
+    rnd = random.Random(int(t * 30)); amp = 3
     z = 1.0
     for wd in (px.WORDS or []):
         dt = t - wd["start"]
-        if 0 <= dt < 0.25 and len(wd["word"].strip(".,!?")) > 4: z = max(z, 1 + 0.14 * (1 - dt / 0.25)); amp = 22
+        if 0 <= dt < 0.25 and wd["word"].lower().strip(".,!?") in {h.strip(",.?!") for h in px.HOT}: z = max(z, 1 + 0.1 * (1 - dt / 0.25)); amp = 10
     h, w_ = s.shape[:2]
     M = np.float32([[z, 0, (1 - z) * w_ / 2 + rnd.uniform(-amp, amp)], [0, z, (1 - z) * h / 2 + rnd.uniform(-amp, amp)]])
     s = cv2.warpAffine(s, M, (w_, h), borderMode=cv2.BORDER_REFLECT)
-    if int(t * 4) % 3 == 0:                                                      # replay PIP
+    if False:                                                                    # replay PIP
         pip = cv2.resize(s[::-1, ::-1], (w_ // 3, h // 3)); pip = pip[..., [2, 0, 1]]
         s = s.copy(); s[30:30 + h // 3, w_ - w_ // 3 - 30:w_ - 30] = pip
         cv2.rectangle(s, (w_ - w_ // 3 - 30, 30), (w_ - 30, 30 + h // 3), (255, 255, 255), 5)

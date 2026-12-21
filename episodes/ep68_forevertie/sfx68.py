@@ -32,28 +32,30 @@ def saw(f0, f1, d, vol, vib=0.04, vr=6.0):
 def wet(d, vol):                                                        # bubbly wet layer
     x = noise(d, 1.0, 0.0, 40) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 9 * np.arange(int(d * SR)) / SR)))
     return x * vol
-n0, n1 = S["03_booth"][1] - 0.6, S["05_mating"][0] + 0.3
-k = 0; tcur = n0
-while tcur < n1:
-    d = rng.uniform(0.35, 0.8); f0 = rng.uniform(70, 160); f1 = f0 * rng.uniform(0.5, 2.2)
-    put(tcur, env(saw(f0, f1, d, 0.16, vib=rng.uniform(0.03, 0.12)) + wet(d, 0.05), 0.03))
-    if k % 3 == 2: put(tcur, env(saw(340, 290, 0.25, 0.12, vib=0.0), 0.01))   # honk
-    tcur += d * rng.uniform(0.6, 1.0); k += 1
+def mp3(p, vol):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
+    x = np.frombuffer(r, np.float32).copy(); return x / (np.abs(x).max() + 1e-6) * vol
+B = os.path.join(px.EP, "..", "ep68_bellow", "sfx")
+tn = s68.W("noises", S["04_noises"][0], S["04_noises"][0]) or S["04_noises"][0]
+put(S["04_noises"][1] + 0.05, mp3(f"{B}/bellow3.mp3", 0.9))                     # Brady bellow, solo
+put(S["03_booth"][1] - 1.0, mp3(f"{B}/bellow1.mp3", 0.25))                        # quieter preview under the booth line
+tw2 = s68.W("answered", S["05_mating"][0], S["05_mating"][0] + 3)
+put(tw2 + 0.4, mp3(f"{B}/whalecall.mp3", 0.55))                                   # whale answers
 # constant chaos
-put(0, noise(px.TOTAL, 0.11, 0.0, 30))                                          # crowd roar whole way
-for k in range(int(px.TOTAL / 0.55)):
-    tp = k * 0.55 + rng.uniform(0, 0.3); put(tp, noise(0.5, 0.3, 14, 3))         # firework pops
-for k in range(int(px.TOTAL / 2.3)):
-    tp = k * 2.3 + rng.uniform(0, 1.0); put(tp, env(saw(233, 233, 0.5, 0.07, vib=0.0) + saw(311, 311, 0.5, 0.05, vib=0.0), 0.02))  # air horn
+put(0, noise(px.TOTAL, 0.06, 0.0, 30))                                          # crowd roar whole way
+for k in range(int(px.TOTAL / 1.1)):
+    tp = k * 1.1 + rng.uniform(0, 0.3); put(tp, noise(0.5, 0.12, 14, 3))         # firework pops
+for k in range(int(px.TOTAL / 6.0)):
+    tp = k * 6.0 + rng.uniform(0, 1.0); put(tp, env(saw(233, 233, 0.5, 0.07, vib=0.0) + saw(311, 311, 0.5, 0.05, vib=0.0), 0.02))  # air horn
 s2 = S["02_2041"][0]
 for k in range(int((px.TOTAL - s2) / 1.6)):
-    put(s2 + k * 1.6, env(sine(600, 0.8, 0.025, 1200) , 0.05)); put(s2 + k * 1.6 + 0.8, env(sine(1200, 0.8, 0.025, 600), 0.05))
+    put(s2 + k * 1.6, env(sine(600, 0.8, 0.0, 1200) , 0.05)); put(s2 + k * 1.6 + 0.8, env(sine(1200, 0.8, 0.0, 600), 0.05))
 put(m0, noise(S["06_whale"][0] - m0, 0.06, 0.0, 200))                                            # underwater
 tw = s68.W("humpback", m0, m0 + 2.0)
 for k, (f0, f1, d) in enumerate(((260, 620, 1.1), (700, 300, 0.9), (380, 520, 1.0))):
     put(m0 + 0.3 + k * 0.9, env(sine(f0, d, 0.035, f1, vib=0.02), 0.05))
 for k, (f0, f1, d) in enumerate(((180, 700, 1.4), (900, 240, 1.2))):
-    put(tw + 0.2 + k * 1.2, env(sine(f0, d, 0.06, f1, vib=0.03), 0.08))
+    pass  # (env(sine(f0, d, 0.06, f1, vib=0.03), 0.08))
 w0 = S["06_whale"][0]
 for k in range(int((px.TOTAL - w0) * 1.5)):
     if k % 2 == 0: put(w0 + 0.2 + k / 1.5, env(sine(420, 0.45, 0.04, 760, vib=0.03), 0.04))
