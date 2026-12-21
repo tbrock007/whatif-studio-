@@ -1,0 +1,482 @@
+[
+ {
+  "word": "This",
+  "start": 0.22,
+  "end": 0.483
+ },
+ {
+  "word": "is",
+  "start": 0.5840000000000001,
+  "end": 0.685
+ },
+ {
+  "word": "the",
+  "start": 0.746,
+  "end": 0.827
+ },
+ {
+  "word": "Porta-John",
+  "start": 0.948,
+  "end": 1.574
+ },
+ {
+  "word": "Man.",
+  "start": 1.635,
+  "end": 1.918
+ },
+ {
+  "word": "He",
+  "start": 2.269,
+  "end": 2.329
+ },
+ {
+  "word": "has",
+  "start": 2.4290000000000003,
+  "end": 2.5900000000000003
+ },
+ {
+  "word": "lived",
+  "start": 2.71,
+  "end": 3.09
+ },
+ {
+  "word": "in",
+  "start": 3.1500000000000004,
+  "end": 3.23
+ },
+ {
+  "word": "the",
+  "start": 3.2510000000000003,
+  "end": 3.351
+ },
+ {
+  "word": "porta-potty",
+  "start": 3.411,
+  "end": 4.112
+ },
+ {
+  "word": "outside",
+  "start": 4.3919999999999995,
+  "end": 4.953
+ },
+ {
+  "word": "section",
+  "start": 5.0329999999999995,
+  "end": 5.394
+ },
+ {
+  "word": "300",
+  "start": 5.474,
+  "end": 6.075
+ },
+ {
+  "word": "since",
+  "start": 6.679,
+  "end": 6.9559999999999995
+ },
+ {
+  "word": "1996.",
+  "start": 7.116,
+  "end": 8.418
+ },
+ {
+  "word": "He",
+  "start": 8.888,
+  "end": 8.948
+ },
+ {
+  "word": "has",
+  "start": 8.989,
+  "end": 9.109
+ },
+ {
+  "word": "never",
+  "start": 9.209999999999999,
+  "end": 9.451
+ },
+ {
+  "word": "seen",
+  "start": 9.572,
+  "end": 9.753
+ },
+ {
+  "word": "a",
+  "start": 9.813,
+  "end": 9.833
+ },
+ {
+  "word": "game.",
+  "start": 9.873,
+  "end": 10.235
+ },
+ {
+  "word": "He",
+  "start": 10.637,
+  "end": 10.697
+ },
+ {
+  "word": "only",
+  "start": 10.798,
+  "end": 11.019
+ },
+ {
+  "word": "hears",
+  "start": 11.378,
+  "end": 11.683
+ },
+ {
+  "word": "it.",
+  "start": 11.722999999999999,
+  "end": 11.823
+ },
+ {
+  "word": "When",
+  "start": 12.164,
+  "end": 12.295
+ },
+ {
+  "word": "someone",
+  "start": 12.395,
+  "end": 12.736
+ },
+ {
+  "word": "drops",
+  "start": 12.776,
+  "end": 13.077
+ },
+ {
+  "word": "nachos",
+  "start": 13.158,
+  "end": 13.66
+ },
+ {
+  "word": "down",
+  "start": 13.74,
+  "end": 13.961
+ },
+ {
+  "word": "the",
+  "start": 14.001,
+  "end": 14.081
+ },
+ {
+  "word": "hole,",
+  "start": 14.141,
+  "end": 14.462
+ },
+ {
+  "word": "he",
+  "start": 15.074,
+  "end": 15.145
+ },
+ {
+  "word": "eats.",
+  "start": 15.304,
+  "end": 15.667
+ },
+ {
+  "word": "When",
+  "start": 15.997,
+  "end": 16.097
+ },
+ {
+  "word": "toilet",
+  "start": 16.158,
+  "end": 16.479
+ },
+ {
+  "word": "paper",
+  "start": 16.519,
+  "end": 16.78
+ },
+ {
+  "word": "comes",
+  "start": 16.84,
+  "end": 17.081
+ },
+ {
+  "word": "down,",
+  "start": 17.141,
+  "end": 17.422
+ },
+ {
+  "word": "he",
+  "start": 17.703,
+  "end": 17.762999999999998
+ },
+ {
+  "word": "thinks",
+  "start": 17.843,
+  "end": 18.084
+ },
+ {
+  "word": "it's",
+  "start": 18.124,
+  "end": 18.244
+ },
+ {
+  "word": "mail.",
+  "start": 18.325,
+  "end": 18.605
+ },
+ {
+  "word": "He",
+  "start": 19.248,
+  "end": 19.308
+ },
+ {
+  "word": "reads",
+  "start": 19.428,
+  "end": 19.849
+ },
+ {
+  "word": "every",
+  "start": 19.997,
+  "end": 20.271
+ },
+ {
+  "word": "one.",
+  "start": 20.451,
+  "end": 20.652
+ },
+ {
+  "word": "When",
+  "start": 21.063,
+  "end": 21.163
+ },
+ {
+  "word": "the",
+  "start": 21.204,
+  "end": 21.264
+ },
+ {
+  "word": "home",
+  "start": 21.323999999999998,
+  "end": 21.544999999999998
+ },
+ {
+  "word": "team",
+  "start": 21.605,
+  "end": 21.826
+ },
+ {
+  "word": "scores,",
+  "start": 21.926,
+  "end": 22.387999999999998
+ },
+ {
+  "word": "sixty",
+  "start": 22.683,
+  "end": 23.11
+ },
+ {
+  "word": "thousand",
+  "start": 23.230999999999998,
+  "end": 23.712
+ },
+ {
+  "word": "people",
+  "start": 23.752,
+  "end": 24.073999999999998
+ },
+ {
+  "word": "flush",
+  "start": 24.174,
+  "end": 24.474999999999998
+ },
+ {
+  "word": "at",
+  "start": 24.515,
+  "end": 24.595
+ },
+ {
+  "word": "once.",
+  "start": 24.716,
+  "end": 24.977
+ },
+ {
+  "word": "For",
+  "start": 25.479,
+  "end": 25.579
+ },
+ {
+  "word": "him,",
+  "start": 25.639,
+  "end": 25.84
+ },
+ {
+  "word": "that's",
+  "start": 26.301,
+  "end": 26.582
+ },
+ {
+  "word": "Christmas.",
+  "start": 26.683,
+  "end": 27.144
+ },
+ {
+  "word": "He",
+  "start": 27.535,
+  "end": 27.595
+ },
+ {
+  "word": "has",
+  "start": 27.675,
+  "end": 27.855
+ },
+ {
+  "word": "a",
+  "start": 27.915,
+  "end": 27.935
+ },
+ {
+  "word": "wife.",
+  "start": 28.015,
+  "end": 28.356
+ },
+ {
+  "word": "She",
+  "start": 28.705,
+  "end": 28.816
+ },
+ {
+  "word": "lives",
+  "start": 28.896,
+  "end": 29.097
+ },
+ {
+  "word": "in",
+  "start": 29.137,
+  "end": 29.197
+ },
+ {
+  "word": "the",
+  "start": 29.217,
+  "end": 29.297
+ },
+ {
+  "word": "porta-john",
+  "start": 29.357,
+  "end": 29.977
+ },
+ {
+  "word": "next",
+  "start": 30.057,
+  "end": 30.298000000000002
+ },
+ {
+  "word": "door.",
+  "start": 30.358,
+  "end": 30.618000000000002
+ },
+ {
+  "word": "They",
+  "start": 31.259,
+  "end": 31.359
+ },
+ {
+  "word": "talk",
+  "start": 31.459,
+  "end": 31.719
+ },
+ {
+  "word": "through",
+  "start": 31.799,
+  "end": 31.979
+ },
+ {
+  "word": "the",
+  "start": 31.999000000000002,
+  "end": 32.059
+ },
+ {
+  "word": "pipes.",
+  "start": 32.12,
+  "end": 32.5
+ },
+ {
+  "word": "Last",
+  "start": 33.29,
+  "end": 33.672999999999995
+ },
+ {
+  "word": "week,",
+  "start": 33.754,
+  "end": 33.995999999999995
+ },
+ {
+  "word": "they",
+  "start": 34.23799999999999,
+  "end": 34.358999999999995
+ },
+ {
+  "word": "had",
+  "start": 34.398999999999994,
+  "end": 34.54
+ },
+ {
+  "word": "a",
+  "start": 34.580999999999996,
+  "end": 34.601
+ },
+ {
+  "word": "baby.",
+  "start": 34.681,
+  "end": 34.964
+ },
+ {
+  "word": "It",
+  "start": 36.274,
+  "end": 36.373999999999995
+ },
+ {
+  "word": "came",
+  "start": 36.413999999999994,
+  "end": 36.655
+ },
+ {
+  "word": "out",
+  "start": 36.714999999999996,
+  "end": 36.855
+ },
+ {
+  "word": "wearing",
+  "start": 36.915,
+  "end": 37.195
+ },
+ {
+  "word": "a",
+  "start": 37.235,
+  "end": 37.254999999999995
+ },
+ {
+  "word": "jersey.",
+  "start": 37.394999999999996,
+  "end": 37.815999999999995
+ },
+ {
+  "word": "It's",
+  "start": 38.474,
+  "end": 38.637
+ },
+ {
+  "word": "starting",
+  "start": 38.657,
+  "end": 39.058
+ },
+ {
+  "word": "at",
+  "start": 39.077999999999996,
+  "end": 39.158
+ },
+ {
+  "word": "quarterback",
+  "start": 39.217999999999996,
+  "end": 39.799
+ },
+ {
+  "word": "Sunday.",
+  "start": 39.879,
+  "end": 40.259
+ }
+]

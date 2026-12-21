@@ -1,0 +1,121 @@
+[
+ {
+  "id": "00_this",
+  "text": "This is the Porta-John Man.",
+  "start": 0.2,
+  "end": 1.999,
+  "pauses": []
+ },
+ {
+  "id": "01_since",
+  "text": "He has lived in the porta-potty outside section 300 since 1996.",
+  "start": 2.249,
+  "end": 8.638,
+  "pauses": [
+   [
+    6.14,
+    6.66
+   ]
+  ]
+ },
+ {
+  "id": "02_hears",
+  "text": "He has never seen a game. He only hears it.",
+  "start": 8.888,
+  "end": 11.904,
+  "pauses": [
+   [
+    10.31,
+    10.64
+   ],
+   [
+    11.12,
+    11.36
+   ]
+  ]
+ },
+ {
+  "id": "03_nachos",
+  "text": "When someone drops nachos down the hole, he eats.",
+  "start": 12.154,
+  "end": 15.747,
+  "pauses": [
+   [
+    14.5,
+    15.08
+   ]
+  ]
+ },
+ {
+  "id": "04_mail",
+  "text": "When toilet paper comes down, he thinks it's mail. He reads every one.",
+  "start": 15.997,
+  "end": 20.793,
+  "pauses": [
+   [
+    18.71,
+    19.26
+   ]
+  ]
+ },
+ {
+  "id": "05_flush",
+  "text": "When the home team scores, sixty thousand people flush at once. For him, that's Christmas.",
+  "start": 21.043,
+  "end": 27.285,
+  "pauses": [
+   [
+    22.44,
+    22.68
+   ],
+   [
+    25.01,
+    25.49
+   ],
+   [
+    25.93,
+    26.31
+   ]
+  ]
+ },
+ {
+  "id": "06_wife",
+  "text": "He has a wife. She lives in the porta-john next door. They talk through the pipes.",
+  "start": 27.535,
+  "end": 32.62,
+  "pauses": [
+   [
+    28.39,
+    28.7
+   ],
+   [
+    30.69,
+    31.27
+   ]
+  ]
+ },
+ {
+  "id": "07_baby",
+  "text": "Last week, they had a baby.",
+  "start": 33.269999999999996,
+  "end": 35.104,
+  "pauses": [
+   [
+    33.61,
+    33.85
+   ]
+  ]
+ },
+ {
+  "id": "08_qb",
+  "text": "It came out wearing a jersey. It's starting at quarterback Sunday.",
+  "start": 36.254,
+  "end": 40.32,
+  "pauses": [
+   [
+    36.61,
+    37.18
+   ]
+  ]
+ }
+]
