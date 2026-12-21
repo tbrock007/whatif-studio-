@@ -8,13 +8,13 @@
  "tempo": 1.12,
  "stability": 0.0,
  "tts_text": {
-  "00_tie": "[shouting] LAST SUNDAY! The Steelers and Ravens TIED! THIRTEEN TO THIRTEEN!",
-  "01_still": "[shouting] NOBODY TOLD THEM OVERTIME WAS OVER! [screaming] THEY'RE STILL PLAYING!",
-  "02_2041": "[screaming] IT'S 2041! STILL THIRTEEN TO THIRTEEN! [hysterical] THE REFS GOT MARRIED ON THE FIFTY!",
-  "03_booth": "[shouting] TOM BRADY IS STILL IN THE BOOTH! [screaming] HE STOPPED USING WORDS IN 2029!",
-  "04_noises": "[screaming] NOW HE ONLY MAKES THE NOISES!",
-  "05_mating": "[shouting] SCIENTISTS SAY IT'S A MATING CALL! [screaming] A HUMPBACK WHALE ANSWERED!",
-  "06_whale": "[screaming] SHE'S IN THE BOOTH NOW! SHE DOES COLOR COMMENTARY! [sobbing] she's better than he was."
+  "00_tie": "[shouting] LAST SUNDAY! [laughing] the STEELERS and the RAVENS... [screaming] TIED! THIRTEEN TO THIRTEEN!",
+  "01_still": "[shouting] NOBODY TOLD THEM OVERTIME WAS OVER! [maniacal laugh] HAHA! [screaming] THEY'RE STILL PLAYING!",
+  "02_2041": "[screaming] IT'S 2041!! [wheezing] still thirteen to thirteen! [hysterical] THE REFS GOT MARRIED ON THE FIFTY! [crying] it was beautiful!",
+  "03_booth": "[shouting] TOM BRADY IS STILL IN THE BOOTH! [voice cracking] HE STOPPED USING WORDS IN 2029!",
+  "04_noises": "[whispering] now he only makes... [screaming] THE NOISES!",
+  "05_mating": "[shouting] SCIENTISTS SAY IT'S A MATING CALL! [gasping] A HUMPBACK WHALE... [screaming] ANSWERED!",
+  "06_whale": "[screaming] SHE'S IN THE BOOTH NOW! SHE DOES COLOR COMMENTARY! [sobbing] she's... she's better than he was."
  },
  "takes": 2,
  "match": "episodes/ep62_audition/audition/F_films_1.mp3"

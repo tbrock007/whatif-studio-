@@ -1,0 +1,27 @@
+{
+ "sfx": [
+  {
+   "name": "bellow1",
+   "prompt": "A big man in a sports broadcast booth lets out a huge, long, deep wobbling bellow that sounds exactly like a humpback whale call, no words, absurd and comedic, close microphone",
+   "secs": 4,
+   "influence": 0.6
+  },
+  {
+   "name": "bellow2",
+   "prompt": "A big man in a sports broadcast booth lets out a huge, long, deep wobbling bellow that sounds exactly like a humpback whale call, no words, absurd and comedic, close microphone",
+   "secs": 5,
+   "influence": 0.6
+  },
+  {
+   "name": "bellow3",
+   "prompt": "A big man in a sports broadcast booth lets out a huge, long, deep wobbling bellow that sounds exactly like a humpback whale call, no words, absurd and comedic, close microphone",
+   "secs": 3.5,
+   "influence": 0.6
+  },
+  {
+   "name": "whalecall",
+   "prompt": "Real humpback whale song call answering, underwater, long rising and falling moan",
+   "secs": 5
+  }
+ ]
+}

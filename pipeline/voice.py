@@ -66,6 +66,14 @@ if CFG.get("music"):                           # generate an original instrument
     print("music", rr.status_code, rr.text[:300] if not rr.ok else len(rr.content), flush=True)
     if rr.ok: open(f"{EP}/music.mp3", "wb").write(rr.content)
     sys.exit(0)
+if CFG.get("sfx"):                             # sound effects: <ep>/sfx/<name>.mp3
+    os.makedirs(f"{EP}/sfx", exist_ok=True)
+    for s_ in CFG["sfx"]:
+        rr = requests.post("https://api.elevenlabs.io/v1/sound-generation", headers=H,
+                           json={"text": s_["prompt"], "duration_seconds": s_.get("secs", 4), "prompt_influence": s_.get("influence", 0.5)}, timeout=300)
+        print("sfx", s_["name"], rr.status_code, rr.text[:300] if not rr.ok else len(rr.content), flush=True)
+        if rr.ok: open(f"{EP}/sfx/{s_['name']}.mp3", "wb").write(rr.content)
+    sys.exit(0)
 if CFG.get("list"):                            # print the account's own (non-premade) voices and exit
     for v in requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=30).json().get("voices", []):
         if v.get("category") != "premade": print("VOICE", v["name"], "|", v.get("category"), "|", v["voice_id"], flush=True)
