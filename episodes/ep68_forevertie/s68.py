@@ -198,8 +198,8 @@ def chaos_post(big, t):
         x0 = -off if sp > 0 else off - L
         for q in range(3): d.text((x0 + q * L, y + 14), TICK, font=FT, fill=c)
     ov = Image.new("RGBA", (Wd, H), (0, 0, 0, 0))
-    for k in range(int(t / 0.33) - 3, int(t / 0.33) + 1):                       # popup alerts
-        if k < 0: continue
+    for k in range(int(t / 0.33) - 3, int(t / 0.33) + 1):                       # popup alerts (off)
+        if True: continue
         age = t - k * 0.33
         if age < 0 or age > 1.25: continue
         r2 = random.Random(k * 31 + 7); txt = r2.choice(ALERTS)
