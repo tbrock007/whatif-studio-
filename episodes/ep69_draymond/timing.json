@@ -1,0 +1,98 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Draymond Green had to be nice for one week?",
+  "start": 0.2,
+  "end": 3.228,
+  "pauses": []
+ },
+ {
+  "id": "01_ref",
+  "text": "Day one. He compliments a ref's haircut. The ref has a heart attack on the spot.",
+  "start": 3.478,
+  "end": 8.219,
+  "pauses": [
+   [
+    5.88,
+    6.17
+   ]
+  ]
+ },
+ {
+  "id": "02_fan",
+  "text": "Day two. He says sorry to a fan. The fan calls the cops.",
+  "start": 8.469,
+  "end": 12.722,
+  "pauses": [
+   [
+    10.82,
+    11.11
+   ],
+   [
+    11.63,
+    11.85
+   ]
+  ]
+ },
+ {
+  "id": "03_door",
+  "text": "Day three. He holds a door for an old lady. His body rejects it. He shits out a technical foul.",
+  "start": 12.972,
+  "end": 19.295,
+  "pauses": [
+   [
+    13.76,
+    14.05
+   ]
+  ]
+ },
+ {
+  "id": "04_steph",
+  "text": "Day five. He tries to hug Steph. Steph runs into traffic.",
+  "start": 19.545,
+  "end": 23.566,
+  "pauses": [
+   [
+    20.31,
+    20.61
+   ],
+   [
+    21.84,
+    22.11
+   ]
+  ]
+ },
+ {
+  "id": "05_veins",
+  "text": "Day six. His veins turn black. His eyes start leaking hot sauce.",
+  "start": 23.816,
+  "end": 28.827,
+  "pauses": [
+   [
+    24.7,
+    24.99
+   ]
+  ]
+ },
+ {
+  "id": "06_boom",
+  "text": "Day seven. He smiles at a reporter, and explodes into four hundred technicals.",
+  "start": 29.077,
+  "end": 33.71,
+  "pauses": []
+ },
+ {
+  "id": "07_rain",
+  "text": "They rain down on the whole Bay Area.",
+  "start": 33.96,
+  "end": 36.469,
+  "pauses": []
+ },
+ {
+  "id": "08_dtd",
+  "text": "The Warriors list him as day to day.",
+  "start": 36.719,
+  "end": 38.322,
+  "pauses": []
+ }
+]
