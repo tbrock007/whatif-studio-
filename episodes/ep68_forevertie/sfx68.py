@@ -37,8 +37,13 @@ def mp3(p, vol):
     x = np.frombuffer(r, np.float32).copy(); return x / (np.abs(x).max() + 1e-6) * vol
 B = os.path.join(px.EP, "..", "ep68_bellow", "sfx")
 tn = s68.W("noises", S["04_noises"][0], S["04_noises"][0]) or S["04_noises"][0]
-put(S["04_noises"][1] + 0.05, mp3(f"{B}/bellow3.mp3", 0.9))                     # Brady bellow, solo
-put(S["03_booth"][1] - 1.0, mp3(f"{B}/bellow1.mp3", 0.25))                        # quieter preview under the booth line
+BC = os.environ.get("BRADY_CLIPS")
+if BC:                                                                          # user-supplied clips, kept out of the repo
+    c1 = mp3(f"{BC}/be683ccb-tom-brady-piss-missile.mp3", 0.95); c2 = mp3(f"{BC}/43df5cf7-tom-brady-oooaaa.mp3", 0.95)
+    t1 = S["04_noises"][1] + 0.1; put(t1, c1); put(t1 + len(c1) / SR + 0.15, c2)
+else:
+    put(S["04_noises"][1] + 0.05, mp3(f"{B}/bellow3.mp3", 0.9))                     # Brady bellow, solo
+    put(S["03_booth"][1] - 1.0, mp3(f"{B}/bellow1.mp3", 0.25))
 tw2 = s68.W("answered", S["05_mating"][0], S["05_mating"][0] + 3)
 put(tw2 + 0.4, mp3(f"{B}/whalecall.mp3", 0.55))                                   # whale answers
 # constant chaos
