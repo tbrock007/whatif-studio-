@@ -1,0 +1,20 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.12,
+ "stability": 0.0,
+ "tts_text": {
+  "00a_intro": "[shouting] CLANK LEAGUE NEWS! [excited] This just in...",
+  "01_won": "[shouting] THE CELTICS WON THE NBA CUP! [laughing] Jayson Tatum says they only hang CHAMPIONSHIP banners!",
+  "02_moved": "[shouting] SO THE BANNER WENT TO THE PRACTICE FACILITY! [screaming] THEN A SUPPLY CLOSET! [whispering] then his trunk.",
+  "03_sea": "[screaming] THEN THEY BURIED IT AT SEA! [crying] full honors... three guys cried!",
+  "04_2041": "[screaming] IN 2041 IT WASHED UP ON A FOOTBALL FIELD! [hysterical] THE STEELERS AND RAVENS ARE STILL PLAYING!",
+  "05_vows": "[sobbing] the refs wore it... [screaming] TO RENEW THEIR VOWS!"
+ },
+ "takes": 2,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}
