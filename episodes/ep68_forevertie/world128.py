@@ -71,6 +71,11 @@ KINDS.update({
     "golfer": dict(skin=(214, 164, 120), shirt=(40, 120, 200), pants=(200, 186, 150), sock=(240, 240, 240), shoe=(240, 240, 240), cap=(240, 240, 240), glove=(250, 250, 250)),
     "mad":   dict(skin=(232, 112, 96), shirt=(230, 60, 140), pants=(240, 240, 236), sock=(240, 240, 240), shoe=(30, 30, 30), cap=(30, 30, 30), glove=(250, 250, 250), angry=True),
     "dude":  dict(skin=(214, 164, 120), shirt=(130, 134, 144), pants=(50, 70, 120), sock=(50, 70, 120), shoe=(230, 230, 230), hair=None),
+    "pit":   dict(skin=(150, 100, 70), shirt=(30, 30, 34), pants=(214, 174, 56), sock=(30, 30, 34), shoe=(20, 20, 22), helmet=(24, 24, 28), pads=True, glove=(30, 30, 34), stripe=(214, 174, 56)),
+    "bal":   dict(skin=(214, 164, 120), shirt=(76, 40, 140), pants=(238, 238, 234), sock=(76, 40, 140), shoe=(20, 20, 22), helmet=(70, 36, 130), pads=True, glove=(76, 40, 140), stripe=(30, 30, 30)),
+    "pit_old": dict(skin=(150, 100, 70), shirt=(30, 30, 34), pants=(214, 174, 56), sock=(30, 30, 34), shoe=(20, 20, 22), helmet=(24, 24, 28), pads=True, glove=(30, 30, 34), stripe=(214, 174, 56), beard=(210, 210, 214)),
+    "bal_old": dict(skin=(214, 164, 120), shirt=(76, 40, 140), pants=(238, 238, 234), sock=(76, 40, 140), shoe=(20, 20, 22), helmet=(70, 36, 130), pads=True, glove=(76, 40, 140), stripe=(30, 30, 30), beard=(220, 220, 224)),
+    "announcer": dict(skin=(214, 164, 120), shirt=(40, 44, 60), pants=(40, 44, 60), sock=(30, 30, 30), shoe=(20, 20, 20), headset=True),
     "wife":  dict(skin=(214, 164, 120), shirt=(128, 72, 150), pants=(60, 70, 112), sock=(214, 164, 120), shoe=(60, 40, 40), hair=(64, 38, 24)),
 })
 SHADOWS = []
@@ -180,6 +185,8 @@ def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0, z0=0.0, base
         for xx in (-0.1, 0.1): cuboid(m, Hh, (0.012, 0.06, 0.1), (200, 200, 210), (xx, 0.13, 0.1))
         cuboid(m, Hh, (0.01, 0.012, 0.1), (200, 200, 210), (0, 0.158, 0.1))
         sph(m, Hh, (0.07, 0.03, 0.06), k["skin"], (0, 0.115, 0.1))
+        if k.get("beard"):
+            sph(m, Hh, (0.12, 0.08, 0.17), k["beard"], (0, 0.15, -0.06)); sph(m, Hh, (0.07, 0.05, 0.1), k["beard"], (0, 0.19, -0.2))
         if kind in ("lineman", "tackle", "red") and pose.startswith("stance") or kind == "lineman":
             sph(m, Hh, (0.022, 0.008, 0.022), (60, 220, 90), (0, -0.152, 0.17), EMIT)          # green dot
     else:
