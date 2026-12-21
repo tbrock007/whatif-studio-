@@ -1,0 +1,144 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if every time the Cowboys lost, Jerry Jones built a bigger stadium?",
+  "start": 0.2,
+  "end": 4.702,
+  "pauses": []
+ },
+ {
+  "id": "01_chilis",
+  "text": "Week one. They lose to the Giants. Jerry adds a wing. It's a Chili's.",
+  "start": 4.952,
+  "end": 9.57,
+  "pauses": [
+   [
+    5.57,
+    5.76
+   ],
+   [
+    6.89,
+    7.13
+   ],
+   [
+    8.29,
+    8.69
+   ]
+  ]
+ },
+ {
+  "id": "02_jumbo",
+  "text": "Week three. Another loss. Jerry adds a second jumbotron. It just shows the first jumbotron.",
+  "start": 9.82,
+  "end": 16.582,
+  "pauses": [
+   [
+    10.51,
+    10.76
+   ],
+   [
+    11.91,
+    12.12
+   ],
+   [
+    14.28,
+    14.69
+   ]
+  ]
+ },
+ {
+  "id": "03_arlington",
+  "text": "Week six. They lose to a high school. The stadium eats Arlington. Nobody notices.",
+  "start": 16.832,
+  "end": 22.951,
+  "pauses": [
+   [
+    17.6,
+    17.96
+   ],
+   [
+    21.33,
+    21.68
+   ]
+  ]
+ },
+ {
+  "id": "04_plane",
+  "text": "Week nine. The roof hits a plane. Jerry charges the plane for parking.",
+  "start": 23.201,
+  "end": 28.502,
+  "pauses": [
+   [
+    23.97,
+    24.21
+   ],
+   [
+    25.65,
+    26.15
+   ]
+  ]
+ },
+ {
+  "id": "05_moon",
+  "text": "Week twelve. There's a jumbotron on the fucking moon! It only shows Jerry.",
+  "start": 28.752,
+  "end": 34.911,
+  "pauses": [
+   [
+    29.82,
+    30.08
+   ],
+   [
+    32.62,
+    33.13
+   ]
+  ]
+ },
+ {
+  "id": "06_texas",
+  "text": "Week fifteen. Texas IS the stadium. Dak throws a pick in El Paso. It lands in Houston.",
+  "start": 35.161,
+  "end": 41.69,
+  "pauses": [
+   [
+    36.02,
+    36.21
+   ],
+   [
+    37.76,
+    37.94
+   ],
+   [
+    37.95,
+    38.15
+   ],
+   [
+    39.98,
+    40.28
+   ]
+  ]
+ },
+ {
+  "id": "07_mars",
+  "text": "Week eighteen. You can see it from Mars. The Martians hate the Cowboys too.",
+  "start": 41.94,
+  "end": 47.04,
+  "pauses": [
+   [
+    43.01,
+    43.23
+   ],
+   [
+    44.6,
+    44.96
+   ]
+  ]
+ },
+ {
+  "id": "08_close",
+  "text": "They finish eight and nine. Jerry says, we're close!",
+  "start": 47.29,
+  "end": 50.747,
+  "pauses": []
+ }
+]
