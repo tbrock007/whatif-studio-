@@ -40,7 +40,7 @@ def lines_of_scrimmage(m, ph=0.0, old=False, snap=0.0, los=40.0):
 
 def sc_intro(t, lt_, u):
     jumbo("CLANK LEAGUE", "NEWS  /  THIS JUST IN" if (lt_ * 4) % 2 < 1.4 else "", wild=False)
-    cam = Cam((0, 82 + 22 * u, 24), (0, 121, 28.5), 50)
+    cam = Cam((0, 66 + 14 * u, 24), (0, 121, 28.5), 50)
     return render(cam, lambda m: lines_of_scrimmage(m), line=False, los=True, flash=0, t=t, focus=30, dof=0)
 
 def sc_tie(t, lt_, u):

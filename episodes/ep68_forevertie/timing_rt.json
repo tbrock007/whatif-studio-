@@ -1,101 +1,113 @@
 [
  {
-  "id": "00_tie",
-  "text": "Last Sunday, the Steelers and Ravens tied, 13 to 13.",
+  "id": "00a_intro",
+  "text": "CLANK LEAGUE NEWS. This just in.",
   "start": 0.2,
-  "end": 5.835,
+  "end": 2.91,
   "pauses": [
    [
-    2.83,
-    3.08
+    1.48,
+    1.93
+   ]
+  ]
+ },
+ {
+  "id": "00_tie",
+  "text": "Last Sunday, the Steelers and Ravens tied, 13 to 13.",
+  "start": 3.16,
+  "end": 8.795,
+  "pauses": [
+   [
+    5.79,
+    6.03
    ]
   ]
  },
  {
   "id": "01_still",
   "text": "Nobody told them overtime was over. They're still playing.",
-  "start": 6.085,
-  "end": 11.132,
+  "start": 9.045,
+  "end": 14.092,
   "pauses": [
    [
-    9.41,
-    9.92
+    12.37,
+    12.88
    ]
   ]
  },
  {
   "id": "02_2041",
   "text": "It's 2041. Still 13 to 13. The refs got married on the 50.",
-  "start": 11.382,
-  "end": 19.514,
+  "start": 14.342,
+  "end": 22.473,
   "pauses": [
    [
-    12.78,
-    13.0
+    15.74,
+    15.96
    ],
    [
-    15.13,
-    15.65
+    18.09,
+    18.61
    ],
    [
-    17.47,
-    17.85
+    20.43,
+    20.81
    ]
   ]
  },
  {
   "id": "03_booth",
   "text": "Tom Brady is still in the booth. He stopped using words in 2029.",
-  "start": 19.764,
-  "end": 23.71,
+  "start": 22.723,
+  "end": 26.669,
   "pauses": [
    [
-    21.11,
-    21.55
+    24.07,
+    24.51
    ]
   ]
  },
  {
   "id": "04_noises",
   "text": "Now he only makes the noises.",
-  "start": 23.96,
-  "end": 26.523,
+  "start": 26.919,
+  "end": 29.483,
   "pauses": [
    [
-    25.27,
-    25.56
+    28.23,
+    28.52
    ]
   ]
  },
  {
   "id": "05_mating",
   "text": "Scientists say it's a mating call. A humpback whale answered.",
-  "start": 31.673000000000002,
-  "end": 36.65,
+  "start": 34.333,
+  "end": 39.31,
   "pauses": [
    [
-    28.84,
-    29.37
+    31.8,
+    32.33
    ],
    [
-    30.81,
-    31.09
+    33.77,
+    34.05
    ]
   ]
  },
  {
   "id": "06_whale",
   "text": "She's in the booth now. She does color commentary. She's better than he was.",
-  "start": 37.9,
-  "end": 42.789,
+  "start": 40.06,
+  "end": 44.948,
   "pauses": [
    [
-    34.59,
-    34.88
+    37.55,
+    37.84
    ],
    [
-    35.28,
-    35.69
+    38.24,
+    38.65
    ]
   ]
  }
