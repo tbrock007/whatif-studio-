@@ -1,0 +1,104 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if your team was down twenty eight to three, but you had prime Tom Brady?",
+  "start": 0.2,
+  "end": 4.686,
+  "pauses": [
+   [
+    2.77,
+    2.96
+   ]
+  ]
+ },
+ {
+  "id": "01_falcons",
+  "text": "Third quarter. The Falcons are already celebrating. Somebody's printing the shirts.",
+  "start": 4.936,
+  "end": 9.667,
+  "pauses": [
+   [
+    5.63,
+    5.84
+   ]
+  ]
+ },
+ {
+  "id": "02_tds",
+  "text": "Brady doesn't care. Touchdown! Touchdown! Their kicker starts crying.",
+  "start": 9.917,
+  "end": 14.602,
+  "pauses": []
+ },
+ {
+  "id": "03_ot",
+  "text": "Overtime. Brady wins. Of course he fucking does.",
+  "start": 14.852,
+  "end": 18.341,
+  "pauses": [
+   [
+    15.47,
+    15.8
+   ]
+  ]
+ },
+ {
+  "id": "04_real",
+  "text": "But the real twenty eight to three... is you.",
+  "start": 18.591,
+  "end": 21.546,
+  "pauses": [
+   [
+    20.38,
+    20.94
+   ]
+  ]
+ },
+ {
+  "id": "05_since",
+  "text": "You've been down twenty eight to three since twenty nineteen.",
+  "start": 21.796,
+  "end": 24.893,
+  "pauses": []
+ },
+ {
+  "id": "06_year",
+  "text": "Every year you said, this is my year.",
+  "start": 25.143,
+  "end": 27.479,
+  "pauses": [
+   [
+    26.3,
+    26.55
+   ]
+  ]
+ },
+ {
+  "id": "07_ex",
+  "text": "Your ex is the Falcons. She's already celebrating.",
+  "start": 27.729,
+  "end": 30.87,
+  "pauses": []
+ },
+ {
+  "id": "08_need",
+  "text": "You don't need prime Brady.",
+  "start": 31.12,
+  "end": 32.536,
+  "pauses": []
+ },
+ {
+  "id": "09_couch",
+  "text": "You need to get your ass off the couch.",
+  "start": 32.786,
+  "end": 34.83,
+  "pauses": []
+ },
+ {
+  "id": "10_link",
+  "text": "There's no link in bio. Get up.",
+  "start": 35.08,
+  "end": 37.264,
+  "pauses": []
+ }
+]
