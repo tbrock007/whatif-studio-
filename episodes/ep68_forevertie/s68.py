@@ -21,9 +21,9 @@ def nxt(k):
     i = LINES.index(k); return SPANS[LINES[i + 1]][0] if i + 1 < len(LINES) else TOTAL
 
 _JT = [None]
-def jumbo(l1, l2):
+def jumbo(l1, l2, wild=True):
     import time as _t
-    if random.random() < 0.12: l1, l2 = random.choice([(l1, l2), ("13 - 13", "AGAIN"), ("WHY", "ARE YOU HERE"), ("NOISE", "METER: YES"), (l1, f"OT PLAY {random.randrange(10**6, 10**7):,}")])
+    if wild and random.random() < 0.12: l1, l2 = random.choice([(l1, l2), ("13 - 13", "AGAIN"), ("WHY", "ARE YOU HERE"), ("NOISE", "METER: YES"), (l1, f"OT PLAY {random.randrange(10**6, 10**7):,}")])
     if _JT[0] == (l1, l2): return
     im = Image.new("RGB", (1024, 384), (10, 12, 30)); d = ImageDraw.Draw(im)
     d.rectangle([10, 10, 1013, 373], outline=(255, 210, 40), width=10)
@@ -37,6 +37,11 @@ def lines_of_scrimmage(m, ph=0.0, old=False, snap=0.0, los=40.0):
     w.person(m, po, 0, los - 4.2 - snap * 2, 0, ph, "stand" if snap < 0.1 else "run")
     for i in range(4): w.person(m, bo, -1.5 + i, los + 0.8 + snap * 0.4, math.pi, ph, "stance" if snap < 0.1 else "run")
     for (x, y) in ((-5, los + 5), (5, los + 5.5), (0, los + 7)): w.person(m, bo, x, y, math.pi, ph, "stand" if snap < 0.1 else "run")
+
+def sc_intro(t, lt_, u):
+    jumbo("CLANK LEAGUE", "NEWS  /  THIS JUST IN" if (lt_ * 4) % 2 < 1.4 else "", wild=False)
+    cam = Cam((0, 82 + 22 * u, 24), (0, 121, 28.5), 50)
+    return render(cam, lambda m: lines_of_scrimmage(m), line=False, los=True, flash=0, t=t, focus=30, dof=0)
 
 def sc_tie(t, lt_, u):
     jumbo("PIT 13  BAL 13", "FINAL / OT")
@@ -237,11 +242,11 @@ def shake_zoom(s, t):
         cv2.putText(s, "REPLAY?", (w_ - w_ // 3 - 10, 80), cv2.FONT_HERSHEY_DUPLEX, 1.3, (255, 214, 20), 3)
     return s
 
-SCENES = {"00_tie": sc_tie, "01_still": sc_still, "02_2041": sc_2041, "03_booth": sc_booth, "04_noises": sc_noises,
+SCENES = {"00a_intro": sc_intro, "00_tie": sc_tie, "01_still": sc_still, "02_2041": sc_2041, "03_booth": sc_booth, "04_noises": sc_noises,
           "05_mating": sc_mating, "06_whale": sc_whale}
 
 def hud(k, t, lt_, u):
-    H = {"00_tie": (["PIT 13", "BAL 13"], (0, 1), True), "01_still": (["OVERTIME", "NEVER ENDED"], (1,), True),
+    H = {"00a_intro": (["BREAKING"], (0,), True), "00_tie": (["PIT 13", "BAL 13"], (0, 1), True), "01_still": (["OVERTIME", "NEVER ENDED"], (1,), True),
          "02_2041": (["2041"], (0,), True), "03_booth": (["THE BOOTH"], (0,), True), "04_noises": (["NO WORDS", "SINCE 2029"], (0, 1), True),
          "05_mating": (["MATING CALL", "DETECTED"], (0, 1), False), "06_whale": (["COLOR", "COMMENTARY"], (0, 1), True)}
     hd, hl, live = H[k]; return None, hd, hl, live

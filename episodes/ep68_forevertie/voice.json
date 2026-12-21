@@ -14,7 +14,8 @@
   "03_booth": "[shouting] TOM BRADY IS STILL IN THE BOOTH! [voice cracking] HE STOPPED USING WORDS IN 2029!",
   "04_noises": "[whispering] now he only makes... [screaming] THE NOISES!",
   "05_mating": "[shouting] SCIENTISTS SAY IT'S A MATING CALL! [gasping] A HUMPBACK WHALE... [screaming] ANSWERED!",
-  "06_whale": "[screaming] SHE'S IN THE BOOTH NOW! SHE DOES COLOR COMMENTARY! [sobbing] she's... she's better than he was."
+  "06_whale": "[screaming] SHE'S IN THE BOOTH NOW! SHE DOES COLOR COMMENTARY! [sobbing] she's... she's better than he was.",
+  "00a_intro": "[shouting] CLANK LEAGUE NEWS! [excited] This just in..."
  },
  "takes": 2,
  "match": "episodes/ep62_audition/audition/F_films_1.mp3"
