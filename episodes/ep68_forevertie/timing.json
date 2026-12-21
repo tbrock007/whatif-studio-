@@ -1,0 +1,84 @@
+[
+ {
+  "id": "00_tie",
+  "text": "Last Sunday, the Steelers and Ravens tied, 13 to 13.",
+  "start": 0.2,
+  "end": 3.982,
+  "pauses": []
+ },
+ {
+  "id": "01_still",
+  "text": "Nobody told them overtime was over. They're still playing.",
+  "start": 4.232,
+  "end": 7.612,
+  "pauses": [
+   [
+    6.18,
+    6.71
+   ]
+  ]
+ },
+ {
+  "id": "02_2041",
+  "text": "It's 2041. Still 13 to 13. The refs got married on the 50.",
+  "start": 7.862,
+  "end": 13.71,
+  "pauses": [
+   [
+    9.25,
+    9.46
+   ],
+   [
+    11.35,
+    11.87
+   ]
+  ]
+ },
+ {
+  "id": "03_booth",
+  "text": "Tom Brady is still in the booth. He stopped using words in 2029.",
+  "start": 13.96,
+  "end": 18.271,
+  "pauses": [
+   [
+    15.41,
+    15.88
+   ]
+  ]
+ },
+ {
+  "id": "04_noises",
+  "text": "Now he only makes the noises.",
+  "start": 18.521,
+  "end": 20.124,
+  "pauses": []
+ },
+ {
+  "id": "05_mating",
+  "text": "Scientists say it's a mating call. A humpback whale answered.",
+  "start": 20.374,
+  "end": 24.414,
+  "pauses": [
+   [
+    22.3,
+    22.81
+   ]
+  ]
+ },
+ {
+  "id": "06_whale",
+  "text": "She's in the booth now. She does color commentary. She's better than he was.",
+  "start": 24.664,
+  "end": 29.205,
+  "pauses": [
+   [
+    25.75,
+    26.31
+   ],
+   [
+    27.63,
+    28.18
+   ]
+  ]
+ }
+]
