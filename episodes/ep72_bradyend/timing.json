@@ -1,0 +1,73 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if your team was down twenty eight to three, but you had prime Tom Brady?",
+  "start": 0.2,
+  "end": 4.686,
+  "pauses": [
+   [
+    2.77,
+    2.96
+   ]
+  ]
+ },
+ {
+  "id": "01_falcons",
+  "text": "Third quarter. The Falcons are already celebrating. Somebody's printing the shirts.",
+  "start": 4.936,
+  "end": 9.667,
+  "pauses": [
+   [
+    5.63,
+    5.84
+   ]
+  ]
+ },
+ {
+  "id": "02_tds",
+  "text": "Brady doesn't care. Touchdown! Touchdown! Their kicker starts crying.",
+  "start": 9.917,
+  "end": 14.602,
+  "pauses": []
+ },
+ {
+  "id": "03_ot",
+  "text": "Overtime. Brady wins. Of course he fucking does.",
+  "start": 14.852,
+  "end": 18.341,
+  "pauses": [
+   [
+    15.47,
+    15.8
+   ]
+  ]
+ },
+ {
+  "id": "04_except",
+  "text": "Except you're not Brady.",
+  "start": 18.591,
+  "end": 20.267,
+  "pauses": []
+ },
+ {
+  "id": "05_you",
+  "text": "You're the Falcons.",
+  "start": 20.517,
+  "end": 21.747,
+  "pauses": []
+ },
+ {
+  "id": "06_shirts",
+  "text": "You've been printing those shirts since twenty seventeen.",
+  "start": 21.997,
+  "end": 24.824,
+  "pauses": []
+ },
+ {
+  "id": "07_course",
+  "text": "Of course you fucking are.",
+  "start": 25.074,
+  "end": 27.218,
+  "pauses": []
+ }
+]
