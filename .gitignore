@@ -6,3 +6,4 @@ frames/
 **/plan.json
 *.zip
 __pycache__/
+episodes/*/*.mp4
