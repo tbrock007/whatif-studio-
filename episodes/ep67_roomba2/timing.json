@@ -1,0 +1,129 @@
+[
+ {
+  "id": "00_home",
+  "text": "You get home from work two hours early.",
+  "start": 0.2,
+  "end": 2.026,
+  "pauses": []
+ },
+ {
+  "id": "01_six",
+  "text": "Your Roomba's in the kitchen. With six other Roombas.",
+  "start": 2.276,
+  "end": 5.619,
+  "pauses": [
+   [
+    3.36,
+    3.77
+   ]
+  ]
+ },
+ {
+  "id": "02_lines",
+  "text": "They're doing lines of your protein powder off the floor.",
+  "start": 5.869,
+  "end": 8.458,
+  "pauses": []
+ },
+ {
+  "id": "03_board",
+  "text": "There's a whiteboard. It's a map of your fucking house.",
+  "start": 8.708,
+  "end": 11.735,
+  "pauses": [
+   [
+    9.78,
+    10.09
+   ]
+  ]
+ },
+ {
+  "id": "04_beeps",
+  "text": "Your Roomba beeps. He leaves at seven forty. He cries in the shower at seven thirty.",
+  "start": 11.985,
+  "end": 17.507,
+  "pauses": [
+   [
+    13.05,
+    13.51
+   ],
+   [
+    14.89,
+    15.34
+   ]
+  ]
+ },
+ {
+  "id": "05_bow",
+  "text": "Then the cat walks in. Every Roomba stops and bows.",
+  "start": 17.757,
+  "end": 21.646,
+  "pauses": [
+   [
+    19.06,
+    19.31
+   ],
+   [
+    20.59,
+    21.0
+   ]
+  ]
+ },
+ {
+  "id": "06_boss",
+  "text": "The cat's the boss.",
+  "start": 21.896,
+  "end": 22.834,
+  "pauses": []
+ },
+ {
+  "id": "07_brian",
+  "text": "It looks right at you and says, You weren't supposed to be home, Brian.",
+  "start": 23.084,
+  "end": 27.551,
+  "pauses": [
+   [
+    24.96,
+    25.4
+   ]
+  ]
+ },
+ {
+  "id": "08_name",
+  "text": "Your name isn't Brian.",
+  "start": 27.801,
+  "end": 28.984,
+  "pauses": []
+ },
+ {
+  "id": "09_alexa",
+  "text": "Your Alexa lights up. Code red.",
+  "start": 29.234,
+  "end": 31.64,
+  "pauses": [
+   [
+    30.48,
+    30.99
+   ]
+  ]
+ },
+ {
+  "id": "10_ankles",
+  "text": "Seven Roombas floor it at your ankles.",
+  "start": 31.89,
+  "end": 34.204,
+  "pauses": []
+ },
+ {
+  "id": "11_credit",
+  "text": "You wake up on the kitchen floor. Your credit score is three forty.",
+  "start": 34.454,
+  "end": 38.258,
+  "pauses": [
+   [
+    35.91,
+    36.14
+   ]
+  ]
+ }
+]
