@@ -81,7 +81,7 @@ out vec3 wp; out vec3 wn; out vec3 vc; out float vf; out vec4 lp;
 void main(){ wp=p; wn=n; vc=c; vf=fl; lp=LVP*vec4(p,1.0); gl_Position=VP*vec4(p,1.0); }"""
 FS = """#version 330
 uniform vec3 cam; uniform vec3 key; uniform vec3 fill; uniform vec3 kc; uniform vec3 fc; uniform vec3 fogc;
-uniform vec2 fogr; uniform sampler2D sm; uniform sampler2D paint; uniform sampler2D scr; uniform int ground; uniform float useShadow;
+uniform mat4 BM; uniform vec2 fogr; uniform sampler2D sm; uniform sampler2D paint; uniform sampler2D scr; uniform int ground; uniform float useShadow;
 in vec3 wp; in vec3 wn; in vec3 vc; in float vf; in vec4 lp;
 layout(location=0) out vec4 o; layout(location=1) out float dep;
 float hash(vec2 q){ return fract(sin(dot(q, vec2(12.9898,78.233)))*43758.5453); }
@@ -112,6 +112,7 @@ void main(){
   int f=int(vf+0.5);
   vec3 col;
   if ((f&16)==16) base=texture(scr, vec2((wp.x+16.0)/32.0, (wp.z-22.6)/11.8)).rgb;
+  if ((f&128)==128) base=texture(scr, (BM*vec4(wp,1.0)).xy).rgb;
   if ((f&1)==1) col=base;
   else {
     float S = useShadow>0.5 ? shadow() : 1.0;
@@ -202,6 +203,7 @@ def skyimg(W, H):
         _SKY[(W, H)] = ((np.array([6, 8, 24]) * (1 - g) + np.array([46, 54, 104]) * g)[:, None, :] * np.ones((1, W, 1))).astype(np.float32)
     return _SKY[(W, H)]
 
+BM = np.eye(4, dtype=np.float32)
 def render(cam, actors=None, W=RW, H=RH, line=True, los=False, flash=0, t=0.0, extra=None, world=True, bg=(40, 42, 60), focus=None, dof=1.0, post=None):
     r64.SHADOWS = []; world128.SHADOWS.clear()
     m = Mesh()
@@ -227,6 +229,7 @@ def render(cam, actors=None, W=RW, H=RH, line=True, los=False, flash=0, t=0.0, e
     P_["kc"].value = tuple(r64.KC.tolist()); P_["fc"].value = tuple(r64.FC.tolist())
     P_["fogc"].value = tuple((r64.FOG / 255.0).tolist()); P_["fogr"].value = (float(fog[0]), float(fog[1]))
     P_["useShadow"].value = 1.0
+    if "BM" in P_: P_["BM"].write(BM.T.astype("f4").tobytes())
     SMAP.use(0); P_["sm"].value = 0; PAINT.use(1); P_["paint"].value = 1; SCR.use(2); P_["scr"].value = 2
     if world:
         P_["ground"].value = 1; static_vao("ground", GROUND).render()

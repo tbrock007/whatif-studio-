@@ -76,6 +76,8 @@ KINDS.update({
     "pit_old": dict(skin=(150, 100, 70), shirt=(30, 30, 34), pants=(214, 174, 56), sock=(30, 30, 34), shoe=(20, 20, 22), helmet=(24, 24, 28), pads=True, glove=(30, 30, 34), stripe=(214, 174, 56), beard=(210, 210, 214)),
     "bal_old": dict(skin=(214, 164, 120), shirt=(76, 40, 140), pants=(238, 238, 234), sock=(76, 40, 140), shoe=(20, 20, 22), helmet=(70, 36, 130), pads=True, glove=(76, 40, 140), stripe=(30, 30, 30), beard=(220, 220, 224)),
     "announcer": dict(skin=(214, 164, 120), shirt=(40, 44, 60), pants=(40, 44, 60), sock=(30, 30, 30), shoe=(20, 20, 20), headset=True),
+    "cel":   dict(skin=(150, 100, 70), shirt=(0, 122, 62), pants=(0, 122, 62), sock=(240, 240, 240), shoe=(240, 240, 240)),
+    "cel2":  dict(skin=(214, 164, 120), shirt=(0, 122, 62), pants=(0, 122, 62), sock=(240, 240, 240), shoe=(20, 20, 20)),
     "wife":  dict(skin=(214, 164, 120), shirt=(128, 72, 150), pants=(60, 70, 112), sock=(214, 164, 120), shoe=(60, 40, 40), hair=(64, 38, 24)),
 })
 SHADOWS = []
