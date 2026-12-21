@@ -1,0 +1,21 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.06,
+ "stability": 0.0,
+ "tts_text": {
+  "00_tie": "[matter-of-fact] Last Sunday, the Steelers and Ravens tied... 13 to 13.",
+  "01_still": "Nobody told them overtime was over. ... They're still playing.",
+  "02_2041": "[flatly] It's 2041. Still 13 to 13. ... The refs got married on the 50.",
+  "03_booth": "Tom Brady is still in the booth. ... He stopped using words in 2029.",
+  "04_noises": "[dry] Now he only makes the noises.",
+  "05_mating": "[serious] Scientists say it's a mating call. ... A humpback whale answered.",
+  "06_whale": "[deadpan] She's in the booth now. ... She does color commentary. ... [flatly] She's better than he was."
+ },
+ "takes": 3,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}
