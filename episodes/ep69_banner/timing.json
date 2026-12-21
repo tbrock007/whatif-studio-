@@ -1,0 +1,82 @@
+[
+ {
+  "id": "00a_intro",
+  "text": "CLANK LEAGUE NEWS. This just in.",
+  "start": 0.2,
+  "end": 3.324,
+  "pauses": [
+   [
+    1.8,
+    2.22
+   ]
+  ]
+ },
+ {
+  "id": "01_won",
+  "text": "The Celtics won the NBA Cup. Jayson Tatum says they only hang championship banners.",
+  "start": 3.574,
+  "end": 9.797,
+  "pauses": [
+   [
+    5.6,
+    5.89
+   ]
+  ]
+ },
+ {
+  "id": "02_moved",
+  "text": "So the banner went to the practice facility. Then a supply closet. Then his trunk.",
+  "start": 10.047,
+  "end": 15.339,
+  "pauses": [
+   [
+    12.29,
+    12.58
+   ],
+   [
+    14.01,
+    14.46
+   ]
+  ]
+ },
+ {
+  "id": "03_sea",
+  "text": "Then they buried it at sea. Full honors. Three guys cried.",
+  "start": 15.589,
+  "end": 19.83,
+  "pauses": [
+   [
+    17.21,
+    17.49
+   ],
+   [
+    18.28,
+    18.62
+   ]
+  ]
+ },
+ {
+  "id": "04_2041",
+  "text": "In 2041, it washed up on a football field. The Steelers and Ravens are still playing.",
+  "start": 20.08,
+  "end": 25.57,
+  "pauses": [
+   [
+    23.15,
+    23.46
+   ]
+  ]
+ },
+ {
+  "id": "05_vows",
+  "text": "The refs wore it to renew their vows.",
+  "start": 25.82,
+  "end": 29.208,
+  "pauses": [
+   [
+    26.8,
+    27.27
+   ]
+  ]
+ }
+]
