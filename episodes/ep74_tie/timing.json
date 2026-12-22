@@ -1,0 +1,120 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if the Steelers and Ravens had to keep playing until somebody actually won?",
+  "start": 0.2,
+  "end": 4.278,
+  "pauses": []
+ },
+ {
+  "id": "01_ot",
+  "text": "Thirteen to thirteen. Overtime. Nobody scores.",
+  "start": 4.528,
+  "end": 8.2,
+  "pauses": [
+   [
+    5.94,
+    6.27
+   ],
+   [
+    6.89,
+    7.26
+   ]
+  ]
+ },
+ {
+  "id": "02_day9",
+  "text": "Day nine. They're sleeping on the fifty. The kicker grew a beard. Somebody's shitting in the Gatorade cooler.",
+  "start": 8.45,
+  "end": 14.299,
+  "pauses": [
+   [
+    9.12,
+    9.37
+   ],
+   [
+    10.5,
+    10.88
+   ],
+   [
+    12.09,
+    12.49
+   ]
+  ]
+ },
+ {
+  "id": "03_netflix",
+  "text": "Netflix picks it up. Are you still watching? Nobody is.",
+  "start": 14.549,
+  "end": 18.868,
+  "pauses": [
+   [
+    15.65,
+    16.17
+   ],
+   [
+    17.31,
+    17.79
+   ]
+  ]
+ },
+ {
+  "id": "04_kid",
+  "text": "Month six. The Steelers and Ravens have a kid together. They name him Thirteen.",
+  "start": 19.118,
+  "end": 23.762,
+  "pauses": [
+   [
+    19.93,
+    20.15
+   ]
+  ]
+ },
+ {
+  "id": "05_cancel",
+  "text": "Netflix cancels it. They keep playing in the dark.",
+  "start": 24.012,
+  "end": 26.993,
+  "pauses": [
+   [
+    25.17,
+    25.39
+   ],
+   [
+    26.23,
+    26.42
+   ]
+  ]
+ },
+ {
+  "id": "06_year40",
+  "text": "Year forty. Thirteen lines up for the game winning kick.",
+  "start": 27.243,
+  "end": 30.523,
+  "pauses": [
+   [
+    27.96,
+    28.19
+   ]
+  ]
+ },
+ {
+  "id": "07_block",
+  "text": "BLOCKED!",
+  "start": 30.773,
+  "end": 31.5,
+  "pauses": []
+ },
+ {
+  "id": "08_end",
+  "text": "Thirteen to thirteen. Fuck this, man.",
+  "start": 31.75,
+  "end": 35.356,
+  "pauses": [
+   [
+    33.57,
+    33.87
+   ]
+  ]
+ }
+]
