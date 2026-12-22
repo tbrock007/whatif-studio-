@@ -1,0 +1,86 @@
+[
+ {
+  "id": "00a_intro",
+  "text": "CLANK LEAGUE NEWS. This just in.",
+  "start": 0.2,
+  "end": 2.887,
+  "pauses": [
+   [
+    1.55,
+    2.01
+   ]
+  ]
+ },
+ {
+  "id": "01_split",
+  "text": "Joe Buck and Troy Aikman broke up. Biggest split in sports TV history.",
+  "start": 3.137,
+  "end": 7.376,
+  "pauses": [
+   [
+    4.9,
+    5.31
+   ]
+  ]
+ },
+ {
+  "id": "02_habit",
+  "text": "Nobody told them. They both still show up to the same booth every Sunday.",
+  "start": 7.626,
+  "end": 12.362,
+  "pauses": [
+   [
+    8.85,
+    9.32
+   ]
+  ]
+ },
+ {
+  "id": "03_custody",
+  "text": "They split custody of the headset. Buck gets Mondays. Aikman gets every other Thursday.",
+  "start": 12.612,
+  "end": 19.25,
+  "pauses": [
+   [
+    14.37,
+    14.67
+   ],
+   [
+    17.06,
+    17.44
+   ]
+  ]
+ },
+ {
+  "id": "04_whale",
+  "text": "In 2041 a humpback whale took the seat. She's calling the Steelers and Ravens. Still tied.",
+  "start": 19.5,
+  "end": 25.672,
+  "pauses": [
+   [
+    22.49,
+    22.98
+   ],
+   [
+    24.55,
+    24.73
+   ]
+  ]
+ },
+ {
+  "id": "05_no",
+  "text": "They both proposed to her. She said no. Twice.",
+  "start": 25.922,
+  "end": 29.638,
+  "pauses": [
+   [
+    27.23,
+    27.73
+   ],
+   [
+    28.57,
+    29.05
+   ]
+  ]
+ }
+]
