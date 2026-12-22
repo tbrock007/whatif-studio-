@@ -1,0 +1,19 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.12,
+ "stability": 0.0,
+ "tts_text": {
+  "00a_intro": "[shouting] CLANK LEAGUE NEWS! [excited] This just in...",
+  "01_signed": "[shouting] THE SIXERS PLAY ON CHRISTMAS DAY! [laughing] SO THEY SIGNED SANTA OFF THE STREET!",
+  "02_cut": "[shouting] HE MISSED PRACTICE ON THE 25TH! [screaming] THEY CUT HIM! [whispering] he took the presents back.",
+  "03_waivers": "[screaming] IN 2041 THE STEELERS AND RAVENS CLAIMED HIM OFF WAIVERS! [hysterical] THEY'RE STILL TIED!",
+  "04_reindeer": "[shouting] A REINDEER IS THEIR KICKER NOW! [screaming] HE'S MISSED EVERY KICK SINCE 2029! [sobbing] that's why it's tied."
+ },
+ "takes": 2,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}
