@@ -1,0 +1,65 @@
+[
+ {
+  "id": "00a_intro",
+  "text": "CLANK LEAGUE NEWS. This just in.",
+  "start": 0.2,
+  "end": 2.898,
+  "pauses": [
+   [
+    1.73,
+    2.12
+   ]
+  ]
+ },
+ {
+  "id": "01_signed",
+  "text": "The Sixers play on Christmas Day. So they signed Santa off the street.",
+  "start": 3.148,
+  "end": 7.856,
+  "pauses": []
+ },
+ {
+  "id": "02_cut",
+  "text": "He missed practice on the 25th. They cut him. He took the presents back.",
+  "start": 8.106,
+  "end": 12.555,
+  "pauses": [
+   [
+    9.82,
+    10.29
+   ],
+   [
+    10.97,
+    11.47
+   ]
+  ]
+ },
+ {
+  "id": "03_waivers",
+  "text": "In 2041, the Steelers and Ravens claimed him off waivers. They're still tied.",
+  "start": 12.805,
+  "end": 17.782,
+  "pauses": [
+   [
+    16.25,
+    16.67
+   ]
+  ]
+ },
+ {
+  "id": "04_reindeer",
+  "text": "A reindeer is their kicker now. He's missed every kick since 2029. That's why it's tied.",
+  "start": 18.032,
+  "end": 25.017,
+  "pauses": [
+   [
+    19.8,
+    20.31
+   ],
+   [
+    23.13,
+    23.65
+   ]
+  ]
+ }
+]
