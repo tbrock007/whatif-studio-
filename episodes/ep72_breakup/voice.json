@@ -1,0 +1,20 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.12,
+ "stability": 0.0,
+ "tts_text": {
+  "00a_intro": "[shouting] CLANK LEAGUE NEWS! [excited] This just in...",
+  "01_split": "[shouting] JOE BUCK AND TROY AIKMAN BROKE UP! [crying] BIGGEST SPLIT IN SPORTS TV HISTORY!",
+  "02_habit": "[whispering] nobody told them. [shouting] THEY BOTH STILL SHOW UP TO THE SAME BOOTH EVERY SUNDAY!",
+  "03_custody": "[shouting] THEY SPLIT CUSTODY OF THE HEADSET! [laughing] BUCK GETS MONDAYS! [screaming] AIKMAN GETS EVERY OTHER THURSDAY!",
+  "04_whale": "[screaming] IN 2041 A HUMPBACK WHALE TOOK THE SEAT! [hysterical] SHE'S CALLING THE STEELERS AND RAVENS! STILL TIED!",
+  "05_no": "[shouting] THEY BOTH PROPOSED TO HER! [deadpan] she said no. [sobbing] twice."
+ },
+ "takes": 2,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}
