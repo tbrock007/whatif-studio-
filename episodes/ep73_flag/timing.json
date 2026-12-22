@@ -1,0 +1,111 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if every time you jerked off, a ref threw a flag?",
+  "start": 0.2,
+  "end": 3.697,
+  "pauses": []
+ },
+ {
+  "id": "01_day1",
+  "text": "Day one. You lock the door. You open the laptop. FLAG!",
+  "start": 3.947,
+  "end": 8.001,
+  "pauses": [
+   [
+    7.03,
+    7.27
+   ]
+  ]
+ },
+ {
+  "id": "02_closet",
+  "text": "A ref is standing in your closet. Illegal use of hands.",
+  "start": 8.251,
+  "end": 11.537,
+  "pauses": [
+   [
+    9.91,
+    10.22
+   ]
+  ]
+ },
+ {
+  "id": "03_day2",
+  "text": "Day two. Two refs. Unsportsmanlike conduct. One of them is filming.",
+  "start": 11.787,
+  "end": 16.735,
+  "pauses": [
+   [
+    12.4,
+    12.63
+   ],
+   [
+    13.32,
+    13.52
+   ],
+   [
+    14.95,
+    15.29
+   ]
+  ]
+ },
+ {
+  "id": "04_day3",
+  "text": "Day three. Delay of game. You've been going for forty minutes. Nothing's happening.",
+  "start": 16.985,
+  "end": 22.096,
+  "pauses": [
+   [
+    17.67,
+    18.04
+   ],
+   [
+    18.94,
+    19.46
+   ]
+  ]
+ },
+ {
+  "id": "05_mom",
+  "text": "Then your mom walks in.",
+  "start": 22.346,
+  "end": 23.762,
+  "pauses": []
+ },
+ {
+  "id": "06_mic",
+  "text": "The ref turns on his mic. Personal foul! Number sixty-nine! Mom's in the room!",
+  "start": 24.012,
+  "end": 29.976,
+  "pauses": [
+   [
+    25.35,
+    25.64
+   ],
+   [
+    28.22,
+    28.56
+   ]
+  ]
+ },
+ {
+  "id": "07_yards",
+  "text": "Fifteen yards, and loss of down.",
+  "start": 30.226,
+  "end": 32.483,
+  "pauses": []
+ },
+ {
+  "id": "08_up",
+  "text": "It never gets back up.",
+  "start": 32.733,
+  "end": 34.661,
+  "pauses": [
+   [
+    34.45,
+    34.64
+   ]
+  ]
+ }
+]
