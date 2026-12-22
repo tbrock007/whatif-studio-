@@ -1,0 +1,20 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.12,
+ "stability": 0.0,
+ "tts_text": {
+  "00a_intro": "[shouting] CLANK LEAGUE NEWS! [excited] This just in...",
+  "01_first": "[shouting] THE SIXERS ARE FIRST IN THE EAST! [laughing] their fans BOOED THEM ANYWAY!",
+  "02_spread": "[shouting] THEN THEY BOOED THE ANTHEM! [screaming] THEN A BABY! [whispering] then the sunrise.",
+  "03_noaa": "[screaming] THE BOO IS NOW A WEATHER SYSTEM! [hysterical] CATEGORY FIVE! [deadpan] NOAA named it Kevin.",
+  "04_2041": "[screaming] IN 2041 IT MADE LANDFALL ON A FOOTBALL FIELD! [hysterical] THE STEELERS AND RAVENS ARE STILL PLAYING!",
+  "05_whale": "[shouting] THE WHALE IN THE BOOTH BOOED BACK! [sobbing] she's better at it."
+ },
+ "takes": 2,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}
