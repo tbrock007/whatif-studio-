@@ -1,0 +1,89 @@
+[
+ {
+  "id": "00a_intro",
+  "text": "CLANK LEAGUE NEWS. This just in.",
+  "start": 0.2,
+  "end": 3.049,
+  "pauses": [
+   [
+    1.84,
+    2.29
+   ]
+  ]
+ },
+ {
+  "id": "01_first",
+  "text": "The Sixers are first in the East. Their fans booed them anyway.",
+  "start": 3.299,
+  "end": 7.542,
+  "pauses": []
+ },
+ {
+  "id": "02_spread",
+  "text": "Then they booed the anthem. Then a baby. Then the sunrise.",
+  "start": 7.792,
+  "end": 13.576,
+  "pauses": [
+   [
+    9.37,
+    9.88
+   ],
+   [
+    10.2,
+    10.57
+   ],
+   [
+    11.36,
+    11.83
+   ],
+   [
+    12.24,
+    12.48
+   ]
+  ]
+ },
+ {
+  "id": "03_noaa",
+  "text": "The boo is now a weather system. Category 5. NOAA named it Kevin.",
+  "start": 13.826,
+  "end": 19.039,
+  "pauses": [
+   [
+    16.04,
+    16.28
+   ],
+   [
+    17.17,
+    17.63
+   ]
+  ]
+ },
+ {
+  "id": "04_2041",
+  "text": "In 2041 it made landfall on a football field. The Steelers and Ravens are still playing.",
+  "start": 19.289,
+  "end": 24.935,
+  "pauses": [
+   [
+    20.36,
+    20.55
+   ],
+   [
+    22.59,
+    22.98
+   ]
+  ]
+ },
+ {
+  "id": "05_whale",
+  "text": "The whale in the booth booed back. She's better at it.",
+  "start": 25.185,
+  "end": 28.721,
+  "pauses": [
+   [
+    26.91,
+    27.41
+   ]
+  ]
+ }
+]
