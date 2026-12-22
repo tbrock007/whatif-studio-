@@ -82,6 +82,7 @@ KINDS.update({
     "six2":  dict(skin=(214, 164, 120), shirt=(0, 90, 170), pants=(0, 90, 170), sock=(200, 30, 50), shoe=(20, 20, 20)),
     "singer": dict(skin=(214, 164, 120), shirt=(200, 30, 50), pants=(30, 30, 40), sock=(30, 30, 30), shoe=(20, 20, 20), hair=(60, 40, 24)),
     "santa": dict(skin=(230, 180, 150), shirt=(200, 20, 30), pants=(200, 20, 30), sock=(20, 20, 20), shoe=(20, 20, 20), belly=True, santa=True),
+    "ann2":  dict(skin=(196, 150, 110), shirt=(110, 110, 120), pants=(110, 110, 120), sock=(30, 30, 30), shoe=(20, 20, 20), headset=True),
     "wife":  dict(skin=(214, 164, 120), shirt=(128, 72, 150), pants=(60, 70, 112), sock=(214, 164, 120), shoe=(60, 40, 40), hair=(64, 38, 24)),
 })
 SHADOWS = []

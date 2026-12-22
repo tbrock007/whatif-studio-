@@ -1,4 +1,4 @@
-"""ep71: Santa off waivers. Low-poly engine, Clank League News."""
+"""ep72: the booth breakup. Low-poly engine, Clank League News."""
 import math, os, sys, random
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -193,7 +193,7 @@ ALERTS = ["OT PLAY 4,812,003", "WHALE ON FIELD", "REF PREGNANT", "BLIMP ON FIRE"
           "DO NOT LOOK AT THE WHALE", "FLAG ON THE FLAG", "BREAKING: STILL TIED", "SEISMIC ACTIVITY", "OUT OF NACHOS",
           "TOUCHDOWN (NO)", "HE'S DOING THE NOISE AGAIN", "SNAP COUNT: YES", "REF #2 ALSO PREGNANT", "WHALE STATS: 0 TKL",
           "OVERTIME OVERTIME", "PLEASE LEAVE", "KICKOFF IN 2087", "MASCOT MISSING"]
-TICK = "  ///  SANTA: 1 DAY CONTRACT  ///  ELVES FILE GRIEVANCE  ///  REINDEER 0 FOR 4,812,003  ///  KEVIN THE STORM SPOTTED NEAR NORTH POLE  ///  OVERTIME ENTERS 15TH YEAR  ///  "
+TICK = "  ///  BOOTH ENTERS COUNSELING  ///  HEADSET HIRES A LAWYER  ///  WHALE SIGNS 10 YR DEAL  ///  REINDEER STILL 0 FOR EVERYTHING  ///  OVERTIME ENTERS 15TH YEAR  ///  "
 FA = ImageFont.truetype(FB, 54); FT = ImageFont.truetype(FB, 46)
 
 _TK = []
@@ -515,136 +515,99 @@ def sc_booback(t, lt_, u):
     return img
 
 
-def xlights(m, t, y=11.6, z=4.6, n=26):
-    for k in range(n):
-        c = [(255, 40, 40), (40, 255, 90), (255, 214, 20), (80, 160, 255)][(k + int(t * 4)) % 4]
-        w.sph(m, T(-16 + k * 1.28, y, z + 0.25 * math.sin(k * 0.9)), 0.13, c, flag=EMIT)
 
-def snow(img, t, n=60, seed=0):
-    out = img.copy(); r = random.Random(seed)
-    for k in range(n):
-        x = int((r.uniform(0, RW) + 30 * math.sin(t + k)) % RW); y = int((r.uniform(0, RH) + t * r.uniform(60, 140)) % RH)
-        cv2.circle(out, (x, y), r.randint(3, 6), (245, 245, 255), -1)
-    return out
+def booth2(m, ya=-1.2, yb=1.2, a=True, b=True, whale=False, wt=0.0, pose="reach", dz=0.0):
+    booth(m, announcer=False, whale=whale, wt=wt)
+    if a: w.person(m, "announcer", BX + 0.6, BY + ya, -math.pi / 2, 0, pose, z0=BZ - 0.5 + 0.05 + dz)
+    if b: w.person(m, "ann2", BX + 0.6, BY + yb, -math.pi / 2, 0, pose, z0=BZ - 0.5 + 0.05 + dz)
 
-def present(m, x, y, z, s, col, rot=0.0):
-    M = T(x, y, z) @ RZ(rot); cuboid(m, M, (s, s, s * 0.8), col, (0, 0, s * 0.4))
-    cuboid(m, M, (s * 1.02, s * 0.15, s * 0.82), (250, 230, 80), (0, 0, s * 0.4)); cuboid(m, M, (s * 0.15, s * 1.02, s * 0.82), (250, 230, 80), (0, 0, s * 0.4))
+def split_fx(img, g):
+    h, wd = img.shape[:2]; out = np.zeros_like(img); c = wd // 2
+    out[:, :c - g] = img[:, g:c]; out[:, c + g:] = img[:, c:wd - g]
+    im = Image.fromarray(out); d = ImageDraw.Draw(im)
+    pts = [(c - g + (18 if i % 2 else -18), i * h // 14) for i in range(15)]
+    d.line(pts, fill=(255, 214, 20), width=6); d.line([(x + 2 * g, y) for x, y in pts], fill=(255, 214, 20), width=6)
+    return np.asarray(im)
 
-def sack(m, M, full=True):
-    w.sph(m, M, (0.45, 0.4, 0.55 if full else 0.3), (150, 110, 60), (0, 0, 0.5))
-    if full:
-        for i, c in enumerate(((40, 160, 60), (60, 90, 220), (220, 40, 40))): present(m, -0.15 + i * 0.15, 0, 0.9 + 0.05 * i, 0.22, c, i)
-
-def sc_signed(t, lt_, u):
-    s0, e0 = span("01_signed"); ts = W("signed", s0, e0 - 1.5)
-    cam = Cam((2.2 - 1.2 * u, -3.5 + 0.8 * u, 2.0), (0, 2.5, 1.0), 48)
-    def act(m):
-        arena(m); xlights(m, t)
-        cuboid(m, T(0, 2.4, 0), (2.2, 0.9, 0.08), (110, 70, 40), (0, 0, 0.75)); cuboid(m, T(0, 2.4, 0), (2.0, 0.8, 0.75), (90, 56, 32), (0, 0, 0.37))
-        cuboid(m, T(0.1, 2.2, 0.8), (0.3, 0.4, 0.01), (250, 250, 240), (0, 0, 0))
-        w.person(m, "santa", 0, 3.1, math.pi, 0, "reach" if t > ts else "stand")
-        for i, (kd, x) in enumerate((("six", -1.6), ("six2", 1.6), ("six", -2.6), ("six2", 2.6))):
-            w.person(m, kd, x, 3.0 + 0.3 * (i % 2), math.pi, t * 6 + i, "up" if t > ts else "stand")
-        sack(m, T(-0.9, 3.0, 0))
-    img = render(cam, act, world=False, bg=((14, 14, 22), (40, 40, 56)), t=t)
-    if t > ts:
-        im = Image.fromarray(img); d = ImageDraw.Draw(im)
-        d.rounded_rectangle([RW - 470, 40, RW - 40, 190], 12, fill=(16, 16, 24), outline=(255, 214, 20), width=5)
-        d.text((RW - 255, 80), "CONTRACT", font=FBOO[0], fill=(255, 255, 255), anchor="mm"); d.text((RW - 255, 145), "1 DAY  $0", font=FBOO[1], fill=(255, 214, 20), anchor="mm")
-        img = np.asarray(im)
-    return snow(img, t, 25)
-
-def sc_cut(t, lt_, u):
-    s0, e0 = span("02_cut"); tc = W("cut", s0, s0 + 2.5); tp = W("presents", tc, e0 - 0.5)
-    if t < tc - 0.2:
-        cam = Cam((0.4, -3, 2.0), (0, 6, 1.6), 50)
-        img = render(cam, lambda m: (arena(m), xlights(m, t)), world=False, bg=((14, 14, 22), (40, 40, 56)), t=t)
-        im = Image.fromarray(img); d = ImageDraw.Draw(im); sc = max(0.05, min(1, (t - s0) / 0.25))
-        x0, y0 = RW // 2 - int(220 * sc), RH // 2 - int(240 * sc)
-        d.rectangle([x0, y0, RW - x0, RH - y0], fill=(250, 250, 245), outline=(20, 20, 20), width=6)
-        d.rectangle([x0, y0, RW - x0, y0 + int(110 * sc)], fill=(200, 20, 30))
-        if sc > 0.9:
-            d.text((RW // 2, y0 + 55), "DECEMBER", font=FBOO[1], fill=(255, 255, 255), anchor="mm")
-            d.text((RW // 2, RH // 2 + 50), "25", font=ImageFont.truetype(FB, 260), fill=(20, 20, 20), anchor="mm")
-            d.text((RW // 2, RH - y0 - 50), "PRACTICE 9AM", font=FBOO[0], fill=(200, 20, 30), anchor="mm")
-        return np.asarray(im)
-    p = min(1, (t - tc) / (e0 - tc + 0.3))
-    cam = Cam((3.0, -1.5, 1.8), (0, 4, 1.0), 50)
-    def act(m):
-        arena(m); xlights(m, t)
-        w.person(m, "santa", 1.8 - 4.5 * p, 3.0, -math.pi / 2, t * 9, "run")
-        sack(m, T(2.2 - 4.5 * p, 3.3, 0) @ RZ(t), full=t > tp - 0.2)
-        for i, (kd, x) in enumerate((("six", -1.0), ("six2", 0.2), ("six", 1.4))): w.person(m, kd, x, 5.0, math.pi, 0, "stand")
-        if t < tp - 0.2:
-            for i in range(6): present(m, -1.2 + i * 0.5, 4.2, 0, 0.28, [(40, 160, 60), (60, 90, 220), (220, 40, 40)][i % 3], i)
-    img = render(cam, act, world=False, bg=((14, 14, 22), (40, 40, 56)), t=t)
-    if t < tp:
-        im = Image.fromarray(img); d = ImageDraw.Draw(im)
-        d.text((RW // 2, 120), "RELEASED", font=FBOO[2], fill=(255, 60, 60), stroke_width=6, stroke_fill=(10, 10, 10), anchor="mm"); img = np.asarray(im)
+def sc_split(t, lt_, u):
+    s0, e0 = span("01_split"); tb = W("broke", s0, s0 + 1.5)
+    jumbo("PIT 13  BAL 13", "SUNDAY")
+    cam = Cam((BX - 1.7, BY - 0.2 * u, BZ + 1.9), (BX + 2.2, BY, BZ + 1.3), 58)
+    img = render(cam, lambda m: booth2(m), line=False, flash=4, t=t)
+    if t > tb: img = split_fx(img, int(min(90, (t - tb) * 260)))
     return img
 
-def sc_waivers(t, lt_, u):
-    jumbo("SANTA CLAIMED", "PIT 13  BAL 13   2041")
-    cam = Cam((3.5 - u, 35.0, 2.6), (0, 41.5, 1.0), 48)
+def sc_habit(t, lt_, u):
+    s0, e0 = span("02_habit"); tsu = W("sunday", s0, e0 - 0.4)
+    jumbo("PIT 13  BAL 13", "SUNDAY")
+    p = ease(min(1, max(0, (t - s0 - 0.8) / 2.2)))
+    cam = Cam((BX - 1.7, BY, BZ + 1.9), (BX + 2.2, BY, BZ + 1.3), 58)
+    img = render(cam, lambda m: booth2(m, -1.2 + 0.85 * p, 1.2 - 0.85 * p), line=False, flash=4, t=t)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    wk = 1 + int(max(0, t - tsu) * 18)
+    d.rounded_rectangle([RW - 300, 40, RW - 40, 270], 14, fill=(24, 24, 34), outline=(255, 214, 20), width=5)
+    d.rectangle([RW - 300, 40, RW - 40, 110], fill=(200, 20, 30))
+    d.text((RW - 170, 75), "SUNDAY", font=FBOO[0], fill=(255, 255, 255), anchor="mm")
+    d.text((RW - 170, 190), f"WK {wk}", font=FBOO[1], fill=(255, 255, 255), anchor="mm")
+    return np.asarray(im)
+
+def headset(m, M):
+    for sx in (-1, 1): w.sph(m, M, (0.06, 0.09, 0.09), (24, 24, 28), (sx * 0.14, 0, 0))
+    for k in range(9):
+        a = math.pi * k / 8; cuboid(m, M @ T(0.14 * math.cos(a), 0, 0.14 * math.sin(a)) @ RY(-a), (0.02, 0.04, 0.05), (40, 40, 46), (0, 0, 0))
+    cuboid(m, M @ T(0.14, 0.08, -0.05) @ RZ(0.5), (0.02, 0.18, 0.02), (40, 40, 46), (0, 0.09, 0))
+
+def sc_custody(t, lt_, u):
+    s0, e0 = span("03_custody"); tm = W("mondays", s0, s0 + 2.5); tth = W("thursday", tm, e0 - 0.3)
+    jumbo("PIT 13  BAL 13", "2041")
+    cam = Cam((BX + 0.5, BY - 0.6, BZ + 1.55), (BX + 1.4, BY, BZ + 1.2), 44)
+    img = render(cam, lambda m: (booth2(m, a=False, b=False), headset(m, T(BX + 1.4, BY, BZ + 1.13) @ RZ(t * 1.5))), line=False, flash=4, t=t)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    x0, y0, cw, ch = 70, 560, 125, 90
+    d.rectangle([x0 - 10, y0 - 70, x0 + 7 * cw + 10, y0 + 4 * ch + 10], fill=(24, 24, 34), outline=(255, 214, 20), width=5)
+    for i, dn in enumerate("MTWTFSS"): d.text((x0 + i * cw + cw // 2, y0 - 35), dn, font=FBOO[0], fill=(255, 255, 255), anchor="mm")
+    for r_ in range(4):
+        for c_ in range(7):
+            bx, by = x0 + c_ * cw, y0 + r_ * ch; fill, lab = None, ""
+            if c_ == 0 and t > tm: fill, lab = (0, 140, 80), "BUCK"
+            if c_ == 3 and r_ % 2 == 0 and t > tth: fill, lab = (230, 110, 20), "AIK"
+            d.rectangle([bx, by, bx + cw - 4, by + ch - 4], fill=fill or (50, 50, 64), outline=(90, 90, 110))
+            if lab: d.text((bx + cw // 2, by + ch // 2), lab, font=ImageFont.truetype(FB, 30), fill=(255, 255, 255), anchor="mm")
+    return np.asarray(im)
+
+def ringbox(m, M):
+    cuboid(m, M, (0.14, 0.14, 0.1), (160, 20, 30), (0, 0, 0)); cuboid(m, M @ T(0, 0.07, 0.05) @ RX(-0.9), (0.14, 0.02, 0.12), (160, 20, 30), (0, 0, 0.06))
+    w.sph(m, M, 0.035, (220, 240, 255), (0, 0, 0.08), EMIT)
+
+def sc_no(t, lt_, u):
+    s0, e0 = span("05_no"); tn = W("no", s0 + 1.0, e0 - 1.0); ttw = W("twice", tn, e0 - 0.3)
+    jumbo("PIT 13  BAL 13", "2041")
+    cam = Cam((BX - 1.7, BY - 2.5, BZ + 1.7), (BX + 0.6, BY + 0.6, BZ + 1.0), 60)
     def act(m):
-        lines_of_scrimmage(m, old=True)
-        w.person(m, "santa", 0.0, 42.6, math.pi, t * 2, "up")
-        sack(m, T(1.0, 42.4, 0))
-        r = random.Random(5)
-        for i in range(14): present(m, r.uniform(-3, 3), 43.2 + r.uniform(0, 1.6), 0, r.uniform(0.2, 0.4), r.choice([(40, 160, 60), (60, 90, 220), (220, 40, 40), (240, 240, 240)]), r.random() * 3)
-    return snow(render(cam, act, line=False, los=True, flash=8, t=t), t, 70, 2)
+        booth2(m, -0.6, -1.6, whale=True, wt=t, pose="reach", dz=-0.35)
+        for yy in (-0.35, -1.35): ringbox(m, T(BX + 0.95, BY + yy, BZ + 0.75))
+    img = render(cam, act, line=False, flash=4, t=t)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    if t > tn: d.text((RW * 0.62 + 6 * math.sin(t * 40), RH * 0.22), "NO", font=ImageFont.truetype(FB, 200), fill=(255, 60, 60), stroke_width=10, stroke_fill=(10, 10, 10), anchor="mm")
+    if t > ttw: d.text((RW * 0.38 + 6 * math.sin(t * 37), RH * 0.42), "NO", font=ImageFont.truetype(FB, 260), fill=(255, 214, 20), stroke_width=12, stroke_fill=(10, 10, 10), anchor="mm")
+    return np.asarray(im)
 
-def reindeer(m, M, ph):
-    S = M
-    w.sph(m, S, (0.28, 0.6, 0.3), (140, 96, 60), (0, 0, 1.0))                                     # body
-    w.sph(m, S, (0.2, 0.25, 0.16), (230, 220, 200), (0, -0.55, 0.95))                               # tail/rump
-    frus(m, S @ T(0, 0.55, 1.15) @ RX(-0.6), 0.1, 0.08, 0.4, (140, 96, 60), (0, 0, 0.2))
-    H = S @ T(0, 0.75, 1.5)
-    w.sph(m, H, (0.12, 0.22, 0.13), (140, 96, 60), (0, 0.05, 0))
-    w.sph(m, H, 0.05, (40, 26, 20), (0, 0.27, 0))                                                   # brown nose
-    for sx in (-1, 1):
-        w.sph(m, H, 0.025, (10, 10, 10), (sx * 0.08, 0.12, 0.05), EMIT)
-        for j in range(3): cuboid(m, H @ T(sx * 0.08, -0.05, 0.12) @ RY(sx * (0.4 + 0.25 * j)), (0.03, 0.03, 0.32 - 0.07 * j), (230, 210, 170), (0, 0, 0.16))
-    for i, (lx, ly) in enumerate(((-0.15, 0.4), (0.15, 0.4), (-0.15, -0.4), (0.15, -0.4))):
-        a = 0.6 * math.sin(ph + i * math.pi)
-        frus(m, S @ T(lx, ly, 0.8) @ RX(a), 0.05, 0.04, 0.8, (120, 80, 50), (0, 0, -0.4))
+def lift(f):
+    return lambda t, lt_, u: cv2.convertScaleAbs(f(t, lt_, u), alpha=1.4, beta=12)
 
-def frus(m, M, r0, r1, h, col, off=(0, 0, 0)): w.frus(m, M, r0, r1, h, col, off)
-
-def sc_kick(t, lt_, u):
-    s0, e0 = span("04_reindeer"); tm = W("missed", s0, e0 - 1.0)
-    jumbo("FG ATTEMPT", "REINDEER  0 FOR 4,812,003")
-    run = min(1, max(0, (t - s0) / max(0.5, tm - s0 - 0.2)))
-    kick = max(0, t - tm + 0.2)
-    cam = Cam((-1.2, 26.0, 2.4), (0, 40, 1.4), 50)
-    def act(m):
-        lines_of_scrimmage(m, old=True)
-        reindeer(m, T(-0.6, 30.0 + 2.2 * run, 0), t * 14 if run < 1 else 0)
-        if kick <= 0: w.football(m, T(0, 32.6, 0.15) @ RX(0.3), 2.2) if hasattr(w, "football") else None
-        else:
-            bx = 0 + 14 * kick; by = 32.6 + 6 * kick; bz = 0.15 + 9 * kick - 9 * kick * kick
-            if bz > 0: w.football(m, T(bx, by, bz) @ RX(kick * 20), 2.2)
-    img = snow(render(cam, act, line=False, los=False, flash=8, t=t), t, 50, 3)
-    if kick > 0.6:
-        im = Image.fromarray(img); d = ImageDraw.Draw(im)
-        d.text((RW // 2, RH // 3), "NO GOOD", font=FBOO[3], fill=(255, 60, 60), stroke_width=8, stroke_fill=(10, 10, 10), anchor="mm"); img = np.asarray(im)
-    return img
-
-SCENES = {"00a_intro": sc_intro, "01_signed": sc_signed, "02_cut": sc_cut, "03_waivers": sc_waivers, "04_reindeer": sc_kick}
+SCENES = {"00a_intro": sc_intro, "01_split": lift(sc_split), "02_habit": lift(sc_habit), "03_custody": sc_custody, "04_whale": lift(sc_whale), "05_no": lift(sc_no)}
 
 def hud(k, t, lt_, u):
-    if k == "02_cut":
-        s0, e0 = span(k); tc = W("cut", s0, s0 + 2.5)
-        return None, (["DEC 25", "PRACTICE"] if t < tc - 0.2 else ["SANTA", "RELEASED"]), (1,), True
-    H = {"00a_intro": (["BREAKING"], (0,), True), "01_signed": (["SIGNED", "SANTA (FA)"], (1,), True),
-         "03_waivers": (["2041", "CLAIMED"], (1,), True), "04_reindeer": (["KICKER", "0 FOR 4,812,003"], (1,), True)}
+    H = {"00a_intro": (["BREAKING"], (0,), True), "01_split": (["BOOTH", "SPLIT"], (1,), True),
+         "02_habit": (["SAME BOOTH", "EVERY SUNDAY"], (1,), True), "03_custody": (["HEADSET", "CUSTODY"], (1,), False),
+         "04_whale": (["2041", "NEW BOOTH"], (1,), True), "05_no": (["PROPOSAL", "DENIED"], (1,), True)}
     hd, hl, live = H[k]; return None, hd, hl, live
 
 
 
 
-def frame71(t):
+
+def frame72(t):
     k = px.which(t); s0 = SPANS[k][0]; lt_ = t - s0
     i = LINES.index(k); u = lt_ / max(0.1, nxt(k) - s0)
     sc = SCENES[k](t, lt_, u)
@@ -668,4 +631,4 @@ def frame71(t):
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for tt in sys.argv[3].split(","):
-        Image.fromarray(frame71(float(tt))).resize((360, 640), Image.LANCZOS).save(f"{out}/s_{float(tt):05.2f}.png")
+        Image.fromarray(frame72(float(tt))).resize((360, 640), Image.LANCZOS).save(f"{out}/s_{float(tt):05.2f}.png")

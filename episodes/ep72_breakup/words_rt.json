@@ -1,0 +1,362 @@
+[
+ {
+  "word": "CLANK",
+  "start": 0.2,
+  "end": 0.541
+ },
+ {
+  "word": "LEAGUE",
+  "start": 0.661,
+  "end": 0.962
+ },
+ {
+  "word": "NEWS.",
+  "start": 1.022,
+  "end": 1.4629999999999999
+ },
+ {
+  "word": "This",
+  "start": 2.0,
+  "end": 2.185
+ },
+ {
+  "word": "just",
+  "start": 2.286,
+  "end": 2.5260000000000002
+ },
+ {
+  "word": "in.",
+  "start": 2.607,
+  "end": 2.7470000000000003
+ },
+ {
+  "word": "Joe",
+  "start": 3.157,
+  "end": 3.378
+ },
+ {
+  "word": "Buck",
+  "start": 3.438,
+  "end": 3.6189999999999998
+ },
+ {
+  "word": "and",
+  "start": 3.659,
+  "end": 3.74
+ },
+ {
+  "word": "Troy",
+  "start": 3.7800000000000002,
+  "end": 4.001
+ },
+ {
+  "word": "Aikman",
+  "start": 4.0809999999999995,
+  "end": 4.3420000000000005
+ },
+ {
+  "word": "broke",
+  "start": 4.4030000000000005,
+  "end": 4.664
+ },
+ {
+  "word": "up.",
+  "start": 4.744,
+  "end": 4.885
+ },
+ {
+  "word": "Biggest",
+  "start": 5.307,
+  "end": 5.7490000000000006
+ },
+ {
+  "word": "split",
+  "start": 5.777,
+  "end": 6.09
+ },
+ {
+  "word": "in",
+  "start": 6.109999999999999,
+  "end": 6.170999999999999
+ },
+ {
+  "word": "sports",
+  "start": 6.2509999999999994,
+  "end": 6.572
+ },
+ {
+  "word": "TV",
+  "start": 6.6129999999999995,
+  "end": 6.793
+ },
+ {
+  "word": "history.",
+  "start": 6.974,
+  "end": 7.316000000000001
+ },
+ {
+  "word": "Nobody",
+  "start": 7.646,
+  "end": 8.007
+ },
+ {
+  "word": "told",
+  "start": 8.108,
+  "end": 8.469000000000001
+ },
+ {
+  "word": "them.",
+  "start": 8.529,
+  "end": 8.75
+ },
+ {
+  "word": "They",
+  "start": 9.312000000000001,
+  "end": 9.432
+ },
+ {
+  "word": "both",
+  "start": 9.512,
+  "end": 9.753
+ },
+ {
+  "word": "still",
+  "start": 9.813,
+  "end": 10.034
+ },
+ {
+  "word": "show",
+  "start": 10.094000000000001,
+  "end": 10.255
+ },
+ {
+  "word": "up",
+  "start": 10.335,
+  "end": 10.435
+ },
+ {
+  "word": "to",
+  "start": 10.495000000000001,
+  "end": 10.556000000000001
+ },
+ {
+  "word": "the",
+  "start": 10.596,
+  "end": 10.676
+ },
+ {
+  "word": "same",
+  "start": 10.736,
+  "end": 10.997
+ },
+ {
+  "word": "booth",
+  "start": 11.077,
+  "end": 11.358
+ },
+ {
+  "word": "every",
+  "start": 11.418,
+  "end": 11.639
+ },
+ {
+  "word": "Sunday.",
+  "start": 11.780000000000001,
+  "end": 12.221
+ },
+ {
+  "word": "They",
+  "start": 12.632,
+  "end": 12.752
+ },
+ {
+  "word": "split",
+  "start": 12.833,
+  "end": 13.093
+ },
+ {
+  "word": "custody",
+  "start": 13.153,
+  "end": 13.595
+ },
+ {
+  "word": "of",
+  "start": 13.675,
+  "end": 13.735
+ },
+ {
+  "word": "the",
+  "start": 13.775,
+  "end": 13.835
+ },
+ {
+  "word": "headset.",
+  "start": 13.875,
+  "end": 14.317
+ },
+ {
+  "word": "Buck",
+  "start": 15.692,
+  "end": 15.981
+ },
+ {
+  "word": "gets",
+  "start": 16.132,
+  "end": 16.402
+ },
+ {
+  "word": "Mondays.",
+  "start": 16.482,
+  "end": 16.984
+ },
+ {
+  "word": "Aikman",
+  "start": 17.432000000000002,
+  "end": 17.806
+ },
+ {
+  "word": "gets",
+  "start": 17.866,
+  "end": 18.047
+ },
+ {
+  "word": "every",
+  "start": 18.107,
+  "end": 18.307000000000002
+ },
+ {
+  "word": "other",
+  "start": 18.387,
+  "end": 18.548000000000002
+ },
+ {
+  "word": "Thursday.",
+  "start": 18.628,
+  "end": 19.17
+ },
+ {
+  "word": "In",
+  "start": 19.52,
+  "end": 19.62
+ },
+ {
+  "word": "2041",
+  "start": 19.64,
+  "end": 20.622
+ },
+ {
+  "word": "a",
+  "start": 20.86,
+  "end": 20.923000000000002
+ },
+ {
+  "word": "humpback",
+  "start": 20.983,
+  "end": 21.444
+ },
+ {
+  "word": "whale",
+  "start": 21.524,
+  "end": 21.825
+ },
+ {
+  "word": "took",
+  "start": 21.905,
+  "end": 22.065
+ },
+ {
+  "word": "the",
+  "start": 22.105,
+  "end": 22.185
+ },
+ {
+  "word": "seat.",
+  "start": 22.265,
+  "end": 22.486
+ },
+ {
+  "word": "She's",
+  "start": 22.98,
+  "end": 23.127
+ },
+ {
+  "word": "calling",
+  "start": 23.167,
+  "end": 23.428
+ },
+ {
+  "word": "the",
+  "start": 23.448,
+  "end": 23.508
+ },
+ {
+  "word": "Steelers",
+  "start": 23.548000000000002,
+  "end": 23.889
+ },
+ {
+  "word": "and",
+  "start": 23.929000000000002,
+  "end": 24.009
+ },
+ {
+  "word": "Ravens.",
+  "start": 24.029,
+  "end": 24.47
+ },
+ {
+  "word": "Still",
+  "start": 24.740000000000002,
+  "end": 25.051000000000002
+ },
+ {
+  "word": "tied.",
+  "start": 25.131,
+  "end": 25.572
+ },
+ {
+  "word": "They",
+  "start": 25.922,
+  "end": 26.043
+ },
+ {
+  "word": "both",
+  "start": 26.123,
+  "end": 26.324
+ },
+ {
+  "word": "proposed",
+  "start": 26.384,
+  "end": 26.886
+ },
+ {
+  "word": "to",
+  "start": 26.906,
+  "end": 26.967
+ },
+ {
+  "word": "her.",
+  "start": 27.027,
+  "end": 27.148
+ },
+ {
+  "word": "She",
+  "start": 27.732,
+  "end": 27.851
+ },
+ {
+  "word": "said",
+  "start": 27.951,
+  "end": 28.132
+ },
+ {
+  "word": "no.",
+  "start": 28.192,
+  "end": 28.293
+ },
+ {
+  "word": "Twice.",
+  "start": 29.042,
+  "end": 29.518
+ }
+]
