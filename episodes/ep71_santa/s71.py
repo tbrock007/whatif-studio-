@@ -1,4 +1,4 @@
-"""ep70: Sixers fans boo everything. Low-poly engine, Clank League News."""
+"""ep71: Santa off waivers. Low-poly engine, Clank League News."""
 import math, os, sys, random
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -193,7 +193,7 @@ ALERTS = ["OT PLAY 4,812,003", "WHALE ON FIELD", "REF PREGNANT", "BLIMP ON FIRE"
           "DO NOT LOOK AT THE WHALE", "FLAG ON THE FLAG", "BREAKING: STILL TIED", "SEISMIC ACTIVITY", "OUT OF NACHOS",
           "TOUCHDOWN (NO)", "HE'S DOING THE NOISE AGAIN", "SNAP COUNT: YES", "REF #2 ALSO PREGNANT", "WHALE STATS: 0 TKL",
           "OVERTIME OVERTIME", "PLEASE LEAVE", "KICKOFF IN 2087", "MASCOT MISSING"]
-TICK = "  ///  BOO ADVISORY IN EFFECT  ///  BABY RESPONDS: WAH  ///  SUN FILES COMPLAINT  ///  KEVIN NOW VISIBLE FROM SPACE  ///  OVERTIME ENTERS 15TH YEAR  ///  CELTICS BANNER SPOTTED IN STORM  ///  "
+TICK = "  ///  SANTA: 1 DAY CONTRACT  ///  ELVES FILE GRIEVANCE  ///  REINDEER 0 FOR 4,812,003  ///  KEVIN THE STORM SPOTTED NEAR NORTH POLE  ///  OVERTIME ENTERS 15TH YEAR  ///  "
 FA = ImageFont.truetype(FB, 54); FT = ImageFont.truetype(FB, 46)
 
 _TK = []
@@ -514,21 +514,137 @@ def sc_booback(t, lt_, u):
         img = np.asarray(im)
     return img
 
-SCENES = {"00a_intro": sc_intro, "01_first": sc_first, "02_spread": sc_spread, "03_noaa": sc_noaa, "04_2041": sc_land, "05_whale": sc_booback}
+
+def xlights(m, t, y=11.6, z=4.6, n=26):
+    for k in range(n):
+        c = [(255, 40, 40), (40, 255, 90), (255, 214, 20), (80, 160, 255)][(k + int(t * 4)) % 4]
+        w.sph(m, T(-16 + k * 1.28, y, z + 0.25 * math.sin(k * 0.9)), 0.13, c, flag=EMIT)
+
+def snow(img, t, n=60, seed=0):
+    out = img.copy(); r = random.Random(seed)
+    for k in range(n):
+        x = int((r.uniform(0, RW) + 30 * math.sin(t + k)) % RW); y = int((r.uniform(0, RH) + t * r.uniform(60, 140)) % RH)
+        cv2.circle(out, (x, y), r.randint(3, 6), (245, 245, 255), -1)
+    return out
+
+def present(m, x, y, z, s, col, rot=0.0):
+    M = T(x, y, z) @ RZ(rot); cuboid(m, M, (s, s, s * 0.8), col, (0, 0, s * 0.4))
+    cuboid(m, M, (s * 1.02, s * 0.15, s * 0.82), (250, 230, 80), (0, 0, s * 0.4)); cuboid(m, M, (s * 0.15, s * 1.02, s * 0.82), (250, 230, 80), (0, 0, s * 0.4))
+
+def sack(m, M, full=True):
+    w.sph(m, M, (0.45, 0.4, 0.55 if full else 0.3), (150, 110, 60), (0, 0, 0.5))
+    if full:
+        for i, c in enumerate(((40, 160, 60), (60, 90, 220), (220, 40, 40))): present(m, -0.15 + i * 0.15, 0, 0.9 + 0.05 * i, 0.22, c, i)
+
+def sc_signed(t, lt_, u):
+    s0, e0 = span("01_signed"); ts = W("signed", s0, e0 - 1.5)
+    cam = Cam((2.2 - 1.2 * u, -3.5 + 0.8 * u, 2.0), (0, 2.5, 1.0), 48)
+    def act(m):
+        arena(m); xlights(m, t)
+        cuboid(m, T(0, 2.4, 0), (2.2, 0.9, 0.08), (110, 70, 40), (0, 0, 0.75)); cuboid(m, T(0, 2.4, 0), (2.0, 0.8, 0.75), (90, 56, 32), (0, 0, 0.37))
+        cuboid(m, T(0.1, 2.2, 0.8), (0.3, 0.4, 0.01), (250, 250, 240), (0, 0, 0))
+        w.person(m, "santa", 0, 3.1, math.pi, 0, "reach" if t > ts else "stand")
+        for i, (kd, x) in enumerate((("six", -1.6), ("six2", 1.6), ("six", -2.6), ("six2", 2.6))):
+            w.person(m, kd, x, 3.0 + 0.3 * (i % 2), math.pi, t * 6 + i, "up" if t > ts else "stand")
+        sack(m, T(-0.9, 3.0, 0))
+    img = render(cam, act, world=False, bg=((14, 14, 22), (40, 40, 56)), t=t)
+    if t > ts:
+        im = Image.fromarray(img); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([RW - 470, 40, RW - 40, 190], 12, fill=(16, 16, 24), outline=(255, 214, 20), width=5)
+        d.text((RW - 255, 80), "CONTRACT", font=FBOO[0], fill=(255, 255, 255), anchor="mm"); d.text((RW - 255, 145), "1 DAY  $0", font=FBOO[1], fill=(255, 214, 20), anchor="mm")
+        img = np.asarray(im)
+    return snow(img, t, 25)
+
+def sc_cut(t, lt_, u):
+    s0, e0 = span("02_cut"); tc = W("cut", s0, s0 + 2.5); tp = W("presents", tc, e0 - 0.5)
+    if t < tc - 0.2:
+        cam = Cam((0.4, -3, 2.0), (0, 6, 1.6), 50)
+        img = render(cam, lambda m: (arena(m), xlights(m, t)), world=False, bg=((14, 14, 22), (40, 40, 56)), t=t)
+        im = Image.fromarray(img); d = ImageDraw.Draw(im); sc = max(0.05, min(1, (t - s0) / 0.25))
+        x0, y0 = RW // 2 - int(220 * sc), RH // 2 - int(240 * sc)
+        d.rectangle([x0, y0, RW - x0, RH - y0], fill=(250, 250, 245), outline=(20, 20, 20), width=6)
+        d.rectangle([x0, y0, RW - x0, y0 + int(110 * sc)], fill=(200, 20, 30))
+        if sc > 0.9:
+            d.text((RW // 2, y0 + 55), "DECEMBER", font=FBOO[1], fill=(255, 255, 255), anchor="mm")
+            d.text((RW // 2, RH // 2 + 50), "25", font=ImageFont.truetype(FB, 260), fill=(20, 20, 20), anchor="mm")
+            d.text((RW // 2, RH - y0 - 50), "PRACTICE 9AM", font=FBOO[0], fill=(200, 20, 30), anchor="mm")
+        return np.asarray(im)
+    p = min(1, (t - tc) / (e0 - tc + 0.3))
+    cam = Cam((3.0, -1.5, 1.8), (0, 4, 1.0), 50)
+    def act(m):
+        arena(m); xlights(m, t)
+        w.person(m, "santa", 1.8 - 4.5 * p, 3.0, -math.pi / 2, t * 9, "run")
+        sack(m, T(2.2 - 4.5 * p, 3.3, 0) @ RZ(t), full=t > tp - 0.2)
+        for i, (kd, x) in enumerate((("six", -1.0), ("six2", 0.2), ("six", 1.4))): w.person(m, kd, x, 5.0, math.pi, 0, "stand")
+        if t < tp - 0.2:
+            for i in range(6): present(m, -1.2 + i * 0.5, 4.2, 0, 0.28, [(40, 160, 60), (60, 90, 220), (220, 40, 40)][i % 3], i)
+    img = render(cam, act, world=False, bg=((14, 14, 22), (40, 40, 56)), t=t)
+    if t < tp:
+        im = Image.fromarray(img); d = ImageDraw.Draw(im)
+        d.text((RW // 2, 120), "RELEASED", font=FBOO[2], fill=(255, 60, 60), stroke_width=6, stroke_fill=(10, 10, 10), anchor="mm"); img = np.asarray(im)
+    return img
+
+def sc_waivers(t, lt_, u):
+    jumbo("SANTA CLAIMED", "PIT 13  BAL 13   2041")
+    cam = Cam((3.5 - u, 35.0, 2.6), (0, 41.5, 1.0), 48)
+    def act(m):
+        lines_of_scrimmage(m, old=True)
+        w.person(m, "santa", 0.0, 42.6, math.pi, t * 2, "up")
+        sack(m, T(1.0, 42.4, 0))
+        r = random.Random(5)
+        for i in range(14): present(m, r.uniform(-3, 3), 43.2 + r.uniform(0, 1.6), 0, r.uniform(0.2, 0.4), r.choice([(40, 160, 60), (60, 90, 220), (220, 40, 40), (240, 240, 240)]), r.random() * 3)
+    return snow(render(cam, act, line=False, los=True, flash=8, t=t), t, 70, 2)
+
+def reindeer(m, M, ph):
+    S = M
+    w.sph(m, S, (0.28, 0.6, 0.3), (140, 96, 60), (0, 0, 1.0))                                     # body
+    w.sph(m, S, (0.2, 0.25, 0.16), (230, 220, 200), (0, -0.55, 0.95))                               # tail/rump
+    frus(m, S @ T(0, 0.55, 1.15) @ RX(-0.6), 0.1, 0.08, 0.4, (140, 96, 60), (0, 0, 0.2))
+    H = S @ T(0, 0.75, 1.5)
+    w.sph(m, H, (0.12, 0.22, 0.13), (140, 96, 60), (0, 0.05, 0))
+    w.sph(m, H, 0.05, (40, 26, 20), (0, 0.27, 0))                                                   # brown nose
+    for sx in (-1, 1):
+        w.sph(m, H, 0.025, (10, 10, 10), (sx * 0.08, 0.12, 0.05), EMIT)
+        for j in range(3): cuboid(m, H @ T(sx * 0.08, -0.05, 0.12) @ RY(sx * (0.4 + 0.25 * j)), (0.03, 0.03, 0.32 - 0.07 * j), (230, 210, 170), (0, 0, 0.16))
+    for i, (lx, ly) in enumerate(((-0.15, 0.4), (0.15, 0.4), (-0.15, -0.4), (0.15, -0.4))):
+        a = 0.6 * math.sin(ph + i * math.pi)
+        frus(m, S @ T(lx, ly, 0.8) @ RX(a), 0.05, 0.04, 0.8, (120, 80, 50), (0, 0, -0.4))
+
+def frus(m, M, r0, r1, h, col, off=(0, 0, 0)): w.frus(m, M, r0, r1, h, col, off)
+
+def sc_kick(t, lt_, u):
+    s0, e0 = span("04_reindeer"); tm = W("missed", s0, e0 - 1.0)
+    jumbo("FG ATTEMPT", "REINDEER  0 FOR 4,812,003")
+    run = min(1, max(0, (t - s0) / max(0.5, tm - s0 - 0.2)))
+    kick = max(0, t - tm + 0.2)
+    cam = Cam((-1.2, 26.0, 2.4), (0, 40, 1.4), 50)
+    def act(m):
+        lines_of_scrimmage(m, old=True)
+        reindeer(m, T(-0.6, 30.0 + 2.2 * run, 0), t * 14 if run < 1 else 0)
+        if kick <= 0: w.football(m, T(0, 32.6, 0.15) @ RX(0.3), 2.2) if hasattr(w, "football") else None
+        else:
+            bx = 0 + 14 * kick; by = 32.6 + 6 * kick; bz = 0.15 + 9 * kick - 9 * kick * kick
+            if bz > 0: w.football(m, T(bx, by, bz) @ RX(kick * 20), 2.2)
+    img = snow(render(cam, act, line=False, los=False, flash=8, t=t), t, 50, 3)
+    if kick > 0.6:
+        im = Image.fromarray(img); d = ImageDraw.Draw(im)
+        d.text((RW // 2, RH // 3), "NO GOOD", font=FBOO[3], fill=(255, 60, 60), stroke_width=8, stroke_fill=(10, 10, 10), anchor="mm"); img = np.asarray(im)
+    return img
+
+SCENES = {"00a_intro": sc_intro, "01_signed": sc_signed, "02_cut": sc_cut, "03_waivers": sc_waivers, "04_reindeer": sc_kick}
 
 def hud(k, t, lt_, u):
-    if k == "02_spread":
-        s0, e0 = span(k); tba = W("baby", s0, s0 + 2.0); tsu = W("sunrise", tba, e0 - 0.4)
-        tgt = "THE ANTHEM" if t < tba - 0.3 else ("A BABY" if t < tsu - 0.3 else "THE SUN")
-        return None, ["NOW BOOING", tgt], (1,), True
-    H = {"00a_intro": (["BREAKING"], (0,), True), "01_first": (["1ST IN EAST", "BOOED"], (1,), True),
-         "03_noaa": (["WEATHER", "ALERT"], (0, 1), False), "04_2041": (["2041", "LANDFALL"], (1,), True),
-         "05_whale": (["THE BOOTH", "BOOS BACK"], (1,), True)}
+    if k == "02_cut":
+        s0, e0 = span(k); tc = W("cut", s0, s0 + 2.5)
+        return None, (["DEC 25", "PRACTICE"] if t < tc - 0.2 else ["SANTA", "RELEASED"]), (1,), True
+    H = {"00a_intro": (["BREAKING"], (0,), True), "01_signed": (["SIGNED", "SANTA (FA)"], (1,), True),
+         "03_waivers": (["2041", "CLAIMED"], (1,), True), "04_reindeer": (["KICKER", "0 FOR 4,812,003"], (1,), True)}
     hd, hl, live = H[k]; return None, hd, hl, live
 
 
 
-def frame70(t):
+
+def frame71(t):
     k = px.which(t); s0 = SPANS[k][0]; lt_ = t - s0
     i = LINES.index(k); u = lt_ / max(0.1, nxt(k) - s0)
     sc = SCENES[k](t, lt_, u)
@@ -552,4 +668,4 @@ def frame70(t):
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for tt in sys.argv[3].split(","):
-        Image.fromarray(frame70(float(tt))).resize((360, 640), Image.LANCZOS).save(f"{out}/s_{float(tt):05.2f}.png")
+        Image.fromarray(frame71(float(tt))).resize((360, 640), Image.LANCZOS).save(f"{out}/s_{float(tt):05.2f}.png")
