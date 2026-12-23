@@ -1,0 +1,392 @@
+[
+ {
+  "word": "CLANK",
+  "start": 0.22,
+  "end": 0.681
+ },
+ {
+  "word": "LEAGUE",
+  "start": 0.8899999999999999,
+  "end": 1.383
+ },
+ {
+  "word": "NEWS.",
+  "start": 1.424,
+  "end": 1.9649999999999999
+ },
+ {
+  "word": "This",
+  "start": 2.366,
+  "end": 2.567
+ },
+ {
+  "word": "just",
+  "start": 2.6670000000000003,
+  "end": 2.9480000000000004
+ },
+ {
+  "word": "in.",
+  "start": 3.048,
+  "end": 3.249
+ },
+ {
+  "word": "Tommy",
+  "start": 3.6689999999999996,
+  "end": 3.9
+ },
+ {
+  "word": "DeVito",
+  "start": 3.96,
+  "end": 4.281
+ },
+ {
+  "word": "beat",
+  "start": 4.502,
+  "end": 4.643
+ },
+ {
+  "word": "the",
+  "start": 4.683,
+  "end": 4.743
+ },
+ {
+  "word": "Chiefs",
+  "start": 4.804,
+  "end": 5.085
+ },
+ {
+  "word": "with",
+  "start": 5.145,
+  "end": 5.265
+ },
+ {
+  "word": "eight",
+  "start": 5.329,
+  "end": 5.526
+ },
+ {
+  "word": "seconds",
+  "start": 5.647,
+  "end": 6.008
+ },
+ {
+  "word": "left.",
+  "start": 6.089,
+  "end": 6.33
+ },
+ {
+  "word": "Kansas",
+  "start": 6.771,
+  "end": 7.093
+ },
+ {
+  "word": "City",
+  "start": 7.133,
+  "end": 7.314
+ },
+ {
+  "word": "hired",
+  "start": 7.433999999999999,
+  "end": 7.675
+ },
+ {
+  "word": "the",
+  "start": 7.694999999999999,
+  "end": 7.7749999999999995
+ },
+ {
+  "word": "horse's",
+  "start": 7.835999999999999,
+  "end": 8.197
+ },
+ {
+  "word": "lawyer.",
+  "start": 8.277000000000001,
+  "end": 8.559000000000001
+ },
+ {
+  "word": "The",
+  "start": 8.849,
+  "end": 8.929
+ },
+ {
+  "word": "Celtics",
+  "start": 8.969,
+  "end": 9.371
+ },
+ {
+  "word": "G",
+  "start": 9.411,
+  "end": 9.431000000000001
+ },
+ {
+  "word": "League",
+  "start": 9.612,
+  "end": 9.873000000000001
+ },
+ {
+  "word": "team",
+  "start": 9.893,
+  "end": 10.134
+ },
+ {
+  "word": "won",
+  "start": 10.214,
+  "end": 10.375
+ },
+ {
+  "word": "its",
+  "start": 10.435,
+  "end": 10.535
+ },
+ {
+  "word": "tournament",
+  "start": 10.615,
+  "end": 11.017
+ },
+ {
+  "word": "too.",
+  "start": 11.077,
+  "end": 11.298
+ },
+ {
+  "word": "Two",
+  "start": 12.189,
+  "end": 12.502
+ },
+ {
+  "word": "banners.",
+  "start": 12.623000000000001,
+  "end": 13.044
+ },
+ {
+  "word": "Both",
+  "start": 13.325,
+  "end": 13.586
+ },
+ {
+  "word": "headed",
+  "start": 13.626000000000001,
+  "end": 13.867
+ },
+ {
+  "word": "for",
+  "start": 13.887,
+  "end": 13.988
+ },
+ {
+  "word": "the",
+  "start": 14.008,
+  "end": 14.088000000000001
+ },
+ {
+  "word": "ocean.",
+  "start": 14.168,
+  "end": 14.449
+ },
+ {
+  "word": "Cooper",
+  "start": 14.84,
+  "end": 15.101
+ },
+ {
+  "word": "Flagg",
+  "start": 15.141,
+  "end": 15.482000000000001
+ },
+ {
+  "word": "turned",
+  "start": 15.563,
+  "end": 15.824
+ },
+ {
+  "word": "twenty",
+  "start": 15.884,
+  "end": 16.145
+ },
+ {
+  "word": "and",
+  "start": 16.37,
+  "end": 16.486
+ },
+ {
+  "word": "dropped",
+  "start": 16.526,
+  "end": 16.767
+ },
+ {
+  "word": "twenty",
+  "start": 16.868000000000002,
+  "end": 17.108
+ },
+ {
+  "word": "nine",
+  "start": 17.169,
+  "end": 17.55
+ },
+ {
+  "word": "on",
+  "start": 17.61,
+  "end": 17.671
+ },
+ {
+  "word": "the",
+  "start": 17.691,
+  "end": 17.771
+ },
+ {
+  "word": "Warriors.",
+  "start": 17.811,
+  "end": 18.293
+ },
+ {
+  "word": "The",
+  "start": 18.835,
+  "end": 18.915
+ },
+ {
+  "word": "Warriors",
+  "start": 18.955,
+  "end": 19.417
+ },
+ {
+  "word": "asked",
+  "start": 19.537,
+  "end": 19.758
+ },
+ {
+  "word": "to",
+  "start": 19.778,
+  "end": 19.838
+ },
+ {
+  "word": "see",
+  "start": 19.899,
+  "end": 20.039
+ },
+ {
+  "word": "ID.",
+  "start": 20.22,
+  "end": 20.32
+ },
+ {
+  "word": "Weather.",
+  "start": 20.791,
+  "end": 21.072
+ },
+ {
+  "word": "Christmas",
+  "start": 21.453,
+  "end": 21.874000000000002
+ },
+ {
+  "word": "Day",
+  "start": 21.934,
+  "end": 22.114
+ },
+ {
+  "word": "in",
+  "start": 22.254,
+  "end": 22.335
+ },
+ {
+  "word": "Denver.",
+  "start": 22.415,
+  "end": 22.756
+ },
+ {
+  "word": "One",
+  "start": 23.261000000000003,
+  "end": 23.558
+ },
+ {
+  "word": "hundred",
+  "start": 23.698,
+  "end": 23.999000000000002
+ },
+ {
+  "word": "percent",
+  "start": 24.019000000000002,
+  "end": 24.359
+ },
+ {
+  "word": "chance",
+  "start": 24.400000000000002,
+  "end": 24.8
+ },
+ {
+  "word": "Santa",
+  "start": 24.921,
+  "end": 25.302
+ },
+ {
+  "word": "gets",
+  "start": 25.402,
+  "end": 25.642000000000003
+ },
+ {
+  "word": "cut",
+  "start": 25.703000000000003,
+  "end": 25.963
+ },
+ {
+  "word": "again.",
+  "start": 26.141000000000002,
+  "end": 26.585
+ },
+ {
+  "word": "That's",
+  "start": 26.955,
+  "end": 27.195999999999998
+ },
+ {
+  "word": "the",
+  "start": 27.235999999999997,
+  "end": 27.316
+ },
+ {
+  "word": "news.",
+  "start": 27.355999999999998,
+  "end": 27.737
+ },
+ {
+  "word": "Back",
+  "start": 28.278,
+  "end": 28.458
+ },
+ {
+  "word": "to",
+  "start": 28.499,
+  "end": 28.558999999999997
+ },
+ {
+  "word": "you",
+  "start": 28.619,
+  "end": 28.698999999999998
+ },
+ {
+  "word": "in",
+  "start": 28.819,
+  "end": 28.858999999999998
+ },
+ {
+  "word": "2041.",
+  "start": 28.878999999999998,
+  "end": 29.801
+ },
+ {
+  "word": "It's",
+  "start": 30.365,
+  "end": 30.563
+ },
+ {
+  "word": "still",
+  "start": 30.622999999999998,
+  "end": 30.884
+ },
+ {
+  "word": "tied.",
+  "start": 30.994999999999997,
+  "end": 31.445
+ }
+]

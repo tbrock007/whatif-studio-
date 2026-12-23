@@ -829,10 +829,11 @@ def st_card(t, k, a, u, t0):
     jumbo(*(a.get("jumbo", ["CLANK LEAGUE", "NEWS"])))
     cam = Cam((0, 66 + 14 * u, 24), (0, 121, 28.5), 50)
     img = render(cam, lambda m: lines_of_scrimmage(m), line=False, los=True, flash=0, t=t)
-    im = Image.fromarray(img); d = ImageDraw.Draw(im); ls = a.get("lines", ["BREAKING"])
-    sc = min(1.0, (t - t0) / 0.15)
+    ls = a.get("lines", ["BREAKING"]); sc = min(1.0, (t - t0) / 0.15)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im, "RGBA")
+    y0 = int(RH * 0.5); d.rounded_rectangle([40, y0, RW - 40, y0 + 90 + 95 * len(ls)], 18, fill=(10, 12, 24, 235), outline=(255, 214, 20, 255), width=6)
     for i, ln in enumerate(ls):
-        d.text((RW // 2, int(RH * (0.3 + 0.17 * i))), ln, font=ImageFont.truetype(FB, int((110 if i == 0 else 70) * sc) + 1), fill=(255, 214, 20) if i == 0 else (255, 255, 255), stroke_width=7, stroke_fill=(10, 10, 10), anchor="mm")
+        d.text((RW // 2, y0 + 80 + 95 * i), ln, font=ImageFont.truetype(FB, int((84 if i == 0 else 56) * sc) + 1), fill=(255, 214, 20) if i == 0 else (255, 255, 255), anchor="mm")
     return np.asarray(im)
 
 STAGES = {"truck": st_truck, "podium": st_podium, "therapy": st_therapy, "arena_boo": st_arena_boo, "radar": st_radar, "booth": st_booth, "field2041": st_field2041, "card": st_card}
