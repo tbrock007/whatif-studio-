@@ -1,0 +1,20 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.12,
+ "stability": 0.0,
+ "tts_text": {
+  "00a_intro": "[shouting] CLANK LEAGUE NEWS! [excited] This just in...",
+  "01_giannis": "[shouting] GIANNIS GOT TRADED TO MIAMI! [laughing] MILWAUKEE SHIPPED THE LAKE DOWN TO KEEP HIM COMPANY!",
+  "02_lebron": "[shouting] LEBRON WAS RANKED FIFTY NINTH ATHLETE OF THE YEAR! [screaming] SIXTIETH WAS A HORSE! [deadpan] the horse is appealing.",
+  "03_wemby": "[shouting] WEMBY MISSED TWO FREE THROWS AND APOLOGIZED TO THE RIM! [whispering] the rim is now in therapy.",
+  "04_weather": "[shouting] WEATHER! [screaming] HURRICANE KEVIN IS BACK! [hysterical] CATEGORY FIVE BOO!",
+  "05_signoff": "[calm] that's the news. [shouting] BACK TO YOU IN 2041! [sobbing] it's still tied."
+ },
+ "takes": 2,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}
