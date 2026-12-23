@@ -1,0 +1,105 @@
+[
+ {
+  "id": "00_eve",
+  "text": "Christmas Eve. You're a ham. Spiral cut. Honey glazed. Twenty two pounds of raw talent.",
+  "start": 0.2,
+  "end": 5.505,
+  "pauses": []
+ },
+ {
+  "id": "01_oven",
+  "text": "Grandma opens the oven. You fucking run.",
+  "start": 5.755,
+  "end": 9.26,
+  "pauses": [
+   [
+    7.01,
+    7.43
+   ]
+  ]
+ },
+ {
+  "id": "02_road",
+  "text": "Out the doggy door. Down the interstate. Six hundred miles to Green Bay.",
+  "start": 9.51,
+  "end": 14.732,
+  "pauses": [
+   [
+    10.51,
+    11.02
+   ],
+   [
+    12.06,
+    12.57
+   ],
+   [
+    13.72,
+    13.9
+   ]
+  ]
+ },
+ {
+  "id": "03_tryout",
+  "text": "Packers tryouts. You're covered in pineapple. The scouts are drooling. Literally.",
+  "start": 14.982,
+  "end": 20.413,
+  "pauses": [
+   [
+    15.99,
+    16.34
+   ],
+   [
+    17.6,
+    17.94
+   ],
+   [
+    19.45,
+    19.97
+   ]
+  ]
+ },
+ {
+  "id": "04_forty",
+  "text": "Forty yard dash. Four point three. You leave a trail of glaze. A scout licks it.",
+  "start": 20.663,
+  "end": 26.041,
+  "pauses": [
+   [
+    21.73,
+    22.02
+   ],
+   [
+    24.72,
+    24.94
+   ]
+  ]
+ },
+ {
+  "id": "05_fork",
+  "text": "Then a man in a Bears coat pulls up. He's holding a fork.",
+  "start": 26.291,
+  "end": 29.936,
+  "pauses": [
+   [
+    28.08,
+    28.58
+   ]
+  ]
+ },
+ {
+  "id": "06_vote",
+  "text": "Does Ham sign with the Packers, or get eaten by the Bears? Comment. Part two depends on you.",
+  "start": 30.186,
+  "end": 36.35,
+  "pauses": [
+   [
+    33.49,
+    33.8
+   ],
+   [
+    34.28,
+    34.52
+   ]
+  ]
+ }
+]
