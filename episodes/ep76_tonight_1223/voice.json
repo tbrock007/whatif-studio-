@@ -1,0 +1,20 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.12,
+ "stability": 0.0,
+ "takes": 2,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3",
+ "tts_text": {
+  "00a_intro": "[shouting] CLANK LEAGUE NEWS! [excited] This just in...",
+  "01_s1": "[shouting] THE FALCONS BENCHED ANDY DALTON TWO DAYS AFTER A WIN! [screaming] DANIEL JONES IS STARTER NUMBER FOUR! [deadpan] santa is warming up.",
+  "02_s2": "[shouting] MARK SCHEIFELE PLAYED HIS THOUSANDTH GAME AND WON IT IN A SHOOTOUT! [laughing] HURRICANE KEVIN BOOED ANYWAY! [whispering] out of habit.",
+  "03_s3": "[shouting] THE PISTONS MADE TWENTY THREES IN OKLAHOMA CITY! [sobbing] THE RIM HAS ENTERED THERAPY!",
+  "04_weather": "[shouting] WEATHER! CHRISTMAS DAY IN BOSTON! [screaming] HEAVY BANNER FALL OVER THE HARBOR! [deadpan] small boats stay home.",
+  "05_signoff": "[calm] that's the news. [shouting] BACK TO YOU IN 2041! [sobbing] it's still tied."
+ }
+}

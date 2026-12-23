@@ -1,0 +1,114 @@
+{
+ "ep": "ep76_tonight_1223",
+ "ticker": "  ///  CLANK LEAGUE NEWS TONIGHT  ///  FALCONS QB ROOM ADDS A WAITLIST  ///  OKC RIM STABLE BUT SHAKEN  ///  KEVIN BOOS A MILESTONE  ///  BOSTON HARBOR CLOSED FOR BANNERS  ///  2041: STILL TIED  ///  ",
+ "hot": [
+  "falcons",
+  "dalton",
+  "jones",
+  "four",
+  "santa",
+  "scheifele",
+  "thousandth",
+  "shootout",
+  "kevin",
+  "habit",
+  "pistons",
+  "twenty",
+  "threes",
+  "therapy",
+  "christmas",
+  "banner",
+  "harbor"
+ ],
+ "stories": [
+  {
+   "text": "The Falcons benched Andy Dalton two days after a win. Daniel Jones is starter number four. Santa is warming up.",
+   "tts": "[shouting] THE FALCONS BENCHED ANDY DALTON TWO DAYS AFTER A WIN! [screaming] DANIEL JONES IS STARTER NUMBER FOUR! [deadpan] santa is warming up.",
+   "desk": [
+    "QB CHANGE",
+    "ATL QB #4"
+   ],
+   "hud": [
+    "DEPTH",
+    "CHART"
+   ],
+   "stage": "podium",
+   "args": {
+    "board": [
+     "DALTON: WON",
+     "DALTON: BENCHED",
+     "QB #4: JONES",
+     "QB #5: SANTA"
+    ],
+    "hi": 3
+   },
+   "pop": {
+    "word": "Santa",
+    "text": "QB #5",
+    "color": [
+     255,
+     60,
+     60
+    ]
+   }
+  },
+  {
+   "text": "Mark Scheifele played his thousandth game and won it in a shootout. Hurricane Kevin booed anyway. Out of habit.",
+   "tts": "[shouting] MARK SCHEIFELE PLAYED HIS THOUSANDTH GAME AND WON IT IN A SHOOTOUT! [laughing] HURRICANE KEVIN BOOED ANYWAY! [whispering] out of habit.",
+   "desk": [
+    "GAME 1000",
+    "WPG 3  NSH 2"
+   ],
+   "hud": [
+    "GAME",
+    "1000"
+   ],
+   "stage": "arena_boo",
+   "args": {
+    "sign": "GAME 1000"
+   },
+   "pop": {
+    "word": "habit",
+    "text": "BOO 1000"
+   }
+  },
+  {
+   "text": "The Pistons made twenty threes in Oklahoma City. The rim has entered therapy.",
+   "tts": "[shouting] THE PISTONS MADE TWENTY THREES IN OKLAHOMA CITY! [sobbing] THE RIM HAS ENTERED THERAPY!",
+   "desk": [
+    "20 THREES",
+    "DET 127  OKC 117"
+   ],
+   "hud": [
+    "SPLASH",
+    "ALERT"
+   ],
+   "stage": "therapy",
+   "args": {
+    "card": [
+     "PATIENT: THE RIM",
+     "twenty. in one night."
+    ]
+   },
+   "pop": {
+    "word": "therapy",
+    "text": "20 THREES",
+    "color": [
+     120,
+     220,
+     255
+    ]
+   }
+  }
+ ],
+ "weather": {
+  "text": "Weather. Christmas Day in Boston. Heavy banner fall over the harbor. Small boats stay home.",
+  "tts": "[shouting] WEATHER! CHRISTMAS DAY IN BOSTON! [screaming] HEAVY BANNER FALL OVER THE HARBOR! [deadpan] small boats stay home.",
+  "args": {
+   "title": "XMAS DAY",
+   "sub": "BOSTON: 90% BANNERS",
+   "name": "BANNER",
+   "glyph": "BAN"
+  }
+ }
+}
