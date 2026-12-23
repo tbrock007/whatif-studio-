@@ -106,9 +106,9 @@
   "tts": "[shouting] WEATHER! CHRISTMAS DAY IN BOSTON! [screaming] HEAVY BANNER FALL OVER THE HARBOR! [deadpan] small boats stay home.",
   "args": {
    "title": "XMAS DAY",
-   "sub": "BOSTON: 90% BANNERS",
+   "sub": "BOS: 90% BANNERS",
    "name": "BANNER",
-   "glyph": "BAN"
+   "glyph": "FLAG"
   }
  }
 }

@@ -1,0 +1,94 @@
+[
+ {
+  "id": "00a_intro",
+  "text": "CLANK LEAGUE NEWS. This just in.",
+  "start": 0.2,
+  "end": 2.831,
+  "pauses": [
+   [
+    1.59,
+    1.96
+   ]
+  ]
+ },
+ {
+  "id": "01_s1",
+  "text": "The Falcons benched Andy Dalton two days after a win. Daniel Jones is starter number four. Santa is warming up.",
+  "start": 3.081,
+  "end": 10.604,
+  "pauses": [
+   [
+    6.1,
+    6.61
+   ],
+   [
+    8.83,
+    9.35
+   ]
+  ]
+ },
+ {
+  "id": "02_s2",
+  "text": "Mark Scheifele played his thousandth game and won it in a shootout. Hurricane Kevin booed anyway. Out of habit.",
+  "start": 10.854,
+  "end": 18.251,
+  "pauses": [
+   [
+    14.47,
+    14.88
+   ],
+   [
+    17.04,
+    17.5
+   ]
+  ]
+ },
+ {
+  "id": "03_s3",
+  "text": "The Pistons made twenty threes in Oklahoma City. The rim has entered therapy.",
+  "start": 18.501,
+  "end": 24.422,
+  "pauses": [
+   [
+    21.44,
+    21.95
+   ]
+  ]
+ },
+ {
+  "id": "04_weather",
+  "text": "Weather. Christmas Day in Boston. Heavy banner fall over the harbor. Small boats stay home.",
+  "start": 24.672,
+  "end": 31.338,
+  "pauses": [
+   [
+    25.15,
+    25.34
+   ],
+   [
+    26.95,
+    27.4
+   ],
+   [
+    29.55,
+    30.07
+   ]
+  ]
+ },
+ {
+  "id": "05_signoff",
+  "text": "That's the news. Back to you in 2041. It's still tied.",
+  "start": 31.588,
+  "end": 36.086,
+  "pauses": [
+   [
+    32.4,
+    32.86
+   ],
+   [
+    34.38,
+    34.91
+   ]
+  ]
+ }
+]
