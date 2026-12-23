@@ -1,4 +1,4 @@
-"""ep72: the booth breakup. Low-poly engine, Clank League News."""
+"""ep73: Clank League News Tonight, anchor desk format."""
 import math, os, sys, random
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -193,7 +193,7 @@ ALERTS = ["OT PLAY 4,812,003", "WHALE ON FIELD", "REF PREGNANT", "BLIMP ON FIRE"
           "DO NOT LOOK AT THE WHALE", "FLAG ON THE FLAG", "BREAKING: STILL TIED", "SEISMIC ACTIVITY", "OUT OF NACHOS",
           "TOUCHDOWN (NO)", "HE'S DOING THE NOISE AGAIN", "SNAP COUNT: YES", "REF #2 ALSO PREGNANT", "WHALE STATS: 0 TKL",
           "OVERTIME OVERTIME", "PLEASE LEAVE", "KICKOFF IN 2087", "MASCOT MISSING"]
-TICK = "  ///  BOOTH ENTERS COUNSELING  ///  HEADSET HIRES A LAWYER  ///  WHALE SIGNS 10 YR DEAL  ///  REINDEER STILL 0 FOR EVERYTHING  ///  OVERTIME ENTERS 15TH YEAR  ///  "
+TICK = "  ///  CLANK LEAGUE NEWS TONIGHT  ///  LAKE MISSING IN WISCONSIN  ///  HORSE RETAINS LAWYER  ///  RIM MAKING PROGRESS  ///  KEVIN UPGRADED  ///  2041: STILL TIED  ///  "
 FA = ImageFont.truetype(FB, 54); FT = ImageFont.truetype(FB, 46)
 
 _TK = []
@@ -466,7 +466,7 @@ def sc_spread(t, lt_, u):
     return boos(img, t, n=9, y0=RH * 0.55, y1=RH, seed=4)
 
 def sc_noaa(t, lt_, u):
-    s0, e0 = span("03_noaa"); tk = W("kevin", s0, e0 - 0.5)
+    s0, e0 = span("04_weather"); tk = W("kevin", s0, e0 - 0.5)
     im = Image.new("RGB", (RW, RH), (14, 40, 90)); d = ImageDraw.Draw(im)
     for gx in range(0, RW, 60): d.line([(gx, 0), (gx, RH)], fill=(24, 54, 110), width=2)
     for gy in range(0, RH, 60): d.line([(0, gy), (RW, gy)], fill=(24, 54, 110), width=2)
@@ -592,22 +592,143 @@ def sc_no(t, lt_, u):
     if t > ttw: d.text((RW * 0.38 + 6 * math.sin(t * 37), RH * 0.42), "NO", font=ImageFont.truetype(FB, 260), fill=(255, 214, 20), stroke_width=12, stroke_fill=(10, 10, 10), anchor="mm")
     return np.asarray(im)
 
-def lift(f):
-    return lambda t, lt_, u: cv2.convertScaleAbs(f(t, lt_, u), alpha=1.4, beta=12)
 
-SCENES = {"00a_intro": sc_intro, "01_split": lift(sc_split), "02_habit": lift(sc_habit), "03_custody": sc_custody, "04_whale": lift(sc_whale), "05_no": lift(sc_no)}
+def desk_set(m, t):
+    m.quad([(-12, 6, -2), (12, 6, -2), (12, 6, 10), (-12, 6, 10)], (16, 30, 70), (0, -1, 0))
+    r = random.Random(2)
+    for k in range(16):
+        x = -9 + k * 1.2; h = r.uniform(1.5, 5)
+        cuboid(m, T(x, 5.8, 0), (1.0, 0.2, h), (24, 40, 90), (0, 0, h / 2))
+        for j in range(int(h / 0.6)):
+            if r.random() < 0.5: w.sph(m, T(x + r.uniform(-0.3, 0.3), 5.65, 0.4 + j * 0.6), 0.06, (255, 220, 120), flag=EMIT)
+    m.quad([(-12, -6, 0), (12, -6, 0), (12, 6, 0), (-12, 6, 0)], (30, 30, 40), (0, 0, 1))
+    cuboid(m, T(0, 0.6, 0), (3.4, 0.9, 0.9), (190, 30, 40), (0, 0, 0.45)); cuboid(m, T(0, 0.6, 0.9), (3.6, 1.1, 0.08), (230, 230, 235), (0, 0, 0))
+    cuboid(m, T(0, 0.14, 0.45), (3.0, 0.02, 0.4), (255, 214, 20), (0, 0, 0), EMIT)
+    w.person(m, "anchor", 0, 1.3, math.pi, 0, "stand", z0=-0.35)
+    cuboid(m, T(0.5, 0.5, 0.95), (0.3, 0.4, 0.01), (250, 250, 250), (0, 0, 0))
+
+def desk_shot(t, label, sub, u):
+    cam = Cam((0.6 - 0.4 * u, -3.2 + 0.4 * u, 1.55), (0, 1.3, 1.35), 40)
+    img = render(cam, lambda m: desk_set(m, t), world=False, bg=((10, 14, 30), (20, 30, 60)), t=t)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([RW - 430, 60, RW - 40, 330], 14, fill=(14, 18, 34), outline=(255, 214, 20), width=6)
+    d.text((RW - 235, 150), label, font=FBOO[1], fill=(255, 214, 20), anchor="mm")
+    d.text((RW - 235, 250), sub, font=FBOO[0], fill=(255, 255, 255), anchor="mm")
+    d.rectangle([0, RH - 150, RW, RH - 60], fill=(190, 30, 40)); d.rectangle([0, RH - 60, RW, RH], fill=(14, 18, 34))
+    d.text((30, RH - 105), "CLANK LEAGUE NEWS TONIGHT", font=FBOO[0], fill=(255, 255, 255), anchor="lm")
+    return np.asarray(im)
+
+def phase(k, frac=0.4, mn=1.2):
+    s0, e0 = span(k); return s0 + max(mn, (e0 - s0) * frac)
+
+def truck(m, x):
+    cuboid(m, T(x + 3.2, 0, 0.6), (1.6, 2.2, 1.8), (220, 220, 230), (0, 0, 0.9))
+    cuboid(m, T(x + 3.9, 0, 1.6), (0.1, 1.9, 0.7), (120, 180, 230), (0, 0, 0), EMIT)
+    cuboid(m, T(x, 0, 0.6), (5.2, 2.4, 0.3), (60, 60, 70), (0, 0, 0.15))
+    for xx in (x - 1.8, x + 0.6, x + 3.2):
+        for yy in (-1.2, 1.2): w.sph(m, T(xx, yy, 0.45), (0.45, 0.2, 0.45), (20, 20, 22))
+    cuboid(m, T(x, 0, 1.2), (5.0, 2.3, 0.6), (40, 120, 200), (0, 0, 0))                 # the lake
+    cuboid(m, T(x - 0.6, 0.2, 1.65), (0.6, 0.2, 0.15), (240, 240, 240), (0, 0, 0))
+    m.tri([(x - 0.6, 0.2, 1.75), (x - 0.2, 0.2, 1.75), (x - 0.6, 0.2, 2.6)], (250, 250, 250), (0, -1, 0)) if hasattr(m, "tri") else cuboid(m, T(x - 0.5, 0.2, 2.1), (0.05, 0.05, 0.8), (200, 200, 200), (0, 0, 0))
+    cuboid(m, T(x + 1.4, -0.4, 1.6) @ RZ(0.4), (0.8, 0.5, 0.35), (250, 200, 60), (0, 0, 0))                # cheese
+
+def sc_giannis(t, lt_, u):
+    pt = phase("01_giannis")
+    if t < pt: return desk_shot(t, "TRADE", "MIL -> MIA", u)
+    x = (t - pt) * 9 - 6
+    cam = Cam((x - 7, -9, 4.5), (x + 1, 0, 1.2), 48)
+    def act(m):
+        m.quad([(-200, -40, 0), (200, -40, 0), (200, 40, 0), (-200, 40, 0)], (70, 110, 60), (0, 0, 1))
+        m.quad([(-200, -3, 0.01), (200, -3, 0.01), (200, 3, 0.01), (-200, 3, 0.01)], (44, 44, 50), (0, 0, 1))
+        for k in range(-20, 40): cuboid(m, T(k * 4.0, -0.0, 0.02), (1.8, 0.15, 0.01), (240, 220, 80), (0, 0, 0))
+        r = random.Random(1)
+        for k in range(30):
+            px_, py = r.uniform(-30, 90), r.choice([-1, 1]) * r.uniform(6, 20)
+            cuboid(m, T(px_, py, 0), (0.3, 0.3, 3.2), (120, 90, 60), (0, 0, 1.6)); w.sph(m, T(px_, py, 3.3), (1.4, 1.4, 0.4), (40, 140, 60))
+        truck(m, x)
+    img = render(cam, act, world=False, bg=((120, 190, 255), (230, 240, 255)), t=t)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([60, 140, 520, 320], 14, fill=(0, 110, 60), outline=(255, 255, 255), width=6)
+    d.text((290, 195), "MIAMI", font=FBOO[1], fill=(255, 255, 255), anchor="mm"); d.text((290, 270), "1,400 MI", font=FBOO[0], fill=(255, 255, 255), anchor="mm")
+    return np.asarray(im)
+
+def horse(m, M, ph=0.0):
+    w.sph(m, M, (0.3, 0.75, 0.34), (120, 72, 40), (0, 0, 1.15))
+    frus = w.frus
+    frus(m, M @ T(0, 0.65, 1.35) @ RX(-0.7), 0.13, 0.1, 0.55, (120, 72, 40), (0, 0, 0.27))
+    H = M @ T(0, 1.05, 1.75)
+    w.sph(m, H, (0.13, 0.32, 0.15), (120, 72, 40), (0, 0.1, -0.05))
+    for k in range(5): w.sph(m, H, 0.06, (30, 20, 14), (0, -0.25 - 0.08 * k, 0.05 - 0.09 * k))
+    for sx in (-1, 1): w.sph(m, H, 0.03, (10, 10, 10), (sx * 0.1, 0.12, 0.06), EMIT)
+    w.sph(m, M, (0.06, 0.06, 0.4), (30, 20, 14), (0, -0.8, 1.0))
+    for i, (lx, ly) in enumerate(((-0.17, 0.5), (0.17, 0.5), (-0.17, -0.5), (0.17, -0.5))):
+        frus(m, M @ T(lx, ly, 0.95) @ RX(0.25 * math.sin(ph + i * math.pi)), 0.07, 0.05, 0.95, (110, 66, 36), (0, 0, -0.47))
+
+def sc_lebron(t, lt_, u):
+    pt = phase("02_lebron"); s0, e0 = span("02_lebron"); ta = W("appealing", s0 + 1.5, e0 - 0.4)
+    if t < pt: return desk_shot(t, "RANKINGS", "ATHLETES 2026", u)
+    cam = Cam((0.8, -5.2, 2.0), (0, 0.5, 1.4), 44)
+    def act(m):
+        m.quad([(-20, -20, 0), (20, -20, 0), (20, 20, 0), (-20, 20, 0)], (40, 40, 50), (0, 0, 1))
+        m.quad([(-12, 6, -2), (12, 6, -2), (12, 6, 10), (-12, 6, 10)], (20, 24, 40), (0, -1, 0))
+        cuboid(m, T(0, 0.5, 0), (1.6, 1.4, 0.5), (200, 200, 210), (0, 0, 0.25))
+        horse(m, T(0, 0.5, 0.5) @ RZ(math.pi / 2 - 0.25), t * 2)
+        if t > ta - 0.2: cuboid(m, T(0.5, -0.4, 1.3) @ RX(0.3), (0.4, 0.02, 0.55), (250, 250, 245), (0, 0, 0))
+    img = render(cam, act, world=False, bg=((14, 14, 22), (40, 40, 56)), t=t)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([40, 50, 560, 330], 14, fill=(14, 18, 34), outline=(255, 214, 20), width=5)
+    for i, (n, nm) in enumerate((("58.", "SOMEBODY"), ("59.", "LEBRON JAMES"), ("60.", "A HORSE"))):
+        d.text((70, 100 + i * 80), f"{n} {nm}", font=FBOO[0], fill=(255, 214, 20) if i == 2 else (255, 255, 255))
+    if t > ta - 0.2: d.text((RW * 0.66, RH * 0.33), "APPEAL", font=FBOO[2], fill=(255, 60, 60), stroke_width=6, stroke_fill=(10, 10, 10), anchor="mm")
+    return np.asarray(im)
+
+def chair(m, x, y, yaw):
+    M = T(x, y, 0) @ RZ(yaw)
+    cuboid(m, M, (0.6, 0.6, 0.1), (120, 40, 40), (0, 0, 0.45)); cuboid(m, M, (0.6, 0.1, 0.7), (120, 40, 40), (0, -0.3, 0.8))
+    for sx in (-0.25, 0.25):
+        for sy in (-0.25, 0.25): cuboid(m, M, (0.05, 0.05, 0.45), (30, 30, 30), (sx, sy, 0.22))
+
+def sc_wemby(t, lt_, u):
+    pt = phase("03_wemby"); s0, e0 = span("03_wemby"); tth = W("therapy", s0 + 1.5, e0 - 0.3)
+    if t < pt: return desk_shot(t, "FREE THROWS", "0 FOR 2", u)
+    cam = Cam((-4.4, 5.6, 1.9), (0, 7.6, 2.2), 56)
+    def act(m):
+        gym(m, crowd=False)
+        chair(m, -1.2, 6.2, -0.9); w.person(m, "doc", -1.2, 6.2, math.pi - 0.9 + math.pi, 0, "sit") 
+        cuboid(m, T(-0.9, 6.0, 1.0) @ RZ(0.6), (0.25, 0.03, 0.35), (200, 160, 100), (0, 0, 0))
+    img = render(cam, act, world=False, bg=((14, 14, 22), (40, 40, 56)), t=t)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    if t > tth - 0.2:
+        d.rounded_rectangle([RW - 470, 60, RW - 40, 230], 14, fill=(14, 18, 34), outline=(120, 220, 255), width=5)
+        d.text((RW - 255, 110), "SESSION 1", font=FBOO[0], fill=(120, 220, 255), anchor="mm"); d.text((RW - 255, 180), "\"it's not your fault\"", font=ImageFont.truetype(FB, 34), fill=(255, 255, 255), anchor="mm")
+    return np.asarray(im)
+
+def sc_weather(t, lt_, u):
+    pt = phase("04_weather", 0.25, 0.9)
+    if t < pt: return desk_shot(t, "WEATHER", "SEVERE", u)
+    return sc_noaa(t, lt_, u)
+
+def sc_signoff(t, lt_, u):
+    s0, e0 = span("05_signoff"); tb = W("back", s0 + 0.5, s0 + 1.5)
+    if t < tb: return desk_shot(t, "GOODNIGHT", "", u)
+    jumbo("PIT 13  BAL 13", "2041  STILL TIED")
+    cam = Cam((7, 32 + 2 * u, 2.6), (0, 42, 2.6), 54)
+    return render(cam, lambda m: lines_of_scrimmage(m, old=True), line=False, los=True, flash=8, t=t)
+
+SCENES = {"00a_intro": sc_intro, "01_giannis": sc_giannis, "02_lebron": sc_lebron, "03_wemby": sc_wemby, "04_weather": sc_weather, "05_signoff": sc_signoff}
 
 def hud(k, t, lt_, u):
-    H = {"00a_intro": (["BREAKING"], (0,), True), "01_split": (["BOOTH", "SPLIT"], (1,), True),
-         "02_habit": (["SAME BOOTH", "EVERY SUNDAY"], (1,), True), "03_custody": (["HEADSET", "CUSTODY"], (1,), False),
-         "04_whale": (["2041", "NEW BOOTH"], (1,), True), "05_no": (["PROPOSAL", "DENIED"], (1,), True)}
+    H = {"00a_intro": (["TONIGHT"], (0,), True), "01_giannis": (["TRADE", "WIRE"], (1,), True),
+         "02_lebron": (["TOP 60", "ATHLETES"], (1,), True), "03_wemby": (["NBA", "RECOVERY"], (1,), True),
+         "04_weather": (["SPORTS", "WEATHER"], (1,), False), "05_signoff": (["THAT'S", "THE NEWS"], (1,), True)}
     hd, hl, live = H[k]; return None, hd, hl, live
 
 
 
 
 
-def frame72(t):
+
+def frame73(t):
     k = px.which(t); s0 = SPANS[k][0]; lt_ = t - s0
     i = LINES.index(k); u = lt_ / max(0.1, nxt(k) - s0)
     sc = SCENES[k](t, lt_, u)
@@ -631,4 +752,4 @@ def frame72(t):
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for tt in sys.argv[3].split(","):
-        Image.fromarray(frame72(float(tt))).resize((360, 640), Image.LANCZOS).save(f"{out}/s_{float(tt):05.2f}.png")
+        Image.fromarray(frame73(float(tt))).resize((360, 640), Image.LANCZOS).save(f"{out}/s_{float(tt):05.2f}.png")

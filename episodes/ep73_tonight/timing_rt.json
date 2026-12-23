@@ -1,0 +1,94 @@
+[
+ {
+  "id": "00a_intro",
+  "text": "CLANK LEAGUE NEWS. This just in.",
+  "start": 0.2,
+  "end": 2.691,
+  "pauses": [
+   [
+    1.47,
+    1.84
+   ]
+  ]
+ },
+ {
+  "id": "01_giannis",
+  "text": "Giannis got traded to Miami. Milwaukee shipped the lake down to keep him company.",
+  "start": 2.941,
+  "end": 7.787,
+  "pauses": [
+   [
+    4.54,
+    4.83
+   ]
+  ]
+ },
+ {
+  "id": "02_lebron",
+  "text": "LeBron was ranked fifty ninth athlete of the year. Sixtieth was a horse. The horse is appealing.",
+  "start": 8.037,
+  "end": 13.956,
+  "pauses": [
+   [
+    10.66,
+    11.16
+   ],
+   [
+    12.59,
+    13.06
+   ]
+  ]
+ },
+ {
+  "id": "03_wemby",
+  "text": "Wemby missed two free throws and apologized to the rim. The rim is now in therapy.",
+  "start": 14.206,
+  "end": 19.277,
+  "pauses": [
+   [
+    17.4,
+    17.91
+   ]
+  ]
+ },
+ {
+  "id": "04_weather",
+  "text": "Weather. Hurricane Kevin is back. Category five boo.",
+  "start": 19.527,
+  "end": 24.537,
+  "pauses": [
+   [
+    20.1,
+    20.45
+   ],
+   [
+    21.8,
+    22.31
+   ],
+   [
+    23.53,
+    23.84
+   ]
+  ]
+ },
+ {
+  "id": "05_signoff",
+  "text": "That's the news. Back to you in 2041. It's still tied.",
+  "start": 24.787,
+  "end": 29.976,
+  "pauses": [
+   [
+    25.62,
+    26.08
+   ],
+   [
+    27.63,
+    28.15
+   ],
+   [
+    28.99,
+    29.24
+   ]
+  ]
+ }
+]

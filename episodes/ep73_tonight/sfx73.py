@@ -1,7 +1,7 @@
 import os, sys, subprocess
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import px, s72
+import px, s73
 SR = 44100; N = int((px.TOTAL + 0.3) * SR); out = np.zeros(N, np.float32); rng = np.random.default_rng(7)
 S = px.SPANS; tt = np.arange(N) / SR
 def put(t, s):
@@ -28,22 +28,26 @@ mus = np.frombuffer(m, np.float32).copy(); mus = mus / (np.sqrt((mus ** 2).mean(
 mus = np.resize(mus, N); e = np.ones(N, np.float32); e[tt < 0.3] = tt[tt < 0.3] / 0.3; out += mus * e
 for w in (px.WORDS or []): put(w["start"], sine(1400, 0.02, 0.01))
 for k, f in enumerate((523, 659, 784, 1046)): put(0.15 + k * 0.09, env(sine(f, 0.18, 0.06)))
-def mp3(p, vol):
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
-    x = np.frombuffer(r, np.float32).copy(); return x / (np.abs(x).max() + 1e-6) * vol
 def thud(vol): return sine(70, 0.35, vol, 40) * np.exp(-np.arange(int(0.35 * SR)) / SR * 12)
-s1, e1 = S["01_split"]; tb = s72.W("broke", s1, s1 + 1.5)
-put(tb, noise(0.6, 0.5, 6, 1)); put(tb, sine(2400, 0.4, 0.05, 600))                                    # glass crack
-s2, e2 = S["02_habit"]; tsu = s72.W("sunday", s2, e2 - 0.4)
-for k in range(int((S["03_custody"][0] - tsu) * 18)): put(tsu + k / 18, noise(0.03, 0.2, 80, 2))       # calendar flips
-s3, e3 = S["03_custody"]; tm = s72.W("mondays", s3, s3 + 2.5); tth = s72.W("thursday", tm, e3 - 0.3)
-for k in range(4): put(tm + k * 0.07, thud(0.25))
-for k in range(2): put(tth + k * 0.1, thud(0.3))
-s4, e4 = S["04_whale"]
-put(s4 + 0.2, mp3(os.path.join(px.EP, "..", "ep68_bellow", "sfx", "whalecall.mp3"), 0.5)); put(s4, noise(e4 - s4, 0.06, 0.0, 30))
-s5, e5 = S["05_no"]; tn = s72.W("no", s5 + 1.0, e5 - 1.0); ttw = s72.W("twice", tn, e5 - 0.3)
-put(tn, thud(0.7)); put(tn, sine(900, 0.25, 0.08, 200))
-put(ttw, thud(0.9)); put(ttw, sine(1200, 0.35, 0.1, 150))
+def whoosh(t0): put(t0 - 0.15, noise(0.3, 0.25, 6, 40) * np.linspace(0, 1, int(0.3 * SR)))
+def sting(t0):
+    for k, f in enumerate((784, 988, 1175)): put(t0 + k * 0.06, env(sine(f, 0.16, 0.05)))
+for k in ("01_giannis", "02_lebron", "03_wemby"): pt = s73.phase(k); whoosh(pt); sting(S[k][0])
+pt = s73.phase("04_weather", 0.25, 0.9); whoosh(pt); sting(S["04_weather"][0])
+g0 = s73.phase("01_giannis"); put(g0, noise(S["02_lebron"][0] - g0, 0.05, 0.0, 200) + 0.0)
+put(g0 + 0.4, env(sine(220, 0.5, 0.06) + sine(277, 0.5, 0.05), 0.02)); put(g0 + 1.1, env(sine(220, 0.7, 0.06) + sine(277, 0.7, 0.05), 0.02))   # horn
+l0 = s73.phase("02_lebron")
+t_ = np.arange(int(1.0 * SR)) / SR; neigh = np.sin(2 * np.pi * np.cumsum(900 + 500 * np.sin(2 * np.pi * 9 * t_) * np.exp(-t_ * 2) - 300 * t_) / SR) * 0.06 * np.exp(-t_ * 1.5)
+put(l0 + 0.3, neigh.astype(np.float32))
+ta = s73.W("appealing", S["02_lebron"][0] + 1.5, S["02_lebron"][1] - 0.4); put(ta - 0.1, thud(0.6))           # gavel
+w0 = s73.phase("03_wemby")
+for k, f in enumerate((262, 330, 392, 330)): put(w0 + 0.2 + k * 0.5, env(sine(f, 0.9, 0.03) * np.exp(-np.arange(int(0.9 * SR)) / SR * 3)))
+x0 = pt
+for k in range(3): put(x0 + 0.05 + k * 0.3, env(sine(960, 0.2, 0.05)))
+put(x0, noise(S["04_weather"][1] - x0 + 0.3, 0.07, 0.0, 300))
+s5, e5 = S["05_signoff"]; tb = s73.W("back", s5 + 0.5, s5 + 1.5)
+for k, f in enumerate((523, 659, 784, 1046, 784)): put(s5 + 0.1 + k * 0.12, env(sine(f, 0.2, 0.05)))
+put(tb, noise(e5 - tb + 0.5, 0.07, 0.0, 30))
 out = np.clip(out, -0.95, 0.95)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", f"{px.EP}/sfx.wav"], input=out.tobytes(), check=True)
 print("sfx ok")
