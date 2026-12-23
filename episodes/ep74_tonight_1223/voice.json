@@ -1,0 +1,20 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.12,
+ "stability": 0.0,
+ "takes": 2,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3",
+ "tts_text": {
+  "00a_intro": "[shouting] CLANK LEAGUE NEWS! [excited] This just in...",
+  "01_s1": "[shouting] TOMMY DEVITO BEAT THE CHIEFS WITH EIGHT SECONDS LEFT! [deadpan] kansas city hired the horse's lawyer.",
+  "02_s2": "[shouting] THE CELTICS G LEAGUE TEAM WON ITS TOURNAMENT TOO! [laughing] TWO BANNERS! [screaming] BOTH HEADED FOR THE OCEAN!",
+  "03_s3": "[shouting] COOPER FLAGG TURNED TWENTY AND DROPPED TWENTY NINE ON THE WARRIORS! [whispering] the warriors asked to see ID.",
+  "04_weather": "[shouting] WEATHER! CHRISTMAS DAY IN DENVER! [screaming] ONE HUNDRED PERCENT CHANCE SANTA GETS CUT AGAIN!",
+  "05_signoff": "[calm] that's the news. [shouting] BACK TO YOU IN 2041! [sobbing] it's still tied."
+ }
+}
