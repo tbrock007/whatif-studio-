@@ -11,6 +11,8 @@ Keep callbacks light: at most one per episode, and every story must still work f
 ## Aired What If (posted before the nightly started)
 - ep74_tie: the Steelers and Ravens had to keep playing until somebody won. 13-13 forever. Day nine they sleep on the 50 and the kicker grows a beard. Netflix picks it up ("are you still watching?"), then cancels it. The two teams have a kid together named Thirteen. Year forty: Thirteen lines up for the game-winning kick and it gets BLOCKED. Still 13-13.
 
+- ep77_santanfl (morning of 2026-12-24): Santa plays for the Broncos on Christmas Day. Parks the sleigh on the 50, sacks the QB with a bag of toys, the reindeer get flagged for holding (all eight, 15 yards per reindeer), the ref's naughty list on replay has everybody on it including the ref, Santa ejects himself and leaves coal in every locker. "Santa says he's coming back next year. Nobody fucking asked."
+
 ## E01 (2026-12-23)
 - Kansas City hired a lawyer to fight the Patriots loss. The lawyer is a horse, standing on a podium.
 - The Celtics G League team won too: two banners, both headed for the ocean on a truck.
