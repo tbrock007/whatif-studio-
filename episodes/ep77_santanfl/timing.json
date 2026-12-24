@@ -1,0 +1,87 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if Santa had to play in the NFL on Christmas Day?",
+  "start": 0.2,
+  "end": 3.406,
+  "pauses": []
+ },
+ {
+  "id": "01_signed",
+  "text": "The Broncos sign him on Christmas Eve. He parks the sleigh on the fifty yard line.",
+  "start": 3.656,
+  "end": 8.882,
+  "pauses": []
+ },
+ {
+  "id": "02_snap",
+  "text": "First snap. He comes down the A gap like it's a chimney. Sacks the quarterback with a bag of toys!",
+  "start": 9.132,
+  "end": 15.279,
+  "pauses": [
+   [
+    9.86,
+    10.04
+   ]
+  ]
+ },
+ {
+  "id": "03_reindeer",
+  "text": "The reindeer play offensive line. Holding! All eight of them! Fifteen yards per reindeer!",
+  "start": 15.529,
+  "end": 22.168,
+  "pauses": [
+   [
+    17.46,
+    17.85
+   ],
+   [
+    18.47,
+    18.69
+   ],
+   [
+    19.79,
+    20.05
+   ]
+  ]
+ },
+ {
+  "id": "04_list",
+  "text": "The ref checks the naughty list on replay. Everybody's on it. Even the ref.",
+  "start": 22.418,
+  "end": 27.347,
+  "pauses": [
+   [
+    24.62,
+    24.97
+   ],
+   [
+    26.08,
+    26.45
+   ]
+  ]
+ },
+ {
+  "id": "05_coal",
+  "text": "So Santa ejects himself. Leaves coal in every single locker on the way out!",
+  "start": 27.597,
+  "end": 33.266,
+  "pauses": []
+ },
+ {
+  "id": "06_end",
+  "text": "Broncos lose. Santa says he's coming back next year. Nobody fucking asked.",
+  "start": 33.516,
+  "end": 38.318,
+  "pauses": [
+   [
+    34.39,
+    34.74
+   ],
+   [
+    36.78,
+    36.98
+   ]
+  ]
+ }
+]
