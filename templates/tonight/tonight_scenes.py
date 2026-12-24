@@ -728,7 +728,7 @@ def pop_fx(img, t, k, pop):
     sc = min(1.0, (t - tw + 0.05) / 0.1)
     im = Image.fromarray(img); d = ImageDraw.Draw(im)
     f = ImageFont.truetype(FB, int(70 + 80 * sc))
-    d.text((RW // 2 + 5 * math.sin(t * 40), int(RH * 0.3)), pop["text"], font=f, fill=tuple(pop.get("color", (255, 60, 60))), stroke_width=8, stroke_fill=(10, 10, 10), anchor="mm")
+    d.text((RW // 2 + 5 * math.sin(t * 40), int(RH * 0.42)), pop["text"], font=f, fill=tuple(pop.get("color", (255, 60, 60))), stroke_width=8, stroke_fill=(10, 10, 10), anchor="mm")
     return np.asarray(im)
 
 def card_box(d, x0, y0, x1, y1, title, sub=None, col=(255, 214, 20)):
