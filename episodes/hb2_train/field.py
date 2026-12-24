@@ -78,7 +78,7 @@ for i in range(int((X1-X0)/1.5)): x=X0+.4+i*1.5; ibeam(Y1,.20,.13,beam,(x,Y1/2,-
 # wheel (spoked, flanged, rolls exactly with travel)
 def wheel_mesh():
     objs=[]; bm=bmesh.new()
-    def ring(r0,r1,y0,y1,seg=48):
+    def ring(r0,r1,y0,y1,seg=128):
         vs=[]
         for k in range(seg):
             a=2*math.pi*k/seg; c,s=math.cos(a),math.sin(a); vs.append([bm.verts.new((r*c,y,r*s)) for r,y in((r1,y0),(r1,y1),(r0,y1),(r0,y0))])
