@@ -50,7 +50,66 @@
      60,
      60
     ]
-   }
+   },
+   "shots": [
+    {
+     "action": "desk",
+     "box": [
+      "QB CHANGE",
+      "ATL QB #4"
+     ]
+    },
+    {
+     "at": "benched",
+     "action": "fb_bench",
+     "hit": "days",
+     "home": [
+      "red",
+      "black"
+     ],
+     "labels": {
+      "player": "DALTON"
+     },
+     "fx": {
+      "bug": [
+       "ATL 22",
+       "WSH 21"
+      ],
+      "lower": "FALCONS BENCH DALTON AFTER A WIN"
+     }
+    },
+    {
+     "at": "Daniel",
+     "action": "fb_sub_in",
+     "hit": "four",
+     "home": [
+      "red",
+      "black"
+     ],
+     "labels": {
+      "player": "JONES"
+     },
+     "fx": {
+      "stamp": "QB #4",
+      "lower": "DANIEL JONES: STARTER NUMBER FOUR"
+     }
+    },
+    {
+     "at": "Santa",
+     "action": "fb_warmup",
+     "who": "santa",
+     "home": [
+      "red",
+      "black"
+     ],
+     "labels": {
+      "player": "SANTA"
+     },
+     "fx": {
+      "lower": "SIDELINE: SANTA LOOSENING UP"
+     }
+    }
+   ]
   },
   {
    "text": "Mark Scheifele played his thousandth game and won it in a shootout. Hurricane Kevin booed anyway. Out of habit.",
@@ -70,7 +129,50 @@
    "pop": {
     "word": "habit",
     "text": "BOO 1000"
-   }
+   },
+   "shots": [
+    {
+     "action": "desk",
+     "box": [
+      "GAME 1000",
+      "WPG 3  NSH 2"
+     ]
+    },
+    {
+     "at": "won",
+     "action": "hk_shootout",
+     "hit": "shootout",
+     "home": [
+      "navy",
+      "white"
+     ],
+     "away": [
+      "gold",
+      "navy"
+     ],
+     "labels": {
+      "shooter": "SCHEIFELE"
+     },
+     "fx": {
+      "bug": [
+       "WPG 3",
+       "NSH 2  SO"
+      ],
+      "lower": "SCHEIFELE WINS IT IN GAME 1,000"
+     }
+    },
+    {
+     "at": "Hurricane",
+     "action": "crowd_boo",
+     "home": [
+      "gold",
+      "navy"
+     ],
+     "fx": {
+      "lower": "HURRICANE KEVIN: STILL BOOING"
+     }
+    }
+   ]
   },
   {
    "text": "The Pistons made twenty threes in Oklahoma City. The rim has entered therapy.",
@@ -98,7 +200,67 @@
      220,
      255
     ]
-   }
+   },
+   "shots": [
+    {
+     "action": "desk",
+     "box": [
+      "20 THREES",
+      "DET 127  OKC 117"
+     ]
+    },
+    {
+     "at": "made",
+     "action": "bb_three",
+     "n": 20,
+     "hit_s": 0.7,
+     "home": [
+      "royal",
+      "red"
+     ],
+     "away": [
+      "sky",
+      "orange"
+     ],
+     "fx": {
+      "counter": {
+       "to": 20,
+       "label": "THREES",
+       "time": 1,
+       "over": 2.0
+      },
+      "bug": [
+       "DET 127",
+       "OKC 117"
+      ],
+      "lower": "PISTONS: SEASON HIGH 20 THREES"
+     }
+    },
+    {
+     "at": "rim",
+     "action": "bb_rim",
+     "smoke": 1,
+     "n": 5,
+     "home": [
+      "royal",
+      "red"
+     ],
+     "fx": {
+      "lower": "THE RIM: NOT OKAY"
+     }
+    },
+    {
+     "at": "therapy",
+     "action": "therapy",
+     "who": "hoop",
+     "labels": {
+      "patient": "THE RIM"
+     },
+     "fx": {
+      "lower": "RIM BEGINS COUNSELING"
+     }
+    }
+   ]
   }
  ],
  "weather": {
