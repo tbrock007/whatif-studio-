@@ -1,0 +1,24 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.1,
+ "stability": 0.0,
+ "tts_text": {
+  "00_hook": "[curious] How does a swish sound this fucking good on TV?",
+  "01_buried": "[warmly] In a real arena, that sound gets buried. [intrigued] So they put microphones... on the hoop.",
+  "02_rim": "[fascinated] These are on the rim. Tiny, like the ones you clip to a shirt. [softly] They sit inches from the net, so they catch every thread.",
+  "03_contact": "[leaning in] But this one, on the back of the glass, doesn't listen to the air at all. [quietly] It feels.",
+  "04_shake": "[with wonder] The ball hits. The glass shakes. And that shaking... becomes the sound.",
+  "05_dunk": "[amazed] So the thunder you hear on a dunk? That's the backboard... trembling.",
+  "06_shotgun": "[matter-of-fact] Up top, a long skinny mic points down for the bounces and the sneakers.",
+  "07_truck": "[intimate] And in a truck outside, one guy keeps the net mic closed. He waits. [building] The shot goes up... he opens it.",
+  "08_love": "[sincerely] He does that all night. Every shot. [moved] Just so you can hear it.",
+  "09_end": "[whispers] Fuck. ... [choked up] That's beautiful."
+ },
+ "takes": 3,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}

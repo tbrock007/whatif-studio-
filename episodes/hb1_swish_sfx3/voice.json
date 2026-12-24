@@ -1,0 +1,28 @@
+{
+ "sfx": [
+  {
+   "name": "glass",
+   "prompt": "Basketball hitting a glass backboard, deep hollow thunk with a low resonant shudder",
+   "secs": 2.5,
+   "influence": 0.45
+  },
+  {
+   "name": "rumble",
+   "prompt": "Deep low resonant glass vibration hum decaying, close contact microphone",
+   "secs": 3,
+   "influence": 0.5
+  },
+  {
+   "name": "sneakers",
+   "prompt": "Basketball sneakers squeaking on hardwood and ball dribbling, empty gym, close",
+   "secs": 4,
+   "influence": 0.4
+  },
+  {
+   "name": "whoosh",
+   "prompt": "Soft slow cinematic camera whoosh, airy, low",
+   "secs": 1.5,
+   "influence": 0.5
+  }
+ ]
+}
