@@ -77,17 +77,17 @@
  },
  {
   "id": "05_signoff",
-  "text": "That's the news. Back to you in 2041. It's still tied.",
+  "text": "That's the news. Back to you in 2041. The Ravens and Steelers are still tied.",
   "start": 31.588,
-  "end": 36.086,
+  "end": 36.915,
   "pauses": [
    [
-    32.4,
-    32.86
+    32.43,
+    32.82
    ],
    [
-    34.38,
-    34.91
+    34.43,
+    34.95
    ]
   ]
  }
