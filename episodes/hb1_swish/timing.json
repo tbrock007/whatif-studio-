@@ -1,0 +1,114 @@
+[
+ {
+  "id": "00_hook",
+  "text": "How does a swish sound this fucking good on TV?",
+  "start": 0.2,
+  "end": 3.837,
+  "pauses": [
+   [
+    0.77,
+    1.17
+   ]
+  ]
+ },
+ {
+  "id": "01_mic",
+  "text": "There's a microphone on the rim. Tiny little guy. Like the one on a news anchor's tie.",
+  "start": 4.087,
+  "end": 8.612,
+  "pauses": [
+   [
+    5.42,
+    5.78
+   ],
+   [
+    6.71,
+    6.9
+   ]
+  ]
+ },
+ {
+  "id": "02_slider",
+  "text": "And there's a dude in the dark with his finger on a slider. Shot goes up, he turns the net on.",
+  "start": 8.862,
+  "end": 14.542,
+  "pauses": [
+   [
+    11.74,
+    12.25
+   ],
+   [
+    12.97,
+    13.5
+   ]
+  ]
+ },
+ {
+  "id": "03_off",
+  "text": "The rest of the time? The net's just off.",
+  "start": 14.792,
+  "end": 17.219,
+  "pauses": [
+   [
+    15.73,
+    16.18
+   ]
+  ]
+ },
+ {
+  "id": "04_let",
+  "text": "So every swish you ever loved, some guy let you have that.",
+  "start": 17.469,
+  "end": 21.995,
+  "pauses": [
+   [
+    19.45,
+    19.86
+   ]
+  ]
+ },
+ {
+  "id": "05_board",
+  "text": "There's another mic stuck to the backboard. It can't really hear. It just feels shit. All night. Getting dunked on.",
+  "start": 22.245,
+  "end": 31.476,
+  "pauses": [
+   [
+    24.36,
+    24.89
+   ],
+   [
+    26.02,
+    26.27
+   ],
+   [
+    26.72,
+    27.18
+   ],
+   [
+    28.18,
+    28.67
+   ],
+   [
+    29.23,
+    29.69
+   ],
+   [
+    30.17,
+    30.42
+   ]
+  ]
+ },
+ {
+  "id": "06_end",
+  "text": "Fuck. I'm the backboard.",
+  "start": 31.726,
+  "end": 33.588,
+  "pauses": [
+   [
+    32.17,
+    32.65
+   ]
+  ]
+ }
+]
