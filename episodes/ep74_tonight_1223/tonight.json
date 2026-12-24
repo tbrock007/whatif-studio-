@@ -1,10 +1,9 @@
 {
  "ep": "ep74_tonight_1223",
- "ticker": "  ///  CLANK LEAGUE NEWS TONIGHT  ///  8 SECONDS STILL MISSING IN KC  ///  SECOND BANNER SPOTTED AT SEA  ///  FLAGG ID UNDER REVIEW  ///  SANTA ON WAIVERS AGAIN  ///  2041: STILL TIED  ///  ",
+ "ticker": "  ///  CLANK LEAGUE NEWS TONIGHT  ///  8 SECONDS STILL MISSING IN KC  ///  HORSE PASSES BAR EXAM  ///  FLAGG ID UNDER REVIEW  ///  SANTA ON THE BUBBLE  ///  2041: STILL TIED  ///  ",
  "hot": [
   "devito",
   "chiefs",
-  "lawyer",
   "celtics",
   "banners",
   "ocean",
@@ -13,12 +12,14 @@
   "id",
   "christmas",
   "santa",
-  "cut"
+  "cut",
+  "horse",
+  "halftime"
  ],
  "stories": [
   {
-   "text": "Tommy DeVito beat the Chiefs with eight seconds left. Kansas City hired the horse's lawyer.",
-   "tts": "[shouting] TOMMY DEVITO BEAT THE CHIEFS WITH EIGHT SECONDS LEFT! [deadpan] kansas city hired the horse's lawyer.",
+   "text": "Tommy DeVito beat the Chiefs with eight seconds left. Kansas City hired a lawyer. The lawyer is a horse.",
+   "tts": "[shouting] TOMMY DEVITO BEAT THE CHIEFS WITH EIGHT SECONDS LEFT! [deadpan] kansas city hired a lawyer. [screaming] THE LAWYER IS A HORSE!",
    "desk": [
     "MNF",
     "NE 23  KC 20"
@@ -32,13 +33,13 @@
     "board": [
      "0:08  DEVITO TD",
      "NE 23  KC 20",
-     "KC: FILES APPEAL"
+     "KC LAWYER: A HORSE"
     ],
     "hi": 2
    },
    "pop": {
-    "word": "lawyer",
-    "text": "APPEAL #2"
+    "word": "horse",
+    "text": "APPEAL"
    }
   },
   {
@@ -104,11 +105,11 @@
   }
  ],
  "weather": {
-  "text": "Weather. Christmas Day in Denver. One hundred percent chance Santa gets cut again.",
-  "tts": "[shouting] WEATHER! CHRISTMAS DAY IN DENVER! [screaming] ONE HUNDRED PERCENT CHANCE SANTA GETS CUT AGAIN!",
+  "text": "Weather. Christmas Day in Denver. One hundred percent chance Santa gets cut by halftime.",
+  "tts": "[shouting] WEATHER! CHRISTMAS DAY IN DENVER! [screaming] ONE HUNDRED PERCENT CHANCE SANTA GETS CUT BY HALFTIME!",
   "args": {
    "title": "XMAS DAY",
-   "sub": "DENVER: 100% SANTA CUT",
+   "sub": "DENVER: SANTA CUT BY HALF",
    "name": "SANTA",
    "glyph": "HO"
   }

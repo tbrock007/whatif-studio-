@@ -8,9 +8,12 @@ Keep callbacks light: at most one per episode, and every story must still work f
 - Open: "CLANK LEAGUE NEWS. This just in."
 - Sign-off: "That's the news. Back to you in 2041. It's still tied." Cuts to the Steelers and Ravens still tied 13-13 in 2041. Never explain why. The mystery is the bit.
 
+## Aired What If (posted before the nightly started)
+- ep74_tie: the Steelers and Ravens had to keep playing until somebody won. 13-13 forever. Day nine they sleep on the 50 and the kicker grows a beard. Netflix picks it up ("are you still watching?"), then cancels it. The two teams have a kid together named Thirteen. Year forty: Thirteen lines up for the game-winning kick and it gets BLOCKED. Still 13-13.
+
 ## E01 (2026-12-23)
-- Kansas City hired "the horse's lawyer" to appeal the Patriots loss. A horse sits on a podium. Nobody explains the horse.
+- Kansas City hired a lawyer to fight the Patriots loss. The lawyer is a horse, standing on a podium.
 - The Celtics G League team won too: two banners, both headed for the ocean on a truck.
 - Cooper Flagg scored 29 on his 20th birthday and the Warriors asked to see ID. His ID is under review.
-- Weather: Christmas Day in Denver, 100 percent chance Santa gets cut again.
-- Ticker: 8 seconds still missing in Kansas City.
+- Weather: Christmas Day in Denver, 100 percent chance Santa gets cut by halftime.
+- Ticker: 8 seconds still missing in Kansas City. The horse passed the bar exam.
