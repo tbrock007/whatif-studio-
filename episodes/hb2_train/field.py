@@ -173,7 +173,7 @@ def ridge(y,h,seed,col,x0=-1400,x1=1400,n=160):
 RID=[]; ridge(1500,190,3,(.40,.24,.26)); ridge(1150,120,8,(.27,.15,.17))
 # ---------- GRID: the running gear alone, exactly 540 wheels on 13 rails
 GRDc=bpy.data.collections.new('GRD'); sc.collection.children.link(GRDc); CUR[0]=GRDc
-gm=mat('gwheel',(.34,.32,.30),.35,.9,.1,22,grime=.4); nt=gm.node_tree; N,L=nt.nodes,nt.links; b=N['Principled BSDF']; oi=N.new('ShaderNodeObjectInfo'); L.new(oi.outputs['Alpha'],b.inputs['Emission Strength']); b.inputs['Emission Color'].default_value=(1,.50,.14,1); gm.cycles.emission_sampling='NONE'
+gm=mat('gwheel',(.34,.32,.30),.35,.9,.1,22,grime=.4); nt=gm.node_tree; N,L=nt.nodes,nt.links; b=N['Principled BSDF']; oi=N.new('ShaderNodeObjectInfo'); L.new(oi.outputs['Alpha'],b.inputs['Emission Strength']); b.inputs['Emission Color'].default_value=(1,.30,.045,1); gm.cycles.emission_sampling='NONE'
 GWM=WM.copy(); GWM.materials.clear(); GWM.materials.append(gm); GW=[]
 for i in range(42):
     for k,x in enumerate(RX):
@@ -208,7 +208,7 @@ def mode(kind,k=0.):
     SECc.hide_render=kind=='wide'; WIDc.hide_render=kind!='wide'; GRDc.hide_render=kind!='grid'
     if kind=='grid': SECc.hide_render=True; n=True
     for o,l_,e in RIG: o.data.energy=e if n and kind!='grid' else 0
-    GK.data.energy=26000 if kind=='grid' else 0
+    GK.data.energy=6500 if kind=='grid' else 0
     E3=SKY.color_ramp.elements; mixc=lambda a,b: tuple(lerp(x,y,k) for x,y in zip(a,b))+(1,)
     if n:
         for e in E3: e.color=(.10,.080,.062,1)

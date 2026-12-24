@@ -29,7 +29,7 @@ def ride(p,d): look((p[0]+d,p[1],p[2]),(p[3]+d,p[4],p[5]),p[6],p[7])
 def state(t):
     if 24.7<=t<28.3:                                    # all 540, lit row by row as he says the number
         mode('grid'); p=cr([(24.7,-6.6,-61.2,-.55,-5.0,-52,-1.0,24,8),(25.9,-7.6,-63.5,1.2,-3.6,-46,-1.0,24,11),(28.3,-9.5,-77,15.5,-1.0,-26,-1.0,24,16)],t); look(p[0:3],p[3:6],p[6],p[7]); fr_=-60+126*ease((t-24.75)/2.75)
-        for ob in GW: dy=fr_-ob.location.y; e=S(dy/3.)*(1.1+3.2*math.exp(-max(0,dy)/9.)); ob.color=(1,1,1,e*.55)
+        for ob in GW: dy=fr_-ob.location.y; e=S(dy/3.)*(1.1+3.2*math.exp(-max(0,dy)/9.)); ob.color=(1,1,1,e*.42)
     elif t<28.3:
         mode('night'); d=V*t; roll(d); water(t,1 if 13.5<t<22.5 else 0); ride(cr(MAIN,t),d)
         k=1-.62*ease((t-9.6)/1.8)*(1-ease((t-12.6)/1.2)); KEY.data.energy*=k; RIML.data.energy*=k      # "can't get enough sun"
