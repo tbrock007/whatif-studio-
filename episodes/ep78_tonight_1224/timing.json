@@ -1,0 +1,106 @@
+[
+ {
+  "id": "00a_intro",
+  "text": "CLANK LEAGUE NEWS. This just in.",
+  "start": 0.2,
+  "end": 3.169,
+  "pauses": [
+   [
+    1.8,
+    2.01
+   ]
+  ]
+ },
+ {
+  "id": "01_s1",
+  "text": "The Bulls bench scored ninety three points in Miami. A franchise record. The starters held a press conference asking to be benched.",
+  "start": 3.419,
+  "end": 11.153,
+  "pauses": [
+   [
+    6.2,
+    6.71
+   ],
+   [
+    7.89,
+    8.37
+   ]
+  ]
+ },
+ {
+  "id": "02_s2",
+  "text": "Steph Curry passed twenty seven thousand career points. The Warriors still lost. The rim is in therapy. Session twenty seven thousand.",
+  "start": 11.403,
+  "end": 20.309,
+  "pauses": [
+   [
+    14.38,
+    14.8
+   ],
+   [
+    16.22,
+    16.67
+   ],
+   [
+    18.29,
+    18.73
+   ]
+  ]
+ },
+ {
+  "id": "03_s3",
+  "text": "Cooper Flagg dropped thirty nine and a career high fifteen assists on the Kings. Sacramento asked to see ID. Still under review.",
+  "start": 20.559,
+  "end": 28.723,
+  "pauses": [
+   [
+    25.08,
+    25.53
+   ],
+   [
+    27.25,
+    27.76
+   ]
+  ]
+ },
+ {
+  "id": "04_weather",
+  "text": "Weather. Christmas Day. Heavy turkey falling on every couch in America. Visibility zero. Belts loosened.",
+  "start": 28.973,
+  "end": 36.817,
+  "pauses": [
+   [
+    29.4,
+    29.69
+   ],
+   [
+    30.64,
+    31.15
+   ],
+   [
+    33.8,
+    34.3
+   ],
+   [
+    35.52,
+    36.03
+   ]
+  ]
+ },
+ {
+  "id": "05_signoff",
+  "text": "That's the news. Back to you in 2041. The Ravens and Steelers are still tied.",
+  "start": 37.067,
+  "end": 42.547,
+  "pauses": [
+   [
+    37.9,
+    38.36
+   ],
+   [
+    40.07,
+    40.59
+   ]
+  ]
+ }
+]
