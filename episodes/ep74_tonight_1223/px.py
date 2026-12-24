@@ -234,7 +234,7 @@ def gauge(d, cx, cy, frac, label):
     tl = tw(label); rect(d, cx - tl // 2 - 2, cy + r + 2, cx + tl // 2 + 1, cy + r + 12, INK); txt(d, (cx, cy + r + 4), label, WHITE, "ma")
 
 # ---------- captions ----------
-HOT = {"clank", "2041", "tied"}
+HOT = {"clank", "2041", "tied", "ravens", "steelers"}
 try:
     import json as _j; HOT |= {h.lower() for h in _j.load(open(os.path.join(EP, "tonight.json"))).get("hot", [])}
 except Exception: pass
