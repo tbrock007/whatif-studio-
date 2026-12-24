@@ -1,0 +1,157 @@
+[
+ {
+  "id": "00_hook",
+  "text": "How does a swish sound this fucking good on TV?",
+  "start": 0.2,
+  "end": 3.034,
+  "pauses": []
+ },
+ {
+  "id": "01_buried",
+  "text": "In a real arena, that sound gets buried. So they put microphones on the hoop.",
+  "start": 3.284,
+  "end": 8.166,
+  "pauses": [
+   [
+    4.17,
+    4.41
+   ],
+   [
+    5.64,
+    6.12
+   ],
+   [
+    7.32,
+    7.62
+   ]
+  ]
+ },
+ {
+  "id": "02_rim",
+  "text": "These are on the rim. Tiny, like the ones you clip to a shirt. They sit inches from the net, so they catch every thread.",
+  "start": 8.416,
+  "end": 15.078,
+  "pauses": [
+   [
+    9.46,
+    9.83
+   ],
+   [
+    11.66,
+    12.2
+   ]
+  ]
+ },
+ {
+  "id": "03_contact",
+  "text": "But this one, on the back of the glass, doesn't listen to the air at all. It feels.",
+  "start": 15.328,
+  "end": 21.015,
+  "pauses": [
+   [
+    16.02,
+    16.25
+   ],
+   [
+    17.4,
+    17.62
+   ],
+   [
+    19.42,
+    19.94
+   ]
+  ]
+ },
+ {
+  "id": "04_shake",
+  "text": "The ball hits. The glass shakes. And that shaking becomes the sound.",
+  "start": 21.265,
+  "end": 25.949,
+  "pauses": [
+   [
+    23.16,
+    23.58
+   ],
+   [
+    24.49,
+    24.75
+   ]
+  ]
+ },
+ {
+  "id": "05_dunk",
+  "text": "So the thunder you hear on a dunk? That's the backboard, trembling.",
+  "start": 26.199,
+  "end": 30.349,
+  "pauses": [
+   [
+    27.96,
+    28.44
+   ],
+   [
+    29.44,
+    29.84
+   ]
+  ]
+ },
+ {
+  "id": "06_shotgun",
+  "text": "Up top, a long skinny mic points down for the bounces and the sneakers.",
+  "start": 30.599,
+  "end": 34.821,
+  "pauses": [
+   [
+    33.7,
+    33.92
+   ]
+  ]
+ },
+ {
+  "id": "07_truck",
+  "text": "And in a truck outside, one guy keeps the net mic closed. He waits. The shot goes up. He opens it.",
+  "start": 35.071,
+  "end": 41.527,
+  "pauses": [
+   [
+    38.42,
+    38.8
+   ],
+   [
+    39.32,
+    39.81
+   ],
+   [
+    40.59,
+    40.94
+   ]
+  ]
+ },
+ {
+  "id": "08_love",
+  "text": "He does that all night. Every shot. Just so you can hear it.",
+  "start": 41.777,
+  "end": 45.669,
+  "pauses": [
+   [
+    42.86,
+    43.17
+   ],
+   [
+    43.99,
+    44.45
+   ]
+  ]
+ },
+ {
+  "id": "09_end",
+  "text": "Fuck. That's beautiful.",
+  "start": 45.919,
+  "end": 47.479,
+  "pauses": [
+   [
+    46.36,
+    46.74
+   ]
+  ]
+ }
+]
