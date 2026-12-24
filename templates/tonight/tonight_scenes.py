@@ -838,7 +838,35 @@ def st_card(t, k, a, u, t0):
 
 STAGES = {"truck": st_truck, "podium": st_podium, "therapy": st_therapy, "arena_boo": st_arena_boo, "radar": st_radar, "booth": st_booth, "field2041": st_field2041, "card": st_card}
 
+import shots as SH
+SH.init(render=render, jumbo=jumbo, stages=STAGES)
+
+def shot_times(k, st):
+    """start time of every shot (word-timed) and its hit time, inside story span k"""
+    s0, e0 = span(k); out = []; cur = s0
+    for i, sp in enumerate(st["shots"]):
+        ts = s0 if (i == 0 and not sp.get("at")) else (W(sp["at"].lower().strip(".,!?"), cur + 0.05, None) if sp.get("at") else None)
+        if ts is None: ts = cur + (1.2 if i else 0.0)
+        ts = max(cur if i else s0, ts); cur = ts
+        hw = W(sp["hit"].lower().strip(".,!?"), ts, None) if sp.get("hit") else None
+        out.append((ts, (hw - ts) if hw is not None else sp.get("hit_s", 0.9)))
+    return out
+
+def make_shot_scene(k, st):
+    cache = {}
+    def sc(t, lt_, u):
+        if "tm" not in cache: cache["tm"] = shot_times(k, st)
+        tm = cache["tm"]; s0, e0 = span(k); end = nxt(k)
+        i = max([j for j, (ts, _) in enumerate(tm) if t >= ts - 0.02] or [0])
+        ts, hit = tm[i]; te = tm[i + 1][0] if i + 1 < len(tm) else end
+        sp = dict(st["shots"][i]); sp["_k"] = k
+        if sp.get("action", "desk") == "desk" and "box" not in sp: sp["box"] = st.get("desk", ["TONIGHT", ""])
+        uu = (t - ts) / max(0.1, te - ts)
+        return pop_fx(SH.render_shot(t, ts, sp, uu, hit), t, k, st.get("pop"))
+    return sc
+
 def make_scene(k, st):
+    if st.get("shots"): return make_shot_scene(k, st)
     def sc(t, lt_, u):
         s0, e0 = span(k); t0 = s0 + max(1.2, (e0 - s0) * st.get("desk_frac", 0.4))
         if t < t0: return desk_shot(t, st["desk"][0], st["desk"][1] if len(st["desk"]) > 1 else "", u)

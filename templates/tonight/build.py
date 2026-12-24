@@ -4,6 +4,7 @@ usage (from repo root):
   python3 templates/tonight/build.py init   path/to/tonight.json   # makes episodes/<ep>, commits, starts the voice
   python3 templates/tonight/build.py voice  <ep>                    # waits for voice, runs word timing, retimes
   python3 templates/tonight/build.py stills <ep>                    # contact sheet at /tmp/<ep>_sheet.png
+  python3 templates/tonight/build.py shots  <ep>                    # one frame per shot (start + hit) at /tmp/<ep>_shots.png
   python3 templates/tonight/build.py render <ep>                    # sfx + render + 1.22x mux -> episodes/<ep>/<ep>.mp4
   python3 templates/tonight/build.py all    path/to/tonight.json    # everything above in order
 
@@ -20,6 +21,8 @@ tonight.json:
   ],
   "weather": {"text": "...", "tts": "...", "args": {"title": "CAT 5 BOO", "sub": "WINDS: 190 BPH", "name": "KEVIN", "glyph": "BOO"}}   # optional
 }
+stories should use "shots" (see shots.py docstring and SHOTS.md): each shot starts on a word of the
+narration and acts out that word. "stage" + "args" below is the old single-stage format, still supported.
 stage args: truck {"sign": [a, b]} | podium {"board": [rows], "hi": i} | therapy {"card": [title, quote]}
             arena_boo {"sign": s} | booth {"bubble": s} | field2041 {"jumbo": [a, b]} | card {"lines": [big, small...], "jumbo": [a, b]}
 """
@@ -28,7 +31,7 @@ import json, os, shutil, subprocess, sys, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 TPL = os.path.dirname(os.path.abspath(__file__))
 REPO = "tbrock007/whatif-studio-"
-COPY = ["px.py", "px16.py", "ps1.py", "r64.py", "r128.py", "world128.py", "retime.py", "tonight_scenes.py", "render_tonight.py", "sfx_tonight.py"]
+COPY = ["px.py", "px16.py", "ps1.py", "r64.py", "r128.py", "world128.py", "retime.py", "tonight_scenes.py", "render_tonight.py", "sfx_tonight.py", "shots.py"]
 INTRO = ("CLANK LEAGUE NEWS. This just in.", "[shouting] CLANK LEAGUE NEWS! [excited] This just in...")
 SIGNOFF = ("That's the news. Back to you in 2041. The Ravens and Steelers are still tied.", "[calm] that's the news. [shouting] BACK TO YOU IN 2041! [screaming] THE RAVENS AND STEELERS ARE STILL TIED!")
 
@@ -111,6 +114,25 @@ def stills(ep):
     s.save(f"/tmp/{ep}_sheet.png"); print("sheet", f"/tmp/{ep}_sheet.png")
 
 
+def shots(ep):
+    d = os.path.join(ROOT, "episodes", ep)
+    code = (
+        "import sys, os; sys.path.insert(0, os.getcwd()); import tonight_scenes as TS\n"
+        "from PIL import Image, ImageDraw\n"
+        "L = []\n"
+        "for i, st in enumerate(TS.CFG['stories']):\n"
+        "    k = f'0{i+1}_s{i+1}'\n"
+        "    if not st.get('shots'): continue\n"
+        "    for j, (ts, hit) in enumerate(TS.shot_times(k, st)):\n"
+        "        a = st['shots'][j]; L += [(f\"{k} {a.get('at') or 'start'}: {a['action']}\", ts + 0.4), (f\"{k} hit\", ts + hit + 0.25)]\n"
+        "ims = [(n, Image.fromarray(TS.frame(t)).resize((270, 480))) for n, t in L]\n"
+        "c = 6; r = (len(ims) + c - 1) // c; s = Image.new('RGB', (270 * c, 500 * r)); dd = ImageDraw.Draw(s)\n"
+        "for i, (n, im) in enumerate(ims): x, y = (i % c) * 270, (i // c) * 500; s.paste(im, (x, y + 20)); dd.text((x + 3, y + 3), n, fill=(255, 255, 0))\n"
+        f"s.save('/tmp/{ep}_shots.png'); print('shots', '/tmp/{ep}_shots.png', len(ims))\n")
+    open(os.path.join(d, "_shotsheet.py"), "w").write(code)
+    sh("python3 _shotsheet.py && rm -f _shotsheet.py", cwd=d)
+
+
 def render(ep):
     d = os.path.join(ROOT, "episodes", ep)
     sh("python3 sfx_tonight.py", cwd=d); sh("python3 render_tonight.py", cwd=d)
@@ -126,6 +148,7 @@ if __name__ == "__main__":
     if cmd == "init": init(arg)
     elif cmd == "voice": voice(arg)
     elif cmd == "stills": stills(arg)
+    elif cmd == "shots": shots(arg)
     elif cmd == "render": render(arg)
     elif cmd == "all":
-        ep = init(arg); voice(ep); stills(ep); render(ep)
+        ep = init(arg); voice(ep); stills(ep); shots(ep); render(ep)
