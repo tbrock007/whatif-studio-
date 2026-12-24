@@ -396,6 +396,46 @@ for h in DEER:
 XBASE = {o.name: tuple(o.scale) for o in XPROPS}
 WD.settle()
 
+# ---------------- The Ref: real stripes, cap, whistle (Workbench ignores texture stripes, so they are geometry)
+rs = REF.s
+for _m in bpy.data.materials:
+    if "stripes" in _m.name:
+        _m.diffuse_color = (0.97, 0.97, 0.97, 1.0)
+RINK = smat("refink", (0.03, 0.03, 0.035), ST)
+cube((0.62 * rs, 0.54 * rs, 0.5 * rs), (0, 0, 0.3 * rs), WHT, REF.torso)
+for k in range(5):
+    cube((0.045 * rs, 0.555 * rs, 0.505 * rs), ((-0.24 + 0.12 * k) * rs, 0, 0.3 * rs), RINK, REF.torso)
+cyl(0.24 * rs, 0.12 * rs, (0, 0, 0.6 * rs), RINK, REF.neck)
+cyl(0.245 * rs, 0.025 * rs, (0, 0, 0.66 * rs), WHT, REF.neck)
+cube((0.36 * rs, 0.22 * rs, 0.025 * rs), (0, 0.22 * rs, 0.56 * rs), RINK, REF.neck)
+SILV = smat("whistle", (0.85, 0.86, 0.9), ST, gloss=True)
+WCHEST = empty("wchest", (0, 0.29 * rs, 0.28 * rs), REF.torso)
+cube((0.07 * rs, 0.09 * rs, 0.05 * rs), (0, 0, 0), SILV, WCHEST)
+for sx in (-1, 1):
+    lc = cube((0.012 * rs, 0.012 * rs, 0.3 * rs), (sx * 0.08 * rs, -0.02 * rs, 0.15 * rs), RINK, WCHEST); lc.rotation_euler = (0, sx * 0.45, 0)
+WMOUTH = empty("wmouth", (0, 0.3 * rs, 0.3 * rs), REF.neck)
+cube((0.07 * rs, 0.11 * rs, 0.05 * rs), (0, 0, 0), SILV, WMOUTH)
+WMOUTH.scale = (0.001,) * 3
+
+
+def blow(on):
+    WCHEST.scale = (0.001,) * 3 if on else (1, 1, 1)
+    WMOUTH.scale = (1, 1, 1) if on else (0.001,) * 3
+
+
+# ---------------- the naughty list scroll: two rollers + paper that drops to the turf and rolls toward camera
+WOOD = smat("nlroll77", (0.55, 0.32, 0.12), ST)
+PAPER = smat("nlpaper77", (0.98, 0.95, 0.84), ST)
+INKL = smat("nlink77", (0.12, 0.1, 0.1), ST)
+ROLL_T = empty("rollT"); cyl(0.06, 0.82, (0, 0, 0), WOOD, ROLL_T); ROLL_T.children[0].rotation_euler = (0, math.pi / 2, 0)
+ROLL_B = empty("rollB"); cyl(0.08, 0.82, (0, 0, 0), WOOD, ROLL_B); ROLL_B.children[0].rotation_euler = (0, math.pi / 2, 0)
+PAPV = cube((0.7, 0.01, 1.0), (0, -3000, -500), PAPER)
+PAPH = cube((0.7, 1.0, 0.01), (0, -3000, -500), PAPER)
+LINES = [cube((0.45, 0.02, 0.012), (0, -3000, -500), INKL) for k in range(60)]
+XPROPS += [ROLL_T, ROLL_B, PAPV, PAPH, *LINES]
+XBASE.update({o.name: tuple(o.scale) for o in [ROLL_T, ROLL_B, PAPV, PAPH, *LINES]})
+WD.settle()
+
 
 def reset(t):
     _reset0(t)
@@ -403,6 +443,7 @@ def reset(t):
     for o in XPROPS:
         o.location = (0, -3000, -500); o.scale = XBASE[o.name]; o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, 0)
     SACKO.parent = SL; SACKO.matrix_parent_inverse.identity(); SACKO.location = (0, 0, 0); SACKO.rotation_euler = (0, 0, 0)
+    blow(False)
 
 
 def place_team(t, fly):
@@ -429,17 +470,25 @@ def team_idle(t, gait=0.15):
         rn.location = (0, -3000, -500)
 
 
-def walk(g, p, face, t, ex="smug", rate=7.0, amp=30):
+def walk(g, p, face, t, ex="smug", rate=7.0, amp=30, lean=6, **kw):
     s = math.sin(t * rate)
     g.set_face(ex)
-    g.pose(p.x, p.y, face, armL=(amp * s, 10), armR=(-amp * s, -10), legL=-amp * s * 0.8, legR=amp * s * 0.8, knL=max(0, 20 * s), knR=max(0, -20 * s))
+    a = dict(armL=(-amp * s, 12), armR=(amp * s, -12), elL=25, elR=25, lean=lean)
+    a.update(WD.run_cycle(t, rate, amp)); a.update(kw)
+    g.pose(p.x, p.y, face, **a)
+
+
+def hype(g, p, face, t, ex="hyped"):
+    b = abs(math.sin(t * 5.0))
+    g.set_face(ex)
+    g.pose(p.x, p.y, face, z=0.12 * b, armL=(10, 120 + 30 * b), armR=(10, 120 + 30 * (1 - b)), elL=20, elR=20, knL=20 * (1 - b), knR=20 * (1 - b), legL=-10 * (1 - b), legR=-10 * (1 - b))
 
 
 # ================================================================ shots
 def s00_hook(t):
     reset(t)
     lineup(t, 0, ex_p="determined", ex_b="determined")
-    stand(santa, V(0, -3.2), 0, "hyped", armL=(20, 150), armR=(20, 150), elL=20, elR=20)
+    hype(santa, V(0, -3.2), 15 * math.sin(t * 1.3), t)
     stand(REF, V(6, 0), 270, "shocked")
     u = ease(clamp(t / 4.0))
     cam(V(lerp(7, 3.2, u), lerp(-9, -6.5, u), lerp(3.0, 2.0, u)), V(0, -2.4, 1.2), lerp(24, 30, u))
@@ -450,7 +499,7 @@ def s01_signed(t):
     a = t - L("01_signed"); tf = W("01_signed", "fifty")
     SL.location = V(0, 0, 0); SL.rotation_euler = (0, 0, 0)
     team_idle(t)
-    stand(santa, V(-1.6, -1.2), 160, "smug", armR=(20, 160), elR=10)
+    stand(santa, V(-1.6, -1.2), 160 + 10 * math.sin(t * 2), "smug", armR=(20, 150 + 20 * math.sin(t * 7)), elR=20 + 25 * math.sin(t * 7), armL=(15, 10), lean=4 * math.sin(t * 3))
     for k, g in enumerate(PS[:3] + BS[:2]):
         stand(g, V(-6 + 3 * k, -5 - (k % 2)), face_to(V(-6 + 3 * k, -5), V(0, 0)), "shocked")
     stand(REF, V(4.5, -3), face_to(V(4.5, -3), V(0, 1)), "flop", armL=(0, 45), armR=(0, 45), elL=60, elR=60)
@@ -463,34 +512,48 @@ def s01_signed(t):
 
 def s02_snap(t):
     reset(t)
-    a = t - L("02_snap"); ts = W("02_snap", "sacks"); tsnap = L("02_snap") + 0.5
+    ts = W("02_snap", "sacks"); tsnap = L("02_snap") + 0.45
+    hit = ts - 0.05                                    # bag lands right on "Sacks"
     lineup(t, 0, ex_p="determined", ex_b="determined")
-    qb = BS[0]
-    q0 = V(0, 5.0)
-    run_u = ease(clamp((t - tsnap) / max(0.4, ts - tsnap)))
-    sp = V(0, -2.4).lerp(q0 + V(0, -0.9), run_u)
-    if t < ts:
-        qb.set_face("bored" if t < tsnap else "scared"); qb.pose(q0.x, q0.y, 180, armL=(40, 10), armR=(80, -20), elL=40, elR=60)
-        if t < tsnap:
-            stand(santa, sp, 0, "determined", crouch=0.45, lean=25, armL=(60, 10), armR=(60, -10), elL=20, elR=20)
-        else:
-            walk(santa, sp, 0, t, "hyped", rate=14, amp=55)
-        hand = palm(santa, "R"); TOYBAG.location = hand + V(0.15, -0.3, 0.05)
+    qb = BS[0]; q0 = V(0, 5.0)
+    contact = q0 + V(0, -0.85)
+    tr0 = max(tsnap + 0.2, hit - 1.6)                  # Santa waits in his stance, then a short hard sprint
+    ru = clamp((t - tr0) / max(0.3, hit - 0.25 - tr0))
+    sp = V(0, -2.4).lerp(contact, ru * ru * (3 - 2 * ru))
+    for k, g in enumerate(BS[1:3]):                    # the guards get bulldozed out of the A gap
+        sh = ease(clamp((t - (tr0 + 0.35)) / 0.35)) * (-1.1 if k == 0 else 1.1)
+        g.set_face("shocked" if sh else "determined")
+        g.pose((-1 if k == 0 else 1) + sh, 1.0, 180 + 25 * sh, crouch=0.35, lean=15 - 10 * abs(sh), armL=(60, 10), armR=(60, -10))
+    # QB: drops back, sees Santa, gets flattened (smooth fall, no pop)
+    if t < hit:
+        dz = clamp((t - tsnap) / 0.6)
+        qb.set_face("bored" if t < tsnap else ("scared" if ru > 0.4 else "determined"))
+        qb.pose(q0.x, q0.y + 0.6 * dz, 180, armL=(50, 10), armR=(90 + 20 * dz, -20), elL=40, elR=70, lean=-8 * dz)
     else:
-        k = clamp((t - ts) / 0.25)
-        stand(santa, q0 + V(0, -0.9), 0, "hyped", armR=(90, -30 + 140 * k), elR=10, armL=(30, 20))
-        TOYBAG.location = palm(santa, "R") + V(0, 0.25, 0.1)
-        if t < ts + 0.12:
-            qb.set_face("shocked"); qb.pose(q0.x, q0.y, 180)
-        else:
-            lie(qb, q0 + V(0, 1.2), 180, "flop")
-        impact(t, ts + 0.05, head_of(qb) if t < ts + 0.12 else palm(santa, "R"), 1.6, 0.3)
-    for g in BS[1:3]:
-        g.pose(g.root.location.x + (-0.7 if g is BS[1] else 0.7) * clamp((t - tsnap) / 0.4), 1.0, 180, crouch=0.3, lean=15, armL=(60, 10), armR=(60, -10))
-    if t < tsnap + 0.3:
-        cam(V(6.5, -4.0, 2.2), V(0, 1.0, 1.0), 24)
+        k = ease(clamp((t - hit) / 0.45))
+        qb.set_face("shocked" if k < 0.6 else "flop")
+        qb.pose(q0.x, q0.y + 0.6 + 1.4 * k, 180, armL=(20, 60 + 60 * k), armR=(20, 60 + 60 * k), legL=30 * k, legR=20 * k)
+        qb.root.rotation_euler = (math.radians(-80 * k), 0, math.radians(-180))
+        qb.root.location.z = 0.25 * math.sin(math.pi * min(1, k * 1.2)) + 0.28 * k
+    # Santa: stance, sprint, one continuous overhead swing of the toy bag, follow-through
+    if t < tr0:
+        stand(santa, V(0, -2.4), 0, "determined", crouch=0.45, lean=25, armL=(60, 10), armR=(60, -10), elL=20, elR=20)
+    elif t < hit - 0.25:
+        walk(santa, sp, 0, t, "hyped", rate=15, amp=55, lean=18, armR=(150, -10), elR=40)
     else:
-        cam(V(5.0, 2.0, 1.8), V(0, 3.5, 1.1), 26, amp=0.05 if 0 < t - ts < 0.35 else 0, t=t)
+        sw = clamp((t - (hit - 0.25)) / 0.45)          # 150 deg (bag cocked overhead) -> 20 deg (follow-through)
+        ang = lerp(160, 10, ease(sw))
+        p = contact + V(0, 0.5 * ease(clamp((t - hit) / 0.5)))
+        stand(santa, p, 0, "hyped" if sw < 1 else "smug", armR=(ang, -10), elR=lerp(40, 5, sw), armL=(30 + 20 * sw, 25), lean=lerp(10, 28, sw), crouch=0.1 * sw)
+    WD.settle()
+    TOYBAG.location = palm(santa, "R") + V(0, 0.18, 0.12)
+    TOYBAG.rotation_euler = (t * 3.0, 0, 0)
+    impact(t, hit, head_of(qb) + V(0, -0.2, -0.2), 1.6, 0.3)
+    if t < tr0 + 0.2:
+        cam(V(8.0, -6.0, 2.6), V(0, 0.8, 1.0), 24)
+    else:
+        u = ease(clamp((t - tr0) / 1.2)); u2 = ease(clamp((t - hit) / 0.6))
+        cam(V(6.0, lerp(-1.0, 2.6, u) + 1.2 * u2, 1.8), V(0, 3.4 + 1.6 * u2, 1.0), 26, amp=0.06 if 0 < t - hit < 0.35 else 0, t=t)
 
 
 def s03_reindeer(t):
@@ -502,7 +565,9 @@ def s03_reindeer(t):
     for k, g in enumerate(BS):
         g.set_face("shocked" if t > th else "determined"); g.pose(-4.5 + k * 3, 1.2, 180, crouch=0.4, lean=20, armL=(60, 10), armR=(60, -10))
     stand(santa, V(0, -5.5), 0, "smug", armL=(10, 10), armR=(10, -10))
-    stand(REF, V(6.5, -2.5), 270, "stern" if t < th else "shocked", armR=(0, 170) if t > th else (10, -10))
+    blowing = th - 0.1 < t < th + 1.6
+    stand(REF, V(6.5, -2.5), 270, "stern", armR=(0, 150 + 25 * math.sin(t * 9)) if t > th else (10, -10), armL=(15, 10))
+    blow(blowing)
     for k, f in enumerate(FLAGS):
         tk = th + k * 0.18
         if t < tk:
@@ -518,24 +583,41 @@ def s03_reindeer(t):
 
 def s04_list(t):
     reset(t)
-    te = W("04_list", "everybody's"); tr = W("04_list", "ref", 1)
-    stand(REF, V(0, 0), 180, "stern" if t < tr else "shocked", armL=(80, 20), armR=(80, -20), elL=40, elR=40)
+    tl0 = W("04_list", "naughty"); te = W("04_list", "everybody's"); tr = W("04_list", "ref", 1)
+    stand(REF, V(0, 0), 180, "stern" if t < tr else "shocked", armL=(75, 14), armR=(75, -14), elL=35, elR=35, head=-12 if t < tr else 5)
     WD.settle()
     hl, hr = palm(REF, "L"), palm(REF, "R")
-    mid = (hl + hr) * 0.5
-    ln = 0.6 if t < te else lerp(0.6, 14.0, ease(clamp((t - te) / 0.9)))
-    SCROLL.location = V(mid.x, mid.y - 0.1 - ln / 2 * 0.15, mid.z - 0.05)
-    SCROLL.scale = (1.0, 1.0, 1.0)
-    SCROLL.location = V(mid.x, mid.y - ln / 2, max(0.02, mid.z - ln * 0.08))
-    SCROLL.scale = (XBASE[SCROLL.name][0], ln, XBASE[SCROLL.name][2])
-    SCROLL.rotation_euler = (math.radians(-4) if t < te else 0, 0, 0)
-    for k, g in enumerate(PS[:2] + BS[:2]):
-        stand(g, V(-3 + 2 * k, -4.5 - (k % 2)), 0 if k < 2 else 0, "scared" if t > te else "bored")
-    if t < tr - 0.1:
-        u = ease(clamp((t - L("04_list")) / 2.5))
-        cam(V(lerp(1.5, 2.5, u), lerp(-6, -9, u), lerp(2.2, 4.0, u)), V(0, lerp(-1, -4, u), 0.8), 28)
+    top = (hl + hr) * 0.5 + V(0, -0.08, 0)
+    ROLL_T.location = top
+    drop = top.z - 0.04                               # paper hanging from the hands to the turf
+    unv = ease(clamp((t - tl0) / 0.5))                # first: the paper drops from the top roller
+    vlen = max(0.15, drop * unv)
+    PAPV.location = V(top.x, top.y - 0.03, top.z - vlen / 2); PAPV.scale = (XBASE[PAPV.name][0], XBASE[PAPV.name][1], vlen)
+    run_ = 0.0 if t < te else 13.0 * ease(clamp((t - te) / 1.3))   # then it rolls out along the field toward the camera
+    if unv >= 1 and run_ > 0.05:
+        y0 = top.y - 0.03
+        PAPH.location = V(top.x, y0 - run_ / 2, 0.02); PAPH.scale = (XBASE[PAPH.name][0], run_, XBASE[PAPH.name][2])
+        ROLL_B.location = V(top.x, y0 - run_, 0.09); ROLL_B.rotation_euler = (-run_ / 0.09, 0, 0)
     else:
-        hd = head_of(REF); cam(hd + V(0.4, -2.0, -0.1), hd, 30)
+        ROLL_B.location = V(top.x, top.y - 0.03, top.z - vlen - 0.02); ROLL_B.rotation_euler = (t * 2, 0, 0)
+    n = 0
+    for k in range(int(vlen / 0.12)):                 # writing on the hanging part
+        if n >= len(LINES): break
+        LINES[n].location = V(top.x + (0.08 if k % 3 == 0 else 0), top.y - 0.045, top.z - 0.1 - k * 0.12); LINES[n].scale = (0.45 * (0.7 if k % 4 else 1.0), 0.02, 0.012); n += 1
+    for k in range(int(run_ / 0.25)):                 # writing on the part on the ground
+        if n >= len(LINES): break
+        LINES[n].location = V(top.x + (0.1 if k % 3 == 0 else -0.05), top.y - 0.25 - k * 0.25, 0.035)
+        LINES[n].scale = (0.45 * (1.0 if k % 4 else 0.6), 0.06, 0.012); n += 1
+    for k, g in enumerate(PS[:2] + BS[:2]):
+        x = -3 + 2 * k if k < 2 else -3 + 2 * k + 1
+        stand(g, V(x, -4.5 - (k % 2)), face_to(V(x, -4.5), V(0, 0)) + 180 if t > te else face_to(V(x, -4.5), V(0, 0)), "scared" if t > te else "bored")
+    if t < te - 0.1:
+        hd = head_of(REF); cam(hd + V(2.4, -2.8, -0.3), (hd + top) * 0.5 + V(0, 0, -0.2), 30)
+    elif t < tr - 0.1:
+        u = ease(clamp((t - te) / 1.4))
+        cam(V(lerp(1.5, 3.0, u), lerp(-4, -9.5, u), lerp(1.8, 4.2, u)), V(0, lerp(-0.5, -4.5, u), 0.6), 28)
+    else:
+        hd = head_of(REF); cam(hd + V(0.7, -2.1, 0.35), hd + V(0, 0, 0.05), 30)
 
 
 def s05_coal(t):
@@ -549,8 +631,9 @@ def s05_coal(t):
         stand(g, V(lx, -5 + 2 * k), 270, "shocked" if t > tl else "bored")
     if t < tl - 0.1:
         stand(REF, V(lx - 2.2, -2.0), face_to(V(lx - 2.2, -2.0), V(lx - 1.2, -8)), "stern", armR=(0, 90), elR=0)
+        blow(True)
     p = V(lx - 1.2, lerp(-8.0, 7.0, clamp((t - tl + 0.3) / (L("06_end") - tl))))
-    walk(santa, p, 0, t, "smug", rate=8, amp=30)
+    walk(santa, p, 0, t, "smug", rate=7, amp=28, lean=4, armR=(40 + 20 * math.sin(t * 7), -25), elR=60)
     for k, c in enumerate(COAL[:6]):
         ty = -5 + 2 * k
         if p.y > ty:

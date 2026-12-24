@@ -137,8 +137,19 @@ def scorebug(img, t):
     img.alpha_composite(L_)
 
 
+def nametag(img, t, t0, t1, txt):
+    if not (t0 <= t < t1):
+        return
+    L_, d = layer(); p = pop(t, t0, 0.25)
+    w = int(260 * (0.5 + 0.5 * p))
+    d.rounded_rectangle((W / 2 - w, 300, W / 2 + w, 400), 18, fill=(12, 12, 16, 235), outline=(255, 255, 255, 255), width=5)
+    d.text((W / 2, 350), txt, font=F(int(56 * (0.5 + 0.5 * p))), fill=WHITE, anchor="mm")
+    img.alpha_composite(L_)
+
+
 def overlays(img, t):
     title(img, t)
+    nametag(img, t, LS["04_list"], Wt("04_list", "everybody's") - 0.1, "THE REF")
     scorebug(img, t)
     stamp(img, t, Wt("01_signed", "sign"), LS["02_snap"] - 0.15, "SIGNED", GOLD_, y=640, size=150, rot=-4)
     stamp(img, t, Wt("02_snap", "sacks"), LS["03_reindeer"] - 0.15, "SACK", RED_, y=640, size=200, rot=5)
