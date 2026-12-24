@@ -241,4 +241,4 @@ def people(t):
     for p,LG,ph in PEOPLE:
         for k,h in enumerate(LG): h.rotation_euler=((.10 if k else -.10)*math.sin(t*2.2+ph),0,0)
 sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=int(os.environ.get('SPP','28')); cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.max_bounces=5; cy.transparent_max_bounces=6; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.05; cy.sample_clamp_indirect=3
-sc.render.resolution_x,sc.render.resolution_y=540,960; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.7; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=95; sc.render.use_persistent_data=True
+sc.render.resolution_x,sc.render.resolution_y=540,960; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.7; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=95; sc.render.use_persistent_data=False   # True left black materials after collection switches on some runners

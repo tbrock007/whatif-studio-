@@ -5,6 +5,8 @@ on:
     inputs:
       episode: {description: "episode folder", required: true}
       spp: {description: "samples", required: false, default: "32"}
+      frames: {description: "only these frames, e.g. 679-729,995-1105 (blank = all)", required: false, default: ""}
+      tag: {description: "output suffix", required: false, default: "_3d"}
 permissions: {contents: write}
 jobs:
   render:
@@ -18,7 +20,7 @@ jobs:
       - run: for i in 1 2 3 4; do sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgomp1 && break; sleep 15; done
       - run: pip install bpy==5.3.0 numpy
       - working-directory: episodes/${{ inputs.episode }}
-        run: OUT_DIR=$GITHUB_WORKSPACE/out SPP=${{ inputs.spp }} python anim.py chunk ${{ matrix.i }} 20
+        run: FRAMES='${{ inputs.frames }}' OUT_DIR=$GITHUB_WORKSPACE/out SPP=${{ inputs.spp }} python anim.py chunk ${{ matrix.i }} 20
       - uses: actions/upload-artifact@v4
         with: {name: "f-${{ matrix.i }}", path: out, retention-days: 3}
   finish:
@@ -31,7 +33,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: |
           ls frames | wc -l; ls frames | sort > /tmp/list; sed "s#.*#file '$PWD/frames/&'\nduration 0.0416667#" /tmp/list > /tmp/c.txt
-          ffmpeg -y -v error -f concat -safe 0 -i /tmp/c.txt -vf fps=24 -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p ${{ inputs.episode }}_3d.mp4
-          ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 ${{ inputs.episode }}_3d.mp4
-      - run: bash pipeline/publish.sh "${{ inputs.episode }}_3d.mp4"
+          ffmpeg -y -v error -f concat -safe 0 -i /tmp/c.txt -vf fps=24 -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p ${{ inputs.episode }}${{ inputs.tag }}.mp4
+          ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 ${{ inputs.episode }}${{ inputs.tag }}.mp4
+      - run: bash pipeline/publish.sh "${{ inputs.episode }}${{ inputs.tag }}.mp4"
         env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}

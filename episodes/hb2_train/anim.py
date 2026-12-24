@@ -53,4 +53,6 @@ if __name__=='__main__':
         for x in sys.argv[2].split(','): state(float(x)); sc.render.filepath=f'/tmp/hb/pv/{float(x):06.2f}.jpg'; bpy.ops.render.render(write_still=True)
     else:
         import time; i,n=int(sys.argv[2]),int(sys.argv[3]); out=os.environ['OUT_DIR']; os.makedirs(out,exist_ok=True)
-        for q in frames3d()[i::n]: t0=time.time(); state(q/FPS); sc.render.filepath=f'{out}/f{q:05d}.jpg'; bpy.ops.render.render(write_still=True); print(q,round(time.time()-t0,1),flush=True)
+        fl=os.environ.get('FRAMES','').strip(); todo=frames3d()
+        if fl: todo=[k for r_ in fl.split(',') for k in range(int(r_.split('-')[0]),int(r_.split('-')[-1])+1)]; sc.render.use_persistent_data=False   # redo list: fully rebuilt every frame
+        for q in todo[i::n]: t0=time.time(); state(q/FPS); sc.render.filepath=f'{out}/f{q:05d}.jpg'; bpy.ops.render.render(write_still=True); print(q,round(time.time()-t0,1),flush=True)
