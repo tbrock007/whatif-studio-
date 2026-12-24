@@ -39,11 +39,11 @@ def state(t):
     elif t<35.95:
         mode('night'); d=V*(t-30.4)+.05; roll(d); water(0,0); p=cr([(30.4,5.35,-1.55,-.62,4.62,.1,-.92,30,8),(33.4,5.05,-1.15,-.78,4.66,.1,-.96,31,8),(35.95,4.95,-1.02,-.84,4.68,.1,-.97,32,8)],t); ride(p,d)
     elif t<38.75:                                       # nineteen million pounds: the edge slides past overhead
-        u=(t-35.95)/2.8; mode('wide',.46+.06*u); WT.location=(0,14-2.4*u,0); look((-24.5,-53.6,-.62),(-21.0,-42,.35),20,16)
+        u=(t-35.95)/2.8; mode('wide',.50+.07*u); people(t); WT.location=(0,6-3.2*u,0); look((-6+2*u,-62,128-5*u),(-6+2*u,-34,0),24,16)
     elif t<41.45:                                       # steel on steel, camera fixed to the ground
         mode('night'); d=V*(t-38.75)+.0; roll(d); water(0,0); look((1.95-.03*(t-38.75),-.62,-1.09),(1.60,.38,-1.115),34,9)
     elif t<44.45:                                       # an hour in three seconds
-        u=(t-41.45)/3.0; k=lerp(.10,.86,ease(u)*.55+u*.45); mode('wide',k); WT.location=(0,lerp(52,-48,ease(u)*.5+u*.5),0); look((lerp(-46,-36,u),lerp(-196,-222,u),lerp(50,72,u)),(2,-22,1),23,16)
+        u=(t-41.45)/3.0; people(t); k=lerp(.10,.86,ease(u)*.55+u*.45); mode('wide',k); WT.location=(0,lerp(52,-48,ease(u)*.5+u*.5),0); look((lerp(-46,-36,u),lerp(-196,-222,u),lerp(50,72,u)),(2,-22,1),23,16)
     else:
         u=(t-44.45)/1.7; mode('day',lerp(.62,.80,u)); roll(0); water(0,0); SUN.rotation_euler=(-Vector((-.30,.93,.24))).to_track_quat('-Z','Y').to_euler(); SUN.data.energy=15; look((1.50+.025*u,-.085-.01*u,.024),(1.485,.10,.046),22,8)
 def frames3d(): return list(range(int(46.1*FPS)))

@@ -140,11 +140,18 @@ RX=[-30.6+5.1*k for k in range(13)]
 for x in RX:
     for i in range(41): dup(dw,(x,-FL/2+1+3*i,-1.0),WT)
     box(.10,330,.10,shiny,(x,-130,RT-.05)); 
-box(900,900,.2,desert,(0,0,RT-.36)); box(86,330,.12,apron,(0,-150,RT-.21))
+box(9000,9000,.2,desert,(0,0,RT-.36)); box(86,330,.12,apron,(0,-150,RT-.21))
 for sx in(-1,1):
     for i in range(9): 
         if sx<0 and i<6: continue
         cyl(.16,13,fas,(sx*49,-35-i*24,RT+6.4)); box(2.6,.5,.18,fas,(sx*48,-35-i*24,RT+12.9))
+prs=m('prs',(.05,.055,.07),.8,0,0,5); vest=m('vest',(.85,.32,.03),.6,0,0,5); skin=m('skin',(.42,.26,.18),.6,0,0,5); PEOPLE=[]
+for x,y in((-36.2,-63.5),(-37.4,-61.8),(36.0,-62.6),(37.0,-30.),(-36.4,-22.),(8.,-65.2),(9.3,-65.6)):
+    p=E_('person',WT); p.location=(x,y,RT-.15); LG=[]
+    for sx in(-1,1): h=E_('hip',p); h.location=(sx*.10,0,.86); cyl(.075,.86,prs,(0,0,-.43),h,seg=10); LG.append(h)
+    cyl(.17,.62,vest,(0,0,1.16),p,r2=.21,seg=12); sph(.115,skin,(0,0,1.62),p,u=12,v=8); sph(.13,vest,(0,0,1.67),p,u=12,v=8,sc_=(1,1,.7))
+    for sx in(-1,1): cyl(.05,.60,vest,(sx*.25,0,1.14),p,seg=8)
+    PEOPLE.append((p,LG,rnd.uniform(0,6)))
 # stadium: smooth dark glass bowl with light bands, plus the field door
 blk=bpy.data.materials.new('blk'); blk.use_nodes=True; b=blk.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.012,.012,.014,1); b.inputs['Roughness'].default_value=.14; b.inputs['Metallic'].default_value=.3; b.inputs['Coat Weight'].default_value=.6
 roofm=m('roofm',(.55,.55,.56),.45,.1,0,.05,grime=.2); band=emis('band',(1,.80,.55),2.2); band.cycles.emission_sampling='NONE'
@@ -164,10 +171,10 @@ for z in(6.1,): box(80,.8,.5,fas,(0,DY-.4,RT+z))
 for sx in(-1,1): box(.8,.8,6.2,fas,(sx*39.6,DY-.4,RT+3))
 box(74,.3,.12,band,(0,DY-.5,RT+5.75))
 # mountains
-def ridge(y,h,seed,col,x0=-1400,x1=1400,n=160):
+def ridge(y,h,seed,col,x0=-4500,x1=4500,n=520):
     r=random.Random(seed); ph=[(r.uniform(0,6.28),r.uniform(.6,1.4)) for _ in range(9)]; V=[];F=[]
     for i in range(n+1):
-        x=x0+(x1-x0)*i/n; z=h*(.55+sum(math.sin(x*.0032*(k+1)*w+p)/(k+1.6) for k,(p,w) in enumerate(ph))*.30); V+=[(x,y,-3),(x,y,max(6,z))]
+        x=x0+(x1-x0)*i/n; z=h*(.55+sum(math.sin(x*.0032*(k+1)*w+p)/(k+1.6) for k,(p,w) in enumerate(ph))*.30); V+=[(x,y,-30),(x,y,max(6,z))]
     for i in range(n): F.append((2*i,2*i+2,2*i+3,2*i+1))
     me=bpy.data.meshes.new('ridge'); me.from_pydata(V,[],F); mm=emis('rg%d'%seed,col,1.); mm.cycles.emission_sampling='NONE'; RID.append(mm.node_tree.nodes['Emission']); return obj(me,mm,'ridge')
 RID=[]; ridge(1500,190,3,(.40,.24,.26)); ridge(1150,120,8,(.27,.15,.17))
@@ -223,12 +230,15 @@ def roll(d):
     for w_ in WHEELS: w_.rotation_euler=(0,d/RW,0)
     FAN.rotation_euler=(d*60,0,0)
     for o,l_,e in RIG: o.location=l_+Vector((d,0,0))
-def water(t,on=1.):
+def water(t,on=1.,t0=16.3):
     for o,x,ph,sp_ in DROPS:
-        u=(t*.30*sp_+ph)%1.; dx=min(DR,key=lambda q:abs(q-x)); 
-        if on<=0: o.location=(0,0,-5); continue
-        z=lerp(-.152,-.235,min(1,u/.62)); xx=x+.012*math.sin(u*14+ph*9)
+        v=(t-t0)*.30*sp_-ph; dx=min(DR,key=lambda q:abs(q-x))
+        if on<=0 or v<0: o.location=(0,0,-5); continue
+        u=v%1.; z=lerp(-.152,-.235,min(1,u/.62)); xx=x+.012*math.sin(u*14+ph*9)
         if u>.62: v=(u-.62)/.38; s=ease(v); xx=lerp(xx,dx+(.03 if x>dx else -.03),s); z=lerp(-.235,-.272,s*s)
         o.location=(xx,-.004,z); o.scale=(1,1,1.35) if u<.62 else (1.4,1,.8)
+def people(t):
+    for p,LG,ph in PEOPLE:
+        for k,h in enumerate(LG): h.rotation_euler=((.10 if k else -.10)*math.sin(t*2.2+ph),0,0)
 sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=int(os.environ.get('SPP','28')); cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.max_bounces=5; cy.transparent_max_bounces=6; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.05; cy.sample_clamp_indirect=3
 sc.render.resolution_x,sc.render.resolution_y=540,960; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.7; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=95; sc.render.use_persistent_data=True
