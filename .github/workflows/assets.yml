@@ -1,0 +1,12 @@
+name: studio-assets
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow && python studio/fetch_assets.py && du -sh studio/tex
+      - run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add studio/tex && git commit -m "studio: CC0 scanned materials" || true; for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 5; done
