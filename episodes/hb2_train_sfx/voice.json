@@ -1,0 +1,40 @@
+{
+ "sfx": [
+  {
+   "name": "steel",
+   "prompt": "Enormous heavy steel structure slowly rolling on rails, deep metallic groan and creak, low rumble",
+   "secs": 10,
+   "influence": 0.45
+  },
+  {
+   "name": "groan",
+   "prompt": "Single huge deep metal groan, ship hull, resonant, cinematic",
+   "secs": 4,
+   "influence": 0.45
+  },
+  {
+   "name": "motor",
+   "prompt": "Small electric gear motor humming steadily, close up, industrial",
+   "secs": 6,
+   "influence": 0.5
+  },
+  {
+   "name": "water",
+   "prompt": "Gentle water trickling through soil and dripping in a pipe, very close, quiet",
+   "secs": 6,
+   "influence": 0.45
+  },
+  {
+   "name": "room",
+   "prompt": "Vast empty indoor stadium at night, quiet air hum, distant echo",
+   "secs": 8,
+   "influence": 0.4
+  },
+  {
+   "name": "morning",
+   "prompt": "Quiet desert morning, soft wind over grass, a few distant birds",
+   "secs": 10,
+   "influence": 0.4
+  }
+ ]
+}

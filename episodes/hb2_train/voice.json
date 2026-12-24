@@ -1,0 +1,24 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.1,
+ "stability": 0.0,
+ "tts_text": {
+  "00_hook": "[curious] Why the fuck does the Raiders' field have wheels?",
+  "01_alive": "[softly, fascinated] This is real grass. It's alive. [amused] And it lives in Las Vegas... in a building with a roof.",
+  "02_sun": "[concerned] It can't get enough sun in here. [intrigued] So... look underneath.",
+  "03_layers": "[warmly] Sand and soil, for the roots. Pipes that bring it water. Drains that take it away. And a concrete tub... holding all of it.",
+  "04_wheels": "[leaning in] And under that? [building] Steel. Rails. And five hundred... and forty... wheels.",
+  "05_train": "[awestruck] The field... is a train.",
+  "06_motors": "[with wonder] Seventy two motors push it. One horsepower each. [dry] Your lawnmower is stronger than that.",
+  "07_weight": "[sincerely] But together, they move nineteen million pounds. [amused] So slowly, a baby could beat it.",
+  "08_out": "[moved] It takes over an hour. [softly] Just so the grass... can go lay in the sun.",
+  "09_end": "[whispers] Fuck. ... [flatly] I haven't been outside today."
+ },
+ "takes": 3,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}
