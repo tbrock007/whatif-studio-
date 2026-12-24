@@ -1,0 +1,21 @@
+{
+ "audition_text": "This is real grass. It's alive. And it lives in Las Vegas, in a building with a roof. So look underneath. Five hundred and forty wheels. The whole field... is a train. Nineteen million pounds, moving so slowly a baby could beat it. Just so the grass can go lay in the sun. Fuck. That's beautiful, man. I haven't been outside today.",
+ "audition": [
+  {
+   "name": "1_public_tv_dad",
+   "design": "Warm American male public television science narrator, early forties, smooth mellow baritone. Extremely relaxed and a little stoned, slow unhurried pace, half smiling, quietly amazed by everything. Close to the microphone, studio quality, natural conversational delivery."
+  },
+  {
+   "name": "2_late_night_dj",
+   "design": "American male late-night radio host, mid thirties, soft smoky low voice, very relaxed, fried, lazy drawn-out vowels, long pauses, sincere wonder and dry humor. Intimate close microphone, perfect audio quality."
+  },
+  {
+   "name": "3_surfer_professor",
+   "design": "American male in his thirties, laid-back West Coast documentary narrator, gentle and knowledgeable like a cool professor, slightly raspy, sleepy, chuckling under his breath, genuinely fascinated. Clean studio recording."
+  },
+  {
+   "name": "4_nature_lady",
+   "design": "American woman in her late thirties, warm husky public television documentary narrator, deeply relaxed and slightly high, soft, deadpan and tender, quietly delighted. Close microphone, studio quality."
+  }
+ ]
+}
