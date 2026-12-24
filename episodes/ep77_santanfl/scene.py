@@ -374,12 +374,16 @@ for k in range(3):
     SACK.box((0.22, 0.22, 0.22), (-0.3 + k * 0.28, -0.6, 1.95 + 0.05 * k), [REDM, GRNM, GOLDM][k], rz=0.4 * k)
 SACKO = SACK.done(); SACKO.parent = SL; SACKO.visible_shadow = False
 TEAM = [Vector((sx, 3.6 + 2.0 * r, 0)) for r in range(4) for sx in (-0.75, 0.75)]
+REIN = smat("rein", (0.35, 0.2, 0.08), ST)
+REINS = []
+for k in range(2):
+    rb = STR.Batch(f"rein{k}"); rb.box((0.04, 1.0, 0.04), (0, 0.5, 0), REIN); REINS.append(rb.done())
 # props: a loose toy sack, coal lumps, a flag, the naughty list scroll, lockers
 BAG = STR.Batch("toybag"); BAG.ico(0.42, (0, 0, 0), smat("toysack", (0.6, 0.4, 0.2), ST)); BAG.ico(0.11, (0, 0, 0.42), smat("toytie", (0.4, 0.25, 0.1), ST))
 for k in range(3):
     BAG.box((0.2, 0.2, 0.2), (-0.25 + k * 0.25, 0.1, 0.38 + 0.05 * k), [REDM, GRNM, GOLDM][k], rz=0.4 * k)
 TOYBAG = BAG.done(); TOYBAG.visible_shadow = False
-COAL = [ico(f"coal{k}", 0.13, (0, -3000, -500), INK, None, 1) for k in range(10)]
+COAL = [ico(f"coal{k}", 0.24, (0, -3000, -500), INK, None, 1) for k in range(10)]
 FLAGM = smat("flagm", (1.0, 0.85, 0.05), ST)
 FLAGS = [cube((0.22, 0.22, 0.05), (0, -3000, -500), FLAGM) for k in range(8)]
 SCROLLM = smat("scroll", (0.97, 0.93, 0.8), ST)
@@ -514,7 +518,7 @@ def s03_reindeer(t):
 
 def s04_list(t):
     reset(t)
-    te = W("04_list", "everybody's"); tr = W("04_list", "ref")
+    te = W("04_list", "everybody's"); tr = W("04_list", "ref", 1)
     stand(REF, V(0, 0), 180, "stern" if t < tr else "shocked", armL=(80, 20), armR=(80, -20), elL=40, elR=40)
     WD.settle()
     hl, hr = palm(REF, "L"), palm(REF, "R")
@@ -528,7 +532,8 @@ def s04_list(t):
     for k, g in enumerate(PS[:2] + BS[:2]):
         stand(g, V(-3 + 2 * k, -4.5 - (k % 2)), 0 if k < 2 else 0, "scared" if t > te else "bored")
     if t < tr - 0.1:
-        cam(V(1.2, -4.5, 1.3), V(0, 0, 1.6), 26)
+        u = ease(clamp((t - L("04_list")) / 2.5))
+        cam(V(lerp(1.5, 2.5, u), lerp(-6, -9, u), lerp(2.2, 4.0, u)), V(0, lerp(-1, -4, u), 0.8), 28)
     else:
         hd = head_of(REF); cam(hd + V(0.4, -2.0, -0.1), hd, 30)
 
@@ -542,14 +547,15 @@ def s05_coal(t):
     guys = PS[:3] + BS[:3]
     for k, g in enumerate(guys):
         stand(g, V(lx, -5 + 2 * k), 270, "shocked" if t > tl else "bored")
-    stand(REF, V(lx - 4, -8), face_to(V(lx - 4, -8), V(lx - 1.5, -6)), "stern", armR=(0, 90), elR=0)
+    if t < tl - 0.1:
+        stand(REF, V(lx - 2.2, -2.0), face_to(V(lx - 2.2, -2.0), V(lx - 1.2, -8)), "stern", armR=(0, 90), elR=0)
     p = V(lx - 1.2, lerp(-8.0, 7.0, clamp((t - tl + 0.3) / (L("06_end") - tl))))
     walk(santa, p, 0, t, "smug", rate=8, amp=30)
     for k, c in enumerate(COAL[:6]):
         ty = -5 + 2 * k
         if p.y > ty:
             c.location = V(lx - 0.55, ty + 0.15 * math.sin(k), 0.12)
-    cam(V(lx - 7.5, lerp(-9, -4, ease(clamp(a / 4.0))), 2.4), V(lx - 0.5, lerp(-4, 2, ease(clamp(a / 4.0))), 1.0), 26)
+    cam(V(lx - 5.0, p.y - 3.5, 1.6), V(lx - 0.6, p.y + 1.0, 0.7), 26)
 
 
 def s06_end(t):
