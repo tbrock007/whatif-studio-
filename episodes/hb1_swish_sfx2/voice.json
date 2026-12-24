@@ -1,0 +1,6 @@
+{"sfx":[
+{"name":"swish1","prompt":"Basketball swish, nothing but net, loud crisp nylon net snap, close microphone, satisfying","secs":2,"influence":0.4},
+{"name":"swish2","prompt":"Perfect basketball shot going through the net, whoosh and snap of the net, NBA broadcast sound effect","secs":2,"influence":0.3},
+{"name":"swish3","prompt":"Loud swoosh of a basketball net whipping, sharp fabric rope snap","secs":2,"influence":0.5},
+{"name":"thud1","prompt":"Powerful basketball slam dunk, rim bang and rattling backboard, big impact","secs":2.5,"influence":0.4},
+{"name":"thud2","prompt":"Huge deep muffled impact boom on glass panel with rattle","secs":2.5,"influence":0.4}]}
