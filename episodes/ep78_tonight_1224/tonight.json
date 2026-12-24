@@ -34,8 +34,8 @@
     "MOB"
    ],
    "pop": {
-    "word": "record",
-    "text": "93 PTS",
+    "word": "benched",
+    "text": "BENCH US",
     "color": [
      255,
      60,
@@ -89,8 +89,10 @@
        "CHI 143",
        "MIA 110"
       ],
-      "lower": "FRANCHISE RECORD FOR BENCH POINTS"
-     }
+      "lower": "FRANCHISE RECORD FOR BENCH POINTS",
+      "stamp": "RECORD"
+     },
+     "cam": "low"
     },
     {
      "at": "starters",
@@ -104,11 +106,21 @@
       "speaker": "STARTERS"
      },
      "fx": {
-      "stamp": "BENCH US",
       "lower": "BULLS STARTERS DEMAND A BENCHING"
      }
     }
-   ]
+   ],
+   "stage": "card",
+   "args": {
+    "lines": [
+     "BENCH MOB",
+     "CHI 143  MIA 110"
+    ],
+    "jumbo": [
+     "BENCH MOB",
+     "CHI 143  MIA 110"
+    ]
+   }
   },
   {
    "text": "Steph Curry passed twenty seven thousand career points. The Warriors still lost. The rim is in therapy. Session twenty seven thousand.",
@@ -154,12 +166,7 @@
       "shooter": "CURRY"
      },
      "fx": {
-      "counter": {
-       "to": 27000,
-       "label": "CAREER PTS",
-       "time": 1,
-       "over": 1.5
-      },
+      "stamp": "27,000",
       "lower": "CURRY JOINS THE 27,000 CLUB"
      }
     },
@@ -189,7 +196,14 @@
       "lower": "RIM BEGINS COUNSELING"
      }
     }
-   ]
+   ],
+   "stage": "therapy",
+   "args": {
+    "card": [
+     "PATIENT: THE RIM",
+     "session 27,000"
+    ]
+   }
   },
   {
    "text": "Cooper Flagg dropped thirty nine and a career high fifteen assists on the Kings. Sacramento asked to see ID. Still under review.",
@@ -203,8 +217,8 @@
     "CHECK"
    ],
    "pop": {
-    "word": "ID",
-    "text": "AGE?",
+    "word": "Still",
+    "text": "REVIEW",
     "color": [
      255,
      214,
@@ -240,7 +254,8 @@
        "SAC 111"
       ],
       "lower": "FLAGG: 39 POINTS, 15 ASSISTS"
-     }
+     },
+     "cam": "tight"
     },
     {
      "at": "Sacramento",
@@ -274,11 +289,21 @@
       "dunker": "FLAGG"
      },
      "fx": {
-      "replay": 1,
-      "stamp": "UNDER REVIEW"
+      "replay": 1
      }
     }
-   ]
+   ],
+   "stage": "card",
+   "args": {
+    "lines": [
+     "FLAGG 39",
+     "DAL 117  SAC 111"
+    ],
+    "jumbo": [
+     "FLAGG 39",
+     "DAL 117  SAC 111"
+    ]
+   }
   }
  ],
  "weather": {

@@ -1,0 +1,507 @@
+[
+ {
+  "word": "CLANK",
+  "start": 0.22,
+  "end": 0.5609999999999999
+ },
+ {
+  "word": "LEAGUE",
+  "start": 0.702,
+  "end": 1.083
+ },
+ {
+  "word": "NEWS.",
+  "start": 1.143,
+  "end": 1.664
+ },
+ {
+  "word": "This",
+  "start": 2.0,
+  "end": 2.226
+ },
+ {
+  "word": "just",
+  "start": 2.387,
+  "end": 2.6870000000000003
+ },
+ {
+  "word": "in.",
+  "start": 2.7880000000000003,
+  "end": 2.968
+ },
+ {
+  "word": "The",
+  "start": 3.419,
+  "end": 3.499
+ },
+ {
+  "word": "Bulls",
+  "start": 3.539,
+  "end": 3.8
+ },
+ {
+  "word": "bench",
+  "start": 3.86,
+  "end": 4.1
+ },
+ {
+  "word": "scored",
+  "start": 4.2,
+  "end": 4.481
+ },
+ {
+  "word": "ninety",
+  "start": 4.541,
+  "end": 4.822
+ },
+ {
+  "word": "three",
+  "start": 4.902,
+  "end": 5.082
+ },
+ {
+  "word": "points",
+  "start": 5.162,
+  "end": 5.543
+ },
+ {
+  "word": "in",
+  "start": 5.623,
+  "end": 5.683
+ },
+ {
+  "word": "Miami.",
+  "start": 5.723,
+  "end": 6.104
+ },
+ {
+  "word": "A",
+  "start": 6.709,
+  "end": 6.765000000000001
+ },
+ {
+  "word": "franchise",
+  "start": 6.845000000000001,
+  "end": 7.446
+ },
+ {
+  "word": "record.",
+  "start": 7.526,
+  "end": 7.8469999999999995
+ },
+ {
+  "word": "The",
+  "start": 8.348,
+  "end": 8.428
+ },
+ {
+  "word": "starters",
+  "start": 8.488,
+  "end": 8.869
+ },
+ {
+  "word": "held",
+  "start": 8.909,
+  "end": 9.069
+ },
+ {
+  "word": "a",
+  "start": 9.109,
+  "end": 9.129
+ },
+ {
+  "word": "press",
+  "start": 9.169,
+  "end": 9.37
+ },
+ {
+  "word": "conference",
+  "start": 9.43,
+  "end": 9.891
+ },
+ {
+  "word": "asking",
+  "start": 10.031,
+  "end": 10.352
+ },
+ {
+  "word": "to",
+  "start": 10.432,
+  "end": 10.512
+ },
+ {
+  "word": "be",
+  "start": 10.552,
+  "end": 10.612
+ },
+ {
+  "word": "benched.",
+  "start": 10.712,
+  "end": 11.073
+ },
+ {
+  "word": "Steph",
+  "start": 11.433,
+  "end": 11.683
+ },
+ {
+  "word": "Curry",
+  "start": 11.723,
+  "end": 11.963000000000001
+ },
+ {
+  "word": "passed",
+  "start": 12.083,
+  "end": 12.384
+ },
+ {
+  "word": "twenty",
+  "start": 12.484,
+  "end": 12.744
+ },
+ {
+  "word": "seven",
+  "start": 12.844000000000001,
+  "end": 13.064
+ },
+ {
+  "word": "thousand",
+  "start": 13.144,
+  "end": 13.564
+ },
+ {
+  "word": "career",
+  "start": 13.604000000000001,
+  "end": 13.905000000000001
+ },
+ {
+  "word": "points.",
+  "start": 13.945,
+  "end": 14.325000000000001
+ },
+ {
+  "word": "The",
+  "start": 14.765,
+  "end": 14.845
+ },
+ {
+  "word": "Warriors",
+  "start": 14.905000000000001,
+  "end": 15.345
+ },
+ {
+  "word": "still",
+  "start": 15.506,
+  "end": 15.726
+ },
+ {
+  "word": "lost.",
+  "start": 15.786000000000001,
+  "end": 16.206
+ },
+ {
+  "word": "The",
+  "start": 16.646,
+  "end": 16.726
+ },
+ {
+  "word": "rim",
+  "start": 16.826,
+  "end": 17.087
+ },
+ {
+  "word": "is",
+  "start": 17.313000000000002,
+  "end": 17.467
+ },
+ {
+  "word": "in",
+  "start": 17.527,
+  "end": 17.607
+ },
+ {
+  "word": "therapy.",
+  "start": 17.707,
+  "end": 18.167
+ },
+ {
+  "word": "Session",
+  "start": 18.773,
+  "end": 19.128
+ },
+ {
+  "word": "twenty",
+  "start": 19.188000000000002,
+  "end": 19.448
+ },
+ {
+  "word": "seven",
+  "start": 19.567999999999998,
+  "end": 19.808
+ },
+ {
+  "word": "thousand.",
+  "start": 19.887999999999998,
+  "end": 20.289
+ },
+ {
+  "word": "Cooper",
+  "start": 20.579,
+  "end": 20.84
+ },
+ {
+  "word": "Flagg",
+  "start": 20.880000000000003,
+  "end": 21.181
+ },
+ {
+  "word": "dropped",
+  "start": 21.261000000000003,
+  "end": 21.522000000000002
+ },
+ {
+  "word": "thirty",
+  "start": 21.562,
+  "end": 21.783
+ },
+ {
+  "word": "nine",
+  "start": 21.863,
+  "end": 22.224
+ },
+ {
+  "word": "and",
+  "start": 22.379,
+  "end": 22.525000000000002
+ },
+ {
+  "word": "a",
+  "start": 22.545,
+  "end": 22.565
+ },
+ {
+  "word": "career",
+  "start": 22.625,
+  "end": 22.946
+ },
+ {
+  "word": "high",
+  "start": 23.046,
+  "end": 23.307000000000002
+ },
+ {
+  "word": "fifteen",
+  "start": 23.367,
+  "end": 23.789
+ },
+ {
+  "word": "assists",
+  "start": 23.829,
+  "end": 24.37
+ },
+ {
+  "word": "on",
+  "start": 24.451,
+  "end": 24.511000000000003
+ },
+ {
+  "word": "the",
+  "start": 24.531000000000002,
+  "end": 24.611
+ },
+ {
+  "word": "Kings.",
+  "start": 24.651,
+  "end": 25.032
+ },
+ {
+  "word": "Sacramento",
+  "start": 25.529,
+  "end": 26.055
+ },
+ {
+  "word": "asked",
+  "start": 26.196,
+  "end": 26.436
+ },
+ {
+  "word": "to",
+  "start": 26.456000000000003,
+  "end": 26.517000000000003
+ },
+ {
+  "word": "see",
+  "start": 26.597,
+  "end": 26.737000000000002
+ },
+ {
+  "word": "ID.",
+  "start": 26.898000000000003,
+  "end": 26.998
+ },
+ {
+  "word": "Still",
+  "start": 27.749000000000002,
+  "end": 28.021
+ },
+ {
+  "word": "under",
+  "start": 28.081000000000003,
+  "end": 28.262
+ },
+ {
+  "word": "review.",
+  "start": 28.302,
+  "end": 28.623
+ },
+ {
+  "word": "Weather.",
+  "start": 28.983,
+  "end": 29.273999999999997
+ },
+ {
+  "word": "Christmas",
+  "start": 29.674999999999997,
+  "end": 30.137
+ },
+ {
+  "word": "Day.",
+  "start": 30.217,
+  "end": 30.458
+ },
+ {
+  "word": "Heavy",
+  "start": 31.14,
+  "end": 31.34
+ },
+ {
+  "word": "turkey",
+  "start": 31.419999999999998,
+  "end": 31.721
+ },
+ {
+  "word": "falling",
+  "start": 31.862,
+  "end": 32.202999999999996
+ },
+ {
+  "word": "on",
+  "start": 32.283,
+  "end": 32.363
+ },
+ {
+  "word": "every",
+  "start": 32.484,
+  "end": 32.724
+ },
+ {
+  "word": "couch",
+  "start": 32.805,
+  "end": 33.146
+ },
+ {
+  "word": "in",
+  "start": 33.205999999999996,
+  "end": 33.286
+ },
+ {
+  "word": "America.",
+  "start": 33.306,
+  "end": 33.728
+ },
+ {
+  "word": "Visibility",
+  "start": 34.303,
+  "end": 34.830999999999996
+ },
+ {
+  "word": "zero.",
+  "start": 35.073,
+  "end": 35.453
+ },
+ {
+  "word": "Belts",
+  "start": 36.022999999999996,
+  "end": 36.356
+ },
+ {
+  "word": "loosened.",
+  "start": 36.436,
+  "end": 36.777
+ },
+ {
+  "word": "That's",
+  "start": 37.087,
+  "end": 37.348
+ },
+ {
+  "word": "the",
+  "start": 37.388,
+  "end": 37.468
+ },
+ {
+  "word": "news.",
+  "start": 37.509,
+  "end": 37.83
+ },
+ {
+  "word": "Back",
+  "start": 38.357,
+  "end": 38.552
+ },
+ {
+  "word": "to",
+  "start": 38.607,
+  "end": 38.673
+ },
+ {
+  "word": "you",
+  "start": 38.733,
+  "end": 38.813
+ },
+ {
+  "word": "in",
+  "start": 38.934,
+  "end": 38.994
+ },
+ {
+  "word": "2041.",
+  "start": 39.014,
+  "end": 40.018
+ },
+ {
+  "word": "The",
+  "start": 40.58,
+  "end": 40.64
+ },
+ {
+  "word": "Ravens",
+  "start": 40.7,
+  "end": 41.062
+ },
+ {
+  "word": "and",
+  "start": 41.082,
+  "end": 41.182
+ },
+ {
+  "word": "Steelers",
+  "start": 41.222,
+  "end": 41.644
+ },
+ {
+  "word": "are",
+  "start": 41.684,
+  "end": 41.784
+ },
+ {
+  "word": "still",
+  "start": 41.824,
+  "end": 42.045
+ },
+ {
+  "word": "tied.",
+  "start": 42.105000000000004,
+  "end": 42.527
+ }
+]
