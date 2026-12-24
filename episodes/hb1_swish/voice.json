@@ -1,0 +1,21 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.08,
+ "stability": 0.0,
+ "tts_text": {
+  "00_hook": "[curious] How does a swish sound this fucking good on TV?",
+  "01_mic": "[matter-of-fact] There's a microphone on the rim. [amused] Tiny little guy. Like the one on a news anchor's tie.",
+  "02_slider": "[quietly] And there's a dude in the dark with his finger on a slider. Shot goes up... he turns the net on.",
+  "03_off": "[flatly] The rest of the time? ... The net's just off.",
+  "04_let": "[slowly realizing] So every swish you ever loved... some guy LET you have that.",
+  "05_board": "[quietly] There's another mic stuck to the backboard. It can't really hear. It just... feels shit. All night. [sighs] Getting dunked on.",
+  "06_end": "[whispers] Fuck. ... [flatly] I'm the backboard."
+ },
+ "takes": 3,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}

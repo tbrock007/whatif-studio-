@@ -1,0 +1,40 @@
+{
+ "sfx": [
+  {
+   "name": "swish",
+   "prompt": "Extremely crisp close-mic basketball swish, ball snapping through a nylon net, no rim, dry",
+   "secs": 1.5,
+   "influence": 0.7
+  },
+  {
+   "name": "rimout",
+   "prompt": "Basketball clanking off a metal rim, close microphone, metallic ring",
+   "secs": 2,
+   "influence": 0.6
+  },
+  {
+   "name": "thud",
+   "prompt": "Violent basketball dunk heard through the backboard glass, deep low thud and rattling rim spring vibration",
+   "secs": 2.5,
+   "influence": 0.6
+  },
+  {
+   "name": "arena",
+   "prompt": "Distant muffled basketball arena crowd murmur with sneaker squeaks, ambience",
+   "secs": 12,
+   "influence": 0.4
+  },
+  {
+   "name": "fader",
+   "prompt": "Mixing console fader slide and soft plastic click, close-up",
+   "secs": 1,
+   "influence": 0.7
+  },
+  {
+   "name": "tv",
+   "prompt": "Old CRT television hum with muffled basketball game in a quiet living room",
+   "secs": 8,
+   "influence": 0.5
+  }
+ ]
+}
