@@ -6,7 +6,7 @@ Keep callbacks light: at most one per episode, and every story must still work f
 
 ## Always (format bits)
 - Open: "CLANK LEAGUE NEWS. This just in."
-- Sign-off: "That's the news. Back to you in 2041. It's still tied." Cuts to the Steelers and Ravens still tied 13-13 in 2041. Never explain why. The mystery is the bit.
+- Sign-off: "That's the news. Back to you in 2041. The Ravens and Steelers are still tied." Cuts to the Steelers and Ravens still tied 13-13 in 2041. It works cold for new viewers and pays off the ep74_tie What If.
 
 ## Aired What If (posted before the nightly started)
 - ep74_tie: the Steelers and Ravens had to keep playing until somebody won. 13-13 forever. Day nine they sleep on the 50 and the kicker grows a beard. Netflix picks it up ("are you still watching?"), then cancels it. The two teams have a kid together named Thirteen. Year forty: Thirteen lines up for the game-winning kick and it gets BLOCKED. Still 13-13.

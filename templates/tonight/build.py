@@ -30,7 +30,7 @@ TPL = os.path.dirname(os.path.abspath(__file__))
 REPO = "tbrock007/whatif-studio-"
 COPY = ["px.py", "px16.py", "ps1.py", "r64.py", "r128.py", "world128.py", "retime.py", "tonight_scenes.py", "render_tonight.py", "sfx_tonight.py"]
 INTRO = ("CLANK LEAGUE NEWS. This just in.", "[shouting] CLANK LEAGUE NEWS! [excited] This just in...")
-SIGNOFF = ("That's the news. Back to you in 2041. It's still tied.", "[calm] that's the news. [shouting] BACK TO YOU IN 2041! [sobbing] it's still tied.")
+SIGNOFF = ("That's the news. Back to you in 2041. The Ravens and Steelers are still tied.", "[calm] that's the news. [shouting] BACK TO YOU IN 2041! [screaming] THE RAVENS AND STEELERS ARE STILL TIED!")
 
 
 def sh(cmd, check=True, cwd=ROOT):
