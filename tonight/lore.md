@@ -26,3 +26,10 @@ Keep callbacks light: at most one per episode, and every story must still work f
 - Callback: Cooper Flagg dropped 39 and 15 assists on the Kings. Sacramento asked for ID. Still under review.
 - Weather: Christmas Day, heavy turkey on every couch. Visibility zero. Belts loosened.
 - Ticker: Bulls starters still waiting on minutes. Rim books session 27,001. Heat request a do over.
+
+## E03 (2026-12-25)
+- Bears beat the Packers 21-19 on Christmas. The Gatorade bath froze. The coach is a statue now.
+- Wembanyama dropped 41 at the Garden. The rim is still smoking. Fire trucks en route.
+- Celtics beat the Heat by 46. Miami is still in the locker room. Nobody has told them.
+- Weather (callback to ep77): Bills at Broncos in Denver, 100 percent chance Santa warms up on the Broncos sideline.
+- Ticker: Bears coach still frozen at midfield. Garden rim fire 40 percent contained. Santa claims he is QB2.
