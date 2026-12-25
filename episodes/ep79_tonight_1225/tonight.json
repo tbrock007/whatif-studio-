@@ -1,0 +1,332 @@
+{
+ "ep": "ep79_tonight_1225",
+ "ticker": "  ///  CLANK LEAGUE NEWS TONIGHT  ///  BEARS COACH STILL FROZEN AT MIDFIELD  ///  GARDEN RIM: FIRE CONTAINED 40%  ///  HEAT STILL IN LOCKER ROOM, SCORE WITHHELD  ///  SANTA CLAIMS HE IS QB2  ///  2041: STILL TIED  ///  ",
+ "hot": [
+  "swift",
+  "bears",
+  "playoffs",
+  "gatorade",
+  "froze",
+  "statue",
+  "wembanyama",
+  "forty",
+  "spurs",
+  "rim",
+  "smoking",
+  "fire",
+  "celtics",
+  "threes",
+  "heat",
+  "locker",
+  "nobody",
+  "santa",
+  "broncos",
+  "hundred"
+ ],
+ "stories": [
+  {
+   "text": "D'Andre Swift ran for two scores and the Bears beat Green Bay twenty one nineteen. The Gatorade bath froze. The coach is a statue now.",
+   "tts": "[shouting] D'ANDRE SWIFT RAN FOR TWO SCORES AND THE BEARS BEAT GREEN BAY TWENTY ONE NINETEEN! [screaming] the gatorade bath FROZE! [deadpan] the coach is a statue now.",
+   "desk": [
+    "BEARS CLINCH",
+    "CHI 21  GB 19"
+   ],
+   "hud": [
+    "BEARS",
+    "CLINCH"
+   ],
+   "pop": {
+    "word": "statue",
+    "text": "STATUE",
+    "color": [
+     120,
+     220,
+     255
+    ]
+   },
+   "shots": [
+    {
+     "action": "desk",
+     "box": [
+      "BEARS CLINCH",
+      "CHI 21  GB 19"
+     ]
+    },
+    {
+     "at": "Swift",
+     "action": "fb_run_td",
+     "hit": "scores",
+     "home": [
+      "navy",
+      "orange"
+     ],
+     "away": [
+      "green",
+      "gold"
+     ],
+     "labels": {
+      "rb": "SWIFT"
+     },
+     "fx": {
+      "lower": "SWIFT: TWO RUSHING TOUCHDOWNS"
+     }
+    },
+    {
+     "at": "Bears",
+     "action": "fb_celebrate",
+     "hit": "nineteen",
+     "home": [
+      "navy",
+      "orange"
+     ],
+     "fx": {
+      "bug": [
+       "CHI 21",
+       "GB 19"
+      ],
+      "lower": "BEARS CLINCH A PLAYOFF SPOT",
+      "confetti": 1
+     }
+    },
+    {
+     "at": "Gatorade",
+     "action": "fb_gatorade",
+     "hit": "froze",
+     "home": [
+      "navy",
+      "orange"
+     ],
+     "fx": {
+      "stamp": "FROZEN",
+      "lower": "GATORADE BATH FREEZES ON CONTACT"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Victor Wembanyama dropped forty one on the Knicks at the Garden. Spurs win by two. The rim is still smoking. Fire trucks en route.",
+   "tts": "[shouting] VICTOR WEMBANYAMA DROPPED FORTY ONE ON THE KNICKS AT THE GARDEN! [screaming] SPURS WIN BY TWO! [whispering] the rim is still smoking. [shouting] FIRE TRUCKS EN ROUTE!",
+   "desk": [
+    "WEMBY 41",
+    "SAS 93  NYK 91"
+   ],
+   "hud": [
+    "WEMBY",
+    "41"
+   ],
+   "pop": {
+    "word": "Fire",
+    "text": "FIRE!",
+    "color": [
+     255,
+     120,
+     40
+    ]
+   },
+   "shots": [
+    {
+     "action": "desk",
+     "box": [
+      "WEMBY 41",
+      "SAS 93  NYK 91"
+     ]
+    },
+    {
+     "at": "dropped",
+     "action": "bb_dunk",
+     "hit": "one",
+     "home": [
+      "silver",
+      "black"
+     ],
+     "away": [
+      "blue",
+      "orange"
+     ],
+     "labels": {
+      "dunker": "WEMBANYAMA"
+     },
+     "fx": {
+      "bug": [
+       "SAS 93",
+       "NYK 91"
+      ],
+      "lower": "WEMBANYAMA: 41 POINTS, 13 BOARDS"
+     }
+    },
+    {
+     "at": "Spurs",
+     "action": "bb_bench_party",
+     "home": [
+      "silver",
+      "black"
+     ],
+     "fx": {
+      "bug": [
+       "SAS 93",
+       "NYK 91"
+      ],
+      "lower": "SPURS WIN AT THE GARDEN"
+     }
+    },
+    {
+     "at": "rim",
+     "action": "bb_rim",
+     "smoke": 1,
+     "shake": 1,
+     "n": 0,
+     "hit": "smoking",
+     "fx": {
+      "stamp": "SMOKING",
+      "lower": "GARDEN RIM STILL SMOKING"
+     }
+    }
+   ]
+  },
+  {
+   "text": "The Celtics hit twenty one threes and beat the Heat by forty six. Miami is still in the locker room. Nobody has told them.",
+   "tts": "[shouting] THE CELTICS HIT TWENTY ONE THREES AND BEAT THE HEAT BY FORTY SIX! [deadpan] miami is still in the locker room. [whispering] nobody has told them.",
+   "desk": [
+    "CELTICS ROLL",
+    "BOS 131  MIA 85"
+   ],
+   "hud": [
+    "BY",
+    "46"
+   ],
+   "pop": {
+    "word": "Nobody",
+    "text": "SHHH",
+    "color": [
+     255,
+     214,
+     20
+    ]
+   },
+   "shots": [
+    {
+     "action": "desk",
+     "box": [
+      "CELTICS ROLL",
+      "BOS 131  MIA 85"
+     ]
+    },
+    {
+     "at": "hit",
+     "action": "bb_three",
+     "n": 3,
+     "hit": "threes",
+     "home": [
+      "kelly",
+      "white"
+     ],
+     "away": [
+      "red",
+      "black"
+     ],
+     "fx": {
+      "counter": {
+       "to": 21,
+       "label": "THREES",
+       "time": 0.3,
+       "over": 1.5
+      },
+      "bug": [
+       "BOS 131",
+       "MIA 85"
+      ]
+     }
+    },
+    {
+     "at": "beat",
+     "action": "bb_dunk",
+     "cam": "low",
+     "hit": "six",
+     "home": [
+      "kelly",
+      "white"
+     ],
+     "away": [
+      "red",
+      "black"
+     ],
+     "fx": {
+      "stamp": "+46",
+      "bug": [
+       "BOS 131",
+       "MIA 85"
+      ],
+      "lower": "CELTICS WIN 11 STRAIGHT"
+     }
+    },
+    {
+     "at": "Miami",
+     "action": "locker",
+     "home": [
+      "red",
+      "black"
+     ],
+     "labels": {
+      "player": "HEAT"
+     },
+     "fx": {
+      "lower": "HEAT NOT YET TOLD THE SCORE"
+     }
+    }
+   ]
+  }
+ ],
+ "weather": {
+  "text": "Weather. Bills at Broncos tonight in Denver. Forecast: one hundred percent chance Santa warms up on the Broncos sideline.",
+  "tts": "[shouting] WEATHER! BILLS AT BRONCOS TONIGHT IN DENVER! [screaming] FORECAST: ONE HUNDRED PERCENT CHANCE SANTA WARMS UP ON THE BRONCOS SIDELINE!",
+  "desk": [
+   "WEATHER",
+   "BUF @ DEN"
+  ],
+  "pop": {
+   "word": "hundred",
+   "text": "100%",
+   "color": [
+    255,
+    60,
+    60
+   ]
+  },
+  "shots": [
+   {
+    "action": "desk",
+    "box": [
+     "WEATHER",
+     "BUF @ DEN"
+    ]
+   },
+   {
+    "at": "Bills",
+    "action": "fb_huddle",
+    "home": [
+     "orange",
+     "navy"
+    ],
+    "away": [
+     "royal",
+     "red"
+    ],
+    "fx": {
+     "lower": "BILLS AT BRONCOS TONIGHT"
+    }
+   },
+   {
+    "at": "Santa",
+    "action": "fb_warmup",
+    "who": "santa",
+    "home": [
+     "orange",
+     "navy"
+    ],
+    "fx": {
+     "lower": "SANTA WARMING UP, BRONCOS SIDELINE"
+    }
+   }
+  ]
+ }
+}

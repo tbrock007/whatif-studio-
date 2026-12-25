@@ -1,0 +1,20 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.12,
+ "stability": 0.0,
+ "takes": 2,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3",
+ "tts_text": {
+  "00a_intro": "[shouting] CLANK LEAGUE NEWS! [excited] This just in...",
+  "01_s1": "[shouting] D'ANDRE SWIFT RAN FOR TWO SCORES AND THE BEARS BEAT GREEN BAY TWENTY ONE NINETEEN! [screaming] the gatorade bath FROZE! [deadpan] the coach is a statue now.",
+  "02_s2": "[shouting] VICTOR WEMBANYAMA DROPPED FORTY ONE ON THE KNICKS AT THE GARDEN! [screaming] SPURS WIN BY TWO! [whispering] the rim is still smoking. [shouting] FIRE TRUCKS EN ROUTE!",
+  "03_s3": "[shouting] THE CELTICS HIT TWENTY ONE THREES AND BEAT THE HEAT BY FORTY SIX! [deadpan] miami is still in the locker room. [whispering] nobody has told them.",
+  "04_weather": "[shouting] WEATHER! BILLS AT BRONCOS TONIGHT IN DENVER! [screaming] FORECAST: ONE HUNDRED PERCENT CHANCE SANTA WARMS UP ON THE BRONCOS SIDELINE!",
+  "05_signoff": "[calm] that's the news. [shouting] BACK TO YOU IN 2041! [screaming] THE RAVENS AND STEELERS ARE STILL TIED!"
+ }
+}
