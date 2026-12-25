@@ -101,7 +101,18 @@
       "lower": "GATORADE BATH FREEZES ON CONTACT"
      }
     }
-   ]
+   ],
+   "stage": "card",
+   "args": {
+    "lines": [
+     "BEARS CLINCH",
+     "CHI 21  GB 19"
+    ],
+    "jumbo": [
+     "BEARS CLINCH",
+     "CHI 21  GB 19"
+    ]
+   }
   },
   {
    "text": "Victor Wembanyama dropped forty one on the Knicks at the Garden. Spurs win by two. The rim is still smoking. Fire trucks en route.",
@@ -152,7 +163,8 @@
        "NYK 91"
       ],
       "lower": "WEMBANYAMA: 41 POINTS, 13 BOARDS"
-     }
+     },
+     "cam": "tight"
     },
     {
      "at": "Spurs",
@@ -181,7 +193,18 @@
       "lower": "GARDEN RIM STILL SMOKING"
      }
     }
-   ]
+   ],
+   "stage": "card",
+   "args": {
+    "lines": [
+     "WEMBY 41",
+     "SAS 93  NYK 91"
+    ],
+    "jumbo": [
+     "WEMBY 41",
+     "SAS 93  NYK 91"
+    ]
+   }
   },
   {
    "text": "The Celtics hit twenty one threes and beat the Heat by forty six. Miami is still in the locker room. Nobody has told them.",
@@ -240,7 +263,7 @@
     {
      "at": "beat",
      "action": "bb_dunk",
-     "cam": "low",
+     "cam": "tight",
      "hit": "six",
      "home": [
       "kelly",
@@ -273,7 +296,18 @@
       "lower": "HEAT NOT YET TOLD THE SCORE"
      }
     }
-   ]
+   ],
+   "stage": "card",
+   "args": {
+    "lines": [
+     "CELTICS ROLL",
+     "BOS 131  MIA 85"
+    ],
+    "jumbo": [
+     "CELTICS ROLL",
+     "BOS 131  MIA 85"
+    ]
+   }
   }
  ],
  "weather": {
