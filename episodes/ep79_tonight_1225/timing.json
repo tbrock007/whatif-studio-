@@ -1,0 +1,98 @@
+[
+ {
+  "id": "00a_intro",
+  "text": "CLANK LEAGUE NEWS. This just in.",
+  "start": 0.2,
+  "end": 2.875,
+  "pauses": [
+   [
+    1.54,
+    2.05
+   ]
+  ]
+ },
+ {
+  "id": "01_s1",
+  "text": "D'Andre Swift ran for two scores and the Bears beat Green Bay twenty one nineteen. The Gatorade bath froze. The coach is a statue now.",
+  "start": 3.125,
+  "end": 12.161,
+  "pauses": [
+   [
+    7.92,
+    8.41
+   ],
+   [
+    10.15,
+    10.62
+   ]
+  ]
+ },
+ {
+  "id": "02_s2",
+  "text": "Victor Wembanyama dropped forty one on the Knicks at the Garden. Spurs win by two. The rim is still smoking. Fire trucks en route.",
+  "start": 12.411,
+  "end": 21.522,
+  "pauses": [
+   [
+    15.93,
+    16.43
+   ],
+   [
+    17.94,
+    18.45
+   ],
+   [
+    19.87,
+    20.35
+   ]
+  ]
+ },
+ {
+  "id": "03_s3",
+  "text": "The Celtics hit twenty one threes and beat the Heat by forty six. Miami is still in the locker room. Nobody has told them.",
+  "start": 21.772,
+  "end": 29.561,
+  "pauses": [
+   [
+    25.73,
+    26.11
+   ],
+   [
+    27.87,
+    28.39
+   ]
+  ]
+ },
+ {
+  "id": "04_weather",
+  "text": "Weather. Bills at Broncos tonight in Denver. Forecast: one hundred percent chance Santa warms up on the Broncos sideline.",
+  "start": 29.811,
+  "end": 37.62,
+  "pauses": [
+   [
+    30.2,
+    30.43
+   ],
+   [
+    32.52,
+    33.03
+   ]
+  ]
+ },
+ {
+  "id": "05_signoff",
+  "text": "That's the news. Back to you in 2041. The Ravens and Steelers are still tied.",
+  "start": 37.87,
+  "end": 43.351,
+  "pauses": [
+   [
+    38.76,
+    39.09
+   ],
+   [
+    40.72,
+    41.23
+   ]
+  ]
+ }
+]
