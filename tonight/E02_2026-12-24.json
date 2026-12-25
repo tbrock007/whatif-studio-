@@ -1,0 +1,319 @@
+{
+ "ep": "ep78_tonight_1224",
+ "ticker": "  ///  CLANK LEAGUE NEWS TONIGHT  ///  BULLS STARTERS STILL WAITING ON MINUTES  ///  RIM BOOKS SESSION 27,001  ///  FLAGG ID: STILL UNDER REVIEW  ///  HEAT REQUEST A DO OVER  ///  2041: STILL TIED  ///  ",
+ "hot": [
+  "bulls",
+  "bench",
+  "ninety",
+  "record",
+  "starters",
+  "benched",
+  "curry",
+  "thousand",
+  "lost",
+  "rim",
+  "therapy",
+  "flagg",
+  "thirty",
+  "fifteen",
+  "id",
+  "review",
+  "turkey",
+  "christmas"
+ ],
+ "stories": [
+  {
+   "text": "The Bulls bench scored ninety three points in Miami. A franchise record. The starters held a press conference asking to be benched.",
+   "tts": "[shouting] THE BULLS BENCH SCORED NINETY THREE POINTS IN MIAMI! [screaming] A FRANCHISE RECORD! [deadpan] the starters held a press conference asking to be benched.",
+   "desk": [
+    "BENCH MOB",
+    "CHI 143  MIA 110"
+   ],
+   "hud": [
+    "BENCH",
+    "MOB"
+   ],
+   "pop": {
+    "word": "benched",
+    "text": "BENCH US",
+    "color": [
+     255,
+     60,
+     60
+    ]
+   },
+   "shots": [
+    {
+     "action": "desk",
+     "box": [
+      "BENCH MOB",
+      "CHI 143  MIA 110"
+     ]
+    },
+    {
+     "at": "bench",
+     "action": "bb_bench_party",
+     "home": [
+      "red",
+      "black"
+     ],
+     "fx": {
+      "counter": {
+       "to": 93,
+       "label": "BENCH PTS",
+       "time": 1,
+       "over": 2.0
+      },
+      "bug": [
+       "CHI 143",
+       "MIA 110"
+      ],
+      "lower": "BULLS BENCH: 93 POINTS"
+     }
+    },
+    {
+     "at": "franchise",
+     "action": "bb_three",
+     "n": 3,
+     "hit": "record",
+     "home": [
+      "red",
+      "white"
+     ],
+     "away": [
+      "black",
+      "red"
+     ],
+     "fx": {
+      "bug": [
+       "CHI 143",
+       "MIA 110"
+      ],
+      "lower": "FRANCHISE RECORD FOR BENCH POINTS",
+      "stamp": "RECORD"
+     },
+     "cam": "low"
+    },
+    {
+     "at": "starters",
+     "action": "presser",
+     "hit": "benched",
+     "home": [
+      "red",
+      "black"
+     ],
+     "labels": {
+      "speaker": "STARTERS"
+     },
+     "fx": {
+      "lower": "BULLS STARTERS DEMAND A BENCHING"
+     }
+    }
+   ],
+   "stage": "card",
+   "args": {
+    "lines": [
+     "BENCH MOB",
+     "CHI 143  MIA 110"
+    ],
+    "jumbo": [
+     "BENCH MOB",
+     "CHI 143  MIA 110"
+    ]
+   }
+  },
+  {
+   "text": "Steph Curry passed twenty seven thousand career points. The Warriors still lost. The rim is in therapy. Session twenty seven thousand.",
+   "tts": "[shouting] STEPH CURRY PASSED TWENTY SEVEN THOUSAND CAREER POINTS! [deadpan] the warriors still lost. [sobbing] THE RIM IS IN THERAPY! [whispering] session twenty seven thousand.",
+   "desk": [
+    "27,000",
+    "LAC 114  GSW 109"
+   ],
+   "hud": [
+    "CURRY",
+    "27,000"
+   ],
+   "pop": {
+    "word": "Session",
+    "text": "27,000",
+    "color": [
+     120,
+     220,
+     255
+    ]
+   },
+   "shots": [
+    {
+     "action": "desk",
+     "box": [
+      "27,000",
+      "LAC 114  GSW 109"
+     ]
+    },
+    {
+     "at": "passed",
+     "action": "bb_three",
+     "hit": "thousand",
+     "home": [
+      "royal",
+      "gold"
+     ],
+     "away": [
+      "red",
+      "royal"
+     ],
+     "labels": {
+      "shooter": "CURRY"
+     },
+     "fx": {
+      "stamp": "27,000",
+      "lower": "CURRY JOINS THE 27,000 CLUB"
+     }
+    },
+    {
+     "at": "Warriors",
+     "action": "crowd_cheer",
+     "home": [
+      "red",
+      "royal"
+     ],
+     "fx": {
+      "bug": [
+       "LAC 114",
+       "GSW 109"
+      ],
+      "lower": "CLIPPERS WIN ANYWAY"
+     }
+    },
+    {
+     "at": "rim",
+     "action": "therapy",
+     "who": "hoop",
+     "labels": {
+      "patient": "THE RIM"
+     },
+     "fx": {
+      "lower": "RIM BEGINS COUNSELING"
+     }
+    }
+   ],
+   "stage": "therapy",
+   "args": {
+    "card": [
+     "PATIENT: THE RIM",
+     "session 27,000"
+    ]
+   }
+  },
+  {
+   "text": "Cooper Flagg dropped thirty nine and a career high fifteen assists on the Kings. Sacramento asked to see ID. Still under review.",
+   "tts": "[shouting] COOPER FLAGG DROPPED THIRTY NINE AND A CAREER HIGH FIFTEEN ASSISTS ON THE KINGS! [whispering] sacramento asked to see ID. [screaming] STILL UNDER REVIEW!",
+   "desk": [
+    "FLAGG 39",
+    "DAL 117  SAC 111"
+   ],
+   "hud": [
+    "ID",
+    "CHECK"
+   ],
+   "pop": {
+    "word": "Still",
+    "text": "REVIEW",
+    "color": [
+     255,
+     214,
+     20
+    ]
+   },
+   "shots": [
+    {
+     "action": "desk",
+     "box": [
+      "FLAGG 39",
+      "DAL 117  SAC 111"
+     ]
+    },
+    {
+     "at": "dropped",
+     "action": "bb_dunk",
+     "hit": "nine",
+     "home": [
+      "royal",
+      "silver"
+     ],
+     "away": [
+      "purple",
+      "silver"
+     ],
+     "labels": {
+      "dunker": "FLAGG"
+     },
+     "fx": {
+      "bug": [
+       "DAL 117",
+       "SAC 111"
+      ],
+      "lower": "FLAGG: 39 POINTS, 15 ASSISTS"
+     },
+     "cam": "tight"
+    },
+    {
+     "at": "Sacramento",
+     "action": "presser",
+     "home": [
+      "purple",
+      "silver"
+     ],
+     "labels": {
+      "speaker": "KINGS"
+     },
+     "fx": {
+      "sign": "SHOW ID",
+      "lower": "KINGS ASK FOR FLAGG'S ID"
+     }
+    },
+    {
+     "at": "Still",
+     "action": "bb_dunk",
+     "cam": "low",
+     "hit": "review",
+     "home": [
+      "royal",
+      "silver"
+     ],
+     "away": [
+      "purple",
+      "silver"
+     ],
+     "labels": {
+      "dunker": "FLAGG"
+     },
+     "fx": {
+      "replay": 1
+     }
+    }
+   ],
+   "stage": "card",
+   "args": {
+    "lines": [
+     "FLAGG 39",
+     "DAL 117  SAC 111"
+    ],
+    "jumbo": [
+     "FLAGG 39",
+     "DAL 117  SAC 111"
+    ]
+   }
+  }
+ ],
+ "weather": {
+  "text": "Weather. Christmas Day. Heavy turkey falling on every couch in America. Visibility zero. Belts loosened.",
+  "tts": "[shouting] WEATHER! CHRISTMAS DAY! [screaming] HEAVY TURKEY FALLING ON EVERY COUCH IN AMERICA! [deadpan] visibility zero. belts loosened.",
+  "args": {
+   "title": "XMAS DAY",
+   "sub": "TURKEY: 100%",
+   "name": "TURKEY",
+   "glyph": "YUM"
+  }
+ }
+}

@@ -19,3 +19,10 @@ Keep callbacks light: at most one per episode, and every story must still work f
 - Cooper Flagg scored 29 on his 20th birthday and the Warriors asked to see ID. His ID is under review.
 - Weather: Christmas Day in Denver, 100 percent chance Santa gets cut by halftime.
 - Ticker: 8 seconds still missing in Kansas City. The horse passed the bar exam.
+
+## E02 (2026-12-24)
+- The Bulls bench scored 93. The starters held a press conference asking to be benched.
+- Steph Curry passed 27,000 points and the Warriors still lost. The rim is in therapy: session 27,000.
+- Callback: Cooper Flagg dropped 39 and 15 assists on the Kings. Sacramento asked for ID. Still under review.
+- Weather: Christmas Day, heavy turkey on every couch. Visibility zero. Belts loosened.
+- Ticker: Bulls starters still waiting on minutes. Rim books session 27,001. Heat request a do over.
