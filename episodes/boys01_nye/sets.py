@@ -43,7 +43,7 @@ pt=E(); pt.location=(1.68,.52,0); cyl(.13,.24,mat((.72,.36,.22),.7),(0,0,.12),pt
 for k in range(13): a=k*2.4; L_=.34+.16*math.sin(k*1.7); V=[(0,0,0),(.05,.04*0+.035,L_*.45),(.16,.0,L_*.95),(.05,-.035,L_*.45)]; mesh(V,[(0,1,2),(0,2,3)],mat((.12,.34,.14),.55),pt,(0,0,.22),(0,-.10-.35*(k%3)/2,a),False)
 # window glass: day sky / night city
 on('DAY'); rbox(.86,.02,1.0,mat((.42,.66,.90),.6,emit=.8),(wx,.872,1.62),r=0)
-for x,z,s_ in((-.18,1.85,.09),(-.06,1.88,.12),(.08,1.85,.08)): cyl(s_,.004,mat((1,1,1),.6,emit=.7),(wx+x,.858,z),rot=(math.pi/2,0,0))
+for x,z,s_ in((-.18,1.85,.09),(-.06,1.88,.12),(.08,1.85,.08)): cyl(s_,.002,mat((.93,.95,.98),.8,emit=.55),(wx+x,.8585-s_*.03,z),rot=(math.pi/2,0,0))
 on('NYE'); rbox(.86,.02,1.0,mat((.025,.035,.10),.6,emit=.5),(wx,.872,1.62),r=0)
 for k in range(9):
     w_=.10; h_=rr.uniform(.22,.52); x=wx-.38+k*.095; rbox(w_,.006,h_,mat((.014,.016,.035),.8),(x,.860,1.12+h_/2),r=0)
@@ -90,9 +90,9 @@ DROP=[]; wm=mat((.75,.88,1.),.15,emit=.5)
 for k in range(46): o=cyl(.0032,.075,wm,(0,0,0),seg=6); DROP.append((o,rr.uniform(-.13,.13),rr.uniform(-.10,.10),rr.random()))
 SUDS=[sphere(rr.uniform(.030,.055),mat((.95,.96,.98),.5),(rr.uniform(-.11,.11),rr.uniform(-.09,.09),TY.h[2]*.86+rr.uniform(-.02,.05)),TY.head,u=16,v=10) for k in range(18)]
 SK=mat(CAST['tyler']['skin'],.45,coat=.3); _sh=mat(CAST['tyler']['shirt'],.85,bump=.25); BODY=[o for o in [*TY.tor.children]+[c_ for k in TY.arm for q in TY.arm[k] for c_ in q.children] if o.type=='MESH' and o.data.materials[0]==_sh]; HOODP=[o for o in TY.tor.children if o.type=='MESH' and o not in BODY]
-def bare(b):
+def bare(b,seen=True):
     for o in BODY: o.data.materials[0]=SK if b else _sh
-    for o in HOODP: o.hide_render=b
+    for o in HOODP: o.hide_render=b or not seen
     for o in SUDS: o.hide_render=not b
 # ---------- Ben and Jess in bed, camera above the foot of the bed
 on('BED'); rbox(5,.1,3,mat((.42,.34,.46),.92),(0,1.02,1.5),r=0); rbox(5,4,.1,floor,(0,-1,-.05),r=0); rbox(1.75,.10,.80,mat((.36,.21,.12),.5),(0,.92,.62),r=.05); rbox(1.6,1.9,.30,mat((.86,.83,.78),.9),(0,0,.30),r=.08); [rbox(.66,.20,.40,mat((.90,.88,.84),.9,bump=.2),(g*.40,.76,.64),r=.10,rot=(-.35,0,0)) for g in(-1,1)]
@@ -109,7 +109,7 @@ b_=rbox(.78,.012,.036,mat((.06,.46,.86),.6,emit=.4),(0,.014,.300),pe,.017); BAR.
 SEEN=text('Seen by everyone',.056,mat((.30,.30,.34),.8),pe,(.44,.030,-.47),font=FM,ax='RIGHT')
 # ---------- lights
 for c_,L_ in dict(DAY=[('AREA',(-1.7,-2.6,2.7),(0,.3,.9),78,(1,.93,.84),1.3),('AREA',(1.9,-2.2,1.7),(0,.3,.8),26,(.80,.88,1),1.2),('AREA',(.7,.55,1.8),(.2,-.6,.6),14,(.85,.93,1),.8)],
- NYE=[('AREA',(-1.7,-2.4,2.6),(0,.3,.9),44,(1,.74,.48),1.1),('AREA',(1.9,-2.2,1.7),(0,.3,.8),17,(.52,.62,1),1.2),('POINT',(-1.68,.45,1.35),None,16,(1,.66,.34),.12),('AREA',(0,.6,2.35),(0,-.4,.6),16,(1,.55,.38),1.6)],
+ NYE=[('AREA',(-1.7,-2.4,2.6),(0,.3,.9),62,(1,.74,.48),1.1),('AREA',(1.9,-2.2,1.7),(0,.3,.8),24,(.52,.62,1),1.2),('POINT',(-1.68,.45,1.35),None,16,(1,.66,.34),.12),('AREA',(0,.6,2.35),(0,-.4,.6),16,(1,.55,.38),1.6)],
  BATH=[('AREA',(-.8,-1.9,2.5),(0,0,.8),52,(.95,1,.92),.9),('AREA',(1.3,-1.4,1.4),(0,0,.8),16,(1,.85,.7),.8)],
  SHOWER=[('AREA',(-.9,-1.9,2.5),(0,0,1.2),56,(1,.95,.90),.9),('AREA',(1.3,-1.2,1.6),(0,0,1.2),18,(.7,.85,1),.8)],
  BED=[('AREA',(1.6,-2.2,2.8),(0,.2,.6),40,(.72,.78,1),1.2),('POINT',(-1.0,.60,.78),None,13,(1,.66,.36),.10),('AREA',(-1.4,-1.6,2.0),(0,.2,.6),24,(1,.80,.62),1.)],
