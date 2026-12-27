@@ -77,9 +77,9 @@ class Person:
                     c=q+np.array([math.copysign(.005,q[0]),-.005,.030]); d=np.linalg.norm((v-c)/np.array([.135,.150,.115]),axis=1); v=v+nrm(v-(c-np.array([math.copysign(.03,q[0]),0,.08])))*(.058*np.exp(-(d**2.4)*.75))[:,None]
                 cap=np.exp(-((h-chz-.05)/.135)**2)*tor*np.clip(1-np.abs(v[:,0])/.32,0,1)**.4; v=v+np.stack([0*h,np.where(n[:,1]<0,-.062,.050)*cap,.0*h],1)
                 loose=.016*np.clip((chz-.10-h)/.12,0,1)*tor*np.clip((h-zw)/.10,0,1); v=v+n*(.007+loose+.016*arm*np.clip(a/.55,0,1))[:,None]
-            else: v=v+n*(.011+.010*arm+.012*np.exp(-((h-zw-.07)/.07)**2)*tor)[:,None]
+            else: v=v+n*((.011+.010*arm+.012*np.exp(-((h-zw-.09)/.06)**2)*tor)*np.where(arm>.5,1,sm(zw-.01,zw+.05,h)))[:,None]
             dv=np.array([.25,0,1.]); fo=folds(v,dv,24 if kit=='player' else 30,seed); amp=(.0150 if kit=='player' else .0095)*(1-.75*np.exp(-((h-chz-.12)/.13)**2)*(kit=='player'))*(.55+.45*sm(-.3,.6,fbm(v,5,seed+9)))
-            return v+n*((fo-.25)*amp*1.6)[:,None]
+            return v+n*((fo-.25)*amp*1.6*np.where(arm>.5,1,sm(zw-.01,zw+.05,h)))[:,None]
         add('jersey',cut(tight&(fc[:,2]>zw-.03)&(head<.55)&(fa<sleeve)&((fa<1.93))&~((calf+foot)>.5)&((~armf)|True)&((fc[:,2]>zw-.03)|armf)),.002,2,jersey,'jersey',[zpl(zw-.03,lambda p:p[2]<zw+.06)]+arpl)
         # --- pants, socks
         def pants(v,n,w):
@@ -89,10 +89,11 @@ class Person:
                 if kit=='player': th+=side*(.016*sm(.60,.40,np.linalg.norm((v-mid-np.array([0,-.09,0]))/np.array([.17,.17,.26]),axis=1))+.013*sm(.55,.35,np.linalg.norm((v-b-np.array([0,-.06,.01]))/np.array([.14,.16,.17]),axis=1)))*(n[:,1]<.1)
             fo=folds(v,np.array([1.,.2,.15]),34,seed+3); near=np.exp(-((h-zk-.05)/.07)**2)+np.exp(-((h-j('thigh_l')[2])/.08)**2); 
             base=.0035 if kit=='player' else .012+.012*np.clip((j('thigh_l')[2]-h)/.8,0,1)
-            return v+n*(base+th+(fo-.2)*(.0035+.0075*near)*(1 if kit=='player' else 1.7))[:,None]
+            hem=.009*np.exp(-((h-zk+.04)/.03)**2) if kit=='player' else 0
+            return v+n*(base+hem+th+(fo-.2)*(.0035+.0075*near)*(1-.8*np.exp(-((h-zk+.045)/.03)**2) if kit=='player' else 1.7*(1-.85*np.exp(-((h-zw)/.05)**2))))[:,None]
         legz=zk-.055 if kit=='player' else s.zf+.045
         add('pants',cut(tight&~armf&(fc[:,2]<zw+.015)&(fc[:,2]>legz)&(foot<.6)),.001,2,pants,'pants',[zpl(zw+.012,lambda p:p[2]>zw-.07),zpl(legz,lambda p:p[2]<legz+.08)])
-        if kit=='player': add('sock',cut(tight&~armf&(fc[:,2]<zk-.035)&(foot<.55)),.002,1,None,'sock',[zpl(zk-.02,lambda p:p[2]>zk-.10)])
+        if kit=='player': add('sock',cut(tight&~armf&(fc[:,2]<zk-.035)&(fc[:,2]>s.zf+.080)&~((fc[:,1]<j('foot_l')[1]-.058)&(fc[:,2]<s.zf+.125))&((calf+foot)>.5)),.002,1,None,'sock',[zpl(s.zf+.078,lambda p:p[2]<s.zf+.12),zpl(zk-.02,lambda p:p[2]>zk-.10)])
         s.objs={}; s.zw,s.zk,s.chz=zw,zk,chz
         for tag,R,mt in s.parts:
             me=bpy.data.meshes.new(name+tag); me.from_pydata(R.v.tolist(),[],R.f); me.polygons.foreach_set('use_smooth',[True]*len(R.f)); o=bpy.data.objects.new(name+tag,me); s.coll.objects.link(o); s.objs[tag]=o; me.materials.append(mats[mt]); s._uv(tag,R,me)
@@ -139,6 +140,6 @@ def curl(P,side,amt,s,spread=0.,thumb=.35):
     for q in(1,2,3): P[f'thumb_0{q}_{side}']=('r',axrot(hd,s_*thumb*(.4 if q>1 else .7))) 
     return P
 def palm(s,side):
-    """rest-pose palm normal: from back of hand to palm, thumb side disambiguated by geometry"""
+    if side=="r": q=palm(s,"l"); return np.array([-q[0],q[1],q[2]])
     h=s.J[IX['hand_'+side],0]; i=s.J[IX['index_01_'+side],0]; p=s.J[IX['pinky_01_'+side],0]; n=nrm(np.cross(i-h,p-h)); th=s.J[IX['thumb_03_'+side],1]; return n if n@(th-(i+p+h)/3)>0 else -n
 Person.palm=palm

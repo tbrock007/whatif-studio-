@@ -144,33 +144,54 @@ def helmet(P,shell,cage,visor,strap,stripe=None,coll=None):
         tube(pts,r,cage,coll,e); q=np.array(pt(sx*1.62,-.22)); d=HU.nrm(q-c); me=bpy.data.meshes.new('ear'); bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,segments=24,radius1=.016*s,radius2=.016*s,depth=.004); bm.to_mesh(me); me.materials.append(strap); ob=link(bpy.data.objects.new('ear',me),coll,e); ob.location=q+d*.006; ob.rotation_euler=Vector(d).to_track_quat('Z','Y').to_euler()
         tube([tuple(np.array(pt(sx*1.35,-.62))*1),tuple(c+np.array([sx*.075*s,-.115*s,-.150*s])),tuple(c+np.array([sx*.02*s,-.142*s,-.158*s])),tuple(c+np.array([0,-.143*s,-.158*s]))],.0065*s,strap,coll,e)
     P.attach('head',e,Matrix.Translation(-Vector(P.J[i,0].tolist()))); return e
+def eyes(P,iris=(.10,.16,.20),lid=.0):
+    """real eyeballs in the sockets, following the head"""
+    e=link(bpy.data.objects.new('eyes',None),P.coll); i=HU.IX['head']; w=solid('eyew',(.62,.56,.52),.08,coat=1.,bump=0); ir=solid('iris',iris,.15,coat=1.,bump=0); pu=solid('pupil',(.004,.004,.005),.1,coat=1.,bump=0); P.eye=[]
+    for k in('eyeL','eyeR'):
+        v=P.V[HU.Z[k]]; c=(v.max(0)+v.min(0))/2; r=float(np.ptp(v,axis=0).max())/2; g=link(bpy.data.objects.new('eye',None),P.coll,e); g.location=c
+        for m,rr,y in((w,r,0),(ir,r*.50,-r*.905),(pu,r*.24,-r*.985)):
+            me=bpy.data.meshes.new('ey'); bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=28,v_segments=18,radius=rr); bm.to_mesh(me); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); me.materials.append(m); o=link(bpy.data.objects.new('ey',me),P.coll,g); o.location=(0,y,0); o.scale=(1,1 if y==0 else .16,1)
+        P.eye.append(g)
+    P.attach('head',e,Matrix.Translation(-Vector(P.J[i,0].tolist())),'eyes'); return e
 def shoe(P,side,upper,sole,accent,coll=None,cleat=True):
-    """lofted low-top, sized to the foot; parented to the foot bone"""
-    coll=coll or P.coll; i=HU.IX['foot_'+side]; ank=P.J[i,0]; bl=P.J[HU.IX['ball_'+side]]; fv=P.V[[k for k in range(len(P.V)) if HU.WT[k,i]+HU.WT[k,HU.IX['ball_'+side]]>.8]]; gz=fv[:,2].min(); d=bl[1]-ank; d[2]=0; d=HU.nrm(d); sd=np.array([d[1],-d[0],0]); t=(fv-ank)@d; a0,a1=t.min()-.008,t.max()+.012; L_=a1-a0; e=link(bpy.data.objects.new('shoe',None),coll)
-    secs=[(0.,.020,.050,.0),(.03,.030,.078,0),(.10,.037,.092,0),(.20,.039,.100,0),(.30,.038,.096,0),(.40,.038,.082,0),(.52,.043,.070,0),(.65,.049,.059,0),(.78,.049,.050,.001),(.89,.041,.043,.003),(.96,.026,.034,.007),(1.,.010,.022,.011)]
-    V=[];F=[];m=24; k_=P.scale/.93; so=.014
-    for u,w,h,up in secs:
-        c=ank+d*(a0+L_*u); 
-        for q in range(m):
-            an=2*math.pi*q/m; x=math.cos(an); y=math.sin(an); xx=math.copysign(abs(x)**.75,x)*w*k_; zz=(y*.5+.5); zz=zz**.85 if y>0 else zz*1.0; nar=1-.42*max(0,y)**2; V.append(tuple(np.array([c[0],c[1],gz+so*.2+up])+sd*xx*nar+np.array([0,0,(so+(h*k_-so)*zz)])))
-    n=len(secs); F=[(r*m+q,r*m+(q+1)%m,(r+1)*m+(q+1)%m,(r+1)*m+q) for r in range(n-1) for q in range(m)]+[tuple(range(m))[::-1],tuple((n-1)*m+q for q in range(m))]
-    meshobj('shoe',V,F,upper,coll,e,True,2)
-    # sole plate + studs
-    V=[];n2=len(secs)
-    for u,w,h,up in secs:
-        c=ank+d*(a0+L_*u)
-        for sx,z in((-1,0),(1,0),(1,so),(-1,so)): V.append(tuple(np.array([c[0],c[1],gz+z+up])+sd*sx*(w*1.07+.0015)*k_))
-    meshobj('sole',V,[(r*4+q,r*4+(q+1)%4,(r+1)*4+(q+1)%4,(r+1)*4+q) for r in range(n2-1) for q in range(4)]+[(3,2,1,0),tuple((n2-1)*4+q for q in range(4))],sole,coll,e,False,0)
-    if cleat:
-        for u,wx in((.08,.6),(.17,.72),(.56,.85),(.68,.9),(.80,.85),(.91,.55)):
+    """low-cut cleat, built as one smooth surface S(u,angle); trim follows that surface"""
+    coll=coll or P.coll; i=HU.IX['foot_'+side]; ib=HU.IX['ball_'+side]; ank=P.J[i,0]; bl=P.J[ib]; fv=P.V[[k for k in range(13380) if HU.WT[k,i]+HU.WT[k,ib]>.8]]; gz=fv[:,2].min(); d=bl[1]-ank; d[2]=0; d=HU.nrm(d); sd=np.array([d[1],-d[0],0]); t=(fv-ank)@d; a0,a1=t.min()-.006,t.max()+.014; L_=a1-a0; e=link(bpy.data.objects.new('shoe',None),coll); k_=P.scale/.93; so=.010
+    secs=np.array([(0.,.018,.060,.004),(.04,.029,.086,.001),(.12,.036,.094,0),(.22,.038,.096,0),(.30,.0375,.092,0),(.38,.0375,.083,0),(.48,.041,.071,0),(.58,.046,.061,0),(.68,.049,.053,0),(.78,.0485,.046,.001),(.87,.043,.040,.003),(.94,.032,.034,.006),(.985,.018,.026,.009),(1.,.006,.019,.011)])
+    us=np.unique(np.concatenate([np.linspace(0,1,34),[.015,.97,.99]])); ker=lambda c: np.array([np.interp(np.clip(u+np.linspace(-.035,.035,9)*min(1,u*14,(1-u)*14),0,1),secs[:,0],secs[:,c]).mean() for u in us]); WW,HH,UP=ker(1),ker(2),ker(3); at=lambda u,A: float(np.interp(u,us,A))
+    asym=lambda u: .010*math.sin(math.pi*u)**2*(1 if side=='l' else -1)
+    def S(u,an,off=0.):
+        w,h,up=at(u,WW)*k_+off,at(u,HH)*k_+off,at(u,UP); x,y=math.cos(an),math.sin(an); z=(math.copysign(abs(y)**.80,y)*.5+.5); nar=1-.52*max(0,y)**1.7; c=ank+d*(a0+L_*u); return np.array([c[0],c[1],gz+up+so])+sd*(math.copysign(abs(x)**.72,x)*w*nar+asym(u)*(-1))+np.array([0,0,(h-so)*z])
+    m=36; V=[tuple(S(u,2*math.pi*q/m)) for u in us for q in range(m)]; n=len(us); F=[(r*m+q,r*m+(q+1)%m,(r+1)*m+(q+1)%m,(r+1)*m+q) for r in range(n-1) for q in range(m)]+[tuple(range(m))[::-1],tuple((n-1)*m+q for q in range(m))]; meshobj('shoe',V,F,upper,coll,e,True,1)
+    # midsole and plate: rounded slabs under the same outline
+    def slab(z0,z1,grow,mat,shape):
+        V=[];prof=[(z0,.90),(z0,1.),(z0*.5+z1*.5,1.035),(z1,1.),(z1,.90)]; mm=len(prof)
+        for u in us:
+            w=(at(u,WW)*k_+grow)*shape(u); c=ank+d*(a0-.003+(L_+.006)*u); up=at(u,UP)
             for sx in(-1,1):
-                w=np.interp(u,[s[0] for s in secs],[s[1] for s in secs]); p=ank+d*(a0+L_*u)+sd*sx*w*wx*k_; me=bpy.data.meshes.new('stud'); bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,segments=10,radius1=.0040,radius2=.0068,depth=.013); bm.to_mesh(me); me.materials.append(sole); o=link(bpy.data.objects.new('stud',me),coll,e); o.location=(p[0],p[1],gz-.0055)
-    # laces, side slashes
-    for q in range(5):
-        u=.40+.055*q; h=np.interp(u,[s[0] for s in secs],[s[2] for s in secs])*k_; c=ank+d*(a0+L_*u); tube([tuple(np.array([c[0],c[1],gz+h+.0045-.010*(sx/.02)**2])+sd*sx) for sx in(-.021,-.012,0,.012,.021)],.0024,accent,coll,e)
-    for sx in(-1,1):
-        for q in range(3):
-            pts=[]
-            for z_,du in((.018,0),(.034,.03),(.050,.055)): u=.36+q*.065+du; w=np.interp(u,[s[0] for s in secs],[s[1] for s in secs])*k_; c=ank+d*(a0+L_*u); hh=np.interp(u,[s[0] for s in secs],[s[2] for s in secs])*k_; f_=min(1,z_/hh); pts.append(tuple(np.array([c[0],c[1],gz+z_+.004])+sd*sx*(w*(1.0-.20*max(0,f_*2-1)**2)+.0015)))
-            tube(pts,.0028,accent,coll,e)
+                for z,g in(prof if sx<0 else prof[::-1]): V.append(tuple(np.array([c[0],c[1],gz+z+up])+sd*(sx*w*g-asym(u))))
+        M_=2*mm; return meshobj('sole',V,[(r*M_+q,r*M_+(q+1)%M_,(r+1)*M_+(q+1)%M_,(r+1)*M_+q) for r in range(n-1) for q in range(M_)]+[tuple(range(M_))[::-1],tuple((n-1)*M_+q for q in range(M_))],mat,coll,e,True,1)
+    waist=lambda u: 1-.16*math.exp(-((u-.36)/.12)**2); slab(.0045,.0165,.0015,accent if cleat else sole,waist); slab(-.001,.0055,.0,sole,waist)
+    if cleat:
+        for u,wx in((.07,.55),(.17,.72),(.56,.80),(.68,.86),(.80,.80),(.91,.50)):
+            for sx in(-1,1):
+                p=ank+d*(a0+L_*u)+sd*(sx*at(u,WW)*wx*k_-asym(u)); me=bpy.data.meshes.new('stud'); bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,segments=14,radius1=.0036,radius2=.0066,depth=.012); bm.to_mesh(me); me.materials.append(sole); o=link(bpy.data.objects.new('stud',me),coll,e); o.location=(p[0],p[1],gz-.0055+at(u,UP))
+    up_=math.pi/2
+    for q in range(7):                                                  # crossed laces + eyelets
+        u=.36+.040*q; hw=.62-.035*q
+        for g in(-1,1): tube([tuple(S(u+g*.013*(k/4-.5)*2,up_+hw*(k/4-.5)*2,.0030)) for k in range(5)],.0021,accent,coll,e)
+        for g in(-1,1): tube([tuple(S(u+.006*math.sin(a),up_+g*(hw+.06)+.05*math.cos(a),.0012)) for a in np.linspace(0,6.28,9)[:-1]],.0010,sole,coll,e,True)
+    for g in(-1,1):                                                     # stitch lines and two side slashes, lying on the surface
+        tube([tuple(S(u,up_+g*(.80-.35*max(0,(u-.36)/.32)),.0004)) for u in np.linspace(.30,.66,12)],.0008,accent,coll,e)
+        for q in range(2):
+            V=[];uu=np.linspace(0,1,9)
+            for k in uu:
+                for w_ in(-1,1): V.append(tuple(S(.40+q*.075+.10*k+w_*.011,(up_+g*(1.72-.72*k)),.0012)))
+            meshobj('slash',V,[(2*k,2*k+1,2*k+3,2*k+2) for k in range(8)],accent,coll,e,True,1,.0006)
+    tube([tuple(S(.80+.05*math.sin(a)**2,a,.0004)) for a in np.linspace(.12,math.pi-.12,13)],.0008,accent,coll,e)
+    V=[]
+    for r in range(8):                                                  # tongue rises out of the laces up the shin
+        f=r/7; b0=np.array(S(.44-.10*f,up_))-np.array([0,0,.004]); c=b0+np.array([0,0,.066*f*f])-d*(.018*f*f)
+        for q in range(9): g=(q/4-1); V.append(tuple(c+sd*g*(.027-.004*f)-d*.012*g*g-np.array([0,0,.007*g*g])))
+    meshobj('tongue',V,[(r*9+q,r*9+q+1,(r+1)*9+q+1,(r+1)*9+q) for r in range(7) for q in range(8)],upper,coll,e,True,1,.006)
+    tube([tuple(np.array(S(.155,up_))+d*.040*math.cos(a)+sd*.030*math.sin(a)+np.array([0,0,.001-.006*math.cos(a)])) for a in np.linspace(0,6.28,17)[:-1]],.0055,upper,coll,e,True)   # padded collar
     P.attach('foot_'+side,e,Matrix.Translation(-Vector(P.J[i,0].tolist())),'shoe'); return e

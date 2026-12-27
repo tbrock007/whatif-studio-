@@ -3,7 +3,7 @@ import sys,os; H0=os.path.dirname(os.path.abspath(__file__)); R0=os.path.join(H0
 from kitlite import *; import kitlite as K, human as HU, gear as G, look as LK, numpy as np
 from human import Person,curl,ik,axrot,nrm,IX
 COL={}
-for n in('FIELD','BOWL','PLAY','REF','OFFICE','DENT','MANY'): COL[n]=bpy.data.collections.new(n); sc.collection.children.link(COL[n])
+for n in('FIELD','BOWL','PLAY','REF','OFFICE','DENT','MANY','GRS'): COL[n]=bpy.data.collections.new(n); sc.collection.children.link(COL[n])
 CUR=[COL['FIELD']]
 def link(o,par=None):
     CUR[0].objects.link(o)
@@ -23,7 +23,7 @@ def grass_mat():
     m=bpy.data.materials.new('blade'); m.use_nodes=True; N,L=m.node_tree.nodes,m.node_tree.links; N.clear(); p,st,pos=paint_nodes(N,L); tc=N.new('ShaderNodeTexCoord'); s=N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'],s.inputs[0]); up=G._mr(N,L,s.outputs[2],0,.036); col=G._mix(N,L,up,(.022,.050,.010),(.145,.300,.040)); col=G._mix(N,L,G._math(N,L,'MULTIPLY',st,.55),col,(.09,.21,.030)); v=G._mr(N,L,G._noise(N,L,55,3,pos),.3,.7,.6,1.45); hs=N.new('ShaderNodeHueSaturation'); L.new(v,hs.inputs['Value']); L.new(col,hs.inputs['Color']); c=G._mix(N,L,G._math(N,L,'MULTIPLY',p,G._mr(N,L,up,.05,.5)),hs.outputs[0],(.80,.81,.78))
     d=N.new('ShaderNodeBsdfDiffuse'); t=N.new('ShaderNodeBsdfTranslucent'); g=N.new('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value=.32; [L.new(c,q.inputs[0]) for q in(d,t)]; a=N.new('ShaderNodeMixShader'); a.inputs[0].default_value=.38; L.new(d.outputs[0],a.inputs[1]); L.new(t.outputs[0],a.inputs[2]); b=N.new('ShaderNodeMixShader'); b.inputs[0].default_value=.06; L.new(a.outputs[0],b.inputs[1]); L.new(g.outputs[0],b.inputs[2]); o=N.new('ShaderNodeOutputMaterial'); L.new(b.outputs[0],o.inputs[0]); return m
 def turf_mat():
-    m,N,L,b=G.nt_('turf'); p,st,pos=paint_nodes(N,L); c=G._mix(N,L,G._noise(N,L,240,3,pos),(.030,.075,.014),(.085,.185,.030)); c=G._mix(N,L,G._math(N,L,'MULTIPLY',st,.5),c,(.095,.215,.035)); c=G._mix(N,L,G._mr(N,L,G._noise(N,L,.9,7,pos,.7),.55,.75,0,.6),c,(.10,.085,.030)); c=G._mix(N,L,p,c,(.70,.71,.68)); L.new(c,b.inputs['Base Color']); b.inputs['Roughness'].default_value=.85; b.inputs['Specular IOR Level'].default_value=.2; G._bump(N,L,b,[(G._noise(N,L,320,3,pos),.9,.012)]); return m
+    m,N,L,b=G.nt_('turf'); p,st,pos=paint_nodes(N,L); c=G._mix(N,L,G._noise(N,L,240,3,pos),(.016,.055,.007),(.045,.120,.014)); c=G._mix(N,L,G._math(N,L,'MULTIPLY',st,.5),c,(.052,.140,.018)); c=G._mix(N,L,G._mr(N,L,G._noise(N,L,.9,7,pos,.7),.55,.75,0,.6),c,(.10,.085,.030)); c=G._mix(N,L,p,c,(.46,.47,.45)); L.new(c,b.inputs['Base Color']); b.inputs['Roughness'].default_value=.85; b.inputs['Specular IOR Level'].default_value=.2; G._bump(N,L,b,[(G._noise(N,L,320,3,pos),.9,.012)]); return m
 GM,TM_=grass_mat(),turf_mat()
 def blades(n,sx,sy,h0,h1,w,seed,segs=3):
     r=random.Random(seed); V=[];F=[]
@@ -33,11 +33,11 @@ def blades(n,sx,sy,h0,h1,w,seed,segs=3):
         V.append((x+ln*math.cos(d),y+ln*math.sin(d),h*.97)); F+=[(b+2*k,b+2*k+1,b+2*k+3,b+2*k+2) for k in range(segs-1)]+[(b+2*segs-2,b+2*segs-1,b+2*segs)]
     me=bpy.data.meshes.new('bl'); me.from_pydata(V,[],F); me.materials.append(GM); return me
 me=bpy.data.meshes.new('ground'); me.from_pydata([(-70,-70,0),(14,-70,0),(14,70,0),(-70,70,0)],[],[(0,1,2,3)]); GROUND=obj(me,TM_,'ground')
-T3=[blades(5200,.5,.5,.022,.038,.0014,s) for s in(1,2,3)]; GRASS=[]
-for i in range(-13,7):
-    for j in range(-12,20):
+CUR[0]=COL['GRS']; T3=[blades(5200,.5,.5,.022,.038,.0014,s) for s in(1,2,3)]; GRASS=[]
+for i in range(-26,8):
+    for j in range(-14,44):
         ob=bpy.data.objects.new('gt',T3[rnd.randrange(3)]); ob.location=(i*.5,j*.5,-.001); link(ob); GRASS.append(ob)
-# numbers on the field
+CUR[0]=COL['FIELD']
 wp=mat('fnum',(.78,.79,.76),.8,0,.4,60,grime=.4)
 for y,t in((-2.0,'40'),(7.144,'50'),(16.29,'40'),(25.43,'30')):
     cu=bpy.data.curves.new('n','FONT'); cu.body=t; cu.font=bpy.data.fonts.load(G.FONT) if 'FF' not in globals() else FF; FF=cu.font; cu.size=2.4; cu.align_x='CENTER'; cu.align_y='CENTER'; cu.materials.append(wp); o=link(bpy.data.objects.new('n',cu)); o.location=(-10.8,y+.05,.030); o.rotation_euler=(0,0,-math.pi/2)
@@ -101,7 +101,7 @@ def lamp(kind,loc,tgt,e,col,size=1.,ang=60,coll=None):
     elif kind=='AREA': l.size=size
     o=bpy.data.objects.new('l',l); (coll or sc.collection).objects.link(o); o.location=loc; o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); return o
 FL_=[lamp('SPOT',(-34,48,30),(0,2,.5),105000,(1,.80,.58),1.6,40,COL['FIELD']),lamp('SPOT',(24,34,26),(0,2,.5),52000,(.62,.80,1),1.6,46,COL['FIELD']),lamp('SPOT',(-30,-30,28),(-1,3,.5),42000,(1,.72,.48),2.,44,COL['FIELD'])]
-WASH=[lamp('AREA',(-18,40,42),(-18,72,8),70000,(1,.78,.56),24,60,COL['BOWL']),lamp('AREA',(-6,14,38),(26,14,8),52000,(1,.80,.60),24,60,COL['BOWL']),lamp('AREA',(-44,14,38),(-76,14,8),52000,(.75,.82,1),24,60,COL['BOWL']),lamp('AREA',(-26,16,46),(-26,14,0),42000,(1,.86,.70),34,60,COL['BOWL'])]
+WASH=[lamp('AREA',(-18,40,42),(-18,72,8),30000,(1,.78,.56),24,60,COL['BOWL']),lamp('AREA',(-6,14,38),(26,14,8),22000,(1,.80,.60),24,60,COL['BOWL']),lamp('AREA',(-44,14,38),(-76,14,8),24000,(.75,.82,1),24,60,COL['BOWL']),lamp('AREA',(-26,16,46),(-26,14,0),16000,(1,.86,.70),34,60,COL['BOWL'])]
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; BG=w.node_tree.nodes['Background']; BG.inputs[0].default_value=(.030,.026,.050,1); BG.inputs[1].default_value=.8
 cam=bpy.data.cameras.new('cam'); CAM=bpy.data.objects.new('cam',cam); sc.collection.objects.link(CAM); sc.camera=CAM; cam.clip_start=.004; cam.clip_end=600; cam.sensor_fit='VERTICAL'; cam.sensor_height=24
 sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=int(os.environ.get('SPP','24')); cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.max_bounces=4; cy.diffuse_bounces=2; cy.glossy_bounces=2; cy.transparent_max_bounces=6; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.04; cy.sample_clamp_indirect=3
