@@ -1,0 +1,253 @@
+[
+ {
+  "id": "00_hook",
+  "text": "You're the ref. You've got half a second. Don't fuck this up.",
+  "start": 0.2,
+  "end": 3.466,
+  "pauses": [
+   [
+    0.81,
+    1.22
+   ],
+   [
+    2.14,
+    2.5
+   ]
+  ]
+ },
+ {
+  "id": "01_job",
+  "text": "Two days ago you were selling insurance. That's real. NFL refs are allowed to have regular-ass day jobs.",
+  "start": 3.716,
+  "end": 10.178,
+  "pauses": [
+   [
+    4.53,
+    4.82
+   ],
+   [
+    5.93,
+    6.34
+   ],
+   [
+    6.98,
+    7.42
+   ]
+  ]
+ },
+ {
+  "id": "02_rule",
+  "text": "Now. Is it a catch? Three things. He controls the ball. Two feet hit in bounds. And then he makes a football move.",
+  "start": 10.428,
+  "end": 17.721,
+  "pauses": [
+   [
+    10.86,
+    11.05
+   ],
+   [
+    11.74,
+    12.14
+   ],
+   [
+    12.82,
+    13.02
+   ],
+   [
+    13.89,
+    14.12
+   ],
+   [
+    15.26,
+    15.48
+   ],
+   [
+    16.18,
+    16.64
+   ]
+  ]
+ },
+ {
+  "id": "03_move",
+  "text": "What's a football move? Great fucking question.",
+  "start": 17.971,
+  "end": 20.925,
+  "pauses": [
+   [
+    19.25,
+    19.71
+   ]
+  ]
+ },
+ {
+  "id": "04_eyes",
+  "text": "Problem is, the ball's up here, the feet are down there, and you were born with regular eyes.",
+  "start": 21.175,
+  "end": 25.718,
+  "pauses": [
+   [
+    23.99,
+    24.24
+   ]
+  ]
+ },
+ {
+  "id": "05_panic",
+  "text": "Hands. Feet. Hands. Oh God, he's big. Feet! Shit. You blinked.",
+  "start": 25.968,
+  "end": 32.996,
+  "pauses": [
+   [
+    26.45,
+    26.95
+   ],
+   [
+    27.3,
+    27.74
+   ],
+   [
+    28.2,
+    28.49
+   ],
+   [
+    29.53,
+    29.95
+   ],
+   [
+    30.38,
+    30.84
+   ],
+   [
+    30.99,
+    31.31
+   ],
+   [
+    31.77,
+    32.28
+   ]
+  ]
+ },
+ {
+  "id": "06_blink",
+  "text": "A blink is about a fifth of a second. You just missed almost half the play.",
+  "start": 33.246,
+  "end": 37.334,
+  "pauses": [
+   [
+    35.01,
+    35.49
+   ]
+  ]
+ },
+ {
+  "id": "07_mic1",
+  "text": "The ruling on the field is a catch.",
+  "start": 37.584,
+  "end": 39.904,
+  "pauses": [
+   [
+    38.84,
+    39.18
+   ]
+  ]
+ },
+ {
+  "id": "08_crowd",
+  "text": "Sixty thousand people want you dead. One of them is your dentist.",
+  "start": 40.154,
+  "end": 43.65,
+  "pauses": [
+   [
+    41.95,
+    42.38
+   ]
+  ]
+ },
+ {
+  "id": "09_replay",
+  "text": "And now they get to watch it again. In slow motion. On a TV the size of a house. You got one look, with a man's ass in the way.",
+  "start": 43.9,
+  "end": 52.612,
+  "pauses": [
+   [
+    45.82,
+    46.19
+   ],
+   [
+    47.43,
+    47.75
+   ],
+   [
+    49.4,
+    49.65
+   ],
+   [
+    50.68,
+    50.86
+   ]
+  ]
+ },
+ {
+  "id": "10_toe",
+  "text": "And there it is. His toe's on the line. By one blade of grass.",
+  "start": 52.862,
+  "end": 60.099,
+  "pauses": [
+   [
+    54.14,
+    54.5
+   ],
+   [
+    55.94,
+    56.38
+   ],
+   [
+    57.36,
+    57.95
+   ],
+   [
+    58.62,
+    59.2
+   ]
+  ]
+ },
+ {
+  "id": "11_job2",
+  "text": "You do this about a hundred and fifty times a game. The league grades every single one. And the league says you're right over ninety five percent of the time.",
+  "start": 60.349,
+  "end": 68.126,
+  "pauses": [
+   [
+    62.58,
+    63.03
+   ],
+   [
+    64.5,
+    64.91
+   ],
+   [
+    66.02,
+    66.49
+   ]
+  ]
+ },
+ {
+  "id": "12_nobody",
+  "text": "Nobody will ever fucking mention that.",
+  "start": 68.376,
+  "end": 70.416,
+  "pauses": []
+ },
+ {
+  "id": "13_mic2",
+  "text": "After review, my bad.",
+  "start": 70.666,
+  "end": 72.616,
+  "pauses": [
+   [
+    71.61,
+    72.15
+   ]
+  ]
+ }
+]
