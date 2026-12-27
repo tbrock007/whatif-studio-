@@ -1,0 +1,64 @@
+{
+ "sfx": [
+  {
+   "name": "boo",
+   "prompt": "Huge football stadium crowd of sixty thousand people booing furiously, loud, angry, wide",
+   "secs": 8,
+   "influence": 0.5
+  },
+  {
+   "name": "roar",
+   "prompt": "Huge outdoor football stadium crowd roaring in anticipation as a long pass is in the air",
+   "secs": 8,
+   "influence": 0.5
+  },
+  {
+   "name": "hit",
+   "prompt": "Violent American football tackle, helmets and shoulder pads crashing together, deep heavy impact, close up",
+   "secs": 2,
+   "influence": 0.6
+  },
+  {
+   "name": "heart",
+   "prompt": "Fast panicked human heartbeat, deep, close, thumping",
+   "secs": 8,
+   "influence": 0.55
+  },
+  {
+   "name": "slow",
+   "prompt": "Cinematic time slowing down, deep whoosh dropping in pitch into low rumbling silence",
+   "secs": 3,
+   "influence": 0.5
+  },
+  {
+   "name": "mic",
+   "prompt": "Stadium public address microphone switched on, click and short feedback squeal",
+   "secs": 2,
+   "influence": 0.55
+  },
+  {
+   "name": "office",
+   "prompt": "Quiet office cubicle, fluorescent light buzz, distant phone ringing, keyboard typing",
+   "secs": 5,
+   "influence": 0.5
+  },
+  {
+   "name": "catch",
+   "prompt": "Leather football smacking into gloved hands, single sharp smack, close up",
+   "secs": 1,
+   "influence": 0.6
+  },
+  {
+   "name": "step",
+   "prompt": "Cleats digging into wet grass and dirt, single scrape, very close",
+   "secs": 1,
+   "influence": 0.55
+  },
+  {
+   "name": "whistle",
+   "prompt": "Referee whistle, single short sharp blast, stadium",
+   "secs": 1.5,
+   "influence": 0.6
+  }
+ ]
+}

@@ -5,7 +5,7 @@
   "desc": "American man in his late forties, ordinary Midwestern insurance salesman in way over his head as a football referee. Frantic, breathless, funny, and can snap into a calm official tone."
  },
  "sts": null,
- "tempo": 1.08,
+ "tempo": 1.22,
  "stability": 0.0,
  "tts_text": {
   "00_hook": "[urgent, whispering] You're the ref. [fast] You've got half a second. [panicking] Don't fuck this up!",
@@ -19,13 +19,15 @@
   "08_crowd": "[whispering, terrified] Sixty thousand people want you dead. [hurt] One of them is your DENTIST!",
   "09_replay": "[outraged] And now THEY get to watch it again! In slow motion! On a TV the size of a house! [furious] YOU got one look, with a man's ASS in the way!",
   "10_toe": "[slowly, dread] And there it is. His toe's on the line. [broken] By one... blade... of grass.",
-  "11_job2": "[sincere, proud] You do this about a hundred and fifty times a game. The league grades every single one. And the league says you're right... over ninety five percent of the time.",
+  "11_job2": "[sincere, proud] You do this a hundred and fifty times a game. And the league says you're right... over ninety five percent of the time.",
   "12_nobody": "[flat, defeated] Nobody will ever fucking mention that.",
   "13_mic2": "[calm, formal, official announcement] After review... [tiny pause] my bad."
  },
  "line_tempo": {
-  "07_mic1": 1.0,
+  "07_mic1": 1.05,
   "13_mic2": 1.0,
-  "10_toe": 1.0
+  "10_toe": 1.15,
+  "12_nobody": 1.1,
+  "09_replay": 1.25
  }
 }
