@@ -1,0 +1,58 @@
+{
+ "sfx": [
+  {
+   "name": "ding",
+   "prompt": "Soft phone message notification pop, single, clean",
+   "secs": 1,
+   "influence": 0.6
+  },
+  {
+   "name": "shower",
+   "prompt": "Shower running, water spray in a tiled bathroom, close",
+   "secs": 4,
+   "influence": 0.55
+  },
+  {
+   "name": "fireworks",
+   "prompt": "Distant new years eve fireworks popping and crackling outside a window, muffled city crowd cheering far away",
+   "secs": 9,
+   "influence": 0.5
+  },
+  {
+   "name": "blower",
+   "prompt": "Sad single party horn blower, weak, deflating toot",
+   "secs": 1.5,
+   "influence": 0.6
+  },
+  {
+   "name": "can",
+   "prompt": "Beer can cracked open, single, close",
+   "secs": 1,
+   "influence": 0.6
+  },
+  {
+   "name": "flush",
+   "prompt": "Toilet flushing in a small bathroom",
+   "secs": 3,
+   "influence": 0.55
+  },
+  {
+   "name": "whoosh",
+   "prompt": "Short soft cartoon whoosh transition",
+   "secs": 1,
+   "influence": 0.6
+  },
+  {
+   "name": "doorshut",
+   "prompt": "Apartment front door closing softly",
+   "secs": 1.5,
+   "influence": 0.55
+  },
+  {
+   "name": "snore",
+   "prompt": "Woman quietly snoring in bed, one breath",
+   "secs": 2.5,
+   "influence": 0.5
+  }
+ ]
+}

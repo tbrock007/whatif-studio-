@@ -1,0 +1,60 @@
+{
+ "from_preview": {
+  "id": "p7nDAQ7stx1JScFYabQY",
+  "name": "Boys Narrator",
+  "desc": "American man around thirty, dry and deadpan, tired of his friends, low effortless conversational voice, slight vocal fry, natural delivery, perfect comic timing."
+ },
+ "sts": null,
+ "tempo": 1.14,
+ "stability": 0.5,
+ "speakers": {
+  "kyle": {
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "sts": null,
+   "tempo": 1.12,
+   "stability": 0.0
+  },
+  "tyler": {
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "sts": null,
+   "tempo": 1.1,
+   "stability": 0.0
+  },
+  "marcus": {
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "sts": null,
+   "tempo": 1.12,
+   "stability": 0.5
+  },
+  "ben": {
+   "voice": "bIHbv24MWmeRgasZH58o",
+   "sts": null,
+   "tempo": 1.08,
+   "stability": 0.5
+  }
+ },
+ "tts_text": {
+  "00": "[deadpan] It's December twenty seventh. The boys have no New Year's plans.",
+  "01": "[deadpan] Kyle made a poll. It has four options... and one vote. [dry] It's Kyle's.",
+  "02k": "[pleading, stressed] Guys! It takes ONE second.",
+  "03": "[flat] Marcus saw it. Marcus liked it. Marcus did not fucking vote.",
+  "04": "[deadpan] Ben has to check with Jess.",
+  "05b": "[whispers] She's asleep.",
+  "06": "[dry] It's two in the afternoon.",
+  "07": "And Tyler says...",
+  "08t": "[hyped, confident] BRO. I'm SO down.",
+  "09": "[flat, tired] Tyler has never been anywhere.",
+  "10": "[deadpan] December thirty first. They go to Kyle's. [sighs] They always go to Kyle's.",
+  "11": "[dry] Marcus brings three beers... and drinks four.",
+  "12m": "[casual, eating] I'm gonna request you... for the ice.",
+  "13": "[deadpan] Ben can stay till nine thirty.",
+  "14b": "[sad, sweet] Jess says hi.",
+  "15": "[dry] Eleven fifty eight. Tyler is five minutes away.",
+  "16t": "[shouting over water, confident] I'm LITERALLY pulling up!",
+  "17": "[bored] Three. Two. One.",
+  "18": "[quietly] Nobody knows what to do with their hands.",
+  "19m": "[sincere] We should do this more.",
+  "20": "[flat] They will not. [softer, warm] But Kyle had the best night of his fucking year.",
+  "21k": "[excited, hopeful] So! Fourth of July. [proud] I made a poll."
+ }
+}
