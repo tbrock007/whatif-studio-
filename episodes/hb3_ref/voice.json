@@ -1,0 +1,31 @@
+{
+ "from_preview": {
+  "id": "OzbKtMqZQWkEcOwDUjyh",
+  "name": "Hotbox Ref",
+  "desc": "American man in his late forties, ordinary Midwestern insurance salesman in way over his head as a football referee. Frantic, breathless, funny, and can snap into a calm official tone."
+ },
+ "sts": null,
+ "tempo": 1.08,
+ "stability": 0.0,
+ "tts_text": {
+  "00_hook": "[urgent, whispering] You're the ref. [fast] You've got half a second. [panicking] Don't fuck this up!",
+  "01_job": "[deadpan] Two days ago... you were selling insurance. [defensive] That's real! NFL refs are allowed to have regular-ass day jobs.",
+  "02_rule": "[frantic] Now! Is it a catch? Three things. [fast] He controls the ball. Two feet hit in bounds. And then he makes... a football move.",
+  "03_move": "[confused] What's a football move? [exasperated] GREAT fucking question!",
+  "04_eyes": "[rushed, whiny] Problem is... the ball's up HERE, the feet are down THERE, and you were born with regular eyes!",
+  "05_panic": "[panicking] Hands. Feet. Hands. [terrified] Oh God, he's BIG. Feet! [gasps] Shit. [quietly, horrified] You blinked.",
+  "06_blink": "[sick to his stomach] A blink is about a fifth of a second. [voice cracking] You just missed almost HALF the play!",
+  "07_mic1": "[calm, formal, official announcement] The ruling on the field... is a catch.",
+  "08_crowd": "[whispering, terrified] Sixty thousand people want you dead. [hurt] One of them is your DENTIST!",
+  "09_replay": "[outraged] And now THEY get to watch it again! In slow motion! On a TV the size of a house! [furious] YOU got one look, with a man's ASS in the way!",
+  "10_toe": "[slowly, dread] And there it is. His toe's on the line. [broken] By one... blade... of grass.",
+  "11_job2": "[sincere, proud] You do this about a hundred and fifty times a game. The league grades every single one. And the league says you're right... over ninety five percent of the time.",
+  "12_nobody": "[flat, defeated] Nobody will ever fucking mention that.",
+  "13_mic2": "[calm, formal, official announcement] After review... [tiny pause] my bad."
+ },
+ "line_tempo": {
+  "07_mic1": 1.0,
+  "13_mic2": 1.0,
+  "10_toe": 1.0
+ }
+}
