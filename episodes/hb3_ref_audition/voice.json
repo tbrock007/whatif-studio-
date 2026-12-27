@@ -1,0 +1,17 @@
+{
+ "audition_text": "You're the ref. You've got half a second. Don't fuck this up! Okay. Hands. Feet. Hands. Oh God, he's big. Feet! Shit. I blinked. ... After the play, the ruling on the field is a catch. ... Oh, sixty thousand people want me dead. One of them is my dentist!",
+ "audition": [
+  {
+   "name": "1_insurance_guy",
+   "design": "American man in his late forties, Midwestern, an ordinary suburban insurance salesman in way over his head. Frantic, breathless, panicking inner monologue, fast talking, voice cracking and jumping in pitch, very funny. Suddenly snaps into a calm, flat, official announcer tone and back to panic. Close microphone, studio quality."
+  },
+  {
+   "name": "2_wired_uncle",
+   "design": "American man around fifty, raspy, high-strung comedic character actor energy, sweaty and wired like he has had nine coffees. Talks very fast, exasperated, big swings between whisper and yelp, great comic timing. Can go dead calm and authoritative for one line. Perfect audio quality."
+  },
+  {
+   "name": "3_nervous_dad",
+   "design": "American man in his mid forties, slightly nasal everyman dad voice, anxious, stammering energy, fast and rising in panic, sincere and lovable, hilarious when he swears. Switches to a stiff, formal stadium referee voice. Close and clean studio recording."
+  }
+ ]
+}
