@@ -14,7 +14,7 @@ def cap(lines,size,cy,hl,col=(255,255,255)):
     im=Image.new('RGBA',(W,H),(0,0,0,0)); f=F(size); d=ImageDraw.Draw(im); lh=int(size*1.16); y=int(H*cy-lh*len(lines)/2)
     for ln in lines:
         tw=d.textlength(ln,font=f); assert tw<960,(ln,tw); x=(W-tw)/2
-        for w in ln.split(' '): d.text((x,y),w,font=f,fill=(*(AMB if w.lower().strip(".,?!'") in hl else col),255)); x+=d.textlength(w+' ',font=f)
+        for w in ln.split(' '): d.text((x,y),w,font=f,fill=(*(AMB if col[0]==255 and w.lower().strip(".,?!'") in hl else col),255)); x+=d.textlength(w+' ',font=f)
         y+=lh
     a=im.split()[3]; sh=Image.new('RGBA',(W,H),(0,0,0,0)); sh.putalpha(a.filter(ImageFilter.GaussianBlur(10)).point(lambda v:min(255,int(v*2.2)))); s2=Image.new('RGBA',(W,H),(0,0,0,0)); s2.paste((0,0,0,255),(4,6),a); return pack(Image.alpha_composite(Image.alpha_composite(sh,s2),im))
 HL={'ref','half','second','fuck','insurance','real','regular-ass','catch','controls','ball','two','feet','football','move','fucking','up','down','eyes','hands','big','shit','blinked','fifth','missed','sixty','thousand','dead','dentist','slow','motion','house','ass','line','blade','hundred','fifty','right','ninety','nobody','ever','my','bad'}
@@ -62,9 +62,9 @@ def blinkbar(t):
         if b>0: X=x0+(x1-x0)*.30; d.rectangle((X,y,X+(x1-x0)*.40*b,y+92),fill=(228,72,34,255)); q="YOUR BLINK"; d.text((X+(x1-x0)*.20-d.textlength(q,font=F(46))/2,y+18),q,font=F(46),fill=(255,255,255,int(255*ez((t-30.5)/.25))))
     return layer(d_)
 def pill(t1,big,sub):
-    def d_(d,im): w=max(d.textlength(big,font=F(150)),d.textlength(sub,font=F(48))); x=(W-w)/2; d.text(((W-d.textlength(big,font=F(150)))/2+5,205),big,font=F(150),fill=(0,0,0,150)); d.text(((W-d.textlength(big,font=F(150)))/2,200),big,font=F(150),fill=(*AMB,255)); d.text(((W-d.textlength(sub,font=F(48)))/2+3,383),sub,font=F(48),fill=(0,0,0,170)); d.text(((W-d.textlength(sub,font=F(48)))/2,380),sub,font=F(48),fill=(255,240,215,255))
+    def d_(d,im): w=max(d.textlength(big,font=F(150)),d.textlength(sub,font=F(48))); x=(W-w)/2; d.rounded_rectangle((x-46,196,x+w+46,468),30,fill=(12,9,7,215)); d.text(((W-d.textlength(big,font=F(150)))/2+5,205),big,font=F(150),fill=(0,0,0,150)); d.text(((W-d.textlength(big,font=F(150)))/2,200),big,font=F(150),fill=(*AMB,255)); d.text(((W-d.textlength(sub,font=F(48)))/2+3,383),sub,font=F(48),fill=(0,0,0,170)); d.text(((W-d.textlength(sub,font=F(48)))/2,380),sub,font=F(48),fill=(255,240,215,255))
     return layer(d_)
-P1,P2=pill(0,'150x','EVERY GAME'),pill(0,'95%+','RIGHT, SAYS THE LEAGUE')
+P1,P2=pill(0,'150','PLAYS EVERY GAME'),pill(0,'95%+','RIGHT, SAYS THE LEAGUE')
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); cx=((xx-W/2)/(W/2))**2
 def lids(f,o):
     """o: 1 open .. 0 shut, curved lids with a soft wet edge"""
