@@ -9,7 +9,7 @@ for k,i in enumerate(ST):
     room=',aecho=0.8:0.6:28|47:0.28|0.18' if i=='16t' else ''; lv={'05b':1.7,'14b':1.35}.get(i,1.); add(f'{E}/boys01_nye/voice/tight/{i}.wav',f'highpass=f=75,loudnorm=I=-17:TP=-2:LRA=9,aresample=48000,volume={lv}{room}',ST[i],f'v{k}',False); V.append(f'[v{k}]')
 f.append(''.join(V)+f'amix=inputs={len(V)}:normalize=0:duration=longest,acompressor=threshold=0.18:ratio=2.5:attack=8:release=120,volume=1.3,asplit=2[vo][key]')
 z=EN['17']-.35
-fx(MU,.17,0,17.6,'m1',0,.05,.4,'',False); fx(MU,.17,ST['07']-.2,min(9.,ST['10']-ST['07']+1),'m2',8.0,.05,.5,'',False); fx(MU,.17,ST['10']+.6,z-ST['10']-.6,'m3',0,.2,.06,'',False); fx(MU,.19,ST['21k']+.9,END-ST['21k']-.9,'m4',0,.02,.25,'',False)
+fx(MU,.40,0,17.6,'m1',0,.05,.4,'',False); fx(MU,.40,ST['07']-.2,min(9.,ST['10']-ST['07']+1),'m2',8.0,.05,.5,'',False); fx(MU,.40,ST['10']+.6,z-ST['10']-.6,'m3',0,.2,.06,'',False); fx(MU,.42,ST['21k']+.9,END-ST['21k']-.9,'m4',0,.02,.25,'',False)
 f.append('[m1][m2][m3][m4]amix=inputs=4:normalize=0:duration=longest[mm];[mm][key]sidechaincompress=threshold=0.06:ratio=3:attack=10:release=250[mu]'); lab.append('mu')
 fx(SF+'ding.mp3',.9,.10,.9,'d0'); fx(SF+'ding.mp3',.9,ST['01']+.75,.9,'d1'); fx(SF+'whoosh.mp3',.10,ST['01']+1.50,.6,'w1'); fx(SF+'ding.mp3',.8,ST['03']+1.05,.9,'d2'); fx(SF+'flush.mp3',.20,EN['03']-.55,1.0,'fl',.10,.02,.35)
 fx(SF+'snore.mp3',.35,ST['04']+.05,1.6,'s1',.2); fx(SF+'snore.mp3',.40,EN['05b']-.05,1.7,'s2',.2); fx(SF+'can.mp3',.22,ST['11']+.10,.8,'c1'); fx(SF+'ding.mp3',.8,ST['12m']-.05,.9,'d3'); fx(SF+'doorshut.mp3',6.,EN['14b']+.25,1.2,'dr')
