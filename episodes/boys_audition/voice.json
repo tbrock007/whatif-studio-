@@ -1,0 +1,61 @@
+{
+ "audition_text": "It's December twenty seventh. The boys have no New Year's plans. Marcus saw it. Marcus liked it. Marcus did not fucking vote. Tyler has never been anywhere.",
+ "audition": [
+  {
+   "name": "n_design_tired",
+   "design": "American man around thirty, dry and deadpan, tired of his friends, low effortless conversational voice, slight vocal fry, natural podcast delivery, perfect comic timing, never raises his voice. Close studio microphone, perfect audio quality."
+  },
+  {
+   "name": "n_design_doc",
+   "design": "American man in his mid thirties, warm nature documentary narrator who is quietly disgusted by what he is watching. Deadpan, crisp, natural, youthful baritone, dry comedic timing. Perfect audio quality."
+  },
+  {
+   "name": "g_chris",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "text": "Yo, I'm so down. Bro. It takes one second. She's asleep. We should do this more.",
+   "stability": 0.5
+  },
+  {
+   "name": "g_liam",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "Yo, I'm so down. Bro. It takes one second. She's asleep. We should do this more.",
+   "stability": 0.5
+  },
+  {
+   "name": "g_will",
+   "voice": "bIHbv24MWmeRgasZH58o",
+   "text": "Yo, I'm so down. Bro. It takes one second. She's asleep. We should do this more.",
+   "stability": 0.5
+  },
+  {
+   "name": "g_eric",
+   "voice": "cjVigY5qzO86Huf0OWal",
+   "text": "Yo, I'm so down. Bro. It takes one second. She's asleep. We should do this more.",
+   "stability": 0.5
+  },
+  {
+   "name": "g_roger",
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "text": "Yo, I'm so down. Bro. It takes one second. She's asleep. We should do this more.",
+   "stability": 0.5
+  },
+  {
+   "name": "g_callum",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "Yo, I'm so down. Bro. It takes one second. She's asleep. We should do this more.",
+   "stability": 0.5
+  },
+  {
+   "name": "g_harry",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "Yo, I'm so down. Bro. It takes one second. She's asleep. We should do this more.",
+   "stability": 0.5
+  },
+  {
+   "name": "g_brian",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "text": "Yo, I'm so down. Bro. It takes one second. She's asleep. We should do this more.",
+   "stability": 0.5
+  }
+ ]
+}
