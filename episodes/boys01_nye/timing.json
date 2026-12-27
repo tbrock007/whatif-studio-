@@ -1,0 +1,216 @@
+[
+ {
+  "id": "00",
+  "text": "It's December twenty seventh. The boys have no New Year's plans.",
+  "start": 0.2,
+  "end": 3.016,
+  "pauses": []
+ },
+ {
+  "id": "01",
+  "text": "Kyle made a poll. It has four options and one vote. It's Kyle's.",
+  "start": 3.266,
+  "end": 7.735,
+  "pauses": [
+   [
+    4.2,
+    4.42
+   ],
+   [
+    5.57,
+    5.92
+   ],
+   [
+    6.58,
+    7.08
+   ]
+  ]
+ },
+ {
+  "id": "02k",
+  "text": "Guys. It takes one second.",
+  "start": 7.985,
+  "end": 10.127,
+  "pauses": []
+ },
+ {
+  "id": "03",
+  "text": "Marcus saw it. Marcus liked it. Marcus did not fucking vote.",
+  "start": 10.377,
+  "end": 13.375,
+  "pauses": []
+ },
+ {
+  "id": "04",
+  "text": "Ben has to check with Jess.",
+  "start": 13.625,
+  "end": 15.068,
+  "pauses": []
+ },
+ {
+  "id": "05b",
+  "text": "She's asleep.",
+  "start": 15.318,
+  "end": 16.166,
+  "pauses": []
+ },
+ {
+  "id": "06",
+  "text": "It's two in the afternoon.",
+  "start": 16.416,
+  "end": 17.575,
+  "pauses": []
+ },
+ {
+  "id": "07",
+  "text": "And Tyler says",
+  "start": 17.825,
+  "end": 18.752,
+  "pauses": []
+ },
+ {
+  "id": "08t",
+  "text": "Bro. I'm so down.",
+  "start": 19.002,
+  "end": 21.089,
+  "pauses": [
+   [
+    19.44,
+    19.65
+   ]
+  ]
+ },
+ {
+  "id": "09",
+  "text": "Tyler has never been anywhere.",
+  "start": 21.339,
+  "end": 23.205,
+  "pauses": []
+ },
+ {
+  "id": "10",
+  "text": "December thirty first. They go to Kyle's. They always go to Kyle's.",
+  "start": 23.455,
+  "end": 27.611,
+  "pauses": [
+   [
+    24.54,
+    24.72
+   ],
+   [
+    25.55,
+    25.79
+   ]
+  ]
+ },
+ {
+  "id": "11",
+  "text": "Marcus brings three beers and drinks four.",
+  "start": 27.861,
+  "end": 30.482,
+  "pauses": [
+   [
+    29.25,
+    29.62
+   ]
+  ]
+ },
+ {
+  "id": "12m",
+  "text": "I'm gonna request you for the ice.",
+  "start": 30.732,
+  "end": 32.915,
+  "pauses": [
+   [
+    31.85,
+    32.38
+   ]
+  ]
+ },
+ {
+  "id": "13",
+  "text": "Ben can stay till nine thirty.",
+  "start": 33.165,
+  "end": 34.603,
+  "pauses": []
+ },
+ {
+  "id": "14b",
+  "text": "Jess says hi.",
+  "start": 34.853,
+  "end": 35.89,
+  "pauses": []
+ },
+ {
+  "id": "15",
+  "text": "Eleven fifty eight. Tyler is five minutes away.",
+  "start": 36.14,
+  "end": 38.414,
+  "pauses": []
+ },
+ {
+  "id": "16t",
+  "text": "I'm literally pulling up.",
+  "start": 38.664,
+  "end": 40.973,
+  "pauses": []
+ },
+ {
+  "id": "17",
+  "text": "Three. Two. One.",
+  "start": 41.223,
+  "end": 43.508,
+  "pauses": [
+   [
+    41.65,
+    42.1
+   ],
+   [
+    42.51,
+    43.01
+   ]
+  ]
+ },
+ {
+  "id": "18",
+  "text": "Nobody knows what to do with their hands.",
+  "start": 43.758,
+  "end": 45.709,
+  "pauses": []
+ },
+ {
+  "id": "19m",
+  "text": "We should do this more.",
+  "start": 45.959,
+  "end": 47.502,
+  "pauses": []
+ },
+ {
+  "id": "20",
+  "text": "They will not. But Kyle had the best night of his fucking year.",
+  "start": 47.752,
+  "end": 51.694,
+  "pauses": [
+   [
+    48.42,
+    48.93
+   ]
+  ]
+ },
+ {
+  "id": "21k",
+  "text": "So. Fourth of July. I made a poll.",
+  "start": 51.944,
+  "end": 54.814,
+  "pauses": [
+   [
+    52.41,
+    52.68
+   ],
+   [
+    53.57,
+    54.03
+   ]
+  ]
+ }
+]
