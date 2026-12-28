@@ -117,10 +117,10 @@ def agent():
     T=[Vector(q) for q in((.54,-.445,.80),(.635,-.45,.785),(.615,-.46,.63),(.52,-.455,.645))]; flat(T,mat('#F9C23C'),fine=2)
     for a,b in((.30,.38),(.50,.56),(.66,.72)):
         f=lambda u,v:(T[0].lerp(T[1],u)).lerp(T[3].lerp(T[2],u),v)+Vector((0,-.004,0)); flat([f(.2,a),f(.8,a),f(.8,b),f(.2,b)],mat('#D93B36'),fine=2)
-FACE=os.environ.get('FACE','A')
+FACE=os.environ.get('FACE','F')
 FACES=dict(
  E=dict(skin='#C98258',shade='#8E4C36',lip='#9A5245',hair='#231B2C',hl='#574A70',style='crop',fuzz='stub',w=1.05,h=1.03,nose=1.10,brow=1.15,jaw=1.15,gaunt=1.75,age=.6,jw=1.045,hood=.0042,tilt=.13,iris='#7A4E24',big=1),
- F=dict(skin='#A9694A',shade='#6E3C30',lip='#83463C',hair='#4B3036',hl='#6A4A50',style='shaved',fuzz='stub',w=1.08,h=1.01,nose=1.14,brow=1.05,jaw=1.3,gaunt=1.6,age=.9,jw=1.06,hood=.0046,tilt=.13,iris='#5A3A22',big=1,browc='#1F1721'),
+ F=dict(skin='#A9694A',shade='#6E3C30',lip='#83463C',hair='#E6C274',hl='#F6DD9A',style='buzz',fuzz='stub',w=1.08,h=1.01,nose=1.14,brow=1.05,jaw=1.3,gaunt=1.6,age=.9,jw=1.06,hood=.0046,tilt=.13,iris='#5A3A22',big=1,browc='#1F1721'),
  A=dict(skin='#DE9468',shade='#B5633F',lip='#B4604E',hair='#2E2230',hl='#6C5A86',style='part',fuzz=None,w=.95,h=1.07,nose=1.06,brow=1.0,jaw=1.0,gaunt=1.0,age=.4),
  B=dict(skin='#C9845A',shade='#96543A',lip='#94483E',hair='#1F1A30',hl='#5D6AA0',style='slick',fuzz='mo',w=.90,h=1.09,nose=1.0,brow=.85,jaw=.6,gaunt=1.5,age=.5),
  C=dict(skin='#D9956E',shade='#AB6249',lip='#A55A4C',hair='#8F8CA0',hl='#D6D3E0',style='part',fuzz=None,w=.92,h=1.08,nose=1.12,brow=1.0,jaw=.9,gaunt=1.5,age=1.,browc='#5C566A'),
@@ -147,7 +147,18 @@ def head(f):
     hi=q['style']=='crop'; rec=.012*ag
     line=lambda p:1.755+.115*sm(fr(p),.0,.22)+.085*sm(fr(p),.28,.52)+(.050+rec)*sm(fr(p),.52,.80)-(.004+rec*1.4)*sm(fr(p),.90,1.)
     th=(lambda p,u:.0016) if q['style']=='shaved' else (lambda p,u:.002+(.004+.013*fr(p))*sm(u,0,.30)*(1 if u<.8 else 1.)) if q.get('big') else (lambda p,u:.004+.013*sm(u,0,.35)) if hi else (lambda p,u:.003+.015*sm(u,0,.45))
-    grid(lambda u,v:(lambda p:hs(p,line(p)+(2.0945-line(p))*v,th(p,v),False))(u*2*math.pi-math.pi),72,16,hr,2,True)
+    if q['style']=='buzz':                                              # barber line: flat front, square temples, faded sides
+        def ln(p):
+            p=abs(p); return 1.990-.005*(min(p,.62)/.62)**2-.058*sm(p,.60,.68)-.022*sm(p,.70,1.00)-.072*sm(p,1.02,1.10)+.075*sm(p,1.34,1.46)-.140*sm(p,1.85,2.25)
+        hx=lambda c:[int(c[i:i+2],16) for i in(1,3,5)]; mx=lambda t:mat('#%02X%02X%02X'%tuple(int(x*(1-t)+y*t) for x,y in zip(hx(q['skin']),hx(q['hair']))))
+        for t,z0,o_ in((.22,0,.0010),(.52,1.878,.0020),(.80,1.910,.0030),(1.,1.940,.0040)):
+            lo=lambda p,z0=z0:max(ln(p),z0+.006*math.sin(p*9)) if abs(p)>.66 else ln(p)
+            m_=mx(t).copy()                                                # cropped hair: darker roots showing through
+            N=m_.node_tree.nodes; L=m_.node_tree.links; no=N.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=95; no.inputs['Detail'].default_value=1.; ra=N.new('ShaderNodeValToRGB'); ra.color_ramp.elements[0].position=.40; ra.color_ramp.elements[1].position=.60
+            c1=[x[0]*(1-t)+x[1]*t for x in zip(hx(q['skin']),hx(q['hair']))]; ra.color_ramp.elements[0].color=lin('#%02X%02X%02X'%tuple(int(a*.70+b*.30*.55) for a,b in zip(c1,hx(q['shade'])))); ra.color_ramp.elements[1].color=lin('#%02X%02X%02X'%tuple(int(a) for a in c1))
+            L.new(no.outputs[0],ra.inputs[0]); L.new(ra.outputs[0],[n for n in N if n.type=='BSDF_DIFFUSE'][0].inputs[0])
+            grid(lambda u,v:(lambda p:hs(p,lo(p)+(2.0945-lo(p))*v,o_*(1 if v>.02 else .3),False))(u*2*math.pi-math.pi),220,18,m_,3,True)
+    else: grid(lambda u,v:(lambda p:hs(p,line(p)+(2.0945-line(p))*v,th(p,v),False))(u*2*math.pi-math.pi),72,16,hr,2,True)
     T=lambda P,R,m,n=8,flat=1.,fine=3:tube(P,R,m,n,flat=flat,fine=fine)
     if q['style']=='part':                                             # side part, swept over with some height at the front
         for k in range(8):
@@ -163,7 +174,7 @@ def head(f):
         c0=[int(q['skin'][i:i+2],16) for i in(1,3,5)]; c1=[int(q['shade'][i:i+2],16) for i in(1,3,5)]; sb=mat('#%02X%02X%02X'%tuple(int(a*.50+b*.46) for a,b in zip(c0,c1)))
         grid(lambda u,v:(lambda p:hs(p,1.660+(1.7425+.085*(1-sm(fr(p),.15,.85))-1.660)*v,.0008))(-1.75+3.5*u),70,14,sb,2)
     for sx in(-1,1):
-        T([hs(sx*1.22,1.93,.008),hs(sx*1.26,1.875,.009),hs(sx*1.28,1.825,.006)],[.014,.013,.005] if not q.get('big') else [.003,.003,.001],hr,8,.5)
+        T([hs(sx*1.22,1.93,.008),hs(sx*1.26,1.875,.009),hs(sx*1.28,1.825,.006)],[.014,.013,.005] if not q.get('big') else [.003,.003,.001],hr if q['style']!='buzz' else s,8,.5)
         e=hs(sx*1.62,1.855,.004); ball(e,(.014,.032,.046),s,fine=2); ball(e+Vector((sx*.008,-.010,.004)),(.007,.016,.028),sh,fine=2)
         E=hs(sx*.36,1.8865,.0,False)+Vector((0,.012,0)); ball(E,(.027,.018,.0145),mat('#FFF8EC',0,.60),16,fine=3)
         PUP.append(ball(E+Vector((-sx*.002,-.0145,-.0008)),(.0122,.006,.0125),mat(q.get('iris','#4A2C22')),14,fine=3)); PUP.append(ball(E+Vector((-sx*.002,-.0178,-.0008)),(.0066,.004,.0070),mat('#120C16'),10,fine=3))
@@ -215,8 +226,8 @@ def agent2():
     else:
         tube([(0,.025,1.55),(0,.012,1.68)],[.080,.074],s,fine=1); loft([(0,.012,1.560,.086,.092,2),(0,.008,1.610,.079,.086,2),(0,.008,1.638,.074,.081,2)],w,fine=1); [new([(sx*.004,-.088,1.622),(sx*.058,-.062,1.640),(sx*.070,-.085,1.588),(sx*.030,-.118,1.578)],[(0,1,2,3)],w,smooth=False,fine=2) for sx in(-1,1)]
     # ---- arms, still the cufflink
-    tube([(-.265,.0,1.490),(-.405,-.01,1.405),(-.445,-.06,1.23),(-.425,-.15,1.10),(-.29,-.29,1.085),(-.125,-.315,1.145)] if BG else [(-.215,.0,1.505),(-.320,-.01,1.43),(-.372,-.05,1.25),(-.365,-.13,1.125),(-.26,-.25,1.105),(-.125,-.315,1.145)],[.108,.116,.092,.082,.070,.050] if BG else [.080,.086,.068,.064,.057,.046],c,18,sub=1)
-    tube([(.265,.0,1.490),(.405,-.01,1.405),(.445,-.06,1.23),(.425,-.15,1.10),(.29,-.29,1.085),(.125,-.385,1.115)] if BG else [(.215,.0,1.505),(.320,-.01,1.43),(.374,-.05,1.24),(.368,-.14,1.10),(.27,-.29,1.08),(.120,-.385,1.115)],[.108,.116,.092,.082,.070,.050] if BG else [.080,.086,.068,.064,.057,.046],c,18,sub=1)
+    tube([(-.240,.0,1.468),(-.395,-.01,1.395),(-.445,-.06,1.23),(-.425,-.15,1.10),(-.29,-.29,1.085),(-.125,-.315,1.145)] if BG else [(-.215,.0,1.505),(-.320,-.01,1.43),(-.372,-.05,1.25),(-.365,-.13,1.125),(-.26,-.25,1.105),(-.125,-.315,1.145)],[.100,.114,.092,.082,.070,.050] if BG else [.080,.086,.068,.064,.057,.046],c,18,sub=1)
+    tube([(.240,.0,1.468),(.395,-.01,1.395),(.445,-.06,1.23),(.425,-.15,1.10),(.29,-.29,1.085),(.125,-.385,1.115)] if BG else [(.215,.0,1.505),(.320,-.01,1.43),(.374,-.05,1.24),(.368,-.14,1.10),(.27,-.29,1.08),(.120,-.385,1.115)],[.100,.114,.092,.082,.070,.050] if BG else [.080,.086,.068,.064,.057,.046],c,18,sub=1)
     tube([(-.140,-.310,1.140),(-.098,-.324,1.154)],[.045,.044],mat('#1B1728') if BG else w,16,fine=2); (tube([(-.150+.0,-.306,1.137),(-.128,-.314,1.144)],[.051,.051],mat('#E8A53A'),18,fine=2),ball((-.142,-.362,1.146),(.024,.008,.024),mat('#FFF3D6'),14,fine=3)) if BG else ball((-.118,-.364,1.158),.0095,mat('#F6B93B'),10,fine=3)
     tube([(.136,-.378,1.111),(.096,-.396,1.122)],[.045,.044],mat('#1B1728') if BG else w,16,fine=2)
     def hand(p,d,u,sx,Fg,th):
