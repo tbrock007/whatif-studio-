@@ -1,0 +1,20 @@
+{
+ "from_preview": {
+  "id": "eDhGjBG0TQW6QhjejCx9",
+  "name": "WIS Films Narrator",
+  "desc": "A deep, gravelly older American male sports documentary narrator. Slow, serious, cinematic delivery, totally unimpressed and deadpan, as if reading something boring."
+ },
+ "sts": null,
+ "tempo": 1.1,
+ "stability": 0.0,
+ "tts_text": {
+  "00a_open": "[shouting] CLANK LEAGUE NEWS! [screaming] THE RETURN LINE AT TARGET HAS NOT MOVED SINCE CHRISTMAS!",
+  "01_beard": "[screaming] THIS MAN HAS BEEN HOLDING THE SAME AIR FRYER SO LONG HE GREW A BEARD!",
+  "02_mom": "[hysterical] SOMEBODY IS RETURNING HIS WIFE'S MOM! [deadpan] she's in the cart.",
+  "03_receipt": "[shouting] A LADY FINALLY REACHES THE FRONT! [whispering] the cashier says... receipt? [screaming] THE WHOLE STORE EXPLODES!",
+  "04_state": "[screaming] THE LINE WRAPS AROUND THE BUILDING! THE BLOCK! [wheezing] THE STATE!",
+  "05_tie": "[shouting] IT REACHES THE RAVENS AND STEELERS GAME! THEY'RE STILL TIED! [sobbing] somebody's trying to return the tie."
+ },
+ "takes": 2,
+ "match": "episodes/ep62_audition/audition/F_films_1.mp3"
+}
