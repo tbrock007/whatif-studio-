@@ -53,7 +53,7 @@ Then load the `video-ear-check` skill: transcript vs script, LUFS -14..-15, peak
 | Route | ~Cost | Notes |
 |---|---|---|
 | Kling app 480p draft | $0.70 | best value; Pro $25.99 = 3000 credits |
-| vidIQ MiniMax H3 768p | $1.00-1.15 | 60 credits / 10 s; Brock has a free 150/mo |
+| vidIQ MiniMax H3 768p | $1.00-1.15 | 60 credits / 10 s; free 150/mo. WON the 12/28 head-to-head: held the character and action for all 10 s where Kling cut away. Slightly more anime than painted |
 | fal.ai API | $1.40-3.10 | automatable by code |
 | Wan 2.2 local (ComfyUI Desktop, ROCm on Windows, RX 7900 XT) | ~$0 | slow, batch overnight; to test |
 | Blender low-poly (episodes/, GitHub Actions) | $0 | custom scene work |
