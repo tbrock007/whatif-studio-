@@ -1,0 +1,58 @@
+{
+ "audition": [
+  {
+   "name": "sam0",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[exhales] But you? [pause] [quietly, honest] You don't get a respawn. [long pause] [softly, voice almost breaking] You get... this one. [pause] [sincere, building] So stop waiting for something to put you back. [long pause] [low, firm] Get up. [long pause] [warm, smiling a little] And go anyway.",
+   "stability": 0.0
+  },
+  {
+   "name": "sam1",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[sighs] But you? [thoughtful] You don't get a respawn... [whispers] you get this one. [pause] [leaning in, like talking to a close friend] So stop waiting for something to put you back. [pause] [intense, quiet] Get up. [long pause] [exhales, hopeful] And go anyway.",
+   "stability": 0.0
+  },
+  {
+   "name": "chris0",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "text": "[exhales] But you? [pause] [quietly, honest] You don't get a respawn. [long pause] [softly, voice almost breaking] You get... this one. [pause] [sincere, building] So stop waiting for something to put you back. [long pause] [low, firm] Get up. [long pause] [warm, smiling a little] And go anyway.",
+   "stability": 0.0
+  },
+  {
+   "name": "chris1",
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "text": "[sighs] But you? [thoughtful] You don't get a respawn... [whispers] you get this one. [pause] [leaning in, like talking to a close friend] So stop waiting for something to put you back. [pause] [intense, quiet] Get up. [long pause] [exhales, hopeful] And go anyway.",
+   "stability": 0.0
+  },
+  {
+   "name": "brian0",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "text": "[exhales] But you? [pause] [quietly, honest] You don't get a respawn. [long pause] [softly, voice almost breaking] You get... this one. [pause] [sincere, building] So stop waiting for something to put you back. [long pause] [low, firm] Get up. [long pause] [warm, smiling a little] And go anyway.",
+   "stability": 0.0
+  },
+  {
+   "name": "brian1",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "text": "[sighs] But you? [thoughtful] You don't get a respawn... [whispers] you get this one. [pause] [leaning in, like talking to a close friend] So stop waiting for something to put you back. [pause] [intense, quiet] Get up. [long pause] [exhales, hopeful] And go anyway.",
+   "stability": 0.0
+  },
+  {
+   "name": "will0",
+   "voice": "bIHbv24MWmeRgasZH58o",
+   "text": "[exhales] But you? [pause] [quietly, honest] You don't get a respawn. [long pause] [softly, voice almost breaking] You get... this one. [pause] [sincere, building] So stop waiting for something to put you back. [long pause] [low, firm] Get up. [long pause] [warm, smiling a little] And go anyway.",
+   "stability": 0.0
+  },
+  {
+   "name": "will1",
+   "voice": "bIHbv24MWmeRgasZH58o",
+   "text": "[sighs] But you? [thoughtful] You don't get a respawn... [whispers] you get this one. [pause] [leaning in, like talking to a close friend] So stop waiting for something to put you back. [pause] [intense, quiet] Get up. [long pause] [exhales, hopeful] And go anyway.",
+   "stability": 0.0
+  },
+  {
+   "name": "design",
+   "text": "[sighs] But you? [thoughtful] You don't get a respawn... [whispers] you get this one. [pause] [leaning in, like talking to a close friend] So stop waiting for something to put you back. [pause] [intense, quiet] Get up. [long pause] [exhales, hopeful] And go anyway.",
+   "design": "American man in his late twenties talking quietly to a close friend late at night. Warm, slightly raspy, natural baritone, real breaths and hesitations, emotionally honest and vulnerable, then quietly determined. Not an announcer, not a narrator. Close microphone, perfect audio quality."
+  }
+ ],
+ "audition_text": "[exhales] But you? [pause] [quietly, honest] You don't get a respawn. [long pause] [softly, voice almost breaking] You get... this one. [pause] [sincere, building] So stop waiting for something to put you back. [long pause] [low, firm] Get up. [long pause] [warm, smiling a little] And go anyway."
+}
