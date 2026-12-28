@@ -304,7 +304,7 @@ def s00_hook(t):
     press(t, gm=("TALK", "smug"), r1=("IDLE", "neutral"), r2=("IDLE", "neutral"), r3=("IDLE", "neutral"))
     flashes(t)
     u = clamp(a / 4.0)
-    cam(V(PX - lerp(1.6, 0.9, u), -2.3, 1.75), V(PX, 2.2, 1.45), lerp(26, 32, u))
+    cam(V(PX + lerp(0.5, 0.2, u), -1.6, 1.9), V(PX, 2.4, 1.5), lerp(28, 36, u))
 
 
 def s01_presser(t):

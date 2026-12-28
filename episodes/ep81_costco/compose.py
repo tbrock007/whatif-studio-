@@ -109,8 +109,8 @@ def title(img, t):
         return
     L_, d = layer()
     rows = [("WHAT IF", WHITE, 0.1, 92), ("AN NFL GM TRADED", (245, 190, 40), Wt("00_hook", "nfl"), 80),
-            ("HIS FRANCHISE QB", WHITE, Wt("00_hook", "franchise"), 80), ("FOR A WAREHOUSE", (230, 60, 60), Wt("00_hook", "for"), 84),
-            ("CLUB MEMBERSHIP?", (230, 60, 60), Wt("00_hook", "membership"), 84)]
+            ("HIS FRANCHISE QB", WHITE, Wt("00_hook", "franchise"), 80), ("FOR A COSTCO", (230, 60, 60), Wt("00_hook", "for"), 90),
+            ("MEMBERSHIP?", (230, 60, 60), Wt("00_hook", "membership"), 96)]
     for i, (txt, col, t0, sz) in enumerate(rows):
         p = pop(t, t0, 0.3)
         if p > 0:
@@ -127,7 +127,7 @@ for row in json.load(open(os.path.join(BASE, "lines.json"))):
 def speaker(img, t):
     for lid, who in SPK.items():
         if LS[lid] - 0.05 <= t < TE[lid] + 0.1:
-            tag(img, t, LS[lid] - 0.05, TE[lid] + 0.1, "THE GM" if who == "gm" else "REPORTER", (245, 190, 40) if who == "gm" else (225, 60, 60), (W / 2, 1210), 46)
+            tag(img, t, LS[lid] - 0.05, TE[lid] + 0.1, "THE GM" if who == "gm" else "REPORTER", (245, 190, 40) if who == "gm" else (225, 60, 60), (W / 2, 1540), 46)
 
 
 def overlays(img, t):
