@@ -1,0 +1,56 @@
+[
+ {
+  "id": "0_fall",
+  "text": "When you fall off the map in Roblox, the game puts you right back at the start.",
+  "start": 0.2,
+  "end": 3.782,
+  "pauses": []
+ },
+ {
+  "id": "1_expect",
+  "text": "You'd expect that. It's a game.",
+  "start": 4.032,
+  "end": 5.705,
+  "pauses": []
+ },
+ {
+  "id": "2_respawn",
+  "text": "But you don't get a respawn.",
+  "start": 5.955,
+  "end": 8.427,
+  "pauses": [
+   [
+    6.65,
+    7.2
+   ]
+  ]
+ },
+ {
+  "id": "3_one",
+  "text": "You get this one.",
+  "start": 8.677,
+  "end": 9.795,
+  "pauses": []
+ },
+ {
+  "id": "4_wait",
+  "text": "So stop waiting for something to put you back.",
+  "start": 10.045,
+  "end": 12.82,
+  "pauses": []
+ },
+ {
+  "id": "5_up",
+  "text": "Get up.",
+  "start": 13.07,
+  "end": 13.669,
+  "pauses": []
+ },
+ {
+  "id": "6_go",
+  "text": "And go anyway.",
+  "start": 13.919,
+  "end": 15.829,
+  "pauses": []
+ }
+]
