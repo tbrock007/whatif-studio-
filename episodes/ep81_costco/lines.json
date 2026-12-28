@@ -9,12 +9,12 @@
  ],
  [
   "01_rep",
-  "[furious, shouting] WHY THE FUCK WOULD YOU DO THAT?",
+  "[furious] [shouting] WHY THE FUCK WOULD YOU DO THAT?",
   "rep"
  ],
  [
   "01_gm",
-  "[calm, smug] Have you seen the rotisserie chicken? ... Four ninety nine.",
+  "[calm] [smug] Have you seen the rotisserie chicken? ... Four ninety nine.",
   "gm"
  ],
  [
@@ -51,7 +51,7 @@
  ],
  [
   "05_rep",
-  "[exhausted, yelling] You lost fifty two to nothing!",
+  "[exhausted] [yelling] You lost fifty two to nothing!",
   "rep"
  ],
  [
