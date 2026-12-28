@@ -1,0 +1,70 @@
+[
+ [
+  "00_hook",
+  "[excited] What if an NFL GM traded his franchise quarterback... for a Costco membership?"
+ ],
+ [
+  "01_presser",
+  "[laughing] The press conference is pure chaos."
+ ],
+ [
+  "01_rep",
+  "[furious, shouting] WHY THE FUCK WOULD YOU DO THAT?",
+  "rep"
+ ],
+ [
+  "01_gm",
+  "[calm, smug] Have you seen the rotisserie chicken? ... Four ninety nine.",
+  "gm"
+ ],
+ [
+  "02_rep",
+  "[yelling in disbelief] He threw for five thousand yards!",
+  "rep"
+ ],
+ [
+  "02_gm",
+  "[proud] The chicken has never thrown an interception.",
+  "gm"
+ ],
+ [
+  "02_rep2",
+  "[screaming] THE CHICKEN CAN'T THROW!",
+  "rep"
+ ],
+ [
+  "02_gm2",
+  "[deadpan] Exactly. ... Zero interceptions.",
+  "gm"
+ ],
+ [
+  "03_sunday",
+  "[hyped] Sunday. The chicken starts at quarterback. First snap... three guys sack it. [gasps] Second snap, a linebacker picks it up... and eats it."
+ ],
+ [
+  "03_s",
+  "[screaming] HE ATE THE FUCKING QUARTERBACK!"
+ ],
+ [
+  "04_backup",
+  "[laughing] So they put in the backup chicken. [wheezing] The backup chicken is still in the plastic."
+ ],
+ [
+  "05_rep",
+  "[exhausted, yelling] You lost fifty two to nothing!",
+  "rep"
+ ],
+ [
+  "05_gm",
+  "[smug] ... Zero interceptions.",
+  "gm"
+ ],
+ [
+  "05_chair",
+  "[shouting] A reporter throws his chair at him!"
+ ],
+ [
+  "06_end",
+  "[chuckling] And the quarterback he traded? He works the sample table at Costco now. [happy sigh] Happiest man alive."
+ ]
+]
