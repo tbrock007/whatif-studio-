@@ -1,0 +1,140 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if an NFL GM traded his franchise quarterback... for a Costco membership?",
+  "start": 0.2,
+  "end": 4.7,
+  "pauses": [
+   [
+    3.17,
+    3.38
+   ]
+  ]
+ },
+ {
+  "id": "01_presser",
+  "text": "The press conference is pure chaos.",
+  "start": 4.95,
+  "end": 7.667,
+  "pauses": []
+ },
+ {
+  "id": "01_rep",
+  "text": "[furious, shouting] WHY THE FUCK WOULD YOU DO THAT?",
+  "start": 7.917,
+  "end": 9.919,
+  "pauses": []
+ },
+ {
+  "id": "01_gm",
+  "text": "[calm, smug] Have you seen the rotisserie chicken? ... Four ninety nine.",
+  "start": 10.169,
+  "end": 13.364,
+  "pauses": [
+   [
+    11.79,
+    12.34
+   ]
+  ]
+ },
+ {
+  "id": "02_rep",
+  "text": "He threw for five thousand yards!",
+  "start": 13.614,
+  "end": 15.809,
+  "pauses": []
+ },
+ {
+  "id": "02_gm",
+  "text": "The chicken has never thrown an interception.",
+  "start": 16.059,
+  "end": 18.862,
+  "pauses": []
+ },
+ {
+  "id": "02_rep2",
+  "text": "THE CHICKEN CAN'T THROW!",
+  "start": 19.112,
+  "end": 20.555,
+  "pauses": []
+ },
+ {
+  "id": "02_gm2",
+  "text": "Exactly. ... Zero interceptions.",
+  "start": 20.805,
+  "end": 23.634,
+  "pauses": [
+   [
+    21.75,
+    22.24
+   ]
+  ]
+ },
+ {
+  "id": "03_sunday",
+  "text": "Sunday. The chicken starts at quarterback. First snap... three guys sack it. Second snap, a linebacker picks it up... and eats it.",
+  "start": 23.884,
+  "end": 30.794,
+  "pauses": []
+ },
+ {
+  "id": "03_s",
+  "text": "HE ATE THE FUCKING QUARTERBACK!",
+  "start": 31.044,
+  "end": 33.529,
+  "pauses": []
+ },
+ {
+  "id": "04_backup",
+  "text": "So they put in the backup chicken. The backup chicken is still in the plastic.",
+  "start": 33.779,
+  "end": 40.249,
+  "pauses": []
+ },
+ {
+  "id": "05_rep",
+  "text": "[exhausted, yelling] You lost fifty two to nothing!",
+  "start": 40.499,
+  "end": 42.627,
+  "pauses": []
+ },
+ {
+  "id": "05_gm",
+  "text": "... Zero interceptions.",
+  "start": 42.877,
+  "end": 44.944,
+  "pauses": [
+   [
+    42.89,
+    43.33
+   ]
+  ]
+ },
+ {
+  "id": "05_chair",
+  "text": "A reporter throws his chair at him!",
+  "start": 45.194,
+  "end": 46.999,
+  "pauses": []
+ },
+ {
+  "id": "06_end",
+  "text": "And the quarterback he traded? He works the sample table at Costco now. Happiest man alive.",
+  "start": 47.249,
+  "end": 53.281,
+  "pauses": [
+   [
+    48.89,
+    49.07
+   ],
+   [
+    51.19,
+    51.48
+   ],
+   [
+    51.76,
+    52.0
+   ]
+  ]
+ }
+]
