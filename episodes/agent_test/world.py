@@ -117,6 +117,86 @@ def agent():
     T=[Vector(q) for q in((.54,-.445,.80),(.635,-.45,.785),(.615,-.46,.63),(.52,-.455,.645))]; flat(T,mat('#F9C23C'),fine=2)
     for a,b in((.30,.38),(.50,.56),(.66,.72)):
         f=lambda u,v:(T[0].lerp(T[1],u)).lerp(T[3].lerp(T[2],u),v)+Vector((0,-.004,0)); flat([f(.2,a),f(.8,a),f(.8,b),f(.2,b)],mat('#D93B36'),fine=2)
+# ---------------------------------------------------------------- the agent, v2: lean, dead straight
+def agent2():
+    global TOR
+    TOR=[(0,.0,.865,.218,.150,2.5),(0,0,.97,.198,.136,2.5),(0,0,1.12,.186,.128,2.5),(0,-.012,1.27,.232,.150,2.5),(0,-.016,1.41,.295,.164,2.7),(0,-.004,1.515,.312,.144,2.7),(0,.01,1.575,.225,.115,2.4),(0,.02,1.615,.105,.085,2.1)]
+    J='#1F7A62';JD='#14523F';BL='#25223F';c=mat(J);k=mat(BL);w=mat(WH);S1='#BE7046';SD='#94492F';s=mat(S1);HR='#2C2338';SV='#B4AEC6';hr=mat(HR)
+    for sx in(-1,1):
+        tube([(sx*.092,0,.97),(sx*.115,-.02,.55),(sx*.145,.01,.09)],[.104,.076,.058],k,18)
+        tube([(sx*.145,.075,.060),(sx*.155,-.05,.066),(sx*.180,-.20,.045),(sx*.188,-.275,.036)],[.046,.062,.054,.020],mat('#1E1A30'),flat=.72,fine=1)
+        tube([(sx*.145,.09,.011),(sx*.155,-.05,.011),(sx*.180,-.20,.010),(sx*.190,-.29,.011)],[.048,.064,.056,.022],mat('#8A5A3C'),flat=.16,fine=1)
+    loft(TOR,c,40,sub=1)
+    patch([(-.008,1.17),(-.058,1.38),(-.078,1.575)],[(.008,1.17),(.058,1.38),(.078,1.575)],w,.008,fine=1)
+    for sx in(-1,1):
+        patch([(sx*.008,1.155),(sx*.060,1.38),(sx*.076,1.59)],[(sx*.014,1.145),(sx*.140,1.415),(sx*.120,1.585)],mat('#17142A'),.018,fine=2)
+        patch([(sx*.008,1.145),(sx*.012,1.03),(sx*.045,.875)],[(sx*.017,1.145),(sx*.021,1.03),(sx*.055,.875)],mat(JD),.006,fine=1)
+        patch([(sx*.105,1.045),(sx*.175,1.055)],[(sx*.105,1.025),(sx*.175,1.035)],mat(JD),.008,fine=1)
+        patch([(sx*.150,1.30),(sx*.135,1.18),(sx*.140,1.06)],[(sx*.157,1.30),(sx*.142,1.18),(sx*.147,1.06)],mat(JD),.005,fine=1)
+    for z in(1.10,1.02): ball(torf(.026,z,.012),(.012,.008,.012),mat('#17142A'),10,fine=2)
+    for z in(1.26,1.33,1.40): ball(torf(0,z,.016),(.007,.006,.007),k,8,fine=2)
+    p=torf(-.175,1.385,.014); new([p+Vector(q) for q in((-.036,0,-.008),(.036,-.002,-.002),(.034,-.008,.022),(.012,-.010,.040),(-.006,-.010,.026),(-.030,-.008,.034))],[(0,1,2,3,4,5)],mat('#F2B53C'),smooth=False,fine=2)
+    for sx in(-1,1): new([(0,-.150,1.585),(sx*.078,-.158,1.618),(sx*.082,-.158,1.585),(sx*.078,-.158,1.552)],[(0,1,2),(0,2,3)],mat('#17142A'),smooth=False,fine=2).modifiers.new('t','SOLIDIFY').thickness=.03
+    ball((0,-.166,1.585),(.017,.018,.019),mat('#17142A'),10,fine=2)
+    n0=len(COLL.objects)                                               # ---- head, built big then scaled onto the neck
+    HD=np.array([(-.075,1.660,.062,.070,2.3),(-.066,1.690,.103,.110,3.0),(-.040,1.745,.134,.148,3.1),(-.018,1.820,.146,.164,2.7),(-.006,1.880,.152,.172,2.5),(.004,1.950,.146,.170,2.4),(.012,2.020,.128,.152,2.3),(.018,2.070,.090,.112,2.1),(.02,2.095,.035,.045,2)])
+    def hs(a,z,off=0.):
+        cy_,rx,ry,pw=[float(np.interp(z,HD[:,1],HD[:,i])) for i in(0,2,3,4)]; C,S_=math.cos(a),math.sin(a); return Vector(((rx+off)*math.copysign(abs(C)**(2/pw),C),cy_+(ry+off)*math.copysign(abs(S_)**(2/pw),S_),z))
+    loft([(0,r[0],r[1],r[2],r[3],r[4]) for r in HD],s,40,sub=1,fine=2)
+    def shell(lo,hi,off,m,n=56,k_=12,fn=2,a0=0,a1=2*math.pi):
+        V=[];F=[]
+        for i in range(n+1):
+            a=a0+(a1-a0)*i/n; l,h=lo(a),hi(a)
+            for j in range(k_+1): u=j/k_; V.append(hs(a,l+(h-l)*u,off(a,u)))
+        for i in range(n):
+            for j in range(k_): q=i*(k_+1)+j; F.append((q,q+k_+1,q+k_+2,q+1))
+        return new(V,F,m,fine=fn)
+    fr=lambda a:max(0.,-math.sin(a))                                   # 1 = front of the face
+    sm=lambda x,a,b:(lambda t:t*t*(3-2*t))(min(1,max(0,(x-a)/(b-a))))
+    line=lambda a:1.76+.10*sm(fr(a),-.0,.25)+.085*sm(fr(a),.30,.62)+.055*sm(fr(a),.62,.80)-.012*sm(fr(a),.90,1.)     # hairline
+    shell(line,lambda a:2.095,lambda a,u:.004+.030*math.sin(min(1,u*1.25)*math.pi/2)*(1 if u<.75 else (1-u)/.25*.6+.4),hr)
+    for i in range(7):                                                 # swept-back locks
+        x=-.105+.035*i; m=hr
+        tube([(x*.92,-.158+abs(x)*.55,2.004),(x*.86+.01,-.135+abs(x)*.4,2.075),(x*.70+.015,-.03,2.128),(x*.5+.012,.10,2.105)],[.016,.027,.027,.010],m,10,fine=3)
+    for x in(-.055,.02,.085): tube([(x,-.140+abs(x)*.5,2.072),(x*.8+.01,-.045,2.146),(x*.6+.01,.07,2.132)],[.003,.007,.003],mat('#64578C'),6,fine=3)
+    for sx in(-1,1):                                                   # silver temples
+        A=-math.pi/2+sx*1.02
+        for q in range(4): tube([hs(A+sx*(.10+.03*q),1.905+.017*q,.006),hs(A+sx*(.30+.03*q),1.918+.018*q,.024),hs(A+sx*(.62+.03*q),1.925+.019*q,.030)],[.0015,.0052,.0015],mat('#8F88A8'),6,flat=.5,fine=3)
+        ball((sx*.156,.012,1.850),(.018,.034,.048),mat(SD),fine=2)
+        ball((sx*.056,-.1545,1.8865),(.0265,.017,.0135),mat('#FFF8EC',0,.62),16,fine=3); PUP.append(ball((sx*.054,-.1700,1.8870),(.0105,.006,.0112),mat('#231A2B'),12,fine=3))
+        tube([(sx*.020,-.168,1.891),(sx*.056,-.177,1.8985),(sx*.092,-.151,1.893)],[.008,.0112,.006],mat(SD),8,fine=3)
+        tube([(sx*.026,-.168,1.872),(sx*.056,-.170,1.867),(sx*.088,-.150,1.874)],[.004,.006,.003],mat(SD),8,fine=3)
+        tube([(sx*.016,-.186,1.905),(sx*.060,-.189,1.9185),(sx*.110,-.147,1.9215)],[.0095,.0125,.004],hr,10,fine=3)
+        tube([(sx*.128,-.085,1.835),(sx*.098,-.135,1.810),(sx*.074,-.152,1.775)],[.004,.010,.003],mat('#A95B39'),8,fine=2)        # cheek hollow
+    beard=lambda a:1.735+.105*(1-sm(fr(a),.10,.80))-.012*sm(fr(a),.93,1.)
+    shell(lambda a:1.661,beard,lambda a,u:.0035*math.sin(math.pi*min(1,u*1.0+.12)),mat('#6B4038'),60,10,2,-math.pi*1.02,.02*math.pi)
+    for sx in(-1,1): tube([(0,-.186,1.783),(sx*.032,-.186,1.780),(sx*.056,-.176,1.760),(sx*.066,-.168,1.735)],[.006,.0075,.0065,.004],mat('#5A343A'),10,fine=3)
+    tube([(-.036,-.180,1.7615),(0,-.186,1.764),(.036,-.180,1.7615)],[.003,.0045,.003],mat('#6E2F2C'),8,fine=3); tube([(-.024,-.182,1.752),(.024,-.182,1.752)],[.006,.006],mat('#B4604A'),8,fine=3)
+    loft([(.002,-.180,1.800,.027,.026,2.3),(.003,-.186,1.822,.025,.030,2.3),(.007,-.176,1.855,.015,.022,2.2),(.006,-.162,1.890,.0125,.016,2),(.002,-.158,1.920,.013,.010,2)],mat('#C97B4E'),16,sub=1,fine=2)
+    tube([hs(-math.pi/2+.50,1.950,.004),hs(-math.pi/2+.46,1.905,.012),hs(-math.pi/2+.52,1.850,.006)],[.002,.0045,.002],mat('#E8AE8C'),6,fine=3)   # scar
+    B=Vector((0,0,1.66)); N_=Vector((0,-.012,1.645)); K_=.80
+    for o in list(COLL.objects)[n0:]:
+        for v in o.data.vertices: v.co=N_+(v.co-B)*K_
+    tube([(0,.025,1.55),(0,.012,1.68)],[.080,.074],s,fine=1); loft([(0,.012,1.575,.092,.092,2),(0,.006,1.625,.085,.088,2)],w,fine=1)
+    # ---- arms, still the cufflink
+    tube([(-.215,.0,1.505),(-.320,-.01,1.43),(-.372,-.05,1.25),(-.365,-.13,1.125),(-.26,-.25,1.105),(-.125,-.315,1.145)],[.080,.086,.068,.064,.057,.046],c,18,sub=1)
+    tube([(.215,.0,1.505),(.320,-.01,1.43),(.374,-.05,1.24),(.368,-.14,1.10),(.27,-.29,1.08),(.120,-.385,1.115)],[.080,.086,.068,.064,.057,.046],c,18,sub=1)
+    tube([(-.140,-.310,1.140),(-.098,-.324,1.154)],[.045,.044],w,16,fine=2); ball((-.118,-.364,1.158),.0095,mat('#F6B93B'),10,fine=3)
+    tube([(.136,-.378,1.111),(.096,-.396,1.122)],[.045,.044],w,16,fine=2)
+    F1=['#C97A4F','#A85A38','#C97A4F','#A85A38']
+    def hand(p,d,u,sx,Fg,th):
+        p=Vector(p);d=Vector(d).normalized();u=Vector(u); a=d.cross(u).normalized()*sx; u=a.cross(d)*sx; g=lambda f,x,h:p+d*f+a*x+u*h
+        tube([g(-.02,0,0),g(.03,0,0),g(.075,0,.002)],[.030,.043,.038],s,16,flat=.55,up=u,fine=3)
+        for i,(l,cu) in enumerate(Fg):
+            x=.030-.020*i; tube([g(.068,x,.004),g(.068+.030*l,x,.012-.004*cu),g(.068+.052*l*(1-.35*cu),x,-.026*cu),g(.068+.050*l*(1-.9*cu),x,-.050*cu)],[.0125,.0122,.011,.009],mat(F1[i]),10,fine=3)
+        tube([g(.0,.026,0),g(.028,.050,-.004),g(*th)],[.015,.014,.010],s,10,fine=3)
+    hand((-.090,-.327,1.157),(1,-.16,.10),(0,-.45,1),1,[(1,.35),(1.05,.45),(1,.55),(.85,.65)],(.060,.052,-.010))
+    hand((.086,-.402,1.126),(-1,.20,.17),(.1,-1,.35),-1,[(1.1,.25),(1.05,.75),(.95,.9),(.8,1.)],(.075,.030,-.030))
+    # the tag
+    tube([(.315,-.235,1.06),(.335,-.262,1.005),(.330,-.268,.965)],[.004,.004,.004],mat(WH),6,fine=2)
+    T=[Vector(q) for q in((.292,-.270,.972),(.364,-.274,.962),(.350,-.282,.842),(.278,-.278,.852))]; flat(T,mat('#F9C23C'),fine=2)
+    for a,b in((.30,.38),(.50,.56),(.66,.72)):
+        f=lambda u,v:(T[0].lerp(T[1],u)).lerp(T[3].lerp(T[2],u),v)+Vector((0,-.004,0)); flat([f(.2,a),f(.8,a),f(.8,b),f(.2,b)],mat('#D93B36'),fine=2)
 # ---------------------------------------------------------------- casino
 def casino():
     RED='#A3203A';GO='#E8A53A';WOOD='#7A3328'
@@ -184,10 +264,10 @@ def light(kind,loc,to,E,col,size=1.):
     if kind=='AREA': l.size=size
     if kind=='SUN': l.angle=.02
     return o
-casino(); agent()
+casino(); (agent2 if os.environ.get('AGENT','2')=='2' else agent)()
 light('AREA',(-2.6,-3.0,3.8),(0,0,1.3),330,(1,.86,.66),.5); light('AREA',(3.2,-1.5,1.6),(0,0,1.2),55,(.55,.62,1),2.5); L_=light('SPOT',(1.8,10.6,7.4),(-.3,.6,0),16000,(1,.82,.60)); L_.data.spot_size=1.3; L_.data.shadow_soft_size=.05; light('AREA',(0,2.2,5.6),(0,1.8,0),260,(1,.72,.40),2.)
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.40,.38,.75,1); w.node_tree.nodes['Background'].inputs[1].default_value=.42
-cam=bpy.data.cameras.new('c'); CAM=bpy.data.objects.new('c',cam); COLL.objects.link(CAM); sc.camera=CAM; cam.lens=float(os.environ.get('LENS','21')); cam.clip_end=60
+cam=bpy.data.cameras.new('c'); CAM=bpy.data.objects.new('c',cam); COLL.objects.link(CAM); sc.camera=CAM; cam.lens=float(os.environ.get('LENS','23')); cam.clip_end=60
 def setcam(l,t,roll=0.): CAM.location=l; CAM.rotation_euler=((Vector(t)-Vector(l)).to_track_quat('-Z','Y')@Matrix.Rotation(roll,3,'Z').to_quaternion()).to_euler()
 setcam((.40,-2.45,.36),(.27,0,1.13),.045)
 
@@ -201,5 +281,5 @@ def pose(t):
         a=(.10*max(0,math.sin((t-1.2)*11)) if k and 1.2<t<1.9 else 0.); P=Matrix.Translation(p); 
         for o in os_: o.matrix_world=P@Matrix.Rotation(a,4,'Y')@P.inverted()
     u=min(1,max(0,(t-1.45)/.10))*(1-min(1,max(0,(t-2.35)/.10)))
-    for o in PUP: o.location.x=.017*u; o.location.y=.002*u
-    q=min(1,t/3.); q=q*q*(3-2*q); setcam((.40-.06*q,-2.45+.42*q,.36+.10*q),(.27-.10*q,0,1.13+.08*q),.045-.03*q)
+    for o in PUP: o.location.x=.0085*u; o.location.y=.002*u
+    q=min(1,t/3.); q=q*q*(3-2*q); setcam((.32-.05*q,-1.92+.42*q,.66+.16*q),(.21-.09*q,0,1.13+.16*q),.045-.03*q)
