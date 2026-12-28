@@ -1,0 +1,81 @@
+[
+ {
+  "id": "00_town",
+  "text": "In this town, everybody goes out partying.",
+  "start": 0.2,
+  "end": 3.476,
+  "pauses": []
+ },
+ {
+  "id": "01_except",
+  "text": "Except me.",
+  "start": 3.726,
+  "end": 4.904,
+  "pauses": []
+ },
+ {
+  "id": "02_wheel",
+  "text": "Because in this town, somebody has to run the giant hamster wheel that powers the whole fucking city.",
+  "start": 5.154,
+  "end": 10.419,
+  "pauses": []
+ },
+ {
+  "id": "03_pee",
+  "text": "Every time I stop to pee, the club goes dark. Four hundred people scream my name.",
+  "start": 10.669,
+  "end": 16.219,
+  "pauses": []
+ },
+ {
+  "id": "04_ex",
+  "text": "My ex is in there right now. Dancing. On my electricity.",
+  "start": 16.469,
+  "end": 21.03,
+  "pauses": [
+   [
+    17.97,
+    18.46
+   ],
+   [
+    19.0,
+    19.51
+   ]
+  ]
+ },
+ {
+  "id": "05_sip",
+  "text": "Tonight I took one sip of water. A whole block blacked out. Three people got pregnant.",
+  "start": 21.28,
+  "end": 26.88,
+  "pauses": [
+   [
+    23.78,
+    24.06
+   ],
+   [
+    25.28,
+    25.48
+   ]
+  ]
+ },
+ {
+  "id": "06_unplug",
+  "text": "So I unplugged the whole fucking city.",
+  "start": 27.13,
+  "end": 29.758,
+  "pauses": []
+ },
+ {
+  "id": "07_end",
+  "text": "[whispering, smug] Now in this town, nobody goes out partying. Except me.",
+  "start": 30.008,
+  "end": 34.009,
+  "pauses": [
+   [
+    32.66,
+    33.18
+   ]
+  ]
+ }
+]
