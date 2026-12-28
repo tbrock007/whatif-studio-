@@ -1,0 +1,53 @@
+{
+ "audition": [
+  {
+   "name": "ba",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[deadpan, matter-of-fact] When a download hits ninety nine percent, it looks frozen. [short pause] It's not. [pause] That's when it puts everything together. [long pause] [dry] Most people hit cancel.",
+   "stability": 0.5
+  },
+  {
+   "name": "bb",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[deadpan, matter-of-fact] When a download hits ninety nine percent, it looks frozen. [short pause] It's not. [pause] That's when it puts everything together. [long pause] [dry] Most people hit cancel.",
+   "stability": 0.5
+  },
+  {
+   "name": "t0a",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[exhales] You've done that. [long pause] [quiet, honest] The gym. [short pause] The business. [short pause] [softer] That thing you don't talk about anymore. [long pause] [gentle, like talking to a friend] You didn't fail. [pause] You got tired of looking at it. [long pause] [quiet] Nothing was moving. [pause] [warm, tired] I know. [pause] [barely above a whisper] It was still loading. [long pause] [calm, firm] So don't touch it. [long pause] [building, growing passion] Go to work. [pause] Go home. [pause] Do it again tomorrow. [long pause] [low, certain] Let it finish.",
+   "stability": 0.0
+  },
+  {
+   "name": "t0b",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[exhales] You've done that. [long pause] [quiet, honest] The gym. [short pause] The business. [short pause] [softer] That thing you don't talk about anymore. [long pause] [gentle, like talking to a friend] You didn't fail. [pause] You got tired of looking at it. [long pause] [quiet] Nothing was moving. [pause] [warm, tired] I know. [pause] [barely above a whisper] It was still loading. [long pause] [calm, firm] So don't touch it. [long pause] [building, growing passion] Go to work. [pause] Go home. [pause] Do it again tomorrow. [long pause] [low, certain] Let it finish.",
+   "stability": 0.0
+  },
+  {
+   "name": "t0c",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[exhales] You've done that. [long pause] [quiet, honest] The gym. [short pause] The business. [short pause] [softer] That thing you don't talk about anymore. [long pause] [gentle, like talking to a friend] You didn't fail. [pause] You got tired of looking at it. [long pause] [quiet] Nothing was moving. [pause] [warm, tired] I know. [pause] [barely above a whisper] It was still loading. [long pause] [calm, firm] So don't touch it. [long pause] [building, growing passion] Go to work. [pause] Go home. [pause] Do it again tomorrow. [long pause] [low, certain] Let it finish.",
+   "stability": 0.0
+  },
+  {
+   "name": "t1a",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[sighs] You've done that. [pause] [conversational, real] The gym. The business. [hesitates] That thing you don't talk about anymore. [long pause] [honest] You didn't fail. You got tired of looking at it. [long pause] [low] Nothing was moving. [exhales] I know. [pause] [quietly intense] It was still loading. [long pause] [dead serious] So don't touch it. [long pause] [passion rising] Go to work. Go home. Do it again tomorrow. [long pause] [quiet, meaning every word] Let it finish.",
+   "stability": 0.0
+  },
+  {
+   "name": "t1b",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[sighs] You've done that. [pause] [conversational, real] The gym. The business. [hesitates] That thing you don't talk about anymore. [long pause] [honest] You didn't fail. You got tired of looking at it. [long pause] [low] Nothing was moving. [exhales] I know. [pause] [quietly intense] It was still loading. [long pause] [dead serious] So don't touch it. [long pause] [passion rising] Go to work. Go home. Do it again tomorrow. [long pause] [quiet, meaning every word] Let it finish.",
+   "stability": 0.0
+  },
+  {
+   "name": "t1c",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[sighs] You've done that. [pause] [conversational, real] The gym. The business. [hesitates] That thing you don't talk about anymore. [long pause] [honest] You didn't fail. You got tired of looking at it. [long pause] [low] Nothing was moving. [exhales] I know. [pause] [quietly intense] It was still loading. [long pause] [dead serious] So don't touch it. [long pause] [passion rising] Go to work. Go home. Do it again tomorrow. [long pause] [quiet, meaning every word] Let it finish.",
+   "stability": 0.0
+  }
+ ],
+ "audition_text": "[deadpan, matter-of-fact] When a download hits ninety nine percent, it looks frozen. [short pause] It's not. [pause] That's when it puts everything together. [long pause] [dry] Most people hit cancel."
+}
