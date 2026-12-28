@@ -1,0 +1,90 @@
+[
+ {
+  "id": "00a_open",
+  "text": "CLANK LEAGUE NEWS. The return line at Target has not moved since Christmas.",
+  "start": 0.2,
+  "end": 4.978,
+  "pauses": [
+   [
+    1.6,
+    2.1
+   ]
+  ]
+ },
+ {
+  "id": "01_beard",
+  "text": "This man has been holding the same air fryer so long he grew a beard.",
+  "start": 5.228,
+  "end": 8.815,
+  "pauses": [
+   [
+    7.94,
+    8.13
+   ]
+  ]
+ },
+ {
+  "id": "02_mom",
+  "text": "Somebody is returning his wife's mom. She's in the cart.",
+  "start": 9.065,
+  "end": 12.593,
+  "pauses": [
+   [
+    11.3,
+    11.83
+   ]
+  ]
+ },
+ {
+  "id": "03_receipt",
+  "text": "A lady finally reaches the front. The cashier says, receipt? The whole store explodes.",
+  "start": 12.843,
+  "end": 19.994,
+  "pauses": [
+   [
+    14.68,
+    15.14
+   ],
+   [
+    16.06,
+    16.55
+   ],
+   [
+    17.0,
+    17.5
+   ]
+  ]
+ },
+ {
+  "id": "04_state",
+  "text": "The line wraps around the building. The block. The state.",
+  "start": 20.244,
+  "end": 24.086,
+  "pauses": [
+   [
+    21.86,
+    22.07
+   ],
+   [
+    23.28,
+    23.55
+   ]
+  ]
+ },
+ {
+  "id": "05_tie",
+  "text": "It reaches the Ravens and Steelers game. They're still tied. Somebody's trying to return the tie.",
+  "start": 24.336,
+  "end": 29.91,
+  "pauses": [
+   [
+    26.41,
+    26.7
+   ],
+   [
+    27.61,
+    27.96
+   ]
+  ]
+ }
+]
