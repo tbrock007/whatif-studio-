@@ -8,8 +8,9 @@ R_("os.path.dirname(os.path.abspath(__file__))",repr(os.path.abspath(A0)))
 R_("m['gl']=gl;","m['gl']=gl; m.diffuse_color=lin(h);")
 R_("o['fine']=fine; return o","o['fine']=fine; o['part']=PART[0]; return o"); R_("IDN=[0];","IDN=[0]; PART=['set'];")
 R_("casino(); (agent2 if os.environ.get('AGENT','2')=='2' else agent)()","casino()")
-R_("cx,cy=1.38,1.55","cx,cy=2.0,.95"); R_("for sx,p in((-1,[(0,0,.95)","for sx,p in []and((-1,[(0,0,.95)")
+R_("cx,cy=1.38,1.55","cx,cy=2.0,1.27"); R_("for sx,p in((-1,[(0,0,.95)","for sx,p in []and((-1,[(0,0,.95)")
 R_("m=mat('#ffffff',0,1.0001);","m=mat('#ffffff',0,1.0001); m.diffuse_color=lin('#5AA6EE');")
+R_("    # back wall with three arches\n","    PART[0]='wall'\n"); R_("    flat([(-9,-5,6.6)","    PART[0]='set'; flat([(-9,-5,6.6)"); R_("    o=flat([(-10,11,-1.5)","    PART[0]='wall'; o=flat([(-10,11,-1.5)"); R_("    o['sky']=1; o.visible_shadow=False","    o['sky']=1; o.visible_shadow=False; PART[0]='set'")
 R_("def agent2():","def agent2(CL):")
 R_("FACES=dict(\n","FACES=dict(\n G=dict(skin='#EBB795',shade='#B9785F',lip='#A55A55',hair='#5A2E2A',hl='#8A4A3C',style='slick',fuzz='mo',w=.88,h=1.10,nose=1.28,brow=1.1,jaw=.5,gaunt=1.8,age=.8),\n")
 R_("J='#4A4759' if BG else '#1F7A62';JD='#2C293A' if BG else '#14523F';BL='#25223F'","J,JD,BL=CL")
@@ -43,6 +44,10 @@ def ARM(BG): return ((.300,0,1.440),(.440,0,1.165),(.500,-.02,.880)) if BG else 
 from mathutils import Vector as _V
 TAGP=_V((.535,.03,.935))
 exec(compile(_s,'world_rig','exec'))
+def wrap_wall():                                                      # the same windows, curtains and sky on the side the camera faces
+    M=Matrix.Translation((1.15,0,0))@Matrix.Rotation(-math.pi/2,4,'Z')
+    for o in [o for o in COLL.objects if o.type=='MESH' and o.get('part')=='wall']:
+        c=o.copy(); COLL.objects.link(c); c.matrix_world=M@o.matrix_world; IDN[0]+=1; c.pass_index=IDN[0]; c['part']='set'; c.visible_shadow=o.visible_shadow
 sstep=lambda x,a,b:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
 def Rm(x=0,y=0,z=0): return np.array(Matrix.Rotation(z,3,'Z')@Matrix.Rotation(y,3,'Y')@Matrix.Rotation(x,3,'X'))
 def al(a,b):                                                           # shortest rotation a -> b
@@ -84,6 +89,8 @@ class Guy:
         for o,c,w in s.O: h=np.c_[c,np.ones(len(c))]; out.append(np.einsum('vb,bij,vj->vi',w,M[:,:3,:],h,optimize=True))
         off=np.array(P['pos'],float)
         if ground is not None: off[2]=ground-min(v[:,2].min() for (o,_,_),v in zip(s.O,out) if o['part'].startswith('foot'))
+        lo=min(v[:,2].min() for v in out)+off[2]
+        if ground is None and clampz is None and lo<0: off[2]-=lo
         for (o,c,w),v in zip(s.O,out):
             v=v+off
             if clampz is not None: v[:,2]=np.maximum(v[:,2],clampz)
