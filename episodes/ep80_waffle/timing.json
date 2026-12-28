@@ -1,0 +1,147 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if the worst team in the NFL had to do the fantasy football last place punishment? Twenty four hours in a Waffle House. Only waffles. Order anything else, and the clock starts over.",
+  "start": 0.2,
+  "end": 12.65,
+  "pauses": [
+   [
+    4.96,
+    5.49
+   ],
+   [
+    6.89,
+    7.07
+   ],
+   [
+    8.11,
+    8.63
+   ],
+   [
+    9.86,
+    10.21
+   ]
+  ]
+ },
+ {
+  "id": "01_qb",
+  "text": "Hour one. The quarterback eats four waffles and taps out. A reporter asks, you good? He says... I've been sacked less by waffles.",
+  "start": 12.9,
+  "end": 22.059,
+  "pauses": [
+   [
+    13.62,
+    13.9
+   ],
+   [
+    16.59,
+    16.96
+   ],
+   [
+    18.56,
+    18.8
+   ],
+   [
+    19.52,
+    19.79
+   ]
+  ]
+ },
+ {
+  "id": "02_oline",
+  "text": "Hour six. The O-line has eaten three hundred waffles. They ran out of batter. They're making waffles out of the playbook.",
+  "start": 22.309,
+  "end": 28.968,
+  "pauses": [
+   [
+    23.05,
+    23.32
+   ]
+  ]
+ },
+ {
+  "id": "02_s",
+  "text": "BRO, WHAT?!",
+  "start": 29.218,
+  "end": 30.309,
+  "pauses": []
+ },
+ {
+  "id": "03_fight",
+  "text": "Hour eleven. A fight breaks out... It's not the team. It's two regulars. Nobody even looks up.",
+  "start": 30.559,
+  "end": 36.817,
+  "pauses": [
+   [
+    31.47,
+    31.81
+   ],
+   [
+    32.97,
+    33.38
+   ]
+  ]
+ },
+ {
+  "id": "04_kicker",
+  "text": "Hour nineteen. The kicker has been in the bathroom for seven hours.",
+  "start": 37.067,
+  "end": 40.871,
+  "pauses": [
+   [
+    37.94,
+    38.23
+   ]
+  ]
+ },
+ {
+  "id": "04_s",
+  "text": "HE'S NOT COMING OUT!",
+  "start": 41.121,
+  "end": 42.632,
+  "pauses": []
+ },
+ {
+  "id": "05_hash",
+  "text": "Hour twenty three. One hour from freedom. The waitress says... y'all want hash browns? Fifty three grown men say yes.",
+  "start": 42.882,
+  "end": 52.231,
+  "pauses": [
+   [
+    43.89,
+    44.15
+   ],
+   [
+    45.79,
+    46.31
+   ],
+   [
+    47.13,
+    47.6
+   ],
+   [
+    48.88,
+    49.41
+   ]
+  ]
+ },
+ {
+  "id": "05_s",
+  "text": "NO! NO! NO!",
+  "start": 52.481,
+  "end": 54.758,
+  "pauses": []
+ },
+ {
+  "id": "06_end",
+  "text": "The clock resets. They were two and fifteen. Now they're two and fifteen and four hundred pounds.",
+  "start": 55.008,
+  "end": 62.515,
+  "pauses": [
+   [
+    56.26,
+    56.8
+   ]
+  ]
+ }
+]
