@@ -128,15 +128,20 @@ P.box((14, 0.2, 4), (PX, 3.2, 2), WALLP)
 for i in range(-4, 5):                    # step-and-repeat backdrop: plain team-colour tiles, no logos
     for j in range(0, 4):
         P.box((0.98, 0.04, 0.68), (PX + i * 1.0, 3.08, 0.4 + j * 0.7), BURGM if (i + j) % 2 else GOLDM)
-P.box((1.0, 0.6, 1.15), (PX, 1.9, 0.575), WOOD)                  # podium
-P.box((1.1, 0.66, 0.06), (PX, 1.9, 1.18), WOODD)
-P.box((0.6, 0.02, 0.4), (PX, 1.58, 0.75), GOLDM)
-P.cyl(0.012, 0.35, (PX, 1.65, 1.35), INK, seg=6, rot=(0.5, 0, 0))
-P.ico(0.035, (PX, 1.56, 1.5), INK)
+P.box((0.9, 0.55, 0.95), (PX, 1.9, 0.475), WOOD)                 # podium
+P.box((1.0, 0.6, 0.06), (PX, 1.9, 0.98), WOODD)
+P.box((0.55, 0.02, 0.35), (PX, 1.6, 0.62), GOLDM)
+P.cyl(0.012, 0.3, (PX + 0.32, 1.75, 1.13), INK, seg=6, rot=(0.6, 0, 0.4))
+P.ico(0.03, (PX + 0.27, 1.64, 1.25), INK)
+P.box((0.2, 14, 4.2), (PX - 6.5, -3.5, 2.1), WALLP); P.box((0.2, 14, 4.2), (PX + 6.5, -3.5, 2.1), WALLP)
+P.box((14, 0.2, 4.2), (PX, -9.5, 2.1), WALLP); P.box((14, 14, 0.1), (PX, -3.5, 4.2), M("ceil", (0.9, 0.9, 0.88)))
+for x in (-3, 0, 3):
+    for y in (-6, -3, 0):
+        P.box((1.2, 0.6, 0.04), (PX + x, y, 4.14), LIGHTM)
 for x in (-5, -2.5, 2.5, 5):
     P.box((0.5, 0.06, 0.3), (PX + x, 3.05, 3.5), LIGHTM)
 PRESS = P.done()
-PODIUM_BOX = (V(PX, 1.9, 0.6), V(0.55, 0.35, 0.62))
+PODIUM_BOX = (V(PX, 1.9, 0.5), V(0.5, 0.3, 0.52))
 
 # ================================================================ warehouse store (x = -200)
 CX = -200.0
@@ -278,7 +283,7 @@ def flashes(t, n=6, rate=2.5):
 
 
 # ---------------------------------------------------------------- press room staging
-GMP = V(PX, 2.45); R1P = V(PX - 0.6, -0.4); R2P = V(PX + 0.9, -0.7); R3P = V(PX - 1.7, -1.0)
+GMP = V(PX, 2.5); R1P = V(PX - 0.6, -0.4); R2P = V(PX + 0.9, -0.7); R3P = V(PX - 1.7, -1.0)
 MIC_HOLD = ((0.0, 0.75, -0.65), (0.0, 0.55, 0.85))      # upper arm forward-down, forearm up: a held mic
 
 
@@ -299,7 +304,7 @@ def s00_hook(t):
     press(t, gm=("TALK", "smug"), r1=("IDLE", "neutral"), r2=("IDLE", "neutral"), r3=("IDLE", "neutral"))
     flashes(t)
     u = clamp(a / 4.0)
-    cam(V(PX + lerp(2.6, 1.6, u), -3.6, 1.7), V(PX, 1.6, 1.45), lerp(24, 30, u))
+    cam(V(PX - lerp(1.6, 0.9, u), -2.3, 1.75), V(PX, 2.2, 1.45), lerp(26, 32, u))
 
 
 def s01_presser(t):
@@ -323,7 +328,7 @@ def s01_gm(t):
     if hold:
         attach(GMCHK, GM, "R", (0, 0, 0.05), rot=(math.pi / 2, 0, 0))
     u = clamp((t - L("01_gm")) / 3.0)
-    cam(V(PX + 0.2, lerp(-0.4, 0.0, u), 1.65), V(PX, GMP.y, 1.55), 32 + 6 * u)
+    cam(V(PX - 0.7, lerp(-0.2, 0.2, u), 1.75), V(PX, GMP.y, 1.62), 32 + 6 * u)
 
 
 def s02_rep(t):
@@ -335,7 +340,7 @@ def s02_rep(t):
 def s02_gm(t):
     reset(t)
     press(t, gm=("TALK", "smug"), r1=("IDLE", "stare"))
-    cam(V(PX - 0.4, 0.2, 1.6), V(PX, GMP.y, 1.55), 34)
+    cam(V(PX - 0.8, 0.3, 1.75), V(PX, GMP.y, 1.62), 34)
 
 
 def s02_rep2(t):
@@ -349,7 +354,7 @@ def s02_gm2(t):
     reset(t)
     press(t, gm=("ARMS", "bored"), r1=("IDLE", "stare"))
     u = clamp((t - L("02_gm2")) / 2.5)
-    cam(V(PX, 0.6 + 0.2 * u, 1.6), V(PX, GMP.y, 1.6), 40 + 6 * u)          # held, slow push: dead eyes
+    cam(V(PX - 0.5, 0.7 + 0.2 * u, 1.72), V(PX, GMP.y, 1.65), 40 + 6 * u)          # held, slow push: dead eyes
 
 
 # ---------------------------------------------------------------- the field
@@ -371,12 +376,13 @@ def s03_sunday(t):
         # three defenders: set, then sprint around the line and stop on contact around the chicken
         for k, g in enumerate(DF):
             start = V((k - 1) * 1.4 + (k - 1) * 0.6, LOS + 0.9)
-            ang = math.radians(90 + (k - 1) * 70)
-            end = qb + V(0.75 * math.cos(ang), 0.75 * math.sin(ang))
+            ang = math.radians(90 + (k - 1) * 85)
+            end = qb + V(1.0 * math.cos(ang), 1.0 * math.sin(ang))
             if t < tf:
                 g.set_face("stern"); MC.act(g, MC.CROUCH, t + k, start.x, start.y, 180)
             else:
-                u = clamp((t - tf) / 0.9); p = start.lerp(V(start.x * 2.2, LOS - 0.5), clamp(u * 2)) if u < 0.5 else V(start.x * 2.2, LOS - 0.5).lerp(end, (u - 0.5) * 2)
+                wide = V(math.copysign(3.4, start.x if abs(start.x) > 0.1 else 1.0) + start.x, LOS - 0.4)
+                u = clamp((t - tf) / 0.9); p = start.lerp(wide, clamp(u * 2)) if u < 0.5 else wide.lerp(end, (u - 0.5) * 2)
                 if u < 1:
                     g.set_face("hyped"); MC.act(g, MC.SPRINT, t, p.x, p.y, face_to(p, qb))
                 else:
@@ -394,7 +400,7 @@ def s03_sunday(t):
     else:
         # second snap: the linebacker walks up, picks it up off the turf, eats it
         cp = V(0.3, LOS - 2.4)
-        lbp = V(1.8, LOS + 0.8)
+        lbp = V(2.9, LOS - 0.6)
         if t < tp:
             u = clamp((t - ts) / max(0.4, tp - ts)); p = lbp.lerp(cp + V(0, 0.55), u)
             LB.set_face("stare"); MC.act(LB, MC.WALK, t, p.x, p.y, face_to(p, cp))
@@ -448,7 +454,7 @@ def s05_gm(t):
     reset(t)
     press(t, gm=("IDLE", "smug"), r1=("IDLE", "flop"))
     u = clamp((t - L("05_gm")) / 2.0)
-    cam(V(PX, 0.5, 1.6), V(PX, GMP.y, 1.6), 42 + 4 * u)
+    cam(V(PX - 0.5, 0.6, 1.72), V(PX, GMP.y, 1.65), 42 + 4 * u)
 
 
 def s05_chair(t):
@@ -500,11 +506,11 @@ def s06_end(t):
         MC.act(QB, MC.YES, t - th, qp.x, qp.y, 180, hold={"L": ((-0.1, 0.8, -0.55), (0, 0.9, 0.3))})
     attach(TRAY, QB, "L", (0, 0, -0.05), rot=(math.pi / 2, 0, 0))
     for k, g in enumerate(SHOP):
-        p = V(CX - 0.6 + 1.2 * k, 0.15 - 0.3 * k)
+        p = V(CX - 1.5 + 3.0 * k, 0.35)
         g.set_face("hyped" if k == 0 else "smug"); MC.act(g, MC.TALK if k else MC.YES, t + k, p.x, p.y, face_to(p, qp), amp=0.8)
     u = clamp(a / 4.0)
     if t < th:
-        cam(V(CX + 1.8, -1.6, 1.7), V(CX, 1.7, 1.4), 26 + 4 * u)
+        cam(V(CX + 0.6, -1.9, 1.75), V(CX, 1.7, 1.35), 26 + 4 * u)
     else:
         u2 = clamp((t - th) / 2.0)
         cam(V(CX + 0.4, lerp(-0.2, 0.3, u2), 1.7), V(CX, qp.y, 1.65), 36 + 6 * u2)

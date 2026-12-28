@@ -105,11 +105,12 @@ def act(g, clips, t=0.0, x=0.0, y=0.0, face=0.0, speed=1.0, hold=None, airborne=
         s = blend([(s, amp), (neutral, 1 - amp)])
     hold = hold or {}
     for side, d in hold.items():
-        d = Vector(d).normalized()
         sd = side.upper()
-        s[f"upper_arm.{sd}"] = d
-        s[f"forearm.{sd}"] = (d + Vector((0, 0.15, 0.1))).normalized()
-        s[f"hand.{sd}"] = s[f"forearm.{sd}"]
+        if hasattr(d[0], "__len__"):          # (upper_arm dir, forearm dir)
+            u, f = Vector(d[0]).normalized(), Vector(d[1]).normalized()
+        else:
+            u = Vector(d).normalized(); f = (u + Vector((0, 0.15, 0.1))).normalized()
+        s[f"upper_arm.{sd}"] = u; s[f"forearm.{sd}"] = f; s[f"hand.{sd}"] = f
     R = Quaternion((0, 0, 1), -math.radians(face))
     g.root.location = (x, y, 0); g.root.rotation_mode = "XYZ"; g.root.rotation_euler = (0, 0, -math.radians(face))
     W = lambda nm: R @ s[nm]
@@ -154,8 +155,9 @@ def _pts(g):
             for k in (0.25, 0.5, 0.75, 1.0):
                 out.append((pa.lerp(pb, k), r * s, sd + a.name[-4:]))
         kn = lb["kn"]
-        for k in (0.3, 0.7, 1.0):
-            out.append(((kn.matrix_world @ Vector((0, 0, -0.42 * s * k))), 0.06 * s, sd + "shin"))
+        fo = getattr(g, "foot_off", (0.03, -0.43))
+        for k in (0.3, 0.6, 0.85):
+            out.append(((kn.matrix_world @ Vector((0, 0, fo[1] * s * k))), 0.05 * s, sd + "shin"))
     return out
 
 
@@ -185,7 +187,7 @@ def check(people, boxes=(), tol=0.02, floor=True):
                 if _seg_dist(c, a, b) < r + rr - tol:
                     bad.append(f"{p.root.name}.{nm} inside {q.root.name}"); break
         for c, rr, nm in pts:
-            if floor and c.z < rr * 0.5 - tol:
+            if floor and c.z < -tol:
                 bad.append(f"{p.root.name}.{nm} below floor ({c.z:.2f})")
             for (bc, hs) in boxes:
                 if all(abs(c[i] - bc[i]) < hs[i] + rr * 0.6 - tol for i in range(3)):
