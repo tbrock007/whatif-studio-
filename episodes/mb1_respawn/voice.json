@@ -1,0 +1,19 @@
+{
+ "voice": "gnPxliFHTp6OK6tcoA6i",
+ "sts": null,
+ "tempo": 1.0,
+ "stability": 0.5,
+ "line_tempo": {
+  "0_fall": 1.1,
+  "1_expect": 1.06
+ },
+ "tts_text": {
+  "0_fall": "[casual, matter-of-fact] When you fall off the map in Roblox, the game puts you right back at the start.",
+  "1_expect": "[shrugging] You'd expect that. It's a game.",
+  "2_respawn": "[quietly, serious] But you... don't get a respawn.",
+  "3_one": "[softly, sincere] You get this one.",
+  "4_wait": "[sincere, steady] So stop waiting for something to put you back.",
+  "5_up": "[firm, low] Get up.",
+  "6_go": "[warm, quietly determined] And go anyway."
+ }
+}
