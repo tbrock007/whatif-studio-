@@ -1,0 +1,70 @@
+# Kling shorts pipeline (Deep Fried Cinema)
+
+Narrated AI-animated shorts: script -> ElevenLabs narration (repo workflow) -> Kling clips -> captions + mix -> mp4.
+~30-45 min per video once the script is approved.
+
+## 1. Pick the idea (research first)
+- vidIQ `vidiq_instagram_tiktok_outlier_search` (5 credits): topic + audienceQuery, sort `outlier_score`.
+  Look for videos that beat their creator's median 50x+. Copy the FORMAT (hook, beats, payoff), never footage, audio or exact words.
+- vidIQ `vidiq_video_transcript` (5) for a reel's words; `vidiq_watch_shortform_content` (10) for scene-by-scene.
+- Same-day trends: web search "trending on TikTok today <date>" (virlo.ai/trends, tokchart).
+- What breaks out (Dec 2026 scan): hook = a hit, crash or chase in the first 1-3 s (cold open, then "two minutes earlier");
+  mismatched races; cinematic multi-part series with "comment NEXT"; identity callout hooks ("Hear me out, X is the most predictable Y").
+- Pitch 3-7 ideas tied to that day's trends, get Brock's pick, then build.
+
+## 2. Script
+- 7-9 lines, 30-40 s, deadpan narrator, chaos + swearing, an ElevenLabs v3 emotion tag on every line: `[deadpan]`, `[sighs]`, `[whispering, smug]`.
+- `episodes/<ep>/lines.json` = [["00_id","[tag] text"],...]
+- Deadpan voice: `{"voice":"gnPxliFHTp6OK6tcoA6i","sts":"zfWx5IjUaWGWTId9hv9t","tempo":1.08,"stability":0.5}`
+  (blocky What If narrator instead: sts null, tempo 1.07, stability 0.0)
+- Music: separate episode `<ep>_music` with lines.json `[]` and voice.json `{"music":{"prompt":"...instrumental","ms":38000}}`
+- Push, then `gh workflow run voice.yml -f episode=<ep>`; after timing.json lands, `gh workflow run words.yml -f episode=<ep>`.
+  If words.yml fails, `python3 kling/approx_words.py episodes/<ep>`.
+
+## 3. Kling clips (built-in browser on Brock's PC, kling.ai/app, already signed in)
+- One clip per line (merge short lines), 6 s each, 480p Draft, 9:16. Cost: 4 credits/s, so 24 per clip, ~170 per video.
+- Home page: Video Generation, settings pill "480p Draft · 6s · 9:16 · 1" (duration spinbutton in the panel).
+  First Generate jumps to the grid page. There, fill the textbox ref by `find "textbox"` and click the button whose name is "24 Generate".
+  Wait 2 s after filling before clicking or the click is ignored. Image generation allows only one job at a time.
+  Never click "Generate HD Video" / "Generate 1080p Video" buttons (expensive upscales).
+- Verify each submit: count `Scene:` prompts in main.innerText, or credits dropped.
+- Every prompt = STYLE + CHARACTER (same words every clip, so the cast stays consistent) + "Scene: ..." with one action.
+- Download: collect kimg segs (see decode_kimg.py), then `python3 kling/decode_kimg.py /tmp/clips c1=SEG ...`.
+- Contact sheet frames at 1/3/5.3 s before editing.
+- Other Claude chats share the account: check the credit balance before a run.
+
+## 4. Style presets
+**Psychedelic Adult Swim (Deep Fried house look):** "Psychedelic Adult Swim cartoon, crude 2D animation with thick wobbly black outlines, boiling line jitter, melting oversaturated neon colors, warped wrong proportions, surreal backgrounds that pulse and breathe."
+
+**Painted neon punk (Entergalactic x Gorillaz kid):** "Hand-painted 2D animation with thick visible painterly brushstrokes and textured canvas grain, dreamy glowing neon city at night in deep purple, teal and burnt orange light with soft bloom, lanky angular punk cartoon characters with scratchy ink outlines, long skinny limbs and slouched cool poses."
+Describe traits, never name the films, bands or artists. Characters must be original (no blue hair + hollow eyes).
+Best for night cities, fights and races. "In this town" formats need the Roblox look instead.
+
+Mascot (Deep Fried PFP): chunky retro CRT TV in golden deep-fried batter, two huge bloodshot googly eyes and a gold-tooth grin on the screen, rabbit-ear antenna.
+
+## 5. Edit
+```
+python3 kling/caps.py episodes/<ep>            # -> /tmp/cap
+python3 kling/build.py episodes/<ep> /tmp/clips episodes/<ep>_music/music.mp3 /home/claude/out/<name>.mp4 00_a,02_b,03_c,...
+```
+Then load the `video-ear-check` skill: transcript vs script, LUFS -14..-15, peak <= -1 dBFS. Deliver with SendUserFile.
+
+## 6. Cost (20 s 9:16 video, Dec 2026)
+| Route | ~Cost | Notes |
+|---|---|---|
+| Kling app 480p draft | $0.70 | best value; Pro $25.99 = 3000 credits |
+| vidIQ MiniMax H3 768p | $1.00-1.15 | 60 credits / 10 s; Brock has a free 150/mo |
+| fal.ai API | $1.40-3.10 | automatable by code |
+| Wan 2.2 local (ComfyUI Desktop, ROCm on Windows, RX 7900 XT) | ~$0 | slow, batch overnight; to test |
+| Blender low-poly (episodes/, GitHub Actions) | $0 | custom scene work |
+
+## 7. Accounts
+Deep Fried Cinema (TikTok/Reels/Shorts). Bio: "sports, but deep fried. you vote, we cook." Post to all three with the clean file.
+Shorts monetizes; volume beats polish (5-6/day is the goal once cost allows).
+
+## Episode log
+| ep | title | style | result |
+|---|---|---|---|
+| ep75_ham | The Ham Part 1 | psychedelic | flopped |
+| ep77_town | In This Town (cursed) | painted neon punk | delivered 12/28 |
+| ep78 (next) | Uber vs DoorDash: Last Order of 2026 | painted neon punk | scripted, cold-open on the fight |
