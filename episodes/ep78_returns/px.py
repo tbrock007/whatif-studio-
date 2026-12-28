@@ -234,7 +234,7 @@ def gauge(d, cx, cy, frac, label):
     tl = tw(label); rect(d, cx - tl // 2 - 2, cy + r + 2, cx + tl // 2 + 1, cy + r + 12, INK); txt(d, (cx, cy + r + 4), label, WHITE, "ma")
 
 # ---------- captions ----------
-HOT = {"giannis", "miami", "lake", "lebron", "horse", "appealing", "wemby", "rim", "therapy", "weather", "kevin", "boo", "2041", "tied", "clank"}
+HOT = {"clank", "target", "christmas", "air", "fryer", "beard", "mom", "cart", "receipt", "explodes", "building", "block", "state", "ravens", "steelers", "tied", "tie"}
 def cap_words():
     out = []
     if WORDS:

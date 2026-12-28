@@ -85,9 +85,16 @@ KINDS.update({
     "ann2":  dict(skin=(196, 150, 110), shirt=(110, 110, 120), pants=(110, 110, 120), sock=(30, 30, 30), shoe=(20, 20, 20), headset=True),
     "anchor": dict(skin=(214, 164, 120), shirt=(26, 34, 70), pants=(26, 34, 70), sock=(30, 30, 30), shoe=(20, 20, 20), hair=(50, 34, 22)),
     "doc":   dict(skin=(196, 150, 110), shirt=(230, 230, 235), pants=(60, 60, 70), sock=(30, 30, 30), shoe=(20, 20, 20), hair=(140, 140, 140)),
+    "beardo": dict(skin=(214, 164, 120), shirt=(90, 110, 80), pants=(50, 60, 90), sock=(50, 60, 90), shoe=(200, 200, 200), hair=(80, 52, 30), beard2=(90, 58, 34)),
+    "granny": dict(skin=(226, 184, 150), shirt=(150, 120, 190), pants=(120, 100, 150), sock=(226, 184, 150), shoe=(240, 240, 240), hair=(220, 220, 225)),
+    "cashier": dict(skin=(150, 100, 70), shirt=(200, 20, 30), pants=(30, 30, 40), sock=(30, 30, 40), shoe=(20, 20, 20), hair=(30, 20, 14)),
+    "shop1": dict(skin=(150, 100, 70), shirt=(240, 200, 60), pants=(40, 40, 50), sock=(40, 40, 50), shoe=(240, 240, 240)),
+    "shop2": dict(skin=(214, 164, 120), shirt=(60, 160, 200), pants=(200, 186, 150), sock=(240, 240, 240), shoe=(60, 40, 30), hair=(170, 120, 60)),
+    "shop3": dict(skin=(196, 150, 110), shirt=(220, 100, 150), pants=(60, 70, 112), sock=(60, 70, 112), shoe=(240, 240, 240), hair=(30, 20, 14)),
     "wife":  dict(skin=(214, 164, 120), shirt=(128, 72, 150), pants=(60, 70, 112), sock=(214, 164, 120), shoe=(60, 40, 40), hair=(64, 38, 24)),
 })
 SHADOWS = []
+BEARD_LEN = 0.0
 
 def pose_params(pose, phase, bend):
     P = dict(hipL=0.0, hipR=0.0, kneeL=0.05, kneeR=0.05, shL=0.0, shR=0.0, rlL=0.1, rlR=0.1, elL=0.2, elR=0.2,
@@ -212,6 +219,9 @@ def person(m, kind, x, y, yaw=0.0, phase=0.0, pose="run", bend=0.0, z0=0.0, base
             cuboid(m, Hh, (0.05, 0.006, 0.008), (130, 70, 60), (0, 0.103, 0.05))
             if k.get("angry"):
                 for sx in (-1, 1): cuboid(m, Hh @ RY(sx * 0.5), (0.05, 0.008, 0.012), (40, 20, 20), (sx * 0.04, 0.104, 0.155))
+        if k.get("beard2"):
+            bl = BEARD_LEN
+            sph(m, Hh, (0.1, 0.075, 0.06 + 0.1 * bl), k["beard2"], (0, 0.07, -0.02 - 0.08 * bl)); sph(m, Hh, (0.06, 0.05, 0.05 + 0.12 * bl), k["beard2"], (0, 0.09, -0.08 - 0.16 * bl))
         if k.get("santa"):
             sph(m, Hh, (0.105, 0.08, 0.13), (245, 245, 245), (0, 0.07, 0.0)); sph(m, Hh, (0.06, 0.05, 0.08), (245, 245, 245), (0, 0.1, -0.1))
             frus(m, Hh @ T(0, 0, 0.17) @ RX(-0.5), 0.1, 0.01, 0.24, (200, 20, 30), (0, 0, 0.12)); sph(m, Hh @ T(0, 0, 0.17) @ RX(-0.5), 0.035, (250, 250, 250), (0, 0, 0.25))

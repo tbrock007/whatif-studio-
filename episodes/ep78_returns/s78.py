@@ -193,7 +193,7 @@ ALERTS = ["OT PLAY 4,812,003", "WHALE ON FIELD", "REF PREGNANT", "BLIMP ON FIRE"
           "DO NOT LOOK AT THE WHALE", "FLAG ON THE FLAG", "BREAKING: STILL TIED", "SEISMIC ACTIVITY", "OUT OF NACHOS",
           "TOUCHDOWN (NO)", "HE'S DOING THE NOISE AGAIN", "SNAP COUNT: YES", "REF #2 ALSO PREGNANT", "WHALE STATS: 0 TKL",
           "OVERTIME OVERTIME", "PLEASE LEAVE", "KICKOFF IN 2087", "MASCOT MISSING"]
-TICK = "  ///  CLANK LEAGUE NEWS TONIGHT  ///  LAKE MISSING IN WISCONSIN  ///  HORSE RETAINS LAWYER  ///  RIM MAKING PROGRESS  ///  KEVIN UPGRADED  ///  2041: STILL TIED  ///  "
+TICK = "  ///  CLANK LEAGUE NEWS  ///  RETURN LINE ENTERS DAY 3  ///  AIR FRYER GUY STILL WAITING  ///  RECEIPTS NOW CONSIDERED MYTH  ///  STORE CREDIT ONLY  ///  2041: STILL TIED  ///  "
 FA = ImageFont.truetype(FB, 54); FT = ImageFont.truetype(FB, 46)
 
 _TK = []
@@ -715,20 +715,189 @@ def sc_signoff(t, lt_, u):
     cam = Cam((7, 32 + 2 * u, 2.6), (0, 42, 2.6), 54)
     return render(cam, lambda m: lines_of_scrimmage(m, old=True), line=False, los=True, flash=8, t=t)
 
-SCENES = {"00a_intro": sc_intro, "01_giannis": sc_giannis, "02_lebron": sc_lebron, "03_wemby": sc_wemby, "04_weather": sc_weather, "05_signoff": sc_signoff}
+
+SHOPPERS = ["shop1", "shop2", "dude", "shop3", "wife", "shop1", "golfer", "shop2", "beardo", "shop3", "dude", "wife"]
+BOXC = [(200, 40, 40), (230, 200, 160), (60, 120, 200), (250, 250, 250), (40, 160, 90), (240, 180, 40)]
+
+def rtex(l1, l2=""):
+    key = ("rtex", l1, l2)
+    if _JT[0] == key: return
+    im = Image.new("RGB", (1024, 384), (200, 20, 30)); d = ImageDraw.Draw(im)
+    d.text((512, 150), l1, font=ImageFont.truetype(FB, 170), fill=(255, 255, 255), anchor="mm")
+    if l2: d.text((512, 300), l2, font=ImageFont.truetype(FB, 70), fill=(255, 230, 230), anchor="mm")
+    r128.SCR.write(np.asarray(im)[::-1].copy().tobytes()); r128.SCR.build_mipmaps(); _JT[0] = key
+
+def store(m, t):
+    m.quad([(-30, -60, 0), (30, -60, 0), (30, 20, 0), (-30, 20, 0)], (190, 190, 184), (0, 0, 1))
+    m.quad([(-30, 13, 0), (30, 13, 0), (30, 13, 9), (-30, 13, 9)], (236, 232, 226), (0, -1, 0))
+    cuboid(m, T(0, 12.9, 6.8), (60, 0.1, 0.8), (200, 20, 30), (0, 0, 0))
+    for x in (-8, -4, 0, 4, 8):
+        for yy in range(-50, 12, 6): cuboid(m, T(x * 1.0, yy, 7.0), (0.4, 3.0, 0.08), (255, 250, 230), (0, 0, 0), EMIT)
+    r = random.Random(3)
+    for sx in (-1, 1):
+        for row in range(6):
+            x = sx * (4.0 + row * 2.6)
+            for yy in range(-48, 10, 8):
+                cuboid(m, T(x, yy, 0), (1.0, 7.0, 2.2), (220, 220, 215), (0, 0, 1.1))
+                for q in range(6): cuboid(m, T(x + 0.4 * sx * -1, yy - 3 + q * 1.1, 0.5 + (q % 3) * 0.6), (0.4, 0.9, 0.45), r.choice(BOXC), (0, 0, 0.22))
+    cuboid(m, T(0, 10.2, 0), (5.0, 1.0, 1.1), (236, 236, 236), (0, 0, 0.55)); cuboid(m, T(0, 9.68, 0.6), (5.0, 0.04, 0.5), (200, 20, 30), (0, 0, 0))
+    rtex("RETURNS", "STORE CREDIT ONLY")
+    banner(m, T(0, 12.8, 3.6), 5.2, 1.95)
+
+def queue(m, t, y0=8.6, n=14, skip=(), x=0.0):
+    for i in range(n):
+        if i in skip: continue
+        y = y0 - i * 1.05; xx = x + 0.25 * math.sin(i * 1.7)
+        kd = SHOPPERS[i % len(SHOPPERS)]
+        w.person(m, kd, xx, y, 0.15 * math.sin(i + t * 0.6), 0, "stand")
+        cuboid(m, T(xx, y + 0.32, 1.05) @ RZ(0.3 * math.sin(i * 3)), (0.45, 0.35, 0.3), BOXC[i % len(BOXC)], (0, 0, 0))
+        if i % 2 == 0:
+            cuboid(m, T(x - 0.8, y, 0), (0.06, 0.06, 1.0), (60, 60, 66), (0, 0, 0.5)); cuboid(m, T(x + 0.8, y, 0), (0.06, 0.06, 1.0), (60, 60, 66), (0, 0, 0.5))
+            cuboid(m, T(x - 0.8, y - 0.52, 0.9), (0.03, 1.05, 0.03), (200, 20, 30), (0, 0, 0)); cuboid(m, T(x + 0.8, y - 0.52, 0.9), (0.03, 1.05, 0.03), (200, 20, 30), (0, 0, 0))
+
+def label(img, lines, y=60, col=(255, 214, 20)):
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    for i, ln in enumerate(lines):
+        d.text((RW // 2, y + 80 * i), ln, font=FBOO[1], fill=col if i == 0 else (255, 255, 255), stroke_width=6, stroke_fill=(10, 10, 10), anchor="mm")
+    return np.asarray(im)
+
+def sc_open(t, lt_, u):
+    cam = Cam((5.0, -26 + 4 * u, 4.5 + 1.5 * u), (0, 6, 1.2), 46)
+    def act(m):
+        store(m, t); queue(m, t, n=30)
+        w.person(m, "cashier", 0, 10.8, math.pi, 0, "stand")
+    img = render(cam, act, world=False, bg=((40, 40, 50), (60, 60, 70)), t=t)
+    return label(img, ["WAIT TIME", f"{52 + int(lt_ * 20)} HRS"], y=70)
+
+def airfryer(m, M):
+    cuboid(m, M, (0.36, 0.34, 0.42), (24, 24, 28), (0, 0, 0)); cuboid(m, M, (0.12, 0.08, 0.05), (60, 60, 66), (0, 0.2, -0.02))
+    cuboid(m, M, (0.25, 0.01, 0.06), (255, 150, 40), (0, 0.172, 0.12), EMIT)
+
+def sc_beard(t, lt_, u):
+    w.BEARD_LEN = min(1.0, lt_ / 2.5)
+    cam = Cam((0.9, 3.4, 1.75), (0, 6.6, 1.45), 34)
+    def act(m):
+        store(m, t); queue(m, t, n=6, skip=(2,))
+        w.person(m, "beardo", 0, 6.5, math.pi + 0.15, 0, "reach")
+        airfryer(m, T(0.0, 6.1, 1.15))
+    img = render(cam, act, world=False, bg=((40, 40, 50), (60, 60, 70)), t=t)
+    w.BEARD_LEN = 0.0
+    return label(img, [f"DAY {1 + int(lt_ * 1.4)}"], y=70)
+
+def cart(m, M):
+    for sx in (-0.32, 0.32): cuboid(m, M, (0.03, 0.9, 0.5), (170, 175, 180), (sx, 0, 0.75))
+    cuboid(m, M, (0.66, 0.03, 0.5), (170, 175, 180), (0, 0.45, 0.75)); cuboid(m, M, (0.66, 0.03, 0.5), (170, 175, 180), (0, -0.45, 0.75))
+    cuboid(m, M, (0.66, 0.9, 0.03), (150, 155, 160), (0, 0, 0.5)); cuboid(m, M, (0.7, 0.04, 0.04), (200, 20, 30), (0, -0.62, 1.05))
+    for sx in (-0.28, 0.28):
+        for sy in (-0.4, 0.4): cuboid(m, M, (0.04, 0.08, 0.5), (120, 120, 126), (sx, sy, 0.25)); w.sph(m, M, (0.03, 0.06, 0.06), (20, 20, 20), (sx, sy, 0.05))
+
+def sc_mom(t, lt_, u):
+    s0, e0 = span("02_mom"); tc = W("cart", s0 + 1.0, e0 - 0.3)
+    near = t > tc - 0.25
+    cam = Cam((2.6, 1.5, 2.2), (0, 4.6, 0.9), 40) if not near else Cam((1.2, 3.2, 1.6), (0, 4.6, 1.1), 34)
+    def act(m):
+        store(m, t); queue(m, t, n=8, skip=(4,))
+        cart(m, T(0, 4.6, 0))
+        w.person(m, "granny", 0, 4.6, math.pi, 0, "sit", z0=0.55)
+        w.person(m, "dude", 0, 3.6, 0, 0, "reach")
+    return render(cam, act, world=False, bg=((40, 40, 50), (60, 60, 70)), t=t)
+
+def sc_receipt(t, lt_, u):
+    s0, e0 = span("03_receipt"); tr = W("receipt", s0 + 1.0, e0 - 1.0); tx = W("explodes", tr, e0 - 0.2)
+    if t < tr - 0.2:
+        cam = Cam((2.0, 6.2, 1.9), (0, 10.2, 1.3), 42)
+    elif t < tx - 0.1:
+        cam = Cam((0.3, 8.4, 1.75), (0, 10.8, 1.65), 30 - 6 * min(1, (t - tr) / 1.2))
+    else:
+        cam = Cam((4.5, 2.5, 3.5), (0, 8.5, 1.4), 54)
+    boom = max(0.0, t - tx)
+    def act(m):
+        store(m, t)
+        r = random.Random(7)
+        if boom <= 0:
+            queue(m, t, y0=8.0, n=8, skip=(0,))
+            w.person(m, "wife", 0, 9.3, 0, 0, "reach"); cuboid(m, T(0, 9.62, 1.05), (0.45, 0.35, 0.3), (60, 120, 200), (0, 0, 0))
+            w.person(m, "cashier", 0, 10.8, math.pi, 0, "stand")
+        else:
+            for i in range(10):
+                ang = r.uniform(0, 2 * math.pi); sp = r.uniform(3, 8)
+                x = math.cos(ang) * sp * boom; y = 8 + math.sin(ang) * sp * boom * 0.6; z = max(0, 6 * boom - 9 * boom * boom) + 0.0
+                w.person(m, SHOPPERS[i % len(SHOPPERS)], x, y, ang + boom * 8, t * 10, "up", z0=z)
+            for i in range(26):
+                ang = r.uniform(0, 2 * math.pi); sp = r.uniform(4, 12); z = max(0.2, r.uniform(4, 9) * boom - 6 * boom * boom)
+                cuboid(m, T(math.cos(ang) * sp * boom, 8.5 + math.sin(ang) * sp * boom, z) @ RX(boom * 9 + i) @ RZ(i), (0.45, 0.35, 0.3), BOXC[i % len(BOXC)], (0, 0, 0))
+            for i in range(8):
+                rr = 0.6 + 4.0 * min(1, boom * 2.5); a = i * math.pi / 4
+                w.sph(m, T(math.cos(a) * rr * 0.5, 9.5 + math.sin(a) * rr * 0.4, 1.0 + 0.6 * i % 3), rr * 0.55 * max(0.1, 1 - boom), [(255, 180, 40), (255, 100, 20), (255, 230, 120)][i % 3], flag=EMIT | NOFOG)
+    img = render(cam, act, world=False, bg=((40, 40, 50), (60, 60, 70)), t=t)
+    if tr - 0.2 <= t < tx - 0.1:
+        img = label(img, ['"RECEIPT?"'], y=int(RH * 0.2), col=(255, 255, 255))
+    if t >= tx and boom < 0.12: img = cv2.addWeighted(img, 0.2, np.full_like(img, 255), 0.8, 0)
+    return img
+
+def sc_state(t, lt_, u):
+    s0, e0 = span("04_state"); tb = W("block", s0 + 0.6, e0 - 1.0); ts = W("state", tb + 0.3, e0 - 0.2)
+    if t < ts - 0.15:
+        hgt = 18 if t < tb - 0.1 else 60
+        cam = Cam((-hgt * 0.6, -hgt * 0.9, hgt), (0, 0, 0), 46)
+        def act(m):
+            m.quad([(-200, -200, 0), (200, -200, 0), (200, 200, 0), (-200, 200, 0)], (70, 72, 78), (0, 0, 1))
+            for x in range(-120, 121, 30):
+                m.quad([(x - 3, -200, 0.01), (x + 3, -200, 0.01), (x + 3, 200, 0.01), (x - 3, 200, 0.01)], (40, 40, 44), (0, 0, 1))
+            r = random.Random(2)
+            for bx in range(-105, 106, 30):
+                for by in range(-105, 106, 30):
+                    if bx == 15 and by == 15: continue
+                    h = r.uniform(3, 12); cuboid(m, T(bx, by, 0), (18, 18, h), r.choice([(150, 140, 130), (120, 130, 150), (170, 160, 140)]), (0, 0, h / 2))
+            cuboid(m, T(0, 0, 0), (14, 10, 4), (230, 226, 220), (0, 0, 2)); cuboid(m, T(0, -5.05, 3.2), (14, 0.1, 0.8), (200, 20, 30), (0, 0, 0))
+            path = [(0, -5.5)] + [(x, -7.5) for x in range(1, 9)] + [(9, y) for y in range(-7, 9)] + [(x, 9) for x in range(8, -10, -1)] + [(-9, y) for y in range(8, -30, -1)] + [(x, -30) for x in range(-8, 60)]
+            for i, (px_, py) in enumerate(path[::1]):
+                c = BOXC[i % len(BOXC)]
+                cuboid(m, T(px_, py, 0), (0.35, 0.35, 0.9), c, (0, 0, 0.45)); w.sph(m, T(px_, py, 1.05), 0.17, (214, 164, 120))
+        return render(cam, act, world=False, bg=((150, 190, 240), (230, 240, 250)), t=t)
+    im = Image.new("RGB", (RW, RH), (40, 90, 160)); d = ImageDraw.Draw(im)
+    poly = [(180, 160), (840, 160), (840, 560), (620, 560), (620, 860), (180, 860)]
+    d.polygon(poly, fill=(220, 200, 150), outline=(255, 255, 255), width=6)
+    pts = []; r = random.Random(5); x, y = 300, 260
+    for k in range(40):
+        x = min(820, max(200, x + r.uniform(-20, 40))); y = min(840, max(180, y + r.uniform(-10, 22))); pts.append((x, y))
+    p = min(1, (t - ts + 0.15) / 0.9)
+    shown = pts[:max(2, int(len(pts) * p))]
+    d.line(shown, fill=(200, 20, 30), width=10)
+    d.rectangle([280, 240, 320, 280], fill=(200, 20, 30))
+    d.text((RW // 2, 930), "LINE LENGTH: 1 STATE", font=FBOO[1], fill=(255, 255, 255), stroke_width=6, stroke_fill=(10, 10, 10), anchor="mm")
+    return np.asarray(im)
+
+def necktie(m, M):
+    cuboid(m, M, (0.08, 0.02, 0.08), (30, 40, 110), (0, 0, 0)); cuboid(m, M, (0.1, 0.02, 0.55), (30, 40, 110), (0, 0, -0.32))
+
+def sc_tie(t, lt_, u):
+    s0, e0 = span("05_tie"); tt_ = W("trying", s0 + 2.0, e0 - 1.0)
+    jumbo("PIT 13  BAL 13", "2041  STILL TIED")
+    if t < tt_ - 0.2:
+        cam = Cam((7, 32 + 2 * u, 2.6), (0, 42, 2.6), 54)
+        def act(m):
+            lines_of_scrimmage(m, old=True)
+            for i in range(14): w.person(m, SHOPPERS[i % len(SHOPPERS)], 9 + i * 0.9, 36.5, -math.pi / 2, t * 9 + i, "run" if i % 3 else "stand")
+        return render(cam, act, line=False, los=True, flash=8, t=t)
+    cam = Cam((1.6, 37.4, 1.6), (0, 40.2, 1.5), 36)
+    def act(m):
+        lines_of_scrimmage(m, old=True)
+        w.person(m, "ref", 0.0, 41.0, math.pi, 0, "stand")
+        w.person(m, "dude", 0.0, 39.9, 0, 0, "reach"); necktie(m, T(0.0, 40.35, 1.4))
+        for i in range(5): w.person(m, SHOPPERS[i], 0.2 * math.sin(i), 38.8 - i * 1.0, 0, 0, "stand")
+    img = render(cam, act, line=False, los=True, flash=6, t=t)
+    return label(img, ["RETURN: 1 TIE", "NO RECEIPT"], y=int(RH * 0.12))
+
+SCENES = {"00a_open": sc_open, "01_beard": sc_beard, "02_mom": sc_mom, "03_receipt": sc_receipt, "04_state": sc_state, "05_tie": sc_tie}
 
 def hud(k, t, lt_, u):
-    H = {"00a_intro": (["TONIGHT"], (0,), True), "01_giannis": (["TRADE", "WIRE"], (1,), True),
-         "02_lebron": (["TOP 60", "ATHLETES"], (1,), True), "03_wemby": (["NBA", "RECOVERY"], (1,), True),
-         "04_weather": (["SPORTS", "WEATHER"], (1,), False), "05_signoff": (["THAT'S", "THE NEWS"], (1,), True)}
+    H = {"00a_open": (["BREAKING", "RETURN LINE"], (1,), True), "01_beard": (["AIR FRYER", "GUY"], (1,), True),
+         "02_mom": (["RETURNING", "WIFE'S MOM"], (1,), True), "03_receipt": (["THE FRONT", "RECEIPT?"], (1,), True),
+         "04_state": (["LINE", "LENGTH"], (1,), True), "05_tie": (["2041", "STILL TIED"], (1,), True)}
     hd, hl, live = H[k]; return None, hd, hl, live
 
-
-
-
-
-
-def frame73(t):
+def frame78(t):
     k = px.which(t); s0 = SPANS[k][0]; lt_ = t - s0
     i = LINES.index(k); u = lt_ / max(0.1, nxt(k) - s0)
     sc = SCENES[k](t, lt_, u)
@@ -752,4 +921,4 @@ def frame73(t):
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for tt in sys.argv[3].split(","):
-        Image.fromarray(frame73(float(tt))).resize((360, 640), Image.LANCZOS).save(f"{out}/s_{float(tt):05.2f}.png")
+        Image.fromarray(frame78(float(tt))).resize((360, 640), Image.LANCZOS).save(f"{out}/s_{float(tt):05.2f}.png")
