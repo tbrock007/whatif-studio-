@@ -117,6 +117,64 @@ def agent():
     T=[Vector(q) for q in((.54,-.445,.80),(.635,-.45,.785),(.615,-.46,.63),(.52,-.455,.645))]; flat(T,mat('#F9C23C'),fine=2)
     for a,b in((.30,.38),(.50,.56),(.66,.72)):
         f=lambda u,v:(T[0].lerp(T[1],u)).lerp(T[3].lerp(T[2],u),v)+Vector((0,-.004,0)); flat([f(.2,a),f(.8,a),f(.8,b),f(.2,b)],mat('#D93B36'),fine=2)
+FACE=os.environ.get('FACE','A')
+FACES=dict(
+ A=dict(skin='#DE9468',shade='#B5633F',lip='#B4604E',hair='#2E2230',hl='#6C5A86',style='part',fuzz=None,w=.95,h=1.07,nose=1.06,brow=1.0,jaw=1.0,gaunt=1.0,age=.4),
+ B=dict(skin='#C9845A',shade='#96543A',lip='#94483E',hair='#1F1A30',hl='#5D6AA0',style='slick',fuzz='mo',w=.90,h=1.09,nose=1.0,brow=.85,jaw=.6,gaunt=1.5,age=.5),
+ C=dict(skin='#D9956E',shade='#AB6249',lip='#A55A4C',hair='#8F8CA0',hl='#D6D3E0',style='part',fuzz=None,w=.92,h=1.08,nose=1.12,brow=1.0,jaw=.9,gaunt=1.5,age=1.,browc='#5C566A'),
+ D=dict(skin='#8A5236',shade='#5F3428',lip='#74392F',hair='#1D1626',hl='#4B3C66',style='crop',fuzz=None,w=.96,h=1.04,nose=.98,brow=1.05,jaw=1.15,gaunt=.9,age=.1))
+def head(f):
+    """sculpted as one surface: sockets, cheekbones and jaw are planes for the brush to catch"""
+    q=FACES[f]; s=mat(q['skin']);sh=mat(q['shade']);hr=mat(q['hair']);hl=mat(q['hl']);br=mat(q.get('browc',q['hair'])); n0=len(COLL.objects); g=q['gaunt'];J=q['jaw'];ag=q['age']
+    HD=np.array([(-.060,1.655,.045,.055,2.2),(-.062,1.675,.082,.098,2.4),(-.052,1.705,.097,.122,2.5),(-.036,1.750,.119,.145,2.6),(-.018,1.820,.142,.162,2.4),(-.006,1.880,.149,.170,2.4),(.004,1.950,.146,.170,2.3),(.012,2.020,.128,.152,2.2),(.018,2.070,.090,.112,2.1),(.02,2.095,.035,.045,2)])
+    from scipy.interpolate import PchipInterpolator as PI; I_=[PI(HD[:,1],HD[:,i]) for i in(0,2,3,4)]
+    B=[(.33,1.915,.011,.26,.013),(.36,1.884,-.019,.17,.019),(.86,1.846,.012*g,.24,.020),(.72,1.785,-.013*g,.24,.024),(1.18,1.728,.013*J,.24,.024),(1.75,1.93,-.006,.3,.04),(.20,1.822,.004,.12,.03)]
+    M_=[(0,1.690,.013*J,.20,.017),(0,1.7665,.0075,.21,.0050),(0,1.7535,.0085,.17,.0055),(0,1.7600,-.004,.25,.0022),(0,1.737,-.006,.24,.007),(0,1.783,-.002,.05,.010),(0,1.918,-.004,.09,.012)]
+    def bump(p,z):
+        p=abs((p+math.pi)%(2*math.pi)-math.pi); return sum(A*math.exp(-((p-c)/sp)**2-((z-zc)/sz)**2) for c,zc,A,sp,sz in B+M_)
+    def hs(p,z,off=0.,b=True):
+        a=p-math.pi/2; cy_,rx,ry,pw=[float(k(min(2.094,max(1.656,z)))) for k in I_]; C,S_=math.cos(a),math.sin(a); o=off+(bump(p,z) if b else 0.); return Vector(((rx+o)*math.copysign(abs(C)**(2/pw),C),cy_+(ry+o)*math.copysign(abs(S_)**(2/pw),S_),z))
+    def grid(fn,nu,nv,m,fine,wrap=False):
+        V=[fn(i/nu,j/nv) for i in range(nu+(0 if wrap else 1)) for j in range(nv+1)]; F=[]
+        for i in range(nu):
+            for j in range(nv): a=i*(nv+1)+j; b=((i+1)%nu if wrap else i+1)*(nv+1)+j; F.append((a,b,b+1,a+1))
+        return new(V,F,m,fine=fine)
+    grid(lambda u,v:hs(u*2*math.pi-math.pi,1.655+.44*v),120,110,s,2,True)
+    sm=lambda x,a,b:(lambda t:t*t*(3-2*t))(min(1,max(0,(x-a)/(b-a)))); fr=lambda p:max(0.,math.cos(p))
+    hi=q['style']=='crop'; rec=.012*ag
+    line=lambda p:1.755+.115*sm(fr(p),.0,.22)+.085*sm(fr(p),.28,.52)+(.050+rec)*sm(fr(p),.52,.80)-(.004+rec*1.4)*sm(fr(p),.90,1.)
+    th=(lambda p,u:.004+.013*sm(u,0,.35)) if hi else (lambda p,u:.003+.015*sm(u,0,.45))
+    grid(lambda u,v:(lambda p:hs(p,line(p)+(2.0945-line(p))*v,th(p,v),False))(u*2*math.pi-math.pi),72,16,hr,2,True)
+    T=lambda P,R,m,n=8,flat=1.,fine=3:tube(P,R,m,n,flat=flat,fine=fine)
+    if q['style']=='part':                                             # side part, swept over with some height at the front
+        for k in range(8):
+            v=k/7; y=-.150+.20*v; T([(.074,y+.020,2.036+.040*math.sin(v*3)),(.034,y-.008*(1-v),2.066+.036*math.sin(v*3)),(-.045,y-.004*(1-v),2.066+.030*math.sin(v*3)),(-.108,y+.03,2.030),(-.143,y+.055,1.975)],[.008,.018,.022,.019,.005],hr,10)
+        for k in(0,1,2,4): v=k/7+.05; y=-.158+.20*v; T([(.05,y+.002,2.074+.036*math.sin(v*3)),(-.02,y-.012,2.090+.034*math.sin(v*3)),(-.092,y+.010,2.064+.012*math.sin(v*3))],[.002,.0065,.002],hl,6)
+    elif q['style']=='slick':
+        for k in range(8): x=-.108+.031*k; T([(x*1.0,-.142+abs(x)*.55,2.008),(x*.95,-.105+abs(x)*.4,2.056),(x*.80,-.01,2.092),(x*.55,.11,2.075)],[.008,.017,.018,.008],hr,10)
+        for x in(-.05,.015,.08): T([(x,-.120+abs(x)*.5,2.060),(x*.85,-.03,2.106),(x*.65,.08,2.098)],[.002,.006,.002],hl,6)
+    for sx in(-1,1):
+        T([hs(sx*1.22,1.93,.008),hs(sx*1.26,1.875,.009),hs(sx*1.28,1.825,.006)],[.014,.013,.005],hr,8,.5)
+        e=hs(sx*1.62,1.855,.004); ball(e,(.014,.032,.046),s,fine=2); ball(e+Vector((sx*.008,-.010,.004)),(.007,.016,.028),sh,fine=2)
+        E=hs(sx*.36,1.8865,.0,False)+Vector((0,.012,0)); ball(E,(.027,.018,.0145),mat('#FFF8EC',0,.60),16,fine=3)
+        PUP.append(ball(E+Vector((-sx*.002,-.0145,-.0008)),(.0122,.006,.0125),mat('#4A2C22'),14,fine=3)); PUP.append(ball(E+Vector((-sx*.002,-.0178,-.0008)),(.0066,.004,.0070),mat('#120C16'),10,fine=3))
+        T([E+Vector((-sx*.030,-.008,.001)),E+Vector((-sx*.010,-.0195,.0105)),E+Vector((sx*.012,-.0175,.0110)),E+Vector((sx*.033,-.001,.001))],[.0045,.0075,.0078,.0040],s,8)
+        T([E+Vector((-sx*.028,-.0125,.0005)),E+Vector((-sx*.010,-.0245,.0062)),E+Vector((sx*.012,-.0225,.0068)),E+Vector((sx*.034,-.006,-.001))],[.0014,.0024,.0026,.0014],mat('#33202A'),6)
+        T([E+Vector((-sx*.024,-.010,-.009)),E+Vector((0,-.0185,-.0142)),E+Vector((sx*.028,-.006,-.008))],[.0025,.0040,.0020],s,8)
+        if ag>.3: T([hs(sx*.24,1.862,.001),hs(sx*.36,1.855,.002),hs(sx*.52,1.864,.001)],[.0010,.0018,.0010],sh,6); T([hs(sx*.19,1.812,.002),hs(sx*.27,1.788,.002),hs(sx*.33,1.766,.002)],[.0008,.0026*(.6+ag*.5),.0008],sh,6)
+        b=q['brow']; T([hs(sx*.115,1.9075,.004),hs(sx*.30,1.9185,.006),hs(sx*.52,1.9250,.005),hs(sx*.70,1.9110,.003)],[.0060*b,.0088*b,.0070*b,.0022*b],br,8,.8)
+    n=q['nose']; N0=hs(0,1.80,0).y; Y=lambda y:N0-y*n
+    loft([(0,Y(.002),1.7965,.020*n,.014,2.3),(0,Y(.012),1.806,.0215*n,.026*n,2.2),(0,Y(.015),1.820,.0185*n,.029*n,2.1),(0,Y(.010),1.845,.0130,.024*n,2.1),(0,Y(.004),1.875,.0115,.019,2.1),(0,Y(.000),1.902,.0125,.013,2.1),(0,Y(-.004),1.922,.014,.007,2)],s,20,sub=1,fine=3)
+    for sx in(-1,1): ball((sx*.0205*n,Y(.006),1.8085),(.0098,.0135,.0105),s,12,fine=3); ball((sx*.0105*n,Y(.017),1.7985),(.0062,.0085,.0030),sh,10,fine=3)
+    T([hs(-.27,1.7590,.0015),hs(-.12,1.7612,.0020),hs(0,1.7602,.0022),hs(.12,1.7612,.0020),hs(.27,1.7575,.0015)],[.0012,.0022,.0020,.0022,.0012],mat('#5B2A2A'),6)
+    grid(lambda u,v:hs((u-.5)*.46,1.7625+.0085*v*math.sin(math.pi*min(1,max(0,u))),.0012),18,4,mat(q['lip']),3)
+    grid(lambda u,v:hs((u-.5)*.38,1.7585-.0100*v*math.sin(math.pi*min(1,max(0,u))),.0012),18,4,mat(q['lip']),3)
+    if q['fuzz']=='mo':
+        for sx in(-1,1): T([hs(sx*.025,1.7765,.002),hs(sx*.14,1.7755,.003),hs(sx*.28,1.7690,.003),hs(sx*.40,1.7635,.002)],[.0022,.0036,.0030,.0008],hr,8)
+    if ag<.9: T([hs(.555,1.948,.002),hs(.520,1.918,.009),hs(.565,1.868,.003)],[.0008,.0020,.0008],mat('#F0B792' if f!='D' else '#B97E60'),6)
+    N_=Vector((0,-.016,1.636)); B_=Vector((0,0,1.655)); K=Vector((.80*q['w'],.80,.80*q['h']))
+    for o in list(COLL.objects)[n0:]:
+        for v in o.data.vertices: d=v.co-B_; v.co=N_+Vector((d.x*K.x,d.y*K.y,d.z*K.z))
 # ---------------------------------------------------------------- the agent, v2: lean, dead straight
 def agent2():
     global TOR
@@ -138,52 +196,14 @@ def agent2():
     p=torf(-.175,1.385,.014); new([p+Vector(q) for q in((-.036,0,-.008),(.036,-.002,-.002),(.034,-.008,.022),(.012,-.010,.040),(-.006,-.010,.026),(-.030,-.008,.034))],[(0,1,2,3,4,5)],mat('#F2B53C'),smooth=False,fine=2)
     for sx in(-1,1): new([(0,-.150,1.585),(sx*.078,-.158,1.618),(sx*.082,-.158,1.585),(sx*.078,-.158,1.552)],[(0,1,2),(0,2,3)],mat('#17142A'),smooth=False,fine=2).modifiers.new('t','SOLIDIFY').thickness=.03
     ball((0,-.166,1.585),(.017,.018,.019),mat('#17142A'),10,fine=2)
-    n0=len(COLL.objects)                                               # ---- head, built big then scaled onto the neck
-    HD=np.array([(-.075,1.660,.062,.070,2.3),(-.066,1.690,.103,.110,3.0),(-.040,1.745,.134,.148,3.1),(-.018,1.820,.146,.164,2.7),(-.006,1.880,.152,.172,2.5),(.004,1.950,.146,.170,2.4),(.012,2.020,.128,.152,2.3),(.018,2.070,.090,.112,2.1),(.02,2.095,.035,.045,2)])
-    def hs(a,z,off=0.):
-        cy_,rx,ry,pw=[float(np.interp(z,HD[:,1],HD[:,i])) for i in(0,2,3,4)]; C,S_=math.cos(a),math.sin(a); return Vector(((rx+off)*math.copysign(abs(C)**(2/pw),C),cy_+(ry+off)*math.copysign(abs(S_)**(2/pw),S_),z))
-    loft([(0,r[0],r[1],r[2],r[3],r[4]) for r in HD],s,40,sub=1,fine=2)
-    def shell(lo,hi,off,m,n=56,k_=12,fn=2,a0=0,a1=2*math.pi):
-        V=[];F=[]
-        for i in range(n+1):
-            a=a0+(a1-a0)*i/n; l,h=lo(a),hi(a)
-            for j in range(k_+1): u=j/k_; V.append(hs(a,l+(h-l)*u,off(a,u)))
-        for i in range(n):
-            for j in range(k_): q=i*(k_+1)+j; F.append((q,q+k_+1,q+k_+2,q+1))
-        return new(V,F,m,fine=fn)
-    fr=lambda a:max(0.,-math.sin(a))                                   # 1 = front of the face
-    sm=lambda x,a,b:(lambda t:t*t*(3-2*t))(min(1,max(0,(x-a)/(b-a))))
-    line=lambda a:1.76+.10*sm(fr(a),-.0,.25)+.085*sm(fr(a),.30,.62)+.055*sm(fr(a),.62,.80)-.012*sm(fr(a),.90,1.)     # hairline
-    shell(line,lambda a:2.095,lambda a,u:.004+.030*math.sin(min(1,u*1.25)*math.pi/2)*(1 if u<.75 else (1-u)/.25*.6+.4),hr)
-    for i in range(7):                                                 # swept-back locks
-        x=-.105+.035*i; m=hr
-        tube([(x*.92,-.158+abs(x)*.55,2.004),(x*.86+.01,-.135+abs(x)*.4,2.075),(x*.70+.015,-.03,2.128),(x*.5+.012,.10,2.105)],[.016,.027,.027,.010],m,10,fine=3)
-    for x in(-.055,.02,.085): tube([(x,-.140+abs(x)*.5,2.072),(x*.8+.01,-.045,2.146),(x*.6+.01,.07,2.132)],[.003,.007,.003],mat('#64578C'),6,fine=3)
-    for sx in(-1,1):                                                   # silver temples
-        A=-math.pi/2+sx*1.02
-        for q in range(4): tube([hs(A+sx*(.10+.03*q),1.905+.017*q,.006),hs(A+sx*(.30+.03*q),1.918+.018*q,.024),hs(A+sx*(.62+.03*q),1.925+.019*q,.030)],[.0015,.0052,.0015],mat('#8F88A8'),6,flat=.5,fine=3)
-        ball((sx*.156,.012,1.850),(.018,.034,.048),mat(SD),fine=2)
-        ball((sx*.056,-.1545,1.8865),(.0265,.017,.0135),mat('#FFF8EC',0,.62),16,fine=3); PUP.append(ball((sx*.054,-.1700,1.8870),(.0105,.006,.0112),mat('#231A2B'),12,fine=3))
-        tube([(sx*.020,-.168,1.891),(sx*.056,-.177,1.8985),(sx*.092,-.151,1.893)],[.008,.0112,.006],mat(SD),8,fine=3)
-        tube([(sx*.026,-.168,1.872),(sx*.056,-.170,1.867),(sx*.088,-.150,1.874)],[.004,.006,.003],mat(SD),8,fine=3)
-        tube([(sx*.016,-.186,1.905),(sx*.060,-.189,1.9185),(sx*.110,-.147,1.9215)],[.0095,.0125,.004],hr,10,fine=3)
-        tube([(sx*.128,-.085,1.835),(sx*.098,-.135,1.810),(sx*.074,-.152,1.775)],[.004,.010,.003],mat('#A95B39'),8,fine=2)        # cheek hollow
-    beard=lambda a:1.735+.105*(1-sm(fr(a),.10,.80))-.012*sm(fr(a),.93,1.)
-    shell(lambda a:1.661,beard,lambda a,u:.0035*math.sin(math.pi*min(1,u*1.0+.12)),mat('#6B4038'),60,10,2,-math.pi*1.02,.02*math.pi)
-    for sx in(-1,1): tube([(0,-.186,1.783),(sx*.032,-.186,1.780),(sx*.056,-.176,1.760),(sx*.066,-.168,1.735)],[.006,.0075,.0065,.004],mat('#5A343A'),10,fine=3)
-    tube([(-.036,-.180,1.7615),(0,-.186,1.764),(.036,-.180,1.7615)],[.003,.0045,.003],mat('#6E2F2C'),8,fine=3); tube([(-.024,-.182,1.752),(.024,-.182,1.752)],[.006,.006],mat('#B4604A'),8,fine=3)
-    loft([(.002,-.180,1.800,.027,.026,2.3),(.003,-.186,1.822,.025,.030,2.3),(.007,-.176,1.855,.015,.022,2.2),(.006,-.162,1.890,.0125,.016,2),(.002,-.158,1.920,.013,.010,2)],mat('#C97B4E'),16,sub=1,fine=2)
-    tube([hs(-math.pi/2+.50,1.950,.004),hs(-math.pi/2+.46,1.905,.012),hs(-math.pi/2+.52,1.850,.006)],[.002,.0045,.002],mat('#E8AE8C'),6,fine=3)   # scar
-    B=Vector((0,0,1.66)); N_=Vector((0,-.012,1.645)); K_=.80
-    for o in list(COLL.objects)[n0:]:
-        for v in o.data.vertices: v.co=N_+(v.co-B)*K_
-    tube([(0,.025,1.55),(0,.012,1.68)],[.080,.074],s,fine=1); loft([(0,.012,1.575,.092,.092,2),(0,.006,1.625,.085,.088,2)],w,fine=1)
+    s=mat(FACES[FACE]['skin']); S1=FACES[FACE]['skin']; F1=[FACES[FACE]['skin'],FACES[FACE]['shade']]*2
+    head(FACE)
+    tube([(0,.025,1.55),(0,.012,1.68)],[.080,.074],s,fine=1); loft([(0,.012,1.560,.086,.092,2),(0,.008,1.610,.079,.086,2),(0,.008,1.638,.074,.081,2)],w,fine=1); [new([(sx*.004,-.088,1.622),(sx*.058,-.062,1.640),(sx*.070,-.085,1.588),(sx*.030,-.118,1.578)],[(0,1,2,3)],w,smooth=False,fine=2) for sx in(-1,1)]
     # ---- arms, still the cufflink
     tube([(-.215,.0,1.505),(-.320,-.01,1.43),(-.372,-.05,1.25),(-.365,-.13,1.125),(-.26,-.25,1.105),(-.125,-.315,1.145)],[.080,.086,.068,.064,.057,.046],c,18,sub=1)
     tube([(.215,.0,1.505),(.320,-.01,1.43),(.374,-.05,1.24),(.368,-.14,1.10),(.27,-.29,1.08),(.120,-.385,1.115)],[.080,.086,.068,.064,.057,.046],c,18,sub=1)
     tube([(-.140,-.310,1.140),(-.098,-.324,1.154)],[.045,.044],w,16,fine=2); ball((-.118,-.364,1.158),.0095,mat('#F6B93B'),10,fine=3)
     tube([(.136,-.378,1.111),(.096,-.396,1.122)],[.045,.044],w,16,fine=2)
-    F1=['#C97A4F','#A85A38','#C97A4F','#A85A38']
     def hand(p,d,u,sx,Fg,th):
         p=Vector(p);d=Vector(d).normalized();u=Vector(u); a=d.cross(u).normalized()*sx; u=a.cross(d)*sx; g=lambda f,x,h:p+d*f+a*x+u*h
         tube([g(-.02,0,0),g(.03,0,0),g(.075,0,.002)],[.030,.043,.038],s,16,flat=.55,up=u,fine=3)
@@ -283,3 +303,4 @@ def pose(t):
     u=min(1,max(0,(t-1.45)/.10))*(1-min(1,max(0,(t-2.35)/.10)))
     for o in PUP: o.location.x=.0085*u; o.location.y=.002*u
     q=min(1,t/3.); q=q*q*(3-2*q); setcam((.32-.05*q,-1.92+.42*q,.66+.16*q),(.21-.09*q,0,1.13+.16*q),.045-.03*q)
+    if os.environ.get('FACECAM'): cam.lens=46; setcam((.30,-1.55,1.73),(.045,0,1.735),0)
