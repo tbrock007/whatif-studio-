@@ -1,146 +1,142 @@
 [
  {
   "id": "00_hook",
-  "text": "What if the worst team in the NFL had to do the fantasy football last place punishment? Twenty four hours in a Waffle House. Only waffles. Order anything else, and the clock starts over.",
+  "text": "What if the worst team in the NFL had to do the fantasy football last place punishment? Twenty four hours in a Waffle House. Only waffles. Order anything else, the clock starts over.",
   "start": 0.2,
-  "end": 12.65,
+  "end": 10.669,
   "pauses": [
    [
-    4.96,
-    5.49
+    4.73,
+    5.06
    ],
    [
-    6.89,
-    7.07
+    7.34,
+    7.58
    ],
    [
-    8.11,
-    8.63
-   ],
-   [
-    9.86,
-    10.21
+    8.38,
+    8.62
    ]
   ]
  },
  {
   "id": "01_qb",
   "text": "Hour one. The quarterback eats four waffles and taps out. A reporter asks, you good? He says... I've been sacked less by waffles.",
-  "start": 12.9,
-  "end": 22.059,
+  "start": 10.919,
+  "end": 19.085,
   "pauses": [
    [
-    13.62,
-    13.9
+    11.55,
+    11.81
    ],
    [
-    16.59,
-    16.96
+    14.21,
+    14.53
    ],
    [
-    18.56,
-    18.8
+    15.97,
+    16.18
    ],
    [
-    19.52,
-    19.79
+    16.81,
+    17.07
    ]
   ]
  },
  {
   "id": "02_oline",
   "text": "Hour six. The O-line has eaten three hundred waffles. They ran out of batter. They're making waffles out of the playbook.",
-  "start": 22.309,
-  "end": 28.968,
+  "start": 19.335,
+  "end": 25.271,
   "pauses": [
    [
-    23.05,
-    23.32
+    20.0,
+    20.23
    ]
   ]
  },
  {
   "id": "02_s",
   "text": "BRO, WHAT?!",
-  "start": 29.218,
-  "end": 30.309,
+  "start": 25.521,
+  "end": 26.493,
   "pauses": []
  },
  {
   "id": "03_fight",
   "text": "Hour eleven. A fight breaks out... It's not the team. It's two regulars. Nobody even looks up.",
-  "start": 30.559,
-  "end": 36.817,
+  "start": 26.743,
+  "end": 32.336,
   "pauses": [
    [
-    31.47,
-    31.81
+    27.56,
+    27.85
    ],
    [
-    32.97,
-    33.38
+    28.89,
+    29.27
    ]
   ]
  },
  {
   "id": "04_kicker",
   "text": "Hour nineteen. The kicker has been in the bathroom for seven hours.",
-  "start": 37.067,
-  "end": 40.871,
+  "start": 32.586,
+  "end": 35.976,
   "pauses": [
    [
-    37.94,
-    38.23
+    33.36,
+    33.61
    ]
   ]
  },
  {
   "id": "04_s",
   "text": "HE'S NOT COMING OUT!",
-  "start": 41.121,
-  "end": 42.632,
+  "start": 36.226,
+  "end": 37.568,
   "pauses": []
  },
  {
   "id": "05_hash",
   "text": "Hour twenty three. One hour from freedom. The waitress says... y'all want hash browns? Fifty three grown men say yes.",
-  "start": 42.882,
-  "end": 52.231,
+  "start": 37.818,
+  "end": 46.149,
   "pauses": [
    [
-    43.89,
-    44.15
+    38.72,
+    38.95
    ],
    [
-    45.79,
-    46.31
+    40.41,
+    40.87
    ],
    [
-    47.13,
-    47.6
+    41.61,
+    42.03
    ],
    [
-    48.88,
-    49.41
+    43.16,
+    43.64
    ]
   ]
  },
  {
   "id": "05_s",
   "text": "NO! NO! NO!",
-  "start": 52.481,
-  "end": 54.758,
+  "start": 46.399,
+  "end": 48.432,
   "pauses": []
  },
  {
   "id": "06_end",
   "text": "The clock resets. They were two and fifteen. Now they're two and fifteen and four hundred pounds.",
-  "start": 55.008,
-  "end": 62.515,
+  "start": 48.682,
+  "end": 55.401,
   "pauses": [
    [
-    56.26,
-    56.8
+    49.8,
+    50.28
    ]
   ]
  }
