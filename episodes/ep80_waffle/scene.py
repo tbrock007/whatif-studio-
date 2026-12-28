@@ -121,7 +121,13 @@ for i in range(-7, 7):                       # checker floor (geometry: workbenc
         ROOM.box((1.0, 1.0, 0.04), (i + 0.5, j + 0.5, -0.02), TILE_B if (i + j) % 2 else TILE_W)
 ROOM.box((14, 0.2, 3.4), (0, 4.0, 1.7), WALL)            # back wall
 ROOM.box((0.2, 9.0, 3.4), (-7.0, -0.5, 1.7), WALL)       # left wall
-ROOM.box((0.2, 9.0, 3.4), (7.0, -0.5, 1.7), WALL)        # right wall
+ROOM.box((0.2, 3.3, 3.4), (7.0, -3.35, 1.7), WALL)      # right wall, with a restroom doorway at y -1.7..-0.7
+ROOM.box((0.2, 4.7, 3.4), (7.0, 1.65, 1.7), WALL)
+ROOM.box((0.2, 1.0, 1.3), (7.0, -1.2, 2.75), WALL)
+ROOM.box((1.2, 1.4, 0.1), (7.7, -1.2, 2.15), INK)
+ROOM.box((0.1, 1.4, 2.2), (8.3, -1.2, 1.1), M("rr", (0.3, 0.35, 0.4)))
+for sy in (-1.95, -0.45):
+    ROOM.box((1.2, 0.1, 2.2), (7.7, sy, 1.1), M("rr", (0.3, 0.35, 0.4)))
 ROOM.box((14, 0.22, 0.25), (0, 3.88, 2.2), RED)          # red stripe
 ROOM.box((14, 9, 0.1), (0, -0.5, 3.4), CREAM)            # ceiling
 # counter: top at z=1.05 along x, customers on -y side
@@ -153,8 +159,6 @@ ROOM.box((14, 0.2, 1.0), (0, -4.9, 0.5), WALL)
 ROOM.box((14, 0.2, 0.8), (0, -4.9, 3.0), WALL)
 ROOM.box((14, 0.08, 1.6), (0, -4.95, 1.8), WIN)                       # night windows
 # restroom door on the right wall
-ROOM.box((0.06, 1.0, 2.1), (6.88, -1.2, 1.05), WOOD)
-ROOM.cyl(0.04, 0.06, (6.84, -0.82, 1.0), CHROME, seg=8, rot=(0, math.pi / 2, 0))
 # pendant lights
 for x in (-3, -1, 1, 3, 5):
     ROOM.cyl(0.18, 0.2, (x, 1.0, 2.9), YEL, seg=8, r2=0.05)
@@ -317,14 +321,14 @@ def s00_hook(t):
     for k, g in enumerate([SK[0], QB, OL[0], OL[1], KICK, OL[2], SK[1]]):
         at_counter(g, k, t, "stare" if t < to else "scared", ph=k * 1.3, speed=0.6)
         SMALLSTACKS[k].location = V(STOOLS[k], 0.82, 1.09)
-    stand(WAIT, V(0.5, 1.75), 180, "smug", armR=(60, 0), elR=60)
+    stand(WAIT, V(3.9, 1.8), -120, "smug", armR=(60, 0), elR=60)
     attach(POT, WAIT, "R", (0, 0.05, -0.02))
-    if t < tw:          # slow push down the counter
+    if t < tw:          # from behind the counter: slow push down the line of faces
         u = clamp(a / max(0.5, tw - L("00_hook")))
-        cam(V(lerp(-5.5, -4.6, u), -2.6, 1.9), V(0.5, 1.0, 1.1), 22)
-    elif t < to - 0.1:  # wide: the whole room
+        cam(V(lerp(4.4, 3.6, u), 2.3, 1.75), V(-1.0, 0.3, 1.2), 24)
+    elif t < to - 0.1:  # wide: the whole room from the kitchen
         u = clamp((t - tw) / 2.0)
-        cam(V(4.8, -4.2, 2.6), V(lerp(-0.5, 0.0, u), 1.2, 1.2), 20)
+        cam(V(-3.4, 3.0, 2.5), V(lerp(0.5, 0.8, u), -1.0, 1.0), 20)
     else:               # the menu: WAFFLES only
         u = clamp((t - to) / 2.0)
         cam(V(0.5, 1.2 - 0.3 * u, 1.75), V(0.5, 3.8, 2.65), 26 + 6 * u)
@@ -348,19 +352,19 @@ def s01_qb(t):
         c = abs(math.sin((t - tt) * 11))
         sit_at(QB, p, 0, "flop", armR=(70, 5), elR=10 + 50 * c, armL=(80, 10), elL=40, lean=35, head=25)
     else:                                    # face down on the counter
-        sit_at(QB, p, 0, "flop" if t < tr else "bored", armR=(80, 10), elR=70, armL=(80, 10), elL=70, lean=48, head=28 if t < tr else 5)
+        sit_at(QB, p, 0, "flop" if t < tr else "bored", armR=(80, 10), elR=70, armL=(80, 10), elL=70, lean=48 if t < tr else 30, head=28 if t < tr else -20)
     if t >= tr - 0.3:
-        stand(REP, V(STOOLS[2] - 0.75, 0.0), 40, "stare", armR=(70, 15), elR=25)
+        stand(REP, V(STOOLS[2] - 0.75, -0.05), 60, "stare", armR=(70, 15), elR=25)
         attach(MIC, REP, "R", (0, 0.05, 0.02), rot=(math.radians(-70), 0, 0))
-    if t < tt:
-        cam(V(STOOLS[2] - 1.4, -1.1, 1.55), V(STOOLS[2], 0.6, 1.25), 26)
-    elif t < tr - 0.1:
-        cam(V(STOOLS[2] + 1.0, -0.9, 1.45), V(STOOLS[2], 0.6, 1.2), 30)
+    if t < tt:                               # over the counter, he's shoveling it in
+        cam(V(STOOLS[2] + 0.9, 2.2, 1.6), V(STOOLS[2], 0.4, 1.3), 26)
+    elif t < tr - 0.1:                       # tap out
+        cam(V(STOOLS[2] - 0.5, 1.9, 1.45), V(STOOLS[2], 0.5, 1.2), 30)
     elif t < ts - 0.05:                      # two shot: reporter leans in
-        cam(V(STOOLS[2] - 0.2, -1.8, 1.6), V(STOOLS[2] - 0.35, 0.4, 1.35), 24)
+        cam(V(STOOLS[2] - 0.2, 2.3, 1.6), V(STOOLS[2] - 0.4, 0.2, 1.35), 24)
     else:                                    # hold on the QB, dead inside
         u = clamp((t - ts) / 2.5)
-        cam(V(STOOLS[2] + 0.15, -0.55 + 0.15 * u, 1.38), V(STOOLS[2], 0.35, 1.3), 34)
+        cam(V(STOOLS[2] + 0.05, 1.75 - 0.2 * u, 1.36), V(STOOLS[2], 0.3, 1.28), 34)
 
 
 def booth_ol(t, ex="determined", speed=1.0):
@@ -382,34 +386,38 @@ def s02_oline(t):
     bx = BOOTHS[1]
     booth_ol(t)
     if t < tth:                              # tight on one lineman, then...
-        cam(V(bx - 1.0, -2.3, 1.35), V(bx - 1.05, -3.6, 1.2), 28)
+        cam(V(bx + 0.2, -2.6, 1.45), V(bx - 1.05, -3.85, 1.25), 26)
     elif t < tb - 0.4:                       # pull back: a skyline of waffles
         u = ease(clamp((t - tth) / 1.4))
         cam(V(bx + lerp(0.0, 2.6, u), lerp(-2.3, -0.2, u), lerp(1.4, 3.0, u)), V(bx, -3.6, lerp(1.2, 1.0, u)), lerp(28, 20, u))
     elif t < tm - 0.1:                       # waitress turns the batter bucket upside down
-        stand(WAIT, V(IRONS[1], 2.6), 180, "bored", armR=(110, 0), elR=20, armL=(110, 0), elL=20)
-        attach(BUCKET, WAIT, "R", (0, 0, -0.05), rot=(math.pi, 0, 0))
-        cam(V(IRONS[1] - 0.6, 0.3, 1.7), V(IRONS[1], 2.6, 1.8), 30)
+        stand(WAIT, V(IRONS[1], 2.6), 180, "bored", armR=(80, 0), elR=10, armL=(30, 10), elL=20)
+        attach(BUCKET, WAIT, "R", (0, 0.05, -0.12), rot=(math.pi * 0.9, 0, 0))
+        cam(V(IRONS[1] - 0.5, 0.4, 1.65), V(IRONS[1], 2.6, 1.5), 28)
     else:                                    # a lineman feeds the playbook into the waffle iron
-        stand(OL[0], V(IRONS[1], 2.65), 0, "determined", armR=(85, 0), elR=10 + 60 * clamp((t - tm) / 0.8), armL=(70, 5), elL=40)
-        if t < tp + 0.3:
-            BINDER.location = V(IRONS[1], 3.35, lerp(1.6, 1.15, clamp((t - tm) / 0.8)))
-            LID.rotation_euler = (math.radians(-100), 0, 0)
-        else:
-            LID.rotation_euler = (math.radians(-100 + 100 * clamp((t - tp - 0.3) / 0.25)), 0, 0) if t < tp + 1.2 else (math.radians(-100), 0, 0)
-            if t > tp + 1.2:
-                PBWAF.location = V(IRONS[1], 3.35, 1.13 + 0.25 * math.sin(clamp((t - tp - 1.2) / 0.5) * math.pi))
-        cam(V(IRONS[1] + 0.2, 1.6, 1.85), V(IRONS[1], 3.3, 1.2), 28)
+        LID.location = (0, -3000, -500)
+        if t < tp:                           # holds the playbook up over the iron
+            stand(OL[0], V(IRONS[1], 2.7), 0, "determined", armR=(140, 0), elR=10, armL=(140, 0), elL=10)
+            BINDER.location = V(IRONS[1], 3.0, 2.35)
+        elif t < tp + 0.6:                   # slams it in
+            stand(OL[0], V(IRONS[1], 2.7), 0, "hyped", armR=(80, 0), elR=10, armL=(80, 0), elL=10, lean=15)
+            BINDER.location = V(IRONS[1], 3.35, lerp(2.0, 1.15, clamp((t - tp) / 0.25)))
+            impact(t, tp + 0.25, V(IRONS[1], 3.35, 1.25), 0.7, 0.2)
+        else:                                # out pops a playbook waffle
+            stand(OL[0], V(IRONS[1], 2.7), 0, "hyped", armR=(60, 20), elR=60, armL=(60, 20), elL=60)
+            PBWAF.location = V(IRONS[1], 3.35, 1.15 + 0.5 * math.sin(clamp((t - tp - 0.6) / 0.6) * math.pi))
+            PBWAF.rotation_euler = (clamp((t - tp - 0.6) / 0.6) * TAU, 0, 0)
+        cam(V(IRONS[1] + 0.5, 3.85, 2.0), V(IRONS[1], 2.7, 1.3), 26)
 
 
 def s02_s(t):
     reset(t)
-    stand(REP, V(BOOTHS[1] + 1.6, -2.6), -120, "shocked", armR=(60, 20), elR=40, armL=(150, 30), elL=30)
+    stand(REP, V(BOOTHS[1] + 1.6, -2.6), -30, "shocked", armR=(60, 20), elR=40, armL=(150, 30), elL=30)
     attach(MIC, REP, "R", (0, 0.05, 0.02), rot=(math.radians(-70), 0, 0))
     booth_ol(t, "hyped", 1.4)
     PBWAF.location = V(BOOTHS[1], -3.6, 0.86)
     a = t - L("02_s")
-    cam(V(BOOTHS[1] + 0.6, -1.4, 1.65), V(BOOTHS[1] + 1.6, -2.6, 1.6), lerp(30, 40, clamp(a / 0.8)), amp=0.02, t=t)
+    cam(V(BOOTHS[1] + 0.9, -1.3, 1.7), V(BOOTHS[1] + 1.6, -2.6, 1.62), lerp(30, 42, clamp(a / 0.8)), amp=0.02, t=t)
 
 
 def s03_fight(t):
@@ -433,7 +441,7 @@ def s03_fight(t):
         cam(V(0.4, -3.6, 1.6), V(0.42, -1.6, 1.4), 30, amp=0.02, t=t)
     else:                                    # held shot over the counter: nobody turns around
         u = clamp((t - tl) / 2.5)
-        cam(V(0.5, 2.6, 1.55), V(0.5 - 0.2 * u, 0.0, 1.25), 24 + 4 * u)
+        cam(V(0.5, 2.6, 2.3), V(0.4 - 0.1 * u, -1.2, 1.1), 22 + 4 * u)
 
 
 def door_frame(t, crack=0.0):
@@ -448,29 +456,34 @@ def s04_kicker(t):
     c = max(0, math.sin(t * 10)) if t > ts else 0
     stand(SK[2], V(6.2, -1.3), 90, "bored" if t < ts else "stare", armR=(80 + 15 * c, 5), elR=40 - 20 * c, armL=(10, 5), elL=10)
     stand(SK[0], V(5.6, -0.4), 110, "bored", armR=(10, 8), elR=10, armL=(10, 8), elL=10)
-    cam(V(4.1, -3.4, 1.6), V(6.8, -1.0, 1.25), 26 + 4 * clamp(a / 3.0))
+    DOORP.rotation_euler = (0, 0, 0)
+    cam(V(5.0, 0.9, 1.6), V(6.5, -1.1, 1.35), 26 + 4 * clamp(a / 3.0))
 
 
 DOORP = STR.Batch("doorp"); DOORP.box((0.06, 1.0, 2.1), (0, 0.5, 1.05), WOOD); DOORP.cyl(0.04, 0.06, (-0.04, 0.88, 1.0), CHROME, seg=8, rot=(0, math.pi / 2, 0))
-DOORP = DOORP.done(); DOORP.location = (0, -3000, -500)
-PROPS.append(DOORP); BASESC[DOORP.name] = (1, 1, 1)
+DOORP = DOORP.done(); DOORP.location = (6.95, -1.7, 0)
 
 
 def s04_s(t):
     reset(t)
     a = t - L("04_s")
     # the door cracks, the kicker's terrified face peeks out, slam
-    op = 0.5 if a < 0.9 else max(0, 0.5 - (a - 0.9) * 4)
-    DOORP.location = V(6.84, -1.7, 0); DOORP.rotation_euler = (0, 0, math.radians(-38 * op / 0.5))
-    stand(KICK, V(7.25, -1.45), -90, "scared", armR=(40, 10), elR=60, armL=(10, 5), elL=10, lean=-5)
-    sweat(KICK, t)
-    stand(SK[2], V(6.0, -1.3), 90, "shocked", armR=(30, 40), elR=20, armL=(30, 40), elL=20, lean=-12)
-    cam(V(5.0, -1.4, 1.75), V(6.9, -1.35, 1.65), 34, amp=0.015 if a > 0.9 else 0.0, t=t)
+    op = clamp(a / 0.2) if a < 1.0 else max(0, 1 - (a - 1.0) * 6)
+    DOORP.rotation_euler = (0, 0, math.radians(-30 * op))
+    stand(KICK, V(7.45, -0.82), -95, "scared", armR=(40, 10), elR=60, armL=(10, 5), elL=10, lean=-8)
+    if op > 0.3:
+        sweat(KICK, t)
+    else:
+        KICK.root.location = (0, -3000, -500)
+    stand(SK[2], V(6.0, 0.4), 160, "shocked", armR=(30, 40), elR=20, armL=(30, 40), elL=20, lean=-12)
+    cam(V(5.6, -1.05, 1.72), V(7.4, -0.8, 1.62), 34, amp=0.015 if a > 1.0 else 0.0, t=t)
 
 
-def counter_tired(t, raise_=False, ex="flop", ph=0.0):
+def counter_tired(t, raise_=False, ex="flop", ph=0.0, upright=False):
     for k, g in enumerate([SK[0], QB, OL[0], OL[1], KICK, OL[2], SK[1]]):
-        if raise_:
+        if upright:
+            sit_at(g, V(STOOLS[k], 0.32, 0.79), 0, ex, armR=(70, 10), elR=60, armL=(70, 10), elL=60, lean=0, head=-5)
+        elif raise_:
             sit_at(g, V(STOOLS[k], 0.32, 0.79), 0, ex, armR=(10, 160), elR=10, armL=(10, 20), elL=20, lean=-5)
         else:
             sit_at(g, V(STOOLS[k], 0.32, 0.79), 0, ex, armR=(80, 10), elR=70, armL=(80, 10), elL=70, lean=40 + 5 * math.sin(t * 1.5 + k), head=20)
@@ -483,28 +496,28 @@ def s05_hash(t):
     tw = W("05_hash", "waitress"); th = W("05_hash", "hash"); tf = W("05_hash", "fifty"); ty = W("05_hash", "yes")
     counter_tired(t, raise_=t >= ty - 0.1, ex="hyped" if t >= ty - 0.1 else "flop")
     show = t >= th - 0.25
-    stand(WAIT, V(0.5, 1.6), 180, "smug", armR=(85 if show else 20, 5), elR=15 if show else 10)
+    stand(WAIT, V(0.0, 1.7), 180, "smug", armR=(85 if show else 20, 5), elR=15 if show else 10)
     if show:
         attach(HPLATE, WAIT, "R", (0, 0.0, -0.08), rot=(math.radians(-85), 0, 0))
-    if t < tw - 0.1:                         # wide, everyone wrecked
+    if t < tw - 0.1:                         # from the kitchen: everyone wrecked
         u = clamp(a / 3.0)
-        cam(V(-4.0 + u, -1.6, 2.2), V(0.5, 0.9, 1.0), 22)
+        cam(V(4.2 - u, 2.6, 1.9), V(-0.5, 0.3, 1.1), 22)
     elif t < tf - 0.1:                       # over the QB's shoulder onto the waitress
-        cam(V(0.9, 0.0, 1.55), V(0.5, 1.6, 1.6), 30 + 6 * clamp((t - th) / 1.2))
-    else:                                    # wide head-on: fifty three hands go up
-        cam(V(0.5, -3.4, 1.7), V(0.5, 0.6, 1.35), 22)
+        cam(V(-0.9, -0.5, 1.9), V(0.0, 1.7, 1.55), 30 + 6 * clamp((t - th) / 1.2))
+    else:                                    # behind the waitress: every hand goes up
+        cam(V(1.3, 3.1, 1.8), V(0.3, 0.2, 1.4), 22)
 
 
 def s05_s(t):
     reset(t)
     a = t - L("05_s")
-    counter_tired(t, raise_=False, ex="shocked")
+    counter_tired(t, ex="shocked", upright=True)
     for g in TEAM[:1]:
         pass
-    stand(WAIT, V(0.5, 1.6), 180, "smug", armR=(85, 5), elR=15)
+    stand(WAIT, V(-0.6, 1.7), 180, "smug", armR=(85, 5), elR=15)
     attach(HPLATE, WAIT, "R", (0, 0.0, -0.08), rot=(math.radians(-85), 0, 0))
     u = clamp(a / 1.6)
-    cam(V(STOOLS[1] + 0.1, lerp(-1.4, -0.7, u), 1.4), V(STOOLS[1], 0.4, 1.35), lerp(30, 42, u), amp=0.02, t=t)
+    cam(V(STOOLS[1] + 0.1, lerp(2.4, 1.8, u), 1.45), V(STOOLS[1], 0.3, 1.35), lerp(30, 42, u), amp=0.02, t=t)
 
 
 def s06_end(t):
@@ -516,17 +529,17 @@ def s06_end(t):
         if big:
             fat(g, 1.6 + 0.1 * (k % 3))
             eat(g, V(STOOLS[k], 0.32, 0.79), 0, t, "flop" if t > tp else "bored", speed=0.4, ph=k)
-            TOWERS[k].location = V(STOOLS[k], 0.82, 1.09)
+            TOWERS[k].location = V(STOOLS[k] + 0.42, 0.85, 1.09)
         else:
-            sit_at(g, V(STOOLS[k], 0.32, 0.79), 0, "sad", armR=(80, 10), elR=70, armL=(80, 10), elL=70, lean=40, head=20)
+            sit_at(g, V(STOOLS[k], 0.32, 0.79), 0, "sad", armR=(70, 10), elR=60, armL=(70, 10), elL=60, lean=5, head=0)
             EMPTYPLATES[k % 6].location = V(STOOLS[k], 0.82, 1.09)
-    stand(WAIT, V(-1.5, 1.7), 180, "smug", armR=(60, 0), elR=60)
+    stand(WAIT, V(-2.8, 1.8), 150, "smug", armR=(60, 0), elR=60)
     attach(POT, WAIT, "R", (0, 0.05, -0.02))
     if not big:
         cam(V(0.5, 2.7, 1.6), V(0.5, 0.0, 1.2), 24)
     else:
         u = ease(clamp((t - tf) / 2.5))
-        cam(V(lerp(0.5, -4.5, u), lerp(-2.6, -3.6, u), lerp(1.6, 2.4, u)), V(0.5, 0.6, 1.1), lerp(26, 20, u))
+        cam(V(lerp(0.5, 3.8, u), lerp(2.2, 3.0, u), lerp(1.5, 2.3, u)), V(0.3, 0.2, 1.1), lerp(26, 20, u))
 
 
 SHOTS_ = [("s00_hook", None, s00_hook), ("s01_qb", "01_qb", s01_qb), ("s02_oline", "02_oline", s02_oline), ("s02_s", "02_s", s02_s),
