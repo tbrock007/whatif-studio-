@@ -1,0 +1,395 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "a_c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin found a genie. [pause] He got two wishes.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin found a genie. [pause] He got two wishes.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[whispers] [nervous] I want... a bigger dick.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[whispers] [nervous] I want... a bigger dick.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_k1_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[whispers] [nervous] I want... a bigger dick.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_g1_a",
+   "voice": "OTMqA7lryJHXgAnPIQYt",
+   "text": "[confused] [pause] You sure?",
+   "stability": 0.0
+  },
+  {
+   "name": "a_g1_b",
+   "voice": "OTMqA7lryJHXgAnPIQYt",
+   "text": "[confused] [pause] You sure?",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] His boss's name is Dick.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] His boss's name is Dick.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c2_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] His boss's name is Dick.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_d1_a",
+   "voice": "qZkuFcRFTdS6vkYu5ABx",
+   "text": "[screaming] KEVIN! [furious] WHERE'S MY FUCKING REPORT?!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_d1_b",
+   "voice": "qZkuFcRFTdS6vkYu5ABx",
+   "text": "[screaming] KEVIN! [furious] WHERE'S MY FUCKING REPORT?!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_d1_c",
+   "voice": "qZkuFcRFTdS6vkYu5ABx",
+   "text": "[screaming] KEVIN! [furious] WHERE'S MY FUCKING REPORT?!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_n1_a",
+   "voice": "XrExE9yKIg1WjnnlVkGX",
+   "text": "[panicked] [shouting] Dick is EVERYWHERE! [screaming] He's coming up from BEHIND!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_n1_b",
+   "voice": "XrExE9yKIg1WjnnlVkGX",
+   "text": "[panicked] [shouting] Dick is EVERYWHERE! [screaming] He's coming up from BEHIND!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_n1_c",
+   "voice": "XrExE9yKIg1WjnnlVkGX",
+   "text": "[panicked] [shouting] Dick is EVERYWHERE! [screaming] He's coming up from BEHIND!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_g2_a",
+   "voice": "OTMqA7lryJHXgAnPIQYt",
+   "text": "[annoyed] One left. [pause] Be specific.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_g2_b",
+   "voice": "OTMqA7lryJHXgAnPIQYt",
+   "text": "[annoyed] One left. [pause] Be specific.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_k2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] FINE! [pause] A HUGE COCK!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_k2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] FINE! [pause] A HUGE COCK!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_k2_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] FINE! [pause] A HUGE COCK!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin was on a first date. [pause] He had to fart.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin was on a first date. [pause] He had to fart.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_j1_a",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[sweetly] You okay?",
+   "stability": 0.0
+  },
+  {
+   "name": "b_j1_b",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[sweetly] You okay?",
+   "stability": 0.0
+  },
+  {
+   "name": "b_k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[strained] [grunting] I'm GREAT.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[strained] [grunting] I'm GREAT.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_k1_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[strained] [grunting] I'm GREAT.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] He held it... for three hours.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] He held it... for three hours.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_k2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[squeaky] [strained] Check, please!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_k2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[squeaky] [strained] Check, please!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_k2_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[squeaky] [strained] Check, please!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_c3_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Then she made him laugh.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_c3_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Then she made him laugh.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_s1_a",
+   "voice": "RDSy0QN68yhrjuOgqzQ4",
+   "text": "[screaming] SIR! [panicked] WE'VE LEFT THE FUCKING ORBIT!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_s1_b",
+   "voice": "RDSy0QN68yhrjuOgqzQ4",
+   "text": "[screaming] SIR! [panicked] WE'VE LEFT THE FUCKING ORBIT!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_s1_c",
+   "voice": "RDSy0QN68yhrjuOgqzQ4",
+   "text": "[screaming] SIR! [panicked] WE'VE LEFT THE FUCKING ORBIT!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_j2_a",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[relieved] [sighs] Oh, thank God. [cheerful] I've been holding mine too!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_j2_b",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[relieved] [sighs] Oh, thank God. [cheerful] I've been holding mine too!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_j2_c",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[relieved] [sighs] Oh, thank God. [cheerful] I've been holding mine too!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin ate one gummy.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin ate one gummy.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[smug] I don't feel shit.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[smug] I don't feel shit.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k1_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[smug] I don't feel shit.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So he ate the bag.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So he ate the bag.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_f1_a",
+   "voice": "WdZjiN0nNcik2LBjOHiv",
+   "text": "[whispers] [ominous] Kevin. [pause] Close me.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_f1_b",
+   "voice": "WdZjiN0nNcik2LBjOHiv",
+   "text": "[whispers] [ominous] Kevin. [pause] Close me.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_f1_c",
+   "voice": "WdZjiN0nNcik2LBjOHiv",
+   "text": "[whispers] [ominous] Kevin. [pause] Close me.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] [panicked] WHO SAID THAT?!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] [panicked] WHO SAID THAT?!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c3_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] He called 911 on the fridge. [pause] He fought the moon. [pause] He married a lamp.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c3_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] He called 911 on the fridge. [pause] He fought the moon. [pause] He married a lamp.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c3_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] He called 911 on the fridge. [pause] He fought the moon. [pause] He married a lamp.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_l1_a",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "text": "[seductive] [whispers] Kevin... [pause] I'm pregnant.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_l1_b",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "text": "[seductive] [whispers] Kevin... [pause] I'm pregnant.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_l1_c",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "text": "[seductive] [whispers] Kevin... [pause] I'm pregnant.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k3_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[crying] [happy] I'm gonna be a DAD?!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k3_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[crying] [happy] I'm gonna be a DAD?!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k3_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[crying] [happy] I'm gonna be a DAD?!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c4_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] It had been four minutes.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c4_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] It had been four minutes.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c4_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] It had been four minutes.",
+   "stability": 0.0
+  }
+ ]
+}

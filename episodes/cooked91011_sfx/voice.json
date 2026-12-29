@@ -1,0 +1,49 @@
+{
+ "sfx": [
+  {
+   "name": "stomp",
+   "secs": 1.5,
+   "prompt": "giant monster footstep impact, deep, city shaking"
+  },
+  {
+   "name": "rooster",
+   "secs": 4,
+   "prompt": "gigantic monster rooster crowing, distorted, echoing over a city, kaiju roar"
+  },
+  {
+   "name": "collapse",
+   "secs": 3,
+   "prompt": "building collapsing, concrete and glass crumbling"
+  },
+  {
+   "name": "poof",
+   "secs": 1.5,
+   "prompt": "magic genie appearing, sparkly poof"
+  },
+  {
+   "name": "fart",
+   "secs": 5,
+   "prompt": "absurdly long powerful fart that turns into a jet engine rocket blast, comedy"
+  },
+  {
+   "name": "balloon",
+   "secs": 2.5,
+   "prompt": "rubber balloon stretching and creaking, squeaky, about to pop"
+  },
+  {
+   "name": "nuke",
+   "secs": 5,
+   "prompt": "colossal explosion, planet shaking blast wave"
+  },
+  {
+   "name": "trip",
+   "secs": 5,
+   "prompt": "psychedelic wobbly trippy synth warp, cartoon hallucination"
+  },
+  {
+   "name": "fridge",
+   "secs": 2,
+   "prompt": "old fridge door creaking open with ominous hum"
+  }
+ ]
+}
