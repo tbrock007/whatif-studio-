@@ -25,6 +25,8 @@ def outdoors():
     e=bpy.data.objects.new('ch',None); COLL.objects.link(e); CH.append((e,Vector((0,0,30))))
 '''
 exec(compile(cast2.rig(),'rig2','exec')); exec(cast2.PRE+cast2.guy2_src()+cast2.POST); exec(cast2.KIT2); exec(cast2.KIT3); import json
+for o in list(COLL.objects):
+    if o.type=='MESH' and o.data.materials and o.data.materials[0].name=='#22356E' and len(o.data.vertices)<=4: bpy.data.objects.remove(o)
 T_=Matrix.Translation; R_=Matrix.Rotation; OFFM=T_((0,0,-40)); SX=60.; rg=np.random.default_rng(8)
 MOON=light('AREA',(SX-2.5,-6,5),(SX,-1,1.2),420,(.80,.88,1.),2.5); FRT=light('AREA',(SX+1.2,-6,2.2),(SX,-2.2,1.5),60,(1,.86,.72),1.2); BL=light('POINT',(SX,8.,3.5),(0,0,0),0,(1,.52,.18)); BL.data.shadow_soft_size=1.6; RIM=light('AREA',(SX+1.5,4.5,4.),(SX,-1.5,1.3),0,(1,.50,.18),2.5)
 W1=light('AREA',(-1.6,-3.6,3.0),(0,0,1.5),190,(.90,.92,1.),1.6); W2=light('POINT',(2.4,1.6,1.1),(0,0,0),170,(1,.50,.18)); W2.data.shadow_soft_size=.5; W3=light('POINT',(-2.6,2.6,1.),(0,0,0),150,(1,.46,.16)); W3.data.shadow_soft_size=.5
@@ -63,7 +65,7 @@ def soot(objs,k=.66):                                                    # every
             c=np.array([int(n[j:j+2],16) for j in(1,3,5)],float); lum=c.mean()
             if c[2]>c[0]+20 and lum>90: continue
             skin=n in('#F2B58C','#C4714F') or (c[0]>150 and c[0]-c[2]>50 and c[1]>90); d=c*.62+np.array([176,178,192])*.38 if skin else c*(1-k)+np.array([44,40,52])*k; o.data.materials[i]=mat('#%02X%02X%02X'%tuple(int(v) for v in d))
-for G_ in(DA,GA): attach(G_,[ball((x,y,z),(a,.016,b),mat('#4A4754'),12,fine=2) for x,y,z,a,b in((-.060,-.100,1.868,.034,.012),(.070,-.090,1.800,.020,.017),(-.080,-.078,1.775,.022,.013),(.030,-.098,1.722,.022,.010))],2)
+for G_ in(DA,GA): attach(G_,[ball((x,y,z),(a,.016,b),mat('#4A4754'),12,fine=2) for x,y,z,a,b in((-.050,-.118,1.872,.036,.013),(.074,-.112,1.800,.024,.019),(-.090,-.094,1.775,.026,.015),(.034,-.112,1.722,.024,.012))],2)
 for G_,F_ in((DA,FD),(GA,FG)): soot([o for o,_,_ in G_.O]+F_.ld+F_.ln)
 BOTTLE[0]=0; AG=Guy2('F',('#4A4759','#2C293A','#25223F')); FA=Act(AG,'F'); PH=Phone(); GN=[Goon('C',0,0,1.),Goon('E',1,0,1.)]; CASTN=[('agent',AG)]
 TB=plan.BOOM-plan.ST['outside',0][0]
