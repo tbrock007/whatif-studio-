@@ -1,23 +1,26 @@
 {
+ "audition_text": "unused",
  "audition": [
   {
-   "name": "a1",
+   "name": "c1",
    "voice": "pNInz6obpgDQGcFmaJgB",
-   "text": "[proud, dead serious, telling a legend] In this town... everyone is scared of Big Time Bot. [short pause] [cocky] Except me.\n[gossiping, leaning in] The mailman quit.\n[gossiping, amused] The cops won't even answer the call.\n[quiet, haunted] My neighbor Gary... took a nap on a bench once. [long pause] [whispers] Once.\n[intense, determined] While they hide... I train. [out of breath, panting hard] Huss. Huss. Huss. Huss. Huss. Huss.\n[straining, out of breath, louder] Huss! Huss! Huss! Huss! Huss! Huss!\n[whispers, creeped out] They say he drives around talking to someone named Chat. [long pause] [freaked out] There's nobody in the fucking truck!\n[nervous, hushed] Then one day... he pulled up. [baffled] There was a deer in the back. [confused] Nobody asked.\n[building, brave] Everybody ran. I looked him dead in the eyes and said... [shouting, defiant] you don't scare me, bitch!\n[long pause] [dead inside, defeated] In this town... everyone is scared of Big Time Bot. [long pause] [voice breaking, tiny] Especially me.\n[exhausted, whimpering] Huss. Huss. Huss.",
-   "stability": 0.0
+   "text": "[proud] In this town? [scoffs] Everyone is scared of Big Time Bot. [pause] [chuckles] Except me.\n[laughing] The mailman QUIT! [laughs harder] The cops won't even answer the call!\n[sighs] [sad] And my neighbor Gary... man. [quietly] Gary took a nap on a bench once. [long pause] [scared] [whispers] Once.\n[angry] So while they hide? I TRAIN! [breathless] Huss! Huss! Huss! Huss! Huss! Huss! [coughs]\n[angry] [breathless] HUSS! HUSS! HUSS! HUSS! HUSS! HUSS!\n[scared] [whispers] They say he drives around, talking to... someone named Chat? [gulps] [panicked] There's NOBODY in the fucking TRUCK!\n[trembling voice] And then one day... he pulled up. [confused] And there was a DEER? In the BACK? [nervous laugh] Nobody asked!\n[panicked] Everybody RAN! [angry] But me? I looked him dead in the eyes, and I said... [shouting] You don't scare me, BITCH!\n[long pause] [coughs] [tired] [raspy] In this town... [coughs] everyone is scared of Big Time Bot. [long pause] [crying] Especially me.\n[crying] [breathless] Huss... huss... huss...",
+   "stability": null,
+   "model": "eleven_v4"
   },
   {
-   "name": "a2",
+   "name": "c2",
    "voice": "pNInz6obpgDQGcFmaJgB",
-   "text": "[proud, dead serious, telling a legend] In this town... everyone is scared of Big Time Bot. [short pause] [cocky] Except me.\n[gossiping, leaning in] The mailman quit.\n[gossiping, amused] The cops won't even answer the call.\n[quiet, haunted] My neighbor Gary... took a nap on a bench once. [long pause] [whispers] Once.\n[intense, determined] While they hide... I train. [out of breath, panting hard] Huss. Huss. Huss. Huss. Huss. Huss.\n[straining, out of breath, louder] Huss! Huss! Huss! Huss! Huss! Huss!\n[whispers, creeped out] They say he drives around talking to someone named Chat. [long pause] [freaked out] There's nobody in the fucking truck!\n[nervous, hushed] Then one day... he pulled up. [baffled] There was a deer in the back. [confused] Nobody asked.\n[building, brave] Everybody ran. I looked him dead in the eyes and said... [shouting, defiant] you don't scare me, bitch!\n[long pause] [dead inside, defeated] In this town... everyone is scared of Big Time Bot. [long pause] [voice breaking, tiny] Especially me.\n[exhausted, whimpering] Huss. Huss. Huss.",
-   "stability": 0.0
+   "text": "[proud] In this town? [scoffs] Everyone is scared of Big Time Bot. [pause] [chuckles] Except me.\n[laughing] The mailman QUIT! [laughs harder] The cops won't even answer the call!\n[sighs] [sad] And my neighbor Gary... man. [quietly] Gary took a nap on a bench once. [long pause] [scared] [whispers] Once.\n[angry] So while they hide? I TRAIN! [breathless] Huss! Huss! Huss! Huss! Huss! Huss! [coughs]\n[angry] [breathless] HUSS! HUSS! HUSS! HUSS! HUSS! HUSS!\n[scared] [whispers] They say he drives around, talking to... someone named Chat? [gulps] [panicked] There's NOBODY in the fucking TRUCK!\n[trembling voice] And then one day... he pulled up. [confused] And there was a DEER? In the BACK? [nervous laugh] Nobody asked!\n[panicked] Everybody RAN! [angry] But me? I looked him dead in the eyes, and I said... [shouting] You don't scare me, BITCH!\n[long pause] [coughs] [tired] [raspy] In this town... [coughs] everyone is scared of Big Time Bot. [long pause] [crying] Especially me.\n[crying] [breathless] Huss... huss... huss...",
+   "stability": 0.0,
+   "model": "eleven_v4"
   },
   {
-   "name": "b1",
+   "name": "c3",
    "voice": "pNInz6obpgDQGcFmaJgB",
-   "text": "[dramatic storyteller, chest puffed out] In this town... everyone is scared of Big Time Bot. [short pause] [cocky] Except me.\n[excited, spilling gossip] The mailman quit.\n[gossiping, amused] The cops won't even answer the call.\n[quiet, haunted] My neighbor Gary... took a nap on a bench once. [long pause] [whispers] Once.\n[intense, determined] While they hide... I train. [out of breath, panting hard] Huss. Huss. Huss. Huss. Huss. Huss.\n[straining, out of breath, louder] Huss! Huss! Huss! Huss! Huss! Huss!\n[whispers, creeped out] They say he drives around talking to someone named Chat. [long pause] [freaked out] There's nobody in the fucking truck!\n[scared, voice shaking] Then one day... he pulled up. [baffled] There was a deer in the back. [confused] Nobody asked.\n[building, brave] Everybody ran. I looked him dead in the eyes and said... [shouting, defiant] you don't scare me, bitch!\n[long pause] [dead inside, defeated] In this town... everyone is scared of Big Time Bot. [long pause] [voice breaking, tiny] Especially me.\n[exhausted, whimpering] Huss. Huss. Huss.",
-   "stability": 0.0
+   "text": "[proud] In this town? [scoffs] Everyone is scared of Big Time Bot. [pause] [chuckles] Except me.\n[laughing] The mailman QUIT! [laughs harder] The cops won't even answer the call!\n[sighs] [sad] And my neighbor Gary... man. [quietly] Gary took a nap on a bench once. [long pause] [scared] [whispers] Once.\n[angry] So while they hide? I TRAIN! [breathless] Huss! Huss! Huss! Huss! Huss! Huss! [coughs]\n[angry] [breathless] HUSS! HUSS! HUSS! HUSS! HUSS! HUSS!\n[scared] [whispers] They say he drives around, talking to... someone named Chat? [gulps] [panicked] There's NOBODY in the fucking TRUCK!\n[trembling voice] And then one day... he pulled up. [confused] And there was a DEER? In the BACK? [nervous laugh] Nobody asked!\n[panicked] Everybody RAN! [angry] But me? I looked him dead in the eyes, and I said... [shouting] You don't scare me, BITCH!\n[long pause] [coughs] [tired] [raspy] In this town... [coughs] everyone is scared of Big Time Bot. [long pause] [crying] Especially me.\n[crying] [breathless] Huss... huss... huss...",
+   "stability": null,
+   "model": "eleven_v4"
   }
- ],
- "audition_text": "unused"
+ ]
 }
