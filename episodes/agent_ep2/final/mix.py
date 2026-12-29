@@ -58,7 +58,7 @@ put(rate(clink,.6),S('lobby',6)+1.15,.3,.5); put(cr[:int(.7*SR)],S('lobby',6)+1.
 o=S('dining',0); put(rate(cr,1.1)[:int(.7*SR)],o+.12,.40,-.5); put(rate(wd,.7),o+.12,.8,-.4); n=int(.9*SR); y=bp(rg.normal(0,1,n),90,420); put(y/abs(y).max()*(.6+.4*np.sign(np.sin(2*np.pi*17*np.arange(n)/SR))),o+.2,.30)
 C1=[(0,.9),(.22,.7),(.42,.55),(.7,.7),(1,1.3)]; W=lambda t:world('dining',1,t,.85,2.6,C1); put(rate(wd,.8),W(.95),.9,-.3); put(clink,W(.96),.4); put(rate(wh,.55),W(1.0),.5); slide(W(1.02),500,1150,W(1.60)-W(1.02),.07); put(lx('splash'),W(1.62)-.05,1.05)
 for i,t in enumerate((1.96,2.08)): put(rate(hit,.8),W(t),.45,.4); put(rate(wd,.7+.1*i),min(W(t+.50),S('dining',2)-.05),.8,.5)
-put(lx('spark'),S('dining',2)+.02,.75); put(rate(lx('spark'),1.2),S('dining',2)+.75,.35,.3); o=S('dining',3); put(rate(lx('splash'),1.7)[:int(.35*SR)],o+.30,.22); put(lx('slurp'),o+.72,.85); put(clink,o+1.75,.16)
+put(lx('spark'),S('dining',2)+.02,.75); put(rate(lx('spark'),1.2),S('dining',2)+.75,.35,.3); o=S('dining',3); put(rate(lx('splash'),1.7)[:int(.35*SR)],o+.30,.22); put(lx('slurp'),o+.68,.6); put(lx('gulp_a'),o+.95,.6); put(clink,o+1.75,.16)
 # ---- lights
 o=S('lounge',0)
 for i in range(4): [put(rate(step,1.05+.05*i),o+.12+.44*k+.09*i,.16+.05*k,(-1)**i*.5) for k in range(4)]
