@@ -22,9 +22,9 @@ lay(stereo('/home/claude/out/Agent gag 2.mp4',0,LEN[0]),0,.92); lay(stereo('/tmp
 o=T0[1]; z=tm['sneeze']; strut(o+.02,o+z['cut'][1]+.1)
 for k in range(3): put(step,o+.12+k*.52,.42)
 for k in(0,1): put(coin([1800,2100][k],.06),o+z['tick']+k*.16,.10)
-trem(o+z['cut'][1],o+z['sneeze'],[466.,493.9,698.5],.12); put(lx('sniff'),o+z['breath']-.30,.75)
+trem(o+z['cut'][1],o+z['sneeze'],[466.,493.9,698.5],.12)
 for i in range(9): put(rate(step,1.2+.1*(i%3)),o+z['cut'][1]+.35+i*.095,.24+.02*i,.6*(-1)**i)
-put(lx('sneeze'),o+z['sneeze']-.16,1.05); put(rate(wh,.8),o+z['hit']-.32,.6,-.3); put(lx('punch'),o+z['hit']-.01,1.05,.2); put(hit,o+z['hit'],.6,.2); put(rate(wh,.62),o+z['hit']+.25,.35,.4)
+sn=lx('sneeze_c'); put(sn,o+z['sneeze']+.05-abs(sn).argmax()/SR,1.05); put(cr[:int(.25*SR)],o+z['sneeze']+.02,.16); put(rate(wh,.8),o+z['hit']-.32,.6,-.3); put(lx('punch'),o+z['hit']-.01,1.05,.2); put(hit,o+z['hit'],.6,.2); put(rate(wh,.62),o+z['hit']+.25,.35,.4)
 put(rate(wh,.9),o+z['cut'][3],.35,.4); put(rate(wd,.7),o+z['land2'],.95,.3); put(rate(wd,.9),o+z['land2']+.16,.4,.4)
 put(rate(wh,1.1),o+z['bonk']-.22,.4); put(rate(wd,1.7),o+z['bonk'],.9); put(hit,o+z['bonk']+.01,.65); put(coin(1244,.5),o+z['bonk']+.02,.12); put(rate(wh,.7),o+z['bonk']+.12,.4,-.4); put(rate(wd,.65),o+z['land1'],.95,-.4)
 put(cloth,o+z['wipe']-.35,.4,fo=.1); put(cloth,o+z['wipe'],.3,fo=.1); strut(o+z['cut'][5]+.25,o+LEN[1]-.05,.9)
@@ -40,7 +40,7 @@ for k in range(3): put(step,o+4.62+k*.42,.30,-.5)
 put(cloth,o+z['no']-.05,.35,fo=.1); put(coin(2600,.25),o+z['slip']-.02,.30); put(rate(squeak,1.1),o+z['slip'],.8); put(rate(wh,.55),o+z['fly'],.55)
 n=int((z['splash']-z['fly'])*SR); u=np.arange(n)/SR; put(np.sin(2*np.pi*np.cumsum(900-430*(u/u[-1])**1.2)/SR)*np.minimum(1,u*8)*(.8+.2*np.sin(2*np.pi*6*u)),o+z['fly'],.13)      # falling slide whistle
 for k in range(4): put(rate(wd,.45),o+z['fly']+.18+k*.38,.40)              # slow motion heartbeat
-put(rate(wd,.7),o+z['fly']+.92,.75,-.5); put(cr[:int(.8*SR)],o+z['fly']+1.0,.18,-.5); put(lx('gasp'),o+z['splash']-.75,.55); put(lx('splash'),o+z['splash']-.06,1.0); put(clink,o+z['splash']+.35,.4,-.4); put(lx('gulp'),o+z['gulp']-.08,1.15)
+put(rate(wd,.7),o+z['fly']+.92,.75,-.5); put(cr[:int(.8*SR)],o+z['fly']+1.0,.18,-.5); put(lx('gasp'),o+z['splash']-.75,.55); put(lx('splash'),o+z['splash']-.06,1.0); put(clink,o+z['splash']+.35,.4,-.4); gu=np.arange(int(.17*SR))/SR; put(np.sin(2*np.pi*np.cumsum(190+520*(gu/.17)**2.2)/SR)*np.sin(np.pi*gu/.17)**.6,o+z['gulp']-.05,.55); put(lx('gulp_a'),o+z['gulp']-.3,.7)
 trem(o+z['shit']-.15,o+z['slam']-.30,[233.1,246.9,349.2],.06); put(rate(wh,.6),o+z['slam']-.42,.5,-.1); put(lx('facetable'),o+z['slam']-.02,1.1,-.1); put(rate(wd,.6),o+z['slam'],.9); put(clink,o+z['slam']+.05,.25)
 put(cloth,o+z['grab']-.2,.35,fo=.1); put(rate(step,1.4),o+z['grab'],.4); strut(o+z['slam']+.75,o+LEN[3]-.02,.95)
 # ---- lunch

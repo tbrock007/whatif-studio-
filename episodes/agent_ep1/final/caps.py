@@ -1,7 +1,7 @@
 """caps.py out.ass : captions from the aligned words, colour per speaker"""
 import json,os,sys; D=os.path.dirname(os.path.abspath(__file__)); V=json.load(open(D+'/voices.json')); WD=json.load(open(D+'/../words.json')); C={'d':'&H0045D6FF','b':'&H00FFFFFF','g':'&H00FF9AD0'}
 ts=lambda t:f'{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}'
-o=['[Script Info]','PlayResX: 1080','PlayResY: 1920','WrapStyle: 2','','[V4+ Styles]','Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding','Style: C,Anton,104,&H00FFFFFF,&H00FFFFFF,&H00180F16,&H80000000,0,0,0,0,100,100,1,0,1,9,4,5,60,60,0,1','','[Events]','Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text']
+o=['[Script Info]','PlayResX: 1080','PlayResY: 1920','WrapStyle: 2','','[V4+ Styles]','Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding','Style: C,Anton,128,&H00FFFFFF,&H00FFFFFF,&H00180F16,&H80000000,0,0,0,0,100,100,1,0,1,9,4,5,60,60,0,1','','[Events]','Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text']
 for i,(id,t,tp) in enumerate(V):
     w=[(a/tp+t,b/tp+t,x) for a,b,x in WD[id]]; nx=V[i+1][1] if i+1<len(V) else 1e9; G=[];cur=[]
     for x in w:
