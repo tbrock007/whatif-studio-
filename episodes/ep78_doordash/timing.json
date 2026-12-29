@@ -1,0 +1,101 @@
+[
+ {
+  "id": "00_cold",
+  "text": "This is how I spent New Year's.",
+  "start": 0.2,
+  "end": 1.66,
+  "pauses": []
+ },
+ {
+  "id": "01_earlier",
+  "text": "Two minutes earlier.",
+  "start": 1.91,
+  "end": 3.674,
+  "pauses": [
+   [
+    3.32,
+    3.62
+   ]
+  ]
+ },
+ {
+  "id": "02_order",
+  "text": "Eleven fifty eight PM. One order left in the whole city.",
+  "start": 3.924,
+  "end": 7.854,
+  "pauses": [
+   [
+    5.56,
+    5.91
+   ]
+  ]
+ },
+ {
+  "id": "03_marcus",
+  "text": "Uber driver Marcus. Fourteen years. Five stars. Never missed a pickup.",
+  "start": 8.104,
+  "end": 12.589,
+  "pauses": []
+ },
+ {
+  "id": "04_dale",
+  "text": "DoorDash driver Dale. On a stolen scooter. Nothing to lose.",
+  "start": 12.839,
+  "end": 17.112,
+  "pauses": [
+   [
+    15.88,
+    16.08
+   ]
+  ]
+ },
+ {
+  "id": "05_route",
+  "text": "Marcus takes the highway. Dale takes the fucking sidewalk.",
+  "start": 17.362,
+  "end": 20.957,
+  "pauses": [
+   [
+    18.61,
+    18.89
+   ]
+  ]
+ },
+ {
+  "id": "06a_wedding",
+  "text": "Dale cuts through a wedding.",
+  "start": 21.207,
+  "end": 23.083,
+  "pauses": []
+ },
+ {
+  "id": "06b_carwash",
+  "text": "Marcus drifts through a car wash at ninety.",
+  "start": 23.333,
+  "end": 25.676,
+  "pauses": []
+ },
+ {
+  "id": "07_door",
+  "text": "Midnight. Fireworks. The door opens.",
+  "start": 25.926,
+  "end": 29.343,
+  "pauses": [
+   [
+    26.6,
+    27.11
+   ],
+   [
+    27.99,
+    28.39
+   ]
+  ]
+ },
+ {
+  "id": "08_cancel",
+  "text": "[flat, defeated] Customer cancelled. Happy New Year, bitch.",
+  "start": 29.593,
+  "end": 32.045,
+  "pauses": []
+ }
+]
