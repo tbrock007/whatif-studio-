@@ -26,6 +26,16 @@ for i,t in enumerate(T['hits']): put(rate(wd,rg.uniform(.8,1.3)),t,.45,rg.unifor
 for i,t in enumerate(T['lands']): put(rate(wd,rg.uniform(.6,.9)),t,.5,rg.uniform(-.5,.5)); put(clk,t,.3)
 z=C[8]
 for t,f in((z+.35,2300),(z+.8,3100),(z+1.25,2700)): put(coin(f,.3),t,.16,rg.uniform(-.6,.6))          # last few stragglers
-put(bass(98.,1.0,2),z+1.1,.55); put(bass(49.,.9,5),z+1.1,.4); put(snap,z+1.1,.4,.2)
+for k in range(20):                                                    # the strut comes back, he never noticed a thing
+    t=z+1.1+k*B
+    if t<END-1.25: put(bass(NT[k%8],B*.98,k),t,.36); put(bass(NT[k%8]*[1.122,.944,1.06][k%3],B*.45,k+9),t+B*.5,.20); put(snap,t+B*.5,.16,.3); k>1 and put(step,t,.28)
+put(bass(98.,1.0,2),END-1.0,.55); put(bass(49.,.9,5),END-1.0,.4); put(snap,END-1.0,.4,.2)
+def radio(id,tempo,g):                                                 # guards and boss are heard over the earpiece
+    r=subprocess.run(['ffmpeg','-v','error','-i',f'{D}/../voice/tight/{id}.wav','-af',f'atempo={tempo},highpass=f=320,lowpass=f=3900,acompressor=threshold=-20dB:ratio=5:attack=4:release=90:makeup=8,equalizer=f=1900:t=q:w=1:g=5','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout; y=np.frombuffer(r,np.float32).astype(float); y=np.tanh(y/abs(y).max()*1.9)/.96
+    n=int(.07*SR); c=rg.normal(0,1,n)*np.exp(-np.arange(n)/SR*45)*.30; h=rg.normal(0,.010,len(y)); return np.concatenate([c,y+h,c*.8])*g
+def say(id,t,tempo=1.,g=.80):
+    y=radio(id,tempo,g); i=int(t*SR); n=len(y); e=np.ones(N); f=int(.10*SR); a0,b0=max(0,i-f),min(N,i+n+f); e[a0:b0]=.34; e[a0:a0+f]=np.linspace(1,.34,f); e[b0-f:b0]=np.linspace(.34,1,f); mix[:]*=e[:,None]; VO.append((y,t)); print(id,round(t,2),round(t+n/SR,2))
+VO=[]; say('d5',7.25,1.04); say('b3',9.28,1.12); say('d6',11.12,1.20)
+for y,t in VO: put(y,t,1.)
 mix=np.tanh(mix*.9)/.9; mix[-int(.08*SR):]*=np.linspace(1,0,int(.08*SR))[:,None]; sf.write('/tmp/raw.wav',mix,SR)
 subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw.wav','-af','alimiter=limit=0.8:level=false,loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000',sys.argv[1]])
