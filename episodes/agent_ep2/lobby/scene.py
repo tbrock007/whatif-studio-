@@ -75,7 +75,7 @@ def act(k,q,w):
     flakes(w,k==1)
     for n in GN: n.hide(k<4)
     if k<3:
-        BM.e.matrix_world=CC; BM.time(plan.clock_at(g))
+        BM.e.matrix_world=CC if k!=1 else Matrix.Translation((0,0,-20)); BM.time(plan.clock_at(g))
         if k==0: walk(np.array([3.,9.,0.]),Rm(z=0),0,SERIOUS)
         if k==1: walk(np.array([.0,-5.55+1.12*max(0,w-.10),0.]),Rm(z=math.pi),w,dict(SERIOUS,gaze=(-.2,-.8)))
         if k==2: walk(np.array([.62+.02*w,-.30-1.12*w,0.]),Rm(z=-.06),w,dict(SERIOUS,gaze=(-.25,-.8)))
@@ -88,11 +88,11 @@ def act(k,q,w):
         if k>=4: [goon(i,w) for i in range(4)]
     e,pv=CH[0]; e.matrix_world=Matrix.Translation(pv)@Matrix.Rotation(.03*math.sin(w*1.7),4,'Y')
 # ---- shots
-def c1(q,t): return mix((-.37,-3.42,1.13),(-.35,-3.10,1.06),ez(q)),(-.33,-2.7,1.02),32,.02
+def c1(q,t): return mix((-.50,-3.95,1.22),(-.40,-3.52,1.10),ez(q)),(-.33,-2.7,1.03),31,.02
 def c2(q,t): return mix((.55,-1.85,.62),(.30,-2.35,1.10),ez(q)),mix((0,-5.4,1.25),(0,-4.5,1.38),ez(q)),mix((22,),(27,),ez(q))[0],.04*(1-q)
 def c3(q,t): return mix((-.12,-4.50,1.26),(.10,-4.42,1.36),ez(q)),mix((.03,-1.0,1.36),(.16,-1.9,1.36),ez(q)),mix((22,),(24,),ez(q))[0],-.02
 def c4(q,t): y=climb(min(t,T_TOP-.01))[1]; return mix((1.02,y[1]+2.15,y[2]+1.05),(.78,y[1]+1.85,y[2]+.95),ez(q)),(-.02,y[1]-.50,y[2]+.02),20,-.04
-def c5(q,t): return mix((-1.25,7.85,3.45),(-1.12,7.75,3.75),ez(q)),mix((.02,6.35,3.45),(.05,5.6,2.95),ez(q)),mix((23,),(21,),ez(q))[0],.05
+def c5(q,t): return mix((-1.95,7.95,3.75),(-1.75,7.90,4.25),ez(q)),mix((.02,6.45,3.55),(.10,5.7,3.05),ez(q)),mix((23,),(20,),ez(q))[0],.05
 def c6(q,t): return mix((.62,.55,.75),(.40,.05,1.05),ez(q)),mix((.0,5.2,2.35),(.0,3.4,1.55),ez(q)),mix((23,),(20,),q)[0],-.05+.10*q
 def c7(q,t): return mix((2.55,-1.75,.55),(2.05,-2.55,.80),ez(q)),mix((-.2,2.6,1.05),(-1.0,.2,.60),ez(q)),20,.05
 D_=plan.DUR('lobby'); T6=min(HT)-.42

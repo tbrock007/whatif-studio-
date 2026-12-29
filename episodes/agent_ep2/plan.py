@@ -14,6 +14,8 @@ def clock_at(g):
     if g<PULL: return v0-(v0-1.)*(g-FAST)/(PULL-FAST)
     if g<REPLUG+.45: return 1.
     return 0. if g>REPLUG+.45 else 1.
+VO=dict(d1=('closet',0,.12,1.10),g1=('closet',1,.03,1.),d2=('closet',2,.04,1.),d3=('closet',3,-.62,1.08),d4=('closet',4,.03,1.13),b1=('lobby',5,.72,1.25),d5=('closet',5,.02,1.12),d6=('closet',6,.03,1.),g2=('closet',6,1.26,1.),d7=('closet',7,.05,1.10),d8=('closet',8,.0,1.36),d9=('closet',9,.02,1.18),g3=('outside',1,1.12,1.))
+VT=lambda i:ST[VO[i][0],VO[i][1]][0]+VO[i][2]
 if __name__=='__main__':
     for (s,k),(t,d) in ST.items(): print(f'{t:6.2f} {d:4.2f} {s}{k}  clock {clock_at(t):.1f}')
     print(END,'fast',FAST,'pull',PULL,'replug',REPLUG,'boom',BOOM)
