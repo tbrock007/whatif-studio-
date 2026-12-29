@@ -156,6 +156,7 @@ def clock(ts):
     k=min(len(SH)-1,int(np.searchsorted(CUT,ts+1e-6)-1)); d,a,b,c,cf=SH[k]; q=np.clip((ts-CUT[k])/d,0,1)
     if c: x=np.linspace(0,1,400); v=np.interp(x,[p[0] for p in c],[p[1] for p in c]); I=np.cumsum(v); I/=I[-1]; w=a+(b-a)*float(np.interp(q,x,I))
     else: w=a+(b-a)*q
+    if ts>END: w=b+(ts-END)                                            # let the tag swing on
     return k,float(q),float(w)
 def drift(ts,s): return .010*math.sin(ts*1.9+s*2.1)+.006*math.sin(ts*3.7+s)
 def pose_all(ts):
