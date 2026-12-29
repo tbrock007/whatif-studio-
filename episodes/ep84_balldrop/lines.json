@@ -1,0 +1,54 @@
+[
+ [
+  "00_hook",
+  "[excited] What if the New Year's ball drop... was an NFL punt?"
+ ],
+ [
+  "01_host",
+  "[excited] Ten seconds to midnight, folks! Our punter is on top of the tower!",
+  "host"
+ ],
+ [
+  "01_punter",
+  "[nervous] Bro... nobody said it was this fucking high.",
+  "punter"
+ ],
+ [
+  "02_count",
+  "[shouting] Three! Two! One!"
+ ],
+ [
+  "02_shank",
+  "[gasps] He shanks it. [laughing] Straight sideways."
+ ],
+ [
+  "03_path",
+  "[hyped] It smokes a hot dog cart, bounces off a cab... and flies all the way into New Jersey."
+ ],
+ [
+  "03_s",
+  "[screaming] IT'S IN FUCKING JERSEY!"
+ ],
+ [
+  "04_host",
+  "[panicked] Folks... the ball has to drop for the year to start. [whispers] It's not dropping.",
+  "host"
+ ],
+ [
+  "05_stuck",
+  "[deadpan] So the clock never hits twenty twenty seven. It's twenty twenty six. Forever."
+ ],
+ [
+  "06_punter",
+  "[sheepish] My bad, y'all.",
+  "punter"
+ ],
+ [
+  "07_dad",
+  "[laughing] Meanwhile in New Jersey, a dad finds the ball, throws it in the trash, and yells happy new year."
+ ],
+ [
+  "08_end",
+  "[wheezing] New Jersey is now one year ahead of everybody."
+ ]
+]
