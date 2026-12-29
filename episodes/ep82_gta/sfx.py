@@ -201,6 +201,8 @@ noise(MK["poof"] - 0.35, 0.3, 2000, 8000, 0.05, 0.02, 0.1); pop_(MK["poof"], 0.3
 for j in range(5):
     pop_(MK["dis"] + 0.14 * j, 0.2); tone(MK["dis"] + 0.14 * j, 880 * 2 ** (-j * 2 / 12), 0.12, 0.04)
 ding(W("08_ref", "completion"), 1560, 0.09); crowd(W("08_ref", "completion"), DUR - W("08_ref", "completion"), 0.09)
+# duck everything under the whispered "five"
+t5 = W("05_qb", "that's"); out *= np.interp(np.arange(len(out)) / SR, [t5 - 0.15, t5, t5 + 0.5, t5 + 0.65], [1, 0.25, 0.25, 1])
 out = out / max(1.0, np.abs(out).max() / 0.9)
 sf.write(os.path.join(HERE, "sfx.wav"), out.astype(np.float32), SR)
 print("sfx", len(out) / SR)
