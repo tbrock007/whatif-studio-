@@ -1,58 +1,40 @@
 {
  "sfx": [
   {
-   "name": "sneeze",
-   "prompt": "A single huge explosive cartoonish male sneeze, ah-CHOO, close microphone, dry",
+   "name": "sneeze_a",
+   "prompt": "Man sneezing",
+   "secs": 1.5,
+   "influence": 0.8
+  },
+  {
+   "name": "sneeze_b",
+   "prompt": "Loud male sneeze achoo, real recording",
+   "secs": 1.5,
+   "influence": 0.8
+  },
+  {
+   "name": "sneeze_c",
+   "prompt": "Person sneezes very loudly once, sneezing",
    "secs": 2.0,
-   "influence": 0.6
+   "influence": 0.8
   },
   {
-   "name": "sniff",
-   "prompt": "Man inhales sharply building up to a sneeze, ah, ah, close microphone, dry",
-   "secs": 1.2,
-   "influence": 0.6
-  },
-  {
-   "name": "gulp",
-   "prompt": "One loud cartoon gulp swallow, close, dry",
+   "name": "gulp_a",
+   "prompt": "Man swallowing a drink, gulping",
    "secs": 1.0,
-   "influence": 0.6
+   "influence": 0.8
   },
   {
-   "name": "splash",
-   "prompt": "Small drink splashing into a mouth, wet gargle, close, dry",
-   "secs": 1.2,
-   "influence": 0.6
-  },
-  {
-   "name": "bite",
-   "prompt": "One crunchy bite of a sandwich then chewing, close microphone, dry",
-   "secs": 2.5,
-   "influence": 0.6
-  },
-  {
-   "name": "latch",
-   "prompt": "Leather briefcase two metal latches click open then lid creaks open, close, dry",
-   "secs": 1.5,
-   "influence": 0.6
-  },
-  {
-   "name": "punch",
-   "prompt": "Heavy cartoon punch to the face, movie fight impact, dry",
+   "name": "gulp_b",
+   "prompt": "Drinking gulp swallow sound",
    "secs": 1.0,
-   "influence": 0.6
+   "influence": 0.8
   },
   {
-   "name": "facetable",
-   "prompt": "Heavy head and body slam face first onto a wooden table, glasses rattle",
-   "secs": 1.5,
-   "influence": 0.6
-  },
-  {
-   "name": "gasp",
-   "prompt": "Bald villain man gasps in shock, short, dry",
+   "name": "punch_a",
+   "prompt": "Punch impact, body hit, fist fight",
    "secs": 1.0,
-   "influence": 0.6
+   "influence": 0.8
   }
  ]
 }

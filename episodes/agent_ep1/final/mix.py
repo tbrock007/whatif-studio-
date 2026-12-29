@@ -65,4 +65,4 @@ o=T0[4]; voice('d7',o+3.05,.95,.95); voice('g1',o+tm['lunch']['guys'],1.,.95,'st
 for id,t,tp,y,ts in VO: put(y,ts,1.)
 SL=[('d5',7.25,1.04),('b3',9.28,1.12),('d6',11.12,1.20)]; ev=[(id,float(t),tp) for id,t,tp,_,_ in VO]+[(i,float(T0[2]+t+.07),p) for i,t,p in SL]; json.dump(sorted(ev,key=lambda e:e[1]),open(D+'/voices.json','w'))
 mix=np.tanh(mix*.9)/.9; mix[-int(.06*SR):]*=np.linspace(1,0,int(.06*SR))[:,None]; sf.write('/tmp/raw.wav',mix,SR)
-subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000',sys.argv[1]]); print('END',END,[round(float(t),2) for t in T0])
+subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=9,volume=1.4dB,alimiter=limit=0.82:level=false','-ar','48000',sys.argv[1]]); print('END',END,[round(float(t),2) for t in T0])
