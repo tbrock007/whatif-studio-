@@ -20,12 +20,12 @@ def Wt(lid, word, nth=0):
     return LS[lid] + hits[min(nth, len(hits) - 1)] if hits else LS[lid]
 
 
-DUR = TM[-1]["end"] + 0.6
+DUR = TM[-1]["end"] + 0.35
 from edl import EDL
 E = EDL(BASE, DUR)
 SHOTS = [(n, a_) for n, a_, b_ in json.load(open(f"{BASE}/shots.json"))]
 SHOUT = ("_s",)
-OV.CAP["start"] = Wt("00_hook", "every") - 0.05; OV.CAP["y"] = 1400
+OV.CAP["start"] = Wt("00_hook", "every"); OV.CAP["y"] = 1400
 
 
 def word_chunks(max_words=2):
@@ -128,7 +128,7 @@ def meter(img, t):
             sc = 1 + 1.1 * (1 - (t - t0) / 0.3) ** 2
         if on and not hook:
             last = max(s for s in STARS if s <= t)
-            if 0.3 < t - last < 1.1 and int((t - last) * 9) % 2:
+            if 0.3 < t - last < 0.8 and int((t - last) * 9) % 2:
                 on = False
         if not hook and t >= MK["dis"]:
             tk = MK["dis"] + 0.14 * (4 - k)

@@ -1,7 +1,7 @@
 import numpy as np, soundfile as sf, json, os, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 48000
-TM = json.load(open(os.path.join(HERE, "timing.json"))); DUR = TM[-1]["end"] + 0.6
+TM = json.load(open(os.path.join(HERE, "timing.json"))); DUR = TM[-1]["end"] + 0.35
 LS = {l["id"]: l["start"] for l in TM}
 rng = np.random.default_rng(82)
 out = np.zeros(int(DUR * SR))

@@ -19,7 +19,7 @@ TAU = 2 * math.pi
 
 TM = json.load(open(os.path.join(HERE, "timing.json")))
 WJ = json.load(open(os.path.join(HERE, "words.json")))
-DUR = TM[-1]["end"] + 1.0
+DUR = TM[-1]["end"] + 0.35
 LS = {ln["id"]: ln["start"] for ln in TM}; LE = {ln["id"]: ln["end"] for ln in TM}
 
 
@@ -461,7 +461,7 @@ T_HIT = T_jack + 0.25
 
 
 def cart_y(t):
-    return CJ.y + 2.2 * (t - T_HIT) if t < T_HIT + 0.5 else CJ.y + 1.1 + 2.2 * (t - T_HIT - 0.5) + 2.6 * (t - T_HIT - 0.5) ** 2
+    return CJ.y + 1.2 * (t - T_HIT) + (0 if t < T_HIT + 0.9 else 2.6 * (t - T_HIT - 0.9) ** 2)
 
 
 def s03_jack(t):
@@ -480,10 +480,10 @@ def s03_jack(t):
         else:
             QC.drive(QB, LX, cy, 0, t, "hyped")
         f = clamp(a / 0.6)                                 # water boy leaves by the other side and lands clear of it
-        WB.set_face("shocked"); wx = LX + 0.75 + 1.35 * CO.ease(min(1, f * 1.15 + 0.12)); wy = CJ.y + 0.6 * f
+        WB.set_face("shocked"); wx = LX + 0.75 + 1.1 * CO.ease(min(1, f * 1.15 + 0.12)); wy = CJ.y + 0.6 * f
         lie(WB, "Hit_Knockback", a * 1.0, wx, wy, -90, z=max(0.0, DZ * (1 - f)) + 0.9 * math.sin(math.pi * min(1, f)) * (f < 1))
-    c = CO.Op((LX + 1.4, CJ.y + 7.6, 2.3), (LX + 0.75, CJ.y + 0.3, 1.1), 27, t, 9)     # wide enough to keep the water boy whole
-    c.orbit(T_JA, T_HIT + 1.0, -14).refocus(T_HIT + 0.8, T_HIT + 1.7, (LX, cy + 0.2, 1.5), pos=(LX - 1.3, cy + 5.0, 1.8))
+    c = CO.Op((LX + 1.4, CJ.y + 7.0, 2.2), (LX + 0.95, CJ.y + 0.3, 1.1), 25, t, 9)     # wide enough to keep the water boy whole
+    c.orbit(T_JA, T_HIT + 1.0, -14).refocus(T_HIT + 0.7, T_HIT + 1.7, (LX, cy + 0.2, 1.5), pos=(LX - 1.3, cy + 5.0, 1.8))
     return c.jolt(T_HIT, 1.0)
 
 
