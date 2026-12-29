@@ -21,6 +21,18 @@ Narrated AI-animated shorts: script -> ElevenLabs narration (repo workflow) -> K
 - Push, then `gh workflow run voice.yml -f episode=<ep>`; after timing.json lands, `gh workflow run words.yml -f episode=<ep>`.
   If words.yml fails, `python3 kling/approx_words.py episodes/<ep>`.
 
+
+## 2b. Swipe test (Brock grades every video on when he'd swipe)
+DoorDash lost him at ~15 s: the middle was character intros. Rules from now on:
+- 0-2 s: the most insane visual plus a claim or question that opens a loop. No setup.
+- Every line escalates or reveals. Kill any line that only introduces someone; name a character inside an action.
+- New visual every 2-3 s (cut, zoom or new angle). Never hold one clip longer than ~3 s, even slowed.
+- Re-hook at the halfway point: a twist or a "but" that changes the stakes.
+- Payoff lands in the last 2 s, then loop into the first frame.
+- Music builds: drop or switch at the halfway re-hook.
+- Before building: write a beat map (time, visual, line, why they stay) and check every 3 s window has a reason not to swipe.
+- Before posting: ViewMax measure_video (1 credit) on the outlier we're copying to match its cut rate; Higgsfield virality_predictor on our cut when credits allow.
+
 ## 3. Kling clips (built-in browser on Brock's PC, kling.ai/app, already signed in)
 - One clip per line (merge short lines), 6 s each, 480p Draft, 9:16. Cost: 4 credits/s, so 24 per clip, ~170 per video.
 - Home page: Video Generation, settings pill "480p Draft · 6s · 9:16 · 1" (duration spinbutton in the panel).
