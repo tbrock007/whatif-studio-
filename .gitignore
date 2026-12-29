@@ -7,3 +7,4 @@
 __pycache__/
 episodes/*/*.mp4
 frames/
+__pycache__/
