@@ -1,0 +1,41 @@
+{
+ "voice": "N2lVS1w4EtoT3dr4eOWO",
+ "sts": null,
+ "tempo": 1.05,
+ "stability": 0.5,
+ "speakers": {
+  "boss": {
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "sts": null,
+   "tempo": 1.05,
+   "stability": 0.5
+  },
+  "dave": {
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "sts": null,
+   "tempo": 1.08,
+   "stability": 0.0
+  },
+  "gary": {
+   "voice": "bIHbv24MWmeRgasZH58o",
+   "sts": null,
+   "tempo": 1.0,
+   "stability": 0.5
+  }
+ },
+ "tts_text": {
+  "d1": "[whispers] [nervous] Gary. Where's the key?",
+  "g1": "[sheepish] ...In the bomb.",
+  "d2": "[screaming] WHY IS IT IN THE BOMB?!",
+  "d3": "[relieved] [exhales] Oh, thank God. It's HIM.",
+  "d4": "[panicked] He walked past it. [screaming] HE WALKED PAST IT!",
+  "b1": "[hoarse] [coughs] Who the FUCK is on the stairs?",
+  "d5": "[shouting] EVERYBODY, BOSS!",
+  "d6": "[furious] [shouting] He's eating SOUP?!",
+  "g2": "[curious] What kind?",
+  "d7": "[whispers] [awestruck] He fights... in the DARK.",
+  "d8": "[crying] One second. He waited until ONE SECOND. [sobbing] For FUN.",
+  "d9": "[quietly] Oh, you mother--",
+  "g3": "[cheerful] Door's open."
+ }
+}
