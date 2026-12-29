@@ -59,8 +59,8 @@ ACT=[([(0,V_(PANIC,wide=.7,gx=-.6,turn=-.10)),(.30,V_(PANIC,wide=.8,lean=.02)),(
  ([(0,D(smile=1.,brow=.5,worry=.9,wide=.3)),(.22,D(smile=.6,brow=.7,worry=1.,wide=1.2)),(.55,D(smile=-.2,brow=1.2,worry=1.2,wide=1.8)),(1.2,D(smile=-.6,brow=1.3,worry=1.3,wide=2.1,pinch=.6))],[(0,V_(DOPE,smile=1.2,gx=-.5,turn=-.1)),(1.2,V_(DOPE,smile=1.2,gx=-.5,turn=-.1))],'d9',None)]
 def act(k,q,w):
     g=gtime('closet',k,q); da,ga,ld,lg=ACT[k]; Rd,dz=dave(g,lerpx(da,w),say(ld,g) if ld else 0.); gary(g,lerpx(ga,w),say(lg,g) if lg else 0.)
-    ez_=FD.at(FD.e[0],Rd,dz)[2]; off=((ez_+.004)-.046-.10)%.092
-    for o in LV: o.hide_render=k not in(3,7); o.location.z=off
+    ez_=FD.at(FD.e[0],Rd,dz); cp=SH[k][4](q,w)[0]; f_=(-1.60-cp[1])/(ez_[1]-cp[1]); zc=cp[2]+f_*(ez_[2]-.022-cp[2]); off=(zc-.046-.10)%.092
+    for o in LV: zz=sum(v.co.z for v in o.data.vertices)/len(o.data.vertices)+off if o.data.vertices else 0; o.location.z=off; zw=zz+(o.matrix_basis.translation.z-off); o.hide_render=k not in(3,7) or bool(abs(zw-(zc-.046))<.02)
     for i,o in enumerate(TR):
         if k!=8: o.matrix_world=Matrix.Translation((0,0,-20)); continue
         s=i%2; u=((g*.9+i*.19)%1.); e=FD.e[s]; sg=np.sign(e[0]); on=w>1.0+.15*i; p=(e[0]+sg*(.002+.010*u),e[1]-.012+.004*u,e[2]-.018-.060*u); o.matrix_world=(Matrix.Translation(FD.at(p,Rd,dz))@Matrix(Rd.tolist()).to_4x4()@Matrix.Diagonal((.0062,.005,.0125,1))) if on else Matrix.Translation((0,0,-20))

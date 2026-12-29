@@ -88,7 +88,7 @@ def agent(t):
     an=-.30-.62*u_*(1-.5*d_); RL=np.array((Matrix.Rotation(an,3,'Y')@Matrix.Rotation(.50,3,'X'))); h=q+RL@np.array([0,.03,.27]); dz=AG.pose(r,p,yaw=Y,wide=.12,hands={'R':(W(h-[-.0,-.09,.0],-1),1.,(1.,.4,-.5)),'L':((.17,-.36,1.30),1.,(1.,.25,-.6))},ground=True,tag=tagdown(t,.12)); FA.place(r,Y,dz,blink=.15+.75*tw(t,1.05,.13)); put_phone(PH,AG,dz,0,s='L'); c_,d_1=palm(AG,'R'); c_=np.array(c_)+[0,0,dz]; v_=nz(c_-q); LD.matrix_world=Matrix.Translation(c_-v_*.30)@Vector(v_).to_track_quat('Z','Y').to_matrix().to_4x4(); LS.hide_render=not(.30<t<1.02)
 def act(k,q,w):
     g=gtime('dining',k,q); late=k>=2; t=w if not late else TSP+.35+(w if k==2 else 1.2+w)
-    bomb(t); soup(t); sparks(g,k==2 or(k==3 and w<.5) or(k==4 and q<.45)); [goon(i,t if k<2 else TSP+2.2) for i in(0,1)]
+    bomb(t); BM.b.matrix_world=Matrix.Translation((0,0,.065))@BM.b.matrix_world if k>=4 else BM.b.matrix_world; soup(t); sparks(g,k==2 or(k==3 and w<.5) or(k==4 and q<.45)); [goon(i,t if k<2 else TSP+2.2) for i in(0,1)]
     v=plan.clock_at(g); fl=k==2 and .25<w<.55; BM.time(88-int(w*40)%60 if fl else v); BM.led.scale=(1,1,1) if (k!=4 or q<.4) and int(g*(8 if g>plan.FAST else 2))%2 else (.6,)*3
     for o in BM.seg.values():
         if k==4 and q>.42 and int(g*30)%7==0: o.scale=(1e-4,)*3
@@ -99,8 +99,8 @@ def c1(q,t): return mix((.72,-1.75,1.05),(.55,-1.50,1.28),ez(q)),mix((-4.4,-.50,
 def c2(q,t): return mix((.20,-3.10,1.10),(.95,-3.75,1.30),ez(q)),mix((-.75,0,1.35),(1.25,-.3,1.10),ez(np.clip((q-.12)/.5,0,1))),mix((23,),(20,),q)[0],.05-.09*q
 def c3(q,t): return mix((-.10,-1.02,2.12),(.02,-.66,1.78),ez(q)),(0,-.03,ZS_+.05),mix((27,),(31,),ez(q))[0],.10*math.sin(t*3)
 def c4(q,t): return mix((.98,-.80,1.98),(.84,-.52,1.80),ez(q)),mix((.18,.60,1.50),(.27,.86,1.62),ez(q)),mix((25,),(33,),ez(q))[0],-.02
-def c5(q,t): return mix((.02,-.78,1.62),(.0,-.62,1.55),ez(q)),(0,-.10,ZS_+.075),36,0.
-def c6(q,t): return mix((.03,-.72,1.58),(.0,-.50,1.50),q),(0,-.10,ZS_+.075),38,0.
-D_=plan.DUR('dining'); SH=[(D_[0],-.15,TC+.08,None,c1,3.),(D_[1],TC-.10,TC+1.65,[(0,.9),(.22,.7),(.42,.55),(.7,.7),(1,1.3)],c2,3.4),(D_[2],0,D_[2],None,c3,1.1),(D_[3],0,D_[3],None,c4,1.6),(D_[4],0,D_[4],None,c5,.8),(D_[5],0,D_[5],None,c6,.7)]
+def c5(q,t): return mix((.02,-1.08,1.98),(.0,-.92,1.90),ez(q)),(0,-.10,ZS_+.03),37,0.
+def c6(q,t): return mix((.03,-1.0,1.92),(.0,-.80,1.84),q),(0,-.10,ZS_+.03),39,0.
+D_=plan.DUR('dining'); SH=[(D_[0],-.15,TC+.08,None,c1,3.),(D_[1],TC-.10,TC+1.65,[(0,.9),(.22,.7),(.42,.55),(.7,.7),(1,1.3)],c2,3.4),(D_[2],0,D_[2],None,c3,1.1),(D_[3],0,D_[3],None,c4,1.6),(D_[4],0,D_[4],None,c5,1.),(D_[5],0,D_[5],None,c6,.95)]
 SPOTE=1200; SPOTC=(1,.80,.58); KEYK=.95
 exec(cast2.cast.TAIL); print('frames',NF)

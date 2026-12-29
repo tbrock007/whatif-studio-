@@ -10,5 +10,6 @@ fi
 mkdir -p /tmp/vids/videos && cp "$FILE" "/tmp/vids/videos/$NAME"
 cd /tmp/vids
 git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
-git add -A && git commit -qm "video: $NAME" && git push -q origin videos
+git add -A && git commit -qm "video: $NAME"
+for i in 1 2 3 4 5 6; do git push -q origin videos && break; [ $i = 6 ] && exit 1; sleep $((i*4)); git fetch -q origin videos; git rebase -q origin/videos || { git rebase --abort; git reset -q --soft origin/videos; git commit -qm "video: $NAME"; }; done
 echo "published videos/$NAME"
