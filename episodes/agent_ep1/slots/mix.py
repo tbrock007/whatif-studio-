@@ -34,8 +34,8 @@ def radio(id,tempo,g):                                                 # guards 
     r=subprocess.run(['ffmpeg','-v','error','-i',f'{D}/../voice/tight/{id}.wav','-af',f'atempo={tempo},highpass=f=320,lowpass=f=3900,acompressor=threshold=-20dB:ratio=5:attack=4:release=90:makeup=8,equalizer=f=1900:t=q:w=1:g=5','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout; y=np.frombuffer(r,np.float32).astype(float); y=np.tanh(y/abs(y).max()*1.9)/.96
     n=int(.07*SR); c=rg.normal(0,1,n)*np.exp(-np.arange(n)/SR*45)*.30; h=rg.normal(0,.010,len(y)); return np.concatenate([c,y+h,c*.8])*g
 def say(id,t,tempo=1.,g=.80):
-    y=radio(id,tempo,g); i=int(t*SR); n=len(y); e=np.ones(N); f=int(.10*SR); a0,b0=max(0,i-f),min(N,i+n+f); e[a0:b0]=.34; e[a0:a0+f]=np.linspace(1,.34,f); e[b0-f:b0]=np.linspace(.34,1,f); mix[:]*=e[:,None]; VO.append((y,t)); print(id,round(t,2),round(t+n/SR,2))
+    y=radio(id,tempo,g); i=int(t*SR); n=len(y); e=np.ones(N); f=int(.10*SR); a0,b0=max(0,i-f),min(N,i+n+f); e[a0:b0]=.24; e[a0:a0+f]=np.linspace(1,.24,f); e[b0-f:b0]=np.linspace(.24,1,f); mix[:]*=e[:,None]; VO.append((y,t)); print(id,round(t,2),round(t+n/SR,2))
 VO=[]; say('d5',7.25,1.04); say('b3',9.28,1.12); say('d6',11.12,1.20)
 for y,t in VO: put(y,t,1.)
 mix=np.tanh(mix*.9)/.9; mix[-int(.08*SR):]*=np.linspace(1,0,int(.08*SR))[:,None]; sf.write('/tmp/raw.wav',mix,SR)
-subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw.wav','-af','alimiter=limit=0.8:level=false,loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000',sys.argv[1]])
+subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw.wav','-af','alimiter=limit=0.8:level=false,loudnorm=I=-14:TP=-1.5:LRA=11,volume=-2dB','-ar','48000',sys.argv[1]])
