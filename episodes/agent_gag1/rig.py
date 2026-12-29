@@ -12,6 +12,7 @@ R_("cx,cy=1.38,1.55","cx,cy=2.0,1.27"); R_("for sx,p in((-1,[(0,0,.95)","for sx,
 R_("m=mat('#ffffff',0,1.0001);","m=mat('#ffffff',0,1.0001); m.diffuse_color=lin('#5AA6EE');")
 R_("    # back wall with three arches\n","    PART[0]='wall'\n"); R_("    flat([(-9,-5,6.6)","    PART[0]='set'; flat([(-9,-5,6.6)"); R_("    o=flat([(-10,11,-1.5)","    PART[0]='wall'; o=flat([(-10,11,-1.5)"); R_("    o['sky']=1; o.visible_shadow=False","    o['sky']=1; o.visible_shadow=False; PART[0]='set'")
 R_("def agent2():","def agent2(CL):")
+R_("    N_=Vector((0,-.016,1.636))","    ball((0,.021,2.0890),(.043,.053,.0078),m_ if q['style']=='buzz' else hr,18,fine=3)  # crown\n    N_=Vector((0,-.016,1.636))")
 R_("FACES=dict(\n","FACES=dict(\n G=dict(skin='#EBB795',shade='#B9785F',lip='#A55A55',hair='#5A2E2A',hl='#8A4A3C',style='slick',fuzz='mo',w=.88,h=1.10,nose=1.28,brow=1.1,jaw=.5,gaunt=1.8,age=.8),\n")
 R_("J='#4A4759' if BG else '#1F7A62';JD='#2C293A' if BG else '#14523F';BL='#25223F'","J,JD,BL=CL")
 R_("    for sx in(-1,1):\n        tube([(sx*.092","    for sx in(-1,1):\n        PART[0]='leg%d'%sx; tube([(sx*.092")
