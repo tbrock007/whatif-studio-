@@ -1,0 +1,329 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[excited] This grandma died SEVEN times this year. [pause] [laughing] And business is BOOMING!",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[excited] This grandma died SEVEN times this year. [pause] [laughing] And business is BOOMING!",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[excited] This grandma died SEVEN times this year. [pause] [laughing] And business is BOOMING!",
+   "stability": 0.5
+  },
+  {
+   "name": "c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[annoyed] Dana rents her to get out of work. [scheming] So Kevin crashes funeral number eight, to catch her faking it.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[annoyed] Dana rents her to get out of work. [scheming] So Kevin crashes funeral number eight, to catch her faking it.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[annoyed] Dana rents her to get out of work. [scheming] So Kevin crashes funeral number eight, to catch her faking it.",
+   "stability": 0.5
+  },
+  {
+   "name": "m1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] I KNOW YOU'RE ALIVE, YOU OLD BITCH!",
+   "stability": 0.0
+  },
+  {
+   "name": "m1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] I KNOW YOU'RE ALIVE, YOU OLD BITCH!",
+   "stability": 0.0
+  },
+  {
+   "name": "m1_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] I KNOW YOU'RE ALIVE, YOU OLD BITCH!",
+   "stability": 0.5
+  },
+  {
+   "name": "c3_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[shouting] He rips her out of the casket! [laughing] He's shaking her! [hysterical] He's slapping her with a HAM!",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[shouting] He rips her out of the casket! [laughing] He's shaking her! [hysterical] He's slapping her with a HAM!",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[shouting] He rips her out of the casket! [laughing] He's shaking her! [hysterical] He's slapping her with a HAM!",
+   "stability": 0.5
+  },
+  {
+   "name": "m2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[furious] [screaming] DROP THE ACT, DORIS!",
+   "stability": 0.0
+  },
+  {
+   "name": "m2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[furious] [screaming] DROP THE ACT, DORIS!",
+   "stability": 0.0
+  },
+  {
+   "name": "m2_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[furious] [screaming] DROP THE ACT, DORIS!",
+   "stability": 0.5
+  },
+  {
+   "name": "c4_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[whispers] Wrong funeral.",
+   "stability": 0.0
+  },
+  {
+   "name": "c4_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[whispers] Wrong funeral.",
+   "stability": 0.0
+  },
+  {
+   "name": "c4_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[whispers] Wrong funeral.",
+   "stability": 0.5
+  },
+  {
+   "name": "m5_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] AAAAAAAH!",
+   "stability": 0.0
+  },
+  {
+   "name": "m5_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] AAAAAAAH!",
+   "stability": 0.0
+  },
+  {
+   "name": "m5_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] AAAAAAAH!",
+   "stability": 0.5
+  },
+  {
+   "name": "c5_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[hysterical] [shouting] GRANDMA STOLE THE HEARSE!",
+   "stability": 0.0
+  },
+  {
+   "name": "c5_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[hysterical] [shouting] GRANDMA STOLE THE HEARSE!",
+   "stability": 0.0
+  },
+  {
+   "name": "c5_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[hysterical] [shouting] GRANDMA STOLE THE HEARSE!",
+   "stability": 0.5
+  },
+  {
+   "name": "m3_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[panicking] [shouting] Is the dead lady still back there?!",
+   "stability": 0.0
+  },
+  {
+   "name": "m3_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[panicking] [shouting] Is the dead lady still back there?!",
+   "stability": 0.0
+  },
+  {
+   "name": "m3_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[panicking] [shouting] Is the dead lady still back there?!",
+   "stability": 0.5
+  },
+  {
+   "name": "c6_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[screaming] They hit a speed bump! The casket's airborne! It's going through a fucking WINDOW!",
+   "stability": 0.0
+  },
+  {
+   "name": "c6_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[screaming] They hit a speed bump! The casket's airborne! It's going through a fucking WINDOW!",
+   "stability": 0.0
+  },
+  {
+   "name": "c6_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[screaming] They hit a speed bump! The casket's airborne! It's going through a fucking WINDOW!",
+   "stability": 0.5
+  },
+  {
+   "name": "c7_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[whispers] Kevin's office. [long pause] His boss looks in the casket.",
+   "stability": 0.0
+  },
+  {
+   "name": "c7_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[whispers] Kevin's office. [long pause] His boss looks in the casket.",
+   "stability": 0.0
+  },
+  {
+   "name": "c7_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[whispers] Kevin's office. [long pause] His boss looks in the casket.",
+   "stability": 0.5
+  },
+  {
+   "name": "b1_a",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[trembling] [horrified] ...Is that my MOM?!",
+   "stability": 0.0
+  },
+  {
+   "name": "b1_b",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[trembling] [horrified] ...Is that my MOM?!",
+   "stability": 0.0
+  },
+  {
+   "name": "b1_c",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[trembling] [horrified] ...Is that my MOM?!",
+   "stability": 0.5
+  },
+  {
+   "name": "m4_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[tiny voice] [nervous] ...So is that a no on Friday?",
+   "stability": 0.0
+  },
+  {
+   "name": "m4_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[tiny voice] [nervous] ...So is that a no on Friday?",
+   "stability": 0.0
+  },
+  {
+   "name": "m4_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[tiny voice] [nervous] ...So is that a no on Friday?",
+   "stability": 0.5
+  },
+  {
+   "name": "c8_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Everybody's cooked.",
+   "stability": 0.0
+  },
+  {
+   "name": "c8_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Everybody's cooked.",
+   "stability": 0.0
+  },
+  {
+   "name": "c8_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Everybody's cooked.",
+   "stability": 0.5
+  },
+  {
+   "name": "g1_d1",
+   "voice": "nyQ6Ftl3gFwx4EgtQvN1",
+   "text": "[whispers] Psst! [smug] Fifty bucks, kid. I drive.",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_d2",
+   "voice": "nyQ6Ftl3gFwx4EgtQvN1",
+   "text": "[whispers] Psst! [smug] Fifty bucks, kid. I drive.",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_w1",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[whispers] Psst! [smug] Fifty bucks, kid. I drive.",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_w2",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[whispers] Psst! [smug] Fifty bucks, kid. I drive.",
+   "stability": 0.0
+  },
+  {
+   "name": "g2_d1",
+   "voice": "nyQ6Ftl3gFwx4EgtQvN1",
+   "text": "[shouting] She's fine! [pause] SHE'S DEAD!",
+   "stability": 0.0
+  },
+  {
+   "name": "g2_d2",
+   "voice": "nyQ6Ftl3gFwx4EgtQvN1",
+   "text": "[shouting] She's fine! [pause] SHE'S DEAD!",
+   "stability": 0.0
+  },
+  {
+   "name": "g2_w1",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[shouting] She's fine! [pause] SHE'S DEAD!",
+   "stability": 0.0
+  },
+  {
+   "name": "g2_w2",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[shouting] She's fine! [pause] SHE'S DEAD!",
+   "stability": 0.0
+  },
+  {
+   "name": "g3_d1",
+   "voice": "nyQ6Ftl3gFwx4EgtQvN1",
+   "text": "[cackling] [shouting] WOOOOO!",
+   "stability": 0.0
+  },
+  {
+   "name": "g3_d2",
+   "voice": "nyQ6Ftl3gFwx4EgtQvN1",
+   "text": "[cackling] [shouting] WOOOOO!",
+   "stability": 0.0
+  },
+  {
+   "name": "g3_w1",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[cackling] [shouting] WOOOOO!",
+   "stability": 0.0
+  },
+  {
+   "name": "g3_w2",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[cackling] [shouting] WOOOOO!",
+   "stability": 0.0
+  }
+ ]
+}

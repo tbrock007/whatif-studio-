@@ -1,0 +1,29 @@
+{
+ "sfx": [
+  {
+   "name": "slap",
+   "secs": 1.5,
+   "prompt": "a huge wet ham slapping a face hard, one loud meaty slap, cartoon comedy"
+  },
+  {
+   "name": "gasp",
+   "secs": 2.5,
+   "prompt": "a church full of people gasp in horror together, then dead silence"
+  },
+  {
+   "name": "car",
+   "secs": 6,
+   "prompt": "old hearse engine roaring, tires screeching around a corner, reckless driving"
+  },
+  {
+   "name": "crash",
+   "secs": 4,
+   "prompt": "heavy wooden casket smashes through an office window, glass shattering, desk breaking, debris falling, papers"
+  },
+  {
+   "name": "organ",
+   "secs": 8,
+   "prompt": "slow sad church funeral organ, solo pipe organ"
+  }
+ ]
+}
