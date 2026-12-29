@@ -71,4 +71,4 @@ Shorts monetizes; volume beats polish (5-6/day is the goal once cost allows).
 |---|---|---|---|
 | ep75_ham | The Ham Part 1 | psychedelic | flopped |
 | ep77_town | In This Town (cursed) | painted neon punk | delivered 12/28 |
-| ep78 (next) | Uber vs DoorDash: Last Order of 2026 | painted neon punk | scripted, cold-open on the fight |
+| ep78_doordash | Uber vs DoorDash: Last Order of 2026 | painted neon punk via ElevenLabs MiniMax 768p | delivered 12/28, 33 s, 4 clips (7,272 credits), loops fight to fight; build: segments.json |
