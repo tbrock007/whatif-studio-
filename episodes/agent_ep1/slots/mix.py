@@ -8,7 +8,7 @@ step=load('footstep_leather_shoe_on_carpet.wav'); snap=load('finger_snap.wav'); 
 NT=[98.,116.54,130.81,138.59,98.,87.31,92.5,98.]; B=.52
 for k in range(20):
     t=.05+k*B
-    if t<T['burst']-1.7: put(bass(NT[k%8],B*.98,k),t,.40); put(bass(NT[k%8]*[1.122,.944,1.06][k%3],B*.45,k+9),t+B*.5,.22); put(snap,t+B*.5,.18,.3)
+    if t<T["burst"]-1.5: put(bass(NT[k%8],B*.98,k),t,.40); put(bass(NT[k%8]*[1.122,.944,1.06][k%3],B*.45,k+9),t+B*.5,.22); put(snap,t+B*.5,.18,.3)
 for t in T['steps']: put(step,t,.42)
 for i in range(13): put(rate(step,1.15+.1*(i%3)),C[1]+.02+i*.078,.34*(.6+.4*i/13),.5*(-1)**i)       # six men running
 put(rate(wh,.7),C[1]-.05,.25)

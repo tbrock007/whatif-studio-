@@ -5,7 +5,7 @@ lin_=lin                                                                # hex ->
 FPS=24; ez=lambda q:q*q*(3-2*q); wrap_all(); ZS,XS=.918,.84
 flat([(-9,-8,-.004),(9,-8,-.004),(9,9,-.004),(-9,9,-.004)],mat('#8C1B38'))
 for P in([(-17,17),(17,17)],[(17,17),(17,-17)],[(17,-17),(-17,-17)],[(-17,-17),(-17,17)]):                       # plain sky behind every corner
-    _b=flat([(*P[0],-3),(*P[1],-3),(*P[1],15),(*P[0],15)],mat('#4C93E4',0,1.0)); _b.visible_shadow=False
+    _b=flat([(*P[0],-3),(*P[1],-3),(*P[1],60),(*P[0],60)],mat('#4C93E4',0,1.0)); _b.visible_shadow=False
 for a,_ in AIR: a.matrix_world=Matrix.Translation((0,0,-30))
 # ---------------------------------------------------------------- the slot bank
 SX=CN.SX; CY=4.05; GOLD='#F2B437'; COLS=['#1F8A8C','#7A3FA0','#D8433B','#2F6FC0','#1E9A6B']
@@ -141,7 +141,7 @@ def size(g,p,k):
 def guard(i,t,rot=0.):
     g=GU[i]
     if t<HIT[i]:
-        p=run_pose(i,t,rot); vis=p['pos'][1]>-4.9 and p['pos'][0]>-5.9
+        p=run_pose(i,t,rot); vis=p['pos'][1]>-4.62 and p['pos'][0]>-5.9
         for o,_,_ in g.O: o.hide_render=not vis
         if vis: g.pose(**p); size(g,(p['pos'][0],p['pos'][1],0),GS[i])
         return
@@ -168,7 +168,7 @@ def machine(t):
 def mix(a,b,q): return tuple(np.array(a,float)*(1-q)+np.array(b,float)*q)
 def bx(t): return body(t)[1][0]
 def c1(q,t): h=bx(t); return mix((h+2.15,AY-1.25,1.05),(h+1.75,AY-1.05,1.30),ez(q)),(h-.15,AY+.05,1.28),25,-.02
-def c2(q,t): y=gy(0,t); return mix((.55,y+2.0,.42),(-.35,y+1.7,.62),ez(q)),(-.15,y-.6,1.10),21,.06*(1-2*q)
+def c2(q,t): y=gy(0,t+.42); return mix((.55,y+2.0,.42),(-.35,y+1.7,.62),ez(q)),(-.15,y-.6,1.10),21,.06*(1-2*q)
 def c3(q,t): k=knob(L0); return mix(tuple(k+[.92,.02,.24]),tuple(k+[.70,.0,.15]),ez(q)),tuple(k+[.04,-.05,-.07]),27,.03
 def c4(q,t): return mix((2.45,3.12,1.42),(2.12,3.16,1.56),ez(q)),mix((.55,AY+.0,1.18),(.62,AY+.06,1.33),ez(q)),mix((21,),(23,),ez(q))[0],-.03
 def c5(q,t): s=ez(min(1,q/.55)); return mix((SX[2]+.42,2.10,1.12),(SX[2]+.02,2.62,1.44),s),mix((SX[2]+.30,3.6,1.10),(SX[2],3.63,1.44),s),mix((27,),(30,),s)[0]+5*ez(max(0,(q-.75)/.25)),.05*(1-s)
@@ -176,7 +176,7 @@ def c6(q,t): return mix((.10,.35,.95),(.35,-1.15,1.75),ez(q)),mix((.62,3.2,1.25)
 def c7(q,t): return mix((4.75,-1.75,.95),(4.05,-3.15,1.50),ez(q)),mix((-.1,.95,1.10),(-.35,-.45,.95),ez(q)),22,.05
 def c8(q,t): return mix((-1.0,-3.7,.95),(-.45,-4.45,1.95),ez(q)),mix((-.2,.1,1.25),(-.1,-1.0,.62),ez(q)),20,-.06*(1-q)
 def c9(q,t): h=bx(t); return mix((h+1.20,AY+.36,1.62),(h+1.75,AY+.30,1.78),ez(q)),mix((h-.05,AY-.10,1.40),(h-.45,AY-.36,1.12),ez(q)),mix((26,),(21,),ez(q))[0],.03
-SH=[(1.10,TS-1.27,TS-.17,None,c1,0.),(1.05,TB-.92,TB+.13,None,c2,0.),(.80,TS-.24,TS+.50,[(0,1.),(.4,.8),(1,1.)],c3,None),(1.45,TS+.82,T2+.02,None,c4,2.5),(1.45,T2-.10,TB+.02,None,c5,None),(1.15,TB-.10,TB+.98,[(0,1.),(.2,1.),(.45,.55),(1,1.)],c6,None),(1.75,TB+.42,TB+1.62,[(0,1.),(.25,.45),(.65,.45),(1,1.2)],c7,0.),(.95,TB+1.15,TB+2.10,None,c8,0.),(2.15,TB+2.05,TB+4.20,None,c9,0.)]
+SH=[(1.10,TS-1.27,TS-.17,None,c1,0.),(1.05,TB-.92,TB+.13,None,c2,.42),(.80,TS-.24,TS+.50,[(0,1.),(.4,.8),(1,1.)],c3,None),(1.45,TS+.82,T2+.02,None,c4,2.5),(1.45,T2-.10,TB+.02,None,c5,None),(1.15,TB-.10,TB+.98,[(0,1.),(.2,1.),(.45,.55),(1,1.)],c6,None),(1.75,TB+.42,TB+1.62,[(0,1.),(.25,.45),(.65,.45),(1,1.2)],c7,0.),(.95,TB+1.15,TB+2.10,None,c8,0.),(2.15,TB+2.05,TB+4.20,None,c9,0.)]
 CUT=np.cumsum([0]+[s[0] for s in SH]); END=CUT[-1]; NF=int(round(END*FPS))
 def clock(ts):
     k=min(len(SH)-1,int(np.searchsorted(CUT,ts+1e-6)-1)); d,a,b,c=SH[k][:4]; q=np.clip((ts-CUT[k])/d,0,1)
