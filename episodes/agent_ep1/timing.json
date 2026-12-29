@@ -1,0 +1,127 @@
+[
+ {
+  "id": "d1",
+  "text": "Boss. That's him. Deadliest man alive.",
+  "start": 0.2,
+  "end": 3.527,
+  "pauses": [
+   [
+    0.62,
+    1.14
+   ],
+   [
+    1.69,
+    2.24
+   ]
+  ]
+ },
+ {
+  "id": "b1",
+  "text": "Relax. Gary's got him.",
+  "start": 3.777,
+  "end": 6.582,
+  "pauses": [
+   [
+    5.25,
+    5.44
+   ]
+  ]
+ },
+ {
+  "id": "d2",
+  "text": "He kicked Gary with a fucking backflip!",
+  "start": 6.832,
+  "end": 9.185,
+  "pauses": []
+ },
+ {
+  "id": "d3",
+  "text": "He didn't even look at them!",
+  "start": 9.435,
+  "end": 10.826,
+  "pauses": []
+ },
+ {
+  "id": "b2",
+  "text": "Was that a sneeze?",
+  "start": 11.076,
+  "end": 13.773,
+  "pauses": [
+   [
+    12.1,
+    12.65
+   ]
+  ]
+ },
+ {
+  "id": "d4",
+  "text": "It was a tactical sneeze!",
+  "start": 14.023,
+  "end": 15.744,
+  "pauses": []
+ },
+ {
+  "id": "d5",
+  "text": "He weaponized the fucking slots!",
+  "start": 15.994,
+  "end": 17.928,
+  "pauses": []
+ },
+ {
+  "id": "b3",
+  "text": "It's one guy!",
+  "start": 18.178,
+  "end": 20.221,
+  "pauses": [
+   [
+    19.15,
+    19.49
+   ]
+  ]
+ },
+ {
+  "id": "d6",
+  "text": "He's got a price tag on, boss! He's gonna return the suit!",
+  "start": 20.471,
+  "end": 25.817,
+  "pauses": [
+   [
+    22.92,
+    23.42
+   ]
+  ]
+ },
+ {
+  "id": "b4",
+  "text": "One sip and he's dead.",
+  "start": 26.067,
+  "end": 28.764,
+  "pauses": [
+   [
+    27.16,
+    27.71
+   ]
+  ]
+ },
+ {
+  "id": "b5",
+  "text": "Oh, shit.",
+  "start": 29.014,
+  "end": 30.673,
+  "pauses": []
+ },
+ {
+  "id": "d7",
+  "text": "That was my lunch.",
+  "start": 30.923,
+  "end": 32.044,
+  "pauses": []
+ },
+ {
+  "id": "g1",
+  "text": "Guys?",
+  "start": 32.294,
+  "end": 33.008,
+  "pauses": []
+ }
+]
