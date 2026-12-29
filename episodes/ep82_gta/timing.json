@@ -1,0 +1,192 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if an NFL game ran on GTA rules? Every fuck-up gets you a star. Five stars... they send the big ref.",
+  "start": 0.2,
+  "end": 7.214,
+  "pauses": [
+   [
+    4.69,
+    4.97
+   ],
+   [
+    5.81,
+    6.02
+   ]
+  ]
+ },
+ {
+  "id": "01_pick",
+  "text": "First drive. The quarterback throws it straight to the wrong fucking team.",
+  "start": 7.464,
+  "end": 11.591,
+  "pauses": []
+ },
+ {
+  "id": "01_ref",
+  "text": "Interception. One star.",
+  "start": 11.841,
+  "end": 13.685,
+  "pauses": [
+   [
+    12.65,
+    13.0
+   ]
+  ]
+ },
+ {
+  "id": "02_qb",
+  "text": "A star? For a PICK?",
+  "start": 13.935,
+  "end": 16.115,
+  "pauses": [
+   [
+    14.66,
+    15.15
+   ]
+  ]
+ },
+ {
+  "id": "02_ref",
+  "text": "Arguing. Two stars.",
+  "start": 16.365,
+  "end": 18.154,
+  "pauses": [
+   [
+    16.99,
+    17.52
+   ]
+  ]
+ },
+ {
+  "id": "03_cart",
+  "text": "So he runs. Three stars. And carjacks the Gatorade cart... mid drive!",
+  "start": 18.404,
+  "end": 24.61,
+  "pauses": [
+   [
+    19.49,
+    19.82
+   ],
+   [
+    20.76,
+    20.96
+   ],
+   [
+    23.1,
+    23.3
+   ]
+  ]
+ },
+ {
+  "id": "03_ref",
+  "text": "Grand theft hydration. Four stars.",
+  "start": 24.86,
+  "end": 27.203,
+  "pauses": [
+   [
+    26.25,
+    26.55
+   ]
+  ]
+ },
+ {
+  "id": "04_qb",
+  "text": "I'M HAVING A BAD GAME!",
+  "start": 27.453,
+  "end": 30.352,
+  "pauses": []
+ },
+ {
+  "id": "04_coach",
+  "text": "Then he flattens his own coach.",
+  "start": 30.602,
+  "end": 32.492,
+  "pauses": []
+ },
+ {
+  "id": "05_qb",
+  "text": "Oh shit. That's five.",
+  "start": 32.742,
+  "end": 34.48,
+  "pauses": [
+   [
+    33.67,
+    33.95
+   ]
+  ]
+ },
+ {
+  "id": "05_big",
+  "text": "PULL THE FUCK OVER!",
+  "start": 34.73,
+  "end": 36.079,
+  "pauses": []
+ },
+ {
+  "id": "06_qb",
+  "text": "HOW DO I LOSE FIVE STARS?",
+  "start": 36.329,
+  "end": 38.508,
+  "pauses": []
+ },
+ {
+  "id": "06_nar",
+  "text": "Same as the game. Change your clothes.",
+  "start": 38.758,
+  "end": 41.092,
+  "pauses": [
+   [
+    39.8,
+    40.28
+   ]
+  ]
+ },
+ {
+  "id": "07_swap",
+  "text": "So he steals the other team's jersey. And the stars just... disappear.",
+  "start": 41.342,
+  "end": 46.614,
+  "pauses": [
+   [
+    43.64,
+    44.16
+   ],
+   [
+    45.36,
+    45.84
+   ]
+  ]
+ },
+ {
+  "id": "08_big",
+  "text": "Hold on. He's on their team now?",
+  "start": 46.864,
+  "end": 49.414,
+  "pauses": [
+   [
+    47.61,
+    48.14
+   ]
+  ]
+ },
+ {
+  "id": "08_ref",
+  "text": "Then that's not a pick. That's a completion.",
+  "start": 49.664,
+  "end": 52.396,
+  "pauses": [
+   [
+    51.06,
+    51.54
+   ]
+  ]
+ },
+ {
+  "id": "09_end",
+  "text": "His only one all day.",
+  "start": 52.646,
+  "end": 54.613,
+  "pauses": []
+ }
+]
