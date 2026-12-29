@@ -1,0 +1,17 @@
+def wall2(M,L,wins,UP,STR,WD,DK,TR='#C9793F',PN='#A3572E',GO='#E8A53A',H=4.2,stripes=True):
+    n0=len(COLL.objects); xs=[-L]+[v for a,h_,z_,s_ in wins for v in(a-h_,a+h_)]+[L]
+    for a,b in zip(xs[::2],xs[1::2]):
+        flat([(a,0,1.1),(b,0,1.1),(b,0,H),(a,0,H)],mat(UP)); k=a+.2
+        while stripes and k<b-.05: tube([(k,-.010,1.15),(k,-.010,H/2),(k,-.010,H)],[.035,.035],mat(STR),6,k=2,up=(0,1,0)); k+=.36
+    flat([(-L,-.02,0),(L,-.02,0),(L,-.02,1.1),(-L,-.02,1.1)],mat(WD)); box((0,-.05,1.12),(2*L,.10,.08),mat(TR)); box((0,-.045,.08),(2*L,.09,.16),mat(DK)); k=-L+.42
+    while k<L: box((k,-.035,.62),(.64,.045,.70),mat(PN)); k+=.84
+    for a,h_,z_,s_ in wins:
+        flat([(a-h_,0,1.1),(a+h_,0,1.1),(a+h_,0,z_),(a-h_,0,z_)],mat(UP)); n=20; A=[(a+h_*math.cos(math.pi*(1-i/n)),0,s_+h_*math.sin(math.pi*(1-i/n))) for i in range(n+1)]
+        for p,q in zip(A,A[1:]): flat([p,q,(q[0],0,H),(p[0],0,H)],mat(UP))
+    for o in list(COLL.objects)[n0:]: o.matrix_world=M@o.matrix_world
+    for a,h_,z_,s_ in wins: arch_window(M@Matrix.Translation((a,0,0)),h_,z_,s_,GO,TR)
+def room(X,Y0,Y1,H,wins,UP,STR,WD,DK,CEIL,**k):
+    T=Matrix.Translation; Q=lambda a:Matrix.Rotation(a,4,'Z'); L=(Y1-Y0)/2; C=(Y0+Y1)/2
+    wall2(T((0,Y1,0)),X,wins[0],UP,STR,WD,DK,H=H,**k); wall2(T((0,Y0,0))@Q(math.pi),X,wins[1],UP,STR,WD,DK,H=H,**k); wall2(T((-X,C,0))@Q(math.pi/2),L,wins[2],UP,STR,WD,DK,H=H,**k); wall2(T((X,C,0))@Q(-math.pi/2),L,wins[3],UP,STR,WD,DK,H=H,**k)
+    flat([(-X-1,Y0-1,H),(-X-1,Y1+1,H),(X+1,Y1+1,H),(X+1,Y0-1,H)],mat(CEIL)); night([(-X-3,Y1+5,-1.5),(X+3,Y1+5,-1.5),(X+3,Y1+5,8),(-X-3,Y1+5,8)]); night([(X+3,Y0-5,-1.5),(-X-3,Y0-5,-1.5),(-X-3,Y0-5,8),(X+3,Y0-5,8)]); night([(-X-5,Y0-3,-1.5),(-X-5,Y1+3,-1.5),(-X-5,Y1+3,8),(-X-5,Y0-3,8)]); night([(X+5,Y1+3,-1.5),(X+5,Y0-3,-1.5),(X+5,Y0-3,8),(X+5,Y1+3,8)])
+    e=bpy.data.objects.new('ch',None); COLL.objects.link(e); CH.append((e,Vector((0,0,H))))

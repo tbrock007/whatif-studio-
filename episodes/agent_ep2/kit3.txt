@@ -1,0 +1,47 @@
+import plan
+SY0,SR,ST_,SN=2.5,.18,.27,14
+def stair(y): return float(np.clip((y-(SY0-ST_*.6))/ST_*SR,0,SR*SN))
+def leg_ik(r,sd,pos,Y,ank,foot=None):                                    # ankle in the world -> thigh and shin directions
+    x=1 if sd=='L' else -1; h=np.array(pos)+Y@r['hips']@np.array([x*.092,0,0.]); d=np.array(ank)-h; D=min(np.linalg.norm(d),.835); d=nz(d); f=Y@np.array([0,-1.,0]); po=nz(f-(f@d)*d); a,b=.401,.4415; ca=np.clip((a*a+D*D-b*b)/(2*a*D),-1,1); k=d*a*ca+po*a*np.sqrt(1-ca*ca); r['th'+sd]=Y.T@nz(k); r['sh'+sd]=Y.T@nz(d*D-k); r['ft'+sd]=FT[sd] if foot is None else nz(np.array(foot))
+class Cord:
+    def __init__(s,m,r=.017,h='#FF7A1A',k=6): s.m,s.r,s.k,s.n=m,r,k,8; s.o=tube([(i*.1,0,-9) for i in range(m)],[r,r],mat(h),s.n,k=k,fine=1)
+    def set(s,P):
+        C=cr(P,s.k); T=len(C); V=[]; up=Vector((0,0,1))
+        for j,c in enumerate(C):
+            d=(C[min(j+1,T-1)]-C[max(j-1,0)]).normalized(); x=d.cross(up); x=x.normalized() if x.length>1e-3 else Vector((1,0,0)); y=x.cross(d)
+            for a in range(s.n): q=2*math.pi*a/s.n; V.append(c+x*(s.r*math.cos(q))+y*(s.r*math.sin(q)))
+        s.o.data.vertices.foreach_set('co',np.array(V,np.float32).ravel()); s.o.data.update()
+def band(tilt=.10):                                                    # still bandaged from episode one
+    n0=len(COLL.objects); a=[i*2*math.pi/28 for i in range(29)]; tube([(.127*math.cos(q),.004+.146*math.sin(q),1.862+tilt*.2*math.cos(q)) for q in a],[.020,.020],mat('#FFF6E6'),10,k=1,fine=2,flat=.45,up=(0,0,1)); return list(COLL.objects)[n0:]
+PURP=[('#5B3A86','#3C2560','#3E3A6B'),('#6A3F8E','#432863','#2F2B55'),('#50357C','#352056','#45407A')]
+class Goon:
+    def __init__(s,f,i,wrap=False,k=1.):
+        s.g=Guy2(f,PURP[i%3]); s.f=Act(s.g,f); s.k=k; s.i=i; s.R=[RUN,RUN2][i%2]
+        if wrap: attach(s.g,band(),2)
+    def hide(s,h):
+        for o in [o for o,_,_ in s.g.O]+[s.f.mo,s.f.tg,s.f.th]+s.f.ld+s.f.ln: o.hide_render=h
+    def pose(s,r,pos,Y,x={},blink=0.,**k): s.f.shape(**x); dz=s.g.pose(r,pos,yaw=Y,**k); s.f.place(r,Y,dz,blink); return dz
+YELL=dict(open=1.35,brow=-.9,worry=-1.1,wide=.5,smile=-.4); OUCH=dict(open=1.2,brow=1.2,worry=1.0,wide=1.4,smile=-.6); DIZZY=dict(open=.35,brow=.3,worry=.9,wide=-.2,smile=-.5)
+def ko2(g,f1,th,t1,v,flip,twist,floor=lambda x,y:0.,sweep=(0,0,0),seed=0,rest=.20,drag=3.,slide=0.):
+    # like ko, but the ground can be a staircase
+    p1,p0=f1(th),f1(th-1/60); r0=p1['r']; Y0=p1['yaw']; x=np.array(p1['pos'],float); v=np.array(v,float); q0=Y0@r0['hips']; dt=1/240; X=[]; land=None; ts=np.arange(th,t1+.05,dt); yw=math.atan2(Y0[1,0],Y0[0,0])
+    for t in ts:
+        h=floor(x[0],x[1])+rest
+        if land is None and v[2]<0 and x[2]<h+.03: land=t; v[2]=-v[2]*.20
+        v=v+np.array([0,0,-9.8])*dt
+        if land: v[:2]*=1-drag*dt; v[1]-=slide*dt*(floor(x[0],x[1])>.05)
+        x=x+v*dt; h=floor(x[0],x[1])+rest
+        if land and x[2]<h: x[2]=h; v[2]=max(0,v[2])
+        X.append(x.copy())
+    X=np.array(X); TL=land or ts[-1]
+    def trunk(t):
+        u=(t-th)/(TL-th); p=smp(X,(t-th)/dt); s=min(1,u); w=float(sstep(u,0,.25)); gs=math.atan2(floor(p[0],p[1]+.35)-floor(p[0],p[1]-.35),.7)*float(sstep(u,.7,1.)); B_=Rm(x=gs)@Rm(z=yw+twist*s)@Rm(x=flip*(s**1.1)); Hh=tow(q0,B_,w); ar=.32*math.sin(min(1,u)*math.pi); return p,Hh,tow(Y0@r0['chest'],Hh@Rm(x=-ar),w),tow(Y0@r0['head'],Hh@Rm(x=-ar*1.5),w),u>=1
+    return rag(g,p0,p1,Y0,th,t1,trunk,lambda a,b,t:floor(a,b),sweep=sweep,seed=seed),TL
+def words(s,size,m,par=None,fine=3,depth=.0):
+    c=bpy.data.curves.new('t','FONT'); c.body=s; c.size=size; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=depth; c.resolution_u=3; o=bpy.data.objects.new('t',c); COLL.objects.link(o); bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); COLL.objects.unlink(o); q=bpy.data.objects.new('txt',me); COLL.objects.link(q); me.materials.clear(); me.materials.append(m); IDN[0]+=1; q.pass_index=IDN[0]; q['fine']=fine; q['part']=PART[0]
+    if par: q.parent=par
+    return q
+def gtime(scene,k,q): a,d=plan.ST[scene,k]; return a+q*d
+def put_phone(PH,g,dz,yaw,tilt=-.55,s='R',off=(.012,-.022,.055)): c,d=palm(g,s); PH.e.matrix_world=Matrix.Translation(Vector(c+[off[0],off[1],dz+off[2]]))@Matrix.Rotation(yaw,4,'Z')@Matrix.Rotation(tilt,4,'X')@Matrix.Rotation(math.pi,4,'Z')
+def tagdown(t,k=.25): w=k*math.sin(t*6.); d=nz(np.array([w,w*.4,-1.])); z=-d; x=np.array([.75,-.65,0]); x=nz(x-(x@z)*z); return np.stack([x,np.cross(z,x),z],1)
+SERIOUS=dict(brow=-.30,worry=-.55,smile=-.35)

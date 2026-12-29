@@ -184,3 +184,5 @@ class Phone:
         s.e=bpy.data.objects.new('phone',None); COLL.objects.link(s.e); box((0,0,0),(.082,.010,.162),mat('#17162B'),fine=2,par=s.e); box((0,-.0062,0),(.072,.002,.148),mat('#2C3E7A',0,1.1),fine=3,par=s.e)
         box((0,-.0078,.010),(.046,.001,.026),mat('#FFFAF0',0,1.3),fine=3,par=s.e); box((0,-.0086,.010),(.040,.001,.020),mat('#17162B',0,.1),fine=3,par=s.e); box((-.0165,-.0094,.010),(.005,.001,.016),mat('#FF3B24',0,2.4),fine=3,par=s.e); box((.0255,-.0078,.010),(.005,.001,.012),mat('#FFFAF0',0,1.3),fine=3,par=s.e)
 '''
+
+WALLS=open(H2+'/walls.txt').read(); KIT3=open(H2+'/kit3.txt').read()
