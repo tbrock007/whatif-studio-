@@ -1,0 +1,132 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if the New Year's ball drop... was an NFL punt?",
+  "start": 0.2,
+  "end": 2.989,
+  "pauses": []
+ },
+ {
+  "id": "01_host",
+  "text": "Ten seconds to midnight, folks! Our punter is on top of the tower!",
+  "start": 3.239,
+  "end": 6.985,
+  "pauses": [
+   [
+    4.85,
+    5.21
+   ]
+  ]
+ },
+ {
+  "id": "01_punter",
+  "text": "Bro... nobody said it was this fucking high.",
+  "start": 7.235,
+  "end": 9.99,
+  "pauses": [
+   [
+    7.73,
+    7.95
+   ]
+  ]
+ },
+ {
+  "id": "02_count",
+  "text": "Three! Two! One!",
+  "start": 10.24,
+  "end": 12.779,
+  "pauses": [
+   [
+    10.88,
+    11.26
+   ],
+   [
+    11.87,
+    12.16
+   ]
+  ]
+ },
+ {
+  "id": "02_shank",
+  "text": "He shanks it. Straight sideways.",
+  "start": 13.029,
+  "end": 16.459,
+  "pauses": []
+ },
+ {
+  "id": "03_path",
+  "text": "It smokes a hot dog cart, bounces off a cab... and flies all the way into New Jersey.",
+  "start": 16.709,
+  "end": 23.26,
+  "pauses": [
+   [
+    19.89,
+    20.1
+   ],
+   [
+    21.94,
+    22.18
+   ]
+  ]
+ },
+ {
+  "id": "03_s",
+  "text": "IT'S IN FUCKING JERSEY!",
+  "start": 23.51,
+  "end": 25.835,
+  "pauses": []
+ },
+ {
+  "id": "04_host",
+  "text": "Folks... the ball has to drop for the year to start. It's not dropping.",
+  "start": 26.085,
+  "end": 30.599,
+  "pauses": [
+   [
+    26.55,
+    27.05
+   ],
+   [
+    28.92,
+    29.43
+   ]
+  ]
+ },
+ {
+  "id": "05_stuck",
+  "text": "So the clock never hits twenty twenty seven. It's twenty twenty six. Forever.",
+  "start": 30.849,
+  "end": 36.413,
+  "pauses": [
+   [
+    33.4,
+    33.92
+   ],
+   [
+    35.32,
+    35.71
+   ]
+  ]
+ },
+ {
+  "id": "06_punter",
+  "text": "My bad, y'all.",
+  "start": 36.663,
+  "end": 37.579,
+  "pauses": []
+ },
+ {
+  "id": "07_dad",
+  "text": "Meanwhile in New Jersey, a dad finds the ball, throws it in the trash, and yells happy new year.",
+  "start": 37.829,
+  "end": 44.097,
+  "pauses": []
+ },
+ {
+  "id": "08_end",
+  "text": "New Jersey is now one year ahead of everybody.",
+  "start": 44.347,
+  "end": 47.301,
+  "pauses": []
+ }
+]
