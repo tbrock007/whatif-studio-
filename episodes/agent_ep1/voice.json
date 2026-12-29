@@ -1,0 +1,41 @@
+{
+ "voice": "N2lVS1w4EtoT3dr4eOWO",
+ "sts": null,
+ "tempo": 1.05,
+ "stability": 0.5,
+ "speakers": {
+  "boss": {
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "sts": null,
+   "tempo": 1.05,
+   "stability": 0.5
+  },
+  "dave": {
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "sts": null,
+   "tempo": 1.08,
+   "stability": 0.0
+  },
+  "gary": {
+   "voice": "bIHbv24MWmeRgasZH58o",
+   "sts": null,
+   "tempo": 1.0,
+   "stability": 0.5
+  }
+ },
+ "tts_text": {
+  "d1": "[whispers] [scared] Boss. That's him. Deadliest man alive.",
+  "b1": "[smug] Relax. [chuckles] Gary's got him.",
+  "d2": "[screaming] HE KICKED GARY WITH A FUCKING BACKFLIP!",
+  "d3": "[panicked] He didn't even LOOK at them!",
+  "b2": "[nervous] Was that... a sneeze?",
+  "d4": "[shouting] It was a TACTICAL sneeze!",
+  "d5": "[wheezing] [panicked] He weaponized the fucking SLOTS!",
+  "b3": "[furious] [shouting] It's ONE GUY!",
+  "d6": "[crying] He's got a PRICE TAG on, boss! [sobbing] He's gonna RETURN the suit!",
+  "b4": "[smug] One sip... and he's dead.",
+  "b5": "[quietly] Oh... shit.",
+  "d7": "[whispers] [sad] That was my lunch.",
+  "g1": "[confused] Guys?"
+ }
+}
