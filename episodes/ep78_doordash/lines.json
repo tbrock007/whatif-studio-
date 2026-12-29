@@ -5,7 +5,8 @@
  ["03_marcus", "[hyped] Uber driver Marcus. Fourteen years. Five stars. Never missed a pickup."],
  ["04_dale", "[hyped] DoorDash driver Dale. On a stolen scooter. Nothing to lose."],
  ["05_route", "[yelling] Marcus takes the highway. Dale takes the fucking sidewalk."],
- ["06_chaos", "[panicked] Dale cuts through a wedding. Marcus drifts through a car wash at ninety."],
+ ["06a_wedding", "[panicked] Dale cuts through a wedding."],
+ ["06b_carwash", "[panicked] Marcus drifts through a car wash at ninety."],
  ["07_door", "[deadpan] Midnight. Fireworks. The door opens."],
  ["08_cancel", "[flat, defeated] Customer cancelled. Happy New Year, bitch."]
 ]
