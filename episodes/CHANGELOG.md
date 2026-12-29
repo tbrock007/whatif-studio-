@@ -10,6 +10,10 @@ The skill `lowpoly-whatif-episode` holds the rules. This file holds the history 
 - [ ] Follow shots on a kick should keep a person or the stands in frame, never empty sky
 - [ ] More body reactions in the background: teammates react to hits and punchlines, not only the lead
 
+## ep84 (ball drop punt, scrapped, made in another chat)
+- Broke: mic held wrong, the punter never touched the ball, the ball fell in slow motion and flew through buildings
+- Fix, now in the skill: real prop grips, real contact at full speed, nothing flies through geometry, check action beats as short clips and not only stills
+
 ## ep83_punt: "What if every punt put a drunk fan in the game?" (Dec 29 2026)
 - New: beer-cup counter, section 340 set with ramp and wall, punt kick, wall hurdle, props carried in hand
 - Broke: captions would have drifted up to half a second late (trimmed before aligning). Fix: trim last
