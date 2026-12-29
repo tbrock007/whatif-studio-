@@ -4,6 +4,8 @@ import cast; exec(compile(cast.load_rig(),'rig_ep1','exec')); exec(cast.PRE+cast
 lin_=lin                                                                # hex -> linear colour, before lin() becomes the sampler
 FPS=24; ez=lambda q:q*q*(3-2*q); wrap_all(); ZS,XS=.918,.84
 flat([(-9,-8,-.004),(9,-8,-.004),(9,9,-.004),(-9,9,-.004)],mat('#8C1B38'))
+for P in([(-17,17),(17,17)],[(17,17),(17,-17)],[(17,-17),(-17,-17)],[(-17,-17),(-17,17)]):                       # plain sky behind every corner
+    _b=flat([(*P[0],-3),(*P[1],-3),(*P[1],15),(*P[0],15)],mat('#4C93E4',0,1.0)); _b.visible_shadow=False
 for a,_ in AIR: a.matrix_world=Matrix.Translation((0,0,-30))
 # ---------------------------------------------------------------- the slot bank
 SX=CN.SX; CY=4.05; GOLD='#F2B437'; COLS=['#1F8A8C','#7A3FA0','#D8433B','#2F6FC0','#1E9A6B']
@@ -100,8 +102,9 @@ def agent(t):
         hands['L']=((.215,-.43,1.36+.012*math.sin(t*5.)),pin,(1.,.3,-.5))
     AG.pose(r,p,yaw=YA,wide=.10 if hold<.5 else .06,hands=hands,ground=True,tag=tagrot(t))
 # ---------------------------------------------------------------- six guards
-PURP=[('#5B3A86','#3C2560','#3E3A6B'),('#6A3F8E','#432863','#2F2B55'),('#50357C','#352056','#45407A')]; GX=[-1.55,-.62,.25,1.12,1.95,-2.35]; GD=[.0,.9,-.15,.75,.15,1.1]; FC=['C','D','B','E','A','D']
+PURP=[('#5B3A86','#3C2560','#3E3A6B'),('#6A3F8E','#432863','#2F2B55'),('#50357C','#352056','#45407A')]; GX=[-2.45,-1.25,-.15,.98,2.80,-3.80]; GD=[.0,1.2,-.1,1.35,.05,1.25]; FC=['C','D','B','E','A','D']
 RUN=[loop(MO.clip(n,a,b)) for n,a,b in(('09_01',10,140),('09_05',10,136),('16_45',10,130))]
+GS=[1.08,.84,1.0,1.17,.90,1.03]                                         # different sizes, tiny to huge
 GU=[Guy2(f,PURP[i%3]) for i,f in enumerate(FC)]; VG=3.5; ARR=1.05            # ARR: where the lead man meets the wave (y)
 FR=lambda t:float(CN.front(max(0,t-TB)))
 gy=lambda i,t:ARR-GD[i]+VG*(t-(TB+.70))
@@ -112,7 +115,7 @@ def run_pose(i,t,rot=0.):
     c=RUN[i%3]; r=cyc(c,t*VG/(c['_v']*XS)+i*.37); r['chest']=r['chest']@Rm(x=.10); r['head']=r['head']@Rm(x=-.12); P=np.array([.9,2.9,0]); return dict(r=r,pos=P+Rm(z=-rot)@(np.array([GX[i]+.06*math.sin(t*2+i),gy(i,t),r['pos'][2]*ZS])-P),yaw=Rm(z=math.pi-rot),wide=.12,ground=True)
 SP=[(1.5*math.pi,.9,3.9,-.5),(.5*math.pi,-.5,3.0,.25),(1.5*math.pi,-1.1,4.6,.3),(-.5*math.pi,.7,3.6,.5),(1.5*math.pi,.5,4.2,-.2),(.5*math.pi,1.2,3.4,-.45)]    # flip, twist, launch speed, side drift
 def mk(i):
-    th=HIT[i]; g=GU[i]; p1=run_pose(i,th); p0=run_pose(i,th-1/60); r0=p1['r']; Y0=p1['yaw']; A_,tw,vz,vx=SP[i]; x=p1['pos'].copy(); q0=Y0@r0['hips']; dt=1/240; X=[]; v=np.array([vx*1.6,.9,vz]); land=None; ts=np.arange(th,TB+3.35,dt)
+    th=HIT[i]; g=GU[i]; p1=run_pose(i,th); p0=run_pose(i,th-1/60); r0=p1['r']; Y0=p1['yaw']; A_,tw,vz,vx=SP[i]; tw*=.30; vx*=.12; x=p1['pos'].copy(); q0=Y0@r0['hips']; dt=1/240; X=[]; v=np.array([vx*1.6,.9,vz]); land=None; ts=np.arange(th,TB+3.35,dt)
     for t in ts:                                                          # flight, then riding the pile
         h=floor_h(x[0],x[1],t-TB)+.10
         if land is None and v[2]<0 and x[2]<h+.12: land=t
@@ -132,15 +135,18 @@ else:
     RG=[]
     for i in range(6): S,TLi=mk(i); RG.append(([S(t) for t in np.arange(HIT[i],TB+3.28,1/120)],TLi))
     pickle.dump(RG,open(_pk,'wb'))
+def size(g,p,k):
+    M=Matrix.Translation(p)@Matrix.Scale(k,4)@Matrix.Translation(-Vector(p))
+    for o,_,_ in g.O: o.matrix_world=M
 def guard(i,t,rot=0.):
     g=GU[i]
     if t<HIT[i]:
         p=run_pose(i,t,rot); vis=p['pos'][1]>-4.9 and p['pos'][0]>-5.9
         for o,_,_ in g.O: o.hide_render=not vis
-        if vis: g.pose(**p)
+        if vis: g.pose(**p); size(g,(p['pos'][0],p['pos'][1],0),GS[i])
         return
     for o,_,_ in g.O: o.hide_render=False
-    L=RG[i][0]; f=min((t-HIT[i])*120,len(L)-1.01); j=int(f); r=MO.at({k:np.stack([L[j][k],L[j+1][k]]) for k in L[0]},min(f-j,.998)); g.pose(r,r['pos'],yaw=np.eye(3))
+    L=RG[i][0]; f=min((t-HIT[i])*120,len(L)-1.01); j=int(f); r=MO.at({k:np.stack([L[j][k],L[j+1][k]]) for k in L[0]},min(f-j,.998)); g.pose(r,r['pos'],yaw=np.eye(3)); w_=float(sstep(t,HIT[i],HIT[i]+.25)); size(g,(r['pos'][0],r['pos'][1],r['pos'][2]*w_),GS[i])
 # ---------------------------------------------------------------- machine: reels, lamps, doors
 WIN=T2+.08+.62+.52
 def machine(t):
@@ -167,10 +173,10 @@ def c3(q,t): k=knob(L0); return mix(tuple(k+[.92,.02,.24]),tuple(k+[.70,.0,.15])
 def c4(q,t): return mix((2.45,3.12,1.42),(2.12,3.16,1.56),ez(q)),mix((.55,AY+.0,1.18),(.62,AY+.06,1.33),ez(q)),mix((21,),(23,),ez(q))[0],-.03
 def c5(q,t): s=ez(min(1,q/.55)); return mix((SX[2]+.42,2.10,1.12),(SX[2]+.02,2.62,1.44),s),mix((SX[2]+.30,3.6,1.10),(SX[2],3.63,1.44),s),mix((27,),(30,),s)[0]+5*ez(max(0,(q-.75)/.25)),.05*(1-s)
 def c6(q,t): return mix((.10,.35,.95),(.35,-1.15,1.75),ez(q)),mix((.62,3.2,1.25),(.55,2.9,1.02),ez(q)),20,-.05+.08*q
-def c7(q,t): return mix((3.55,-1.35,.85),(3.10,-2.75,1.35),ez(q)),mix((-.3,1.15,1.05),(-.35,-.35,1.00),ez(q)),20,.05
+def c7(q,t): return mix((4.75,-1.75,.95),(4.05,-3.15,1.50),ez(q)),mix((-.1,.95,1.10),(-.35,-.45,.95),ez(q)),22,.05
 def c8(q,t): return mix((-1.0,-3.7,.95),(-.45,-4.45,1.95),ez(q)),mix((-.2,.1,1.25),(-.1,-1.0,.62),ez(q)),20,-.06*(1-q)
 def c9(q,t): h=bx(t); return mix((h+1.20,AY+.36,1.62),(h+1.75,AY+.30,1.78),ez(q)),mix((h-.05,AY-.10,1.40),(h-.45,AY-.36,1.12),ez(q)),mix((26,),(21,),ez(q))[0],.03
-SH=[(1.45,TS-1.62,TS-.17,None,c1,0.),(1.05,TB-.92,TB+.13,None,c2,0.),(.80,TS-.24,TS+.50,[(0,1.),(.4,.8),(1,1.)],c3,None),(1.85,TS+.42,T2+.02,None,c4,2.5),(1.65,T2-.10,TB+.02,None,c5,None),(1.15,TB-.10,TB+.98,[(0,1.),(.2,1.),(.45,.55),(1,1.)],c6,None),(1.75,TB+.42,TB+1.62,[(0,1.),(.25,.45),(.65,.45),(1,1.2)],c7,0.),(.95,TB+1.15,TB+2.10,None,c8,0.),(2.35,TB+2.05,TB+4.40,None,c9,0.)]
+SH=[(1.10,TS-1.27,TS-.17,None,c1,0.),(1.05,TB-.92,TB+.13,None,c2,0.),(.80,TS-.24,TS+.50,[(0,1.),(.4,.8),(1,1.)],c3,None),(1.45,TS+.82,T2+.02,None,c4,2.5),(1.45,T2-.10,TB+.02,None,c5,None),(1.15,TB-.10,TB+.98,[(0,1.),(.2,1.),(.45,.55),(1,1.)],c6,None),(1.75,TB+.42,TB+1.62,[(0,1.),(.25,.45),(.65,.45),(1,1.2)],c7,0.),(.95,TB+1.15,TB+2.10,None,c8,0.),(2.15,TB+2.05,TB+4.20,None,c9,0.)]
 CUT=np.cumsum([0]+[s[0] for s in SH]); END=CUT[-1]; NF=int(round(END*FPS))
 def clock(ts):
     k=min(len(SH)-1,int(np.searchsorted(CUT,ts+1e-6)-1)); d,a,b,c=SH[k][:4]; q=np.clip((ts-CUT[k])/d,0,1)
@@ -193,6 +199,11 @@ def bvh(G,pred=lambda p:True):
     return BVHTree.FromPolygons(V_ or [(0,0,-99),(0,1,-99),(1,0,-99)],F_ or [(0,1,2)])
 if __name__=='__main__':
     m=sys.argv[1]; print('snag',round(TS,2),'tugs',round(T1,2),round(T2,2),'burst',round(TB,2),'hits',[round(h-TB,2) for h in HIT],'land',[round(r[1]-TB,2) for r in RG],'frames',NF,'end',END,flush=True)
+    if m=='clips':
+        A_=[o for o,_,_ in AG.O]
+        for q in range(0,NF,int(sys.argv[2])):
+            k,_,w=pose_all(q/FPS); G_=[bvh([o for o,_,_ in g.O]) for g in GU]; z=[(i,j,len(G_[i].overlap(G_[j]))) for i in range(6) for j in range(i)]; z=[x for x in z if x[2]]; a=bvh(A_); y=[(i,len(a.overlap(G_[i]))) for i in range(6)]; y=[x for x in y if x[1]]
+            if z or y: print('CLIP',q,'shot',k+1,'guards',z,'agent',y,flush=True)
     if m=='rough':
         import time; out=sys.argv[2]; os.makedirs(out,exist_ok=True); r=sc.render; r.engine='BLENDER_WORKBENCH'; r.resolution_x,r.resolution_y=540,960; r.image_settings.file_format='JPEG'; r.image_settings.quality=92; sc.view_settings.view_transform='Standard'
         sh=sc.display.shading; sh.light='STUDIO'; sh.color_type='MATERIAL'; sh.show_cavity=True; sh.show_shadows=True; sh.shadow_intensity=.3; sc.view_settings.exposure=.9; sc.display.render_aa='5'; t0=time.time()

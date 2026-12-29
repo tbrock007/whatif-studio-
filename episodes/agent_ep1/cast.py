@@ -35,7 +35,7 @@ def rag(g,pose0,pose1,yaw,t0,t1,trunk,floor,sweep=(0,0,0),dt=1/360,seed=0):
             sh=pc+Rc@(g.S*[sg,1,1]-[0,0,1.08]); hp=x+Rh@(Guy2.LEGS[s][0]-[0,0,.93]); p=P[s]; q=Q[s]
             if landed: th=nz(Rh@np.array([sg*.32,-.22-.18*sg*math.sin(ph),-1.])); sn=nz(Rh@np.array([sg*.1,.35+.3*sg*math.cos(ph),-1.])); kt=(80,70); dm=7.
             else: lo=float(sstep(t-t0,.05,.3)); th=nz(Rh@np.array([sg*.5,(-.45+.55*sg*math.sin((t-t0)*15+ph))*lo,-1.])); sn=nz(Rh@np.array([sg*.15,.6-.5*sg*math.sin((t-t0)*15+ph+1),-1.])); kt=(45,28); dm=1.6
-            tg=dict(kn=hp+th*.401,el=sh+nz(Rc@np.array([sg*(1.4 if not landed else 1.),-.15,(.5+.4*math.sin(t*13+sg+ph)) if not landed else .25+.3*sg*math.cos(ph)]))*.29); tg['an']=p['kn']+sn*.4415; tg['wr']=p['el']+nz(Rc@np.array([sg*.8,-.35,.9] if not landed else [sg*.6,-.5,.5]))*.29; tg['toe']=p['an']+nz(Rh@np.array([sg*.1,-1.,-.35]))*.23
+            tg=dict(kn=hp+th*.401,el=sh+nz(Rc@np.array([sg*(1.05 if not landed else .5),-.15,(.5+.4*math.sin(t*13+sg+ph)) if not landed else .25+.3*sg*math.cos(ph)]))*.29); tg['an']=p['kn']+sn*.4415; tg['wr']=p['el']+nz(Rc@np.array([sg*.8,-.35,.9] if not landed else [sg*.25,-.5,.6]))*.29; tg['toe']=p['an']+nz(Rh@np.array([sg*.1,-1.,-.35]))*.23
             for k in p:
                 a=(tg[k]-p[k])*(kt[0] if k in('kn','el') else kt[1] if k!='toe' else 120)*(1. if not landed else 2.)+np.array([0,0,-9.8*(.5 if landed else .7)]); v=(p[k]-q[k])/dt; n=p[k]+(v*(1-dm*dt)+a*dt)*dt; q[k]=p[k]; p[k]=n; p[k][2]=max(p[k][2],floor(p[k][0],p[k][1],t)*(.75 if landed else 0)+(.10 if k in('kn','el') else .07))
             for _ in range(5):
