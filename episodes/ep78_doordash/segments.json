@@ -1,0 +1,8 @@
+[
+ {"clip":"c1","line":"00_cold","in":0},
+ {"clip":"c1","line":"01_earlier","in":0,"out":4,"reverse":true},
+ {"clip":"c2","line":"02_order","in":0,"out":10},
+ {"clip":"c3","line":"05_route","in":0,"out":10},
+ {"clip":"c4","line":"06b_carwash","in":0,"out":10},
+ {"clip":"c1","line":"08_cancel","in":4,"out":7.6}
+]
