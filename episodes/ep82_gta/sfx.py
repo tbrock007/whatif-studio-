@@ -151,9 +151,9 @@ while tb < DUR - 0.6:
 crowd(0, DUR, 0.022)
 
 
-def starup(t0, n):
+def starup(t0, n, g=1.0):
     for j, f in enumerate((660, 990)):
-        tone(t0 + j * 0.07, f * 2 ** (n / 12), 0.16, 0.05, "sin"); tone(t0 + j * 0.07, 2 * f * 2 ** (n / 12), 0.1, 0.012, "sq")
+        tone(t0 + j * 0.07, f * 2 ** (n / 12), 0.16, 0.05 * g, "sin"); tone(t0 + j * 0.07, 2 * f * 2 ** (n / 12), 0.1, 0.012 * g, "sq")
 
 
 def siren(t0, dur, gain, a=0.05, r=0.25):
@@ -178,7 +178,7 @@ for j in range(5):
     starup(W("00_hook", "five") + 0.09 * j, j * 2)
 tone(W("00_hook", "big"), 48, 1.0, 0.08)
 for j, t0 in enumerate((W("01_ref", "one"), W("02_ref", "two"), MK["three"], W("03_ref", "four"), W("05_qb", "five"))):
-    starup(t0, j * 2)
+    starup(t0 + (0.3 if j == 4 else 0), j * 2, 0.6 if j == 4 else 1.0)
 whistle(T("01_pick") + 0.05, 0.05)
 at(MK["rel"], whoosh(0.5, 400, 2500), 0.22); at(MK["cat"], thump(120, 0.07), 0.6); crowd(MK["cat"], 1.3, 0.08)
 for w in MK["whips"]:
@@ -191,10 +191,10 @@ motor(MK["hit"] + 0.3, T("03_ref") - MK["hit"] - 0.3, 70, 0.035)
 motor(T("03_ref"), T("04_qb") - T("03_ref") - 0.1, 78, 0.03, 0.6, 0.5)
 motor(T("04_qb") - 0.12, MK["bonk"] - T("04_qb") + 0.12, 88, 0.04, 0.05, 0.05)
 noise(MK["bonk"] - 0.2, 0.25, 1800, 3800, 0.05, 0.02)
-stomp(MK["bonk"], 0.95); at(MK["bonk"] + 0.62, thump(70, 0.1), 0.55); crowd(MK["bonk"], 1.6, 0.09)
+stomp(MK["bonk"], 0.95); at(MK["bonk"] + 0.62, thump(70, 0.1), 0.55); crowd(MK["bonk"], 1.3, 0.07)
 for j in range(9):
     noise(MK["bonk"] + 0.1 + j * 0.09, 0.06, 2500, 9000, 0.03, 0.002, 0.02)
-siren(T("05_qb") + 0.5, T("05_big") - T("05_qb") - 0.5, 0.012, 0.6, 0.1)
+siren(T("05_qb") + 0.7, T("05_big") - T("05_qb") - 0.7, 0.003, 0.6, 0.1)     # barely there: the whispered "that's five" has to land
 noise(MK["burst"], 0.5, 1500, 9000, 0.22, 0.002, 0.14); stomp(MK["burst"], 0.8); crowd(MK["burst"], 1.8, 0.08)
 siren(MK["burst"], T("06_nar") - MK["burst"] - 0.12, 0.03); motor(MK["burst"], T("06_nar") - MK["burst"] - 0.12, 80, 0.045, 0.02, 0.1)
 noise(MK["poof"] - 0.35, 0.3, 2000, 8000, 0.05, 0.02, 0.1); pop_(MK["poof"], 0.35); at(MK["poof"] - 0.05, whoosh(0.3, 700, 5000), 0.2)
