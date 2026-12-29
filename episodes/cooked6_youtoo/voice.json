@@ -1,0 +1,155 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "w1_a",
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "text": "[cheerful] Enjoy your meal!",
+   "stability": 0.0
+  },
+  {
+   "name": "w1_b",
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "text": "[cheerful] Enjoy your meal!",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[cheerful] You too!",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[cheerful] You too!",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[cheerful] You too!",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So the waiter sat down.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So the waiter sat down.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So the waiter sat down.",
+   "stability": 0.0
+  },
+  {
+   "name": "w2_a",
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "text": "[moaning] Oh my God. [chewing] This is so fucking good.",
+   "stability": 0.0
+  },
+  {
+   "name": "w2_b",
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "text": "[moaning] Oh my God. [chewing] This is so fucking good.",
+   "stability": 0.0
+  },
+  {
+   "name": "w2_c",
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "text": "[moaning] Oh my God. [chewing] This is so fucking good.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] Kevin was too polite to say anything. [pause] The guy took his car. [pause] His house. [pause] His wife.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] Kevin was too polite to say anything. [pause] The guy took his car. [pause] His house. [pause] His wife.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] Kevin was too polite to say anything. [pause] The guy took his car. [pause] His house. [pause] His wife.",
+   "stability": 0.0
+  },
+  {
+   "name": "k2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[whispers] [nervous] Sorry... [pause] should I come back later?",
+   "stability": 0.0
+  },
+  {
+   "name": "k2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[whispers] [nervous] Sorry... [pause] should I come back later?",
+   "stability": 0.0
+  },
+  {
+   "name": "k2_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[whispers] [nervous] Sorry... [pause] should I come back later?",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] That was six years ago. [pause] Kevin works there now.",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] That was six years ago. [pause] Kevin works there now.",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] That was six years ago. [pause] Kevin works there now.",
+   "stability": 0.0
+  },
+  {
+   "name": "w3_a",
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "text": "[smug] Have a good shift!",
+   "stability": 0.0
+  },
+  {
+   "name": "w3_b",
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "text": "[smug] Have a good shift!",
+   "stability": 0.0
+  },
+  {
+   "name": "k3_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[cheerful] You too! [pause] [screaming] FUCK!",
+   "stability": 0.0
+  },
+  {
+   "name": "k3_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[cheerful] You too! [pause] [screaming] FUCK!",
+   "stability": 0.0
+  },
+  {
+   "name": "k3_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[cheerful] You too! [pause] [screaming] FUCK!",
+   "stability": 0.0
+  }
+ ]
+}

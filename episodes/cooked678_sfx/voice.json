@@ -1,0 +1,34 @@
+{
+ "sfx": [
+  {
+   "name": "diner",
+   "secs": 5,
+   "prompt": "busy cozy restaurant ambience, dishes and chatter"
+  },
+  {
+   "name": "bed",
+   "secs": 3,
+   "prompt": "old bed springs squeaking rhythmically fast, comedy"
+  },
+  {
+   "name": "punch",
+   "secs": 1.2,
+   "prompt": "huge cartoon knockout punch impact"
+  },
+  {
+   "name": "alert",
+   "secs": 3,
+   "prompt": "phone emergency alert alarm blaring loud buzzing tone"
+  },
+  {
+   "name": "news",
+   "secs": 3,
+   "prompt": "dramatic breaking news intro sting"
+  },
+  {
+   "name": "thunder",
+   "secs": 3,
+   "prompt": "ominous thunder crack and low rumble"
+  }
+ ]
+}

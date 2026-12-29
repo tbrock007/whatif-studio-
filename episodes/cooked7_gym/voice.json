@@ -1,0 +1,137 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin tried to cancel his gym.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin tried to cancel his gym.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin tried to cancel his gym.",
+   "stability": 0.0
+  },
+  {
+   "name": "b1_a",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[cheerful] Easy, bro! Thirty days' notice. [pause] And you gotta fight me.",
+   "stability": 0.0
+  },
+  {
+   "name": "b1_b",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[cheerful] Easy, bro! Thirty days' notice. [pause] And you gotta fight me.",
+   "stability": 0.0
+  },
+  {
+   "name": "b1_c",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[cheerful] Easy, bro! Thirty days' notice. [pause] And you gotta fight me.",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[nervous] I gotta what?",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[nervous] I gotta what?",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Chad killed him.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Chad killed him.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Chad killed him.",
+   "stability": 0.0
+  },
+  {
+   "name": "r1_a",
+   "voice": "zfWx5IjUaWGWTId9hv9t",
+   "text": "[ominous] Kevin. [pause] It is time.",
+   "stability": 0.0
+  },
+  {
+   "name": "r1_b",
+   "voice": "zfWx5IjUaWGWTId9hv9t",
+   "text": "[ominous] Kevin. [pause] It is time.",
+   "stability": 0.0
+  },
+  {
+   "name": "b2_a",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[smug] Whoa, bro. [pause] He's got eleven months left.",
+   "stability": 0.0
+  },
+  {
+   "name": "b2_b",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[smug] Whoa, bro. [pause] He's got eleven months left.",
+   "stability": 0.0
+  },
+  {
+   "name": "b2_c",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[smug] Whoa, bro. [pause] He's got eleven months left.",
+   "stability": 0.0
+  },
+  {
+   "name": "r2_a",
+   "voice": "zfWx5IjUaWGWTId9hv9t",
+   "text": "[defeated] [sighs] ...Fuck.",
+   "stability": 0.0
+  },
+  {
+   "name": "r2_b",
+   "voice": "zfWx5IjUaWGWTId9hv9t",
+   "text": "[defeated] [sighs] ...Fuck.",
+   "stability": 0.0
+  },
+  {
+   "name": "r2_c",
+   "voice": "zfWx5IjUaWGWTId9hv9t",
+   "text": "[defeated] [sighs] ...Fuck.",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] So Kevin can't die now. [sighs] It's forty bucks a month.",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] So Kevin can't die now. [sighs] It's forty bucks a month.",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] So Kevin can't die now. [sighs] It's forty bucks a month.",
+   "stability": 0.0
+  }
+ ]
+}
