@@ -1,0 +1,293 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "a_c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin said, new year... new me.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin said, new year... new me.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[serious] At midnight, the new one showed up.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[serious] At midnight, the new one showed up.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_n1_a",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[screaming] GET THE FUCK OUT OF MY HOUSE!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_n1_b",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[screaming] GET THE FUCK OUT OF MY HOUSE!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c3_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] He took his job. [pause] He took his bed. [pause] His mom liked him better.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c3_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] He took his job. [pause] He took his bed. [pause] His mom liked him better.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_m1_a",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[crying] [happy] FINALLY! [sobbing] A son!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_m1_b",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[crying] [happy] FINALLY! [sobbing] A son!",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c4_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] By January fourth...",
+   "stability": 0.0
+  },
+  {
+   "name": "a_c4_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] By January fourth...",
+   "stability": 0.0
+  },
+  {
+   "name": "a_n2_a",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[sobbing] I fucking hate running. [sniffles] Next year... new me.",
+   "stability": 0.0
+  },
+  {
+   "name": "a_n2_b",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[sobbing] I fucking hate running. [sniffles] Next year... new me.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin said he was five minutes away. [pause] He was in the shower.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin said he was five minutes away. [pause] He was in the shower.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_g1_a",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[annoyed] Where the hell are you?",
+   "stability": 0.0
+  },
+  {
+   "name": "b_g1_b",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[annoyed] Where the hell are you?",
+   "stability": 0.0
+  },
+  {
+   "name": "b_k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[panicked] Turning onto your street!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[panicked] Turning onto your street!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_n1_a",
+   "voice": "XrExE9yKIg1WjnnlVkGX",
+   "text": "[shocked] [shouting] He's naked, he's wet, [screaming] and he's making GREAT time!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_n1_b",
+   "voice": "XrExE9yKIg1WjnnlVkGX",
+   "text": "[shocked] [shouting] He's naked, he's wet, [screaming] and he's making GREAT time!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_k2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[wheezing] Sorry... [pause] traffic.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_k2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[wheezing] Sorry... [pause] traffic.",
+   "stability": 0.0
+  },
+  {
+   "name": "b_g2_a",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[cheerful] [casual] Five minutes away!",
+   "stability": 0.0
+  },
+  {
+   "name": "b_g2_b",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[cheerful] [casual] Five minutes away!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin said one thing near his phone.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin said one thing near his phone.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[muttering] Man, my ass itches.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[muttering] Man, my ass itches.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_p1_a",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "text": "[cheerful] Ass cream! Forty percent off!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_p1_b",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "text": "[cheerful] Ass cream! Forty percent off!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[nervous] Were you listening?",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[nervous] Were you listening?",
+   "stability": 0.0
+  },
+  {
+   "name": "c_p2_a",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "text": "[flatly] No.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_p2_b",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "text": "[flatly] No.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_t1_a",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[screaming] KEVIN! [shouting] HOW'S THE ASS?!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_t1_b",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[screaming] KEVIN! [shouting] HOW'S THE ASS?!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k3_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] STOP!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k3_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] STOP!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_n1_a",
+   "voice": "XrExE9yKIg1WjnnlVkGX",
+   "text": "[shouting] We're LIVE over Kevin's ass! [pause] Day three!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_n1_b",
+   "voice": "XrExE9yKIg1WjnnlVkGX",
+   "text": "[shouting] We're LIVE over Kevin's ass! [pause] Day three!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_s1_a",
+   "voice": "OTMqA7lryJHXgAnPIQYt",
+   "text": "[screaming] I GOT YOUR CREAM, KEVIN!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_s1_b",
+   "voice": "OTMqA7lryJHXgAnPIQYt",
+   "text": "[screaming] I GOT YOUR CREAM, KEVIN!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k4_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] IT DOESN'T EVEN ITCH ANYMORE!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_k4_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] IT DOESN'T EVEN ITCH ANYMORE!",
+   "stability": 0.0
+  },
+  {
+   "name": "c_p3_a",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "text": "[whispers] We know. [pause] We checked.",
+   "stability": 0.0
+  },
+  {
+   "name": "c_p3_b",
+   "voice": "EXAVITQu4vr4xnSDxMaL",
+   "text": "[whispers] We know. [pause] We checked.",
+   "stability": 0.0
+  }
+ ]
+}
