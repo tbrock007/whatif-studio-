@@ -2,22 +2,26 @@
  "audition_text": "[screaming] KICKOFF! OHHH, HE BIT HIM! He bit the returner! [laughing] And the kicker! A buck sixty! That's not a meal, that's a MOZZARELLA STICK! [screaming] GET THE FUCKING FORKS! [whispers] Folks... I had the kicker.",
  "audition": [
   {
-   "name": "new",
-   "design": "An unhinged, joyful American basketball and football play-by-play announcer in his 40s, losing his mind in the booth. Bright, slightly raspy tenor-baritone with huge pitch swings. Rapid-fire delivery that explodes into cracking screams, whoops and hollers, then snaps into quick playful asides. Live TV broadcast headset sound, pure chaos and delight."
-  },
-  {
-   "name": "house_v4",
-   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "name": "booth_v4_a",
+   "preview": {
+    "name": "Clank Booth Announcer",
+    "desc": "An unhinged, joyful American basketball and football play-by-play announcer in his 40s, losing his mind in the booth. Bright, slightly raspy tenor-baritone with huge pitch swings. Rapid-fire delivery that explodes into cracking screams, whoops and hollers, then snaps into quick playful asides. Live TV broadcast headset sound, pure chaos and delight.",
+    "id": "YJnRBJsyojJNplgFzA7h"
+   },
    "stability": 0.0,
    "tempo": 1.08,
    "model": "eleven_v4"
   },
   {
-   "name": "john_v4",
-   "voice": "lXyLz3Gu0YqdG8RfvIyZ",
+   "name": "booth_v3",
+   "preview": {
+    "name": "Clank Booth Announcer",
+    "desc": "An unhinged, joyful American basketball and football play-by-play announcer in his 40s, losing his mind in the booth. Bright, slightly raspy tenor-baritone with huge pitch swings. Rapid-fire delivery that explodes into cracking screams, whoops and hollers, then snaps into quick playful asides. Live TV broadcast headset sound, pure chaos and delight.",
+    "id": "YJnRBJsyojJNplgFzA7h"
+   },
    "stability": 0.0,
    "tempo": 1.08,
-   "model": "eleven_v4"
+   "model": "eleven_v3"
   }
  ]
 }

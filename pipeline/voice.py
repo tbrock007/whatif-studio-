@@ -50,6 +50,17 @@ if CFG.get("audition"):                       # short samples to pick a voice by
                     af_ = a_.get("eq") or "anull"
                     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw_, "-af", af_, f"{EP}/audition/{a_['name']}_{k_}.mp3"], check=True)
             continue
+        if a_.get("preview"):                    # a designed preview only acts out [tags] once saved: save it (once, by name) and use its id
+            pv_ = a_["preview"]
+            vs = requests.get("https://api.elevenlabs.io/v1/voices", headers=H, timeout=30).json().get("voices", [])
+            a_["voice"] = next((v["voice_id"] for v in vs if v["name"] == pv_["name"]), None)
+            if not a_["voice"]:
+                rr = requests.post("https://api.elevenlabs.io/v1/text-to-voice", headers=H, timeout=120,
+                                   json={"voice_name": pv_["name"], "voice_description": pv_["desc"], "generated_voice_id": pv_["id"]})
+                print("saved preview", rr.status_code, rr.text[:200] if not rr.ok else rr.json()["voice_id"], flush=True)
+                if not rr.ok:
+                    continue
+                a_["voice"] = rr.json()["voice_id"]
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{a_['voice']}?output_format=mp3_44100_128", headers=H,
                           json={"text": a_.get("text", CFG["audition_text"]), "model_id": a_.get("model", "eleven_v3"), **({} if a_.get("stability", 0.0) is None else {"voice_settings": {"stability": a_.get("stability", 0.0)}})}, timeout=180)
         print("audition", a_["name"], r.status_code, r.text[:200] if not r.ok else "", flush=True)
