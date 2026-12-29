@@ -1,0 +1,125 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin bought a water. [ominous] Then he hit... no tip.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin bought a water. [ominous] Then he hit... no tip.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin bought a water. [ominous] Then he hit... no tip.",
+   "stability": 0.0
+  },
+  {
+   "name": "l1_a",
+   "voice": "FGY2WhTYpPnrIDTdsKH5",
+   "text": "[whispers] [horrified] What the FUCK did you just do?",
+   "stability": 0.0
+  },
+  {
+   "name": "l1_b",
+   "voice": "FGY2WhTYpPnrIDTdsKH5",
+   "text": "[whispers] [horrified] What the FUCK did you just do?",
+   "stability": 0.0
+  },
+  {
+   "name": "l1_c",
+   "voice": "FGY2WhTYpPnrIDTdsKH5",
+   "text": "[whispers] [horrified] What the FUCK did you just do?",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] They locked the doors. [pause] A baby called him a bitch.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] They locked the doors. [pause] A baby called him a bitch.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] They locked the doors. [pause] A baby called him a bitch.",
+   "stability": 0.0
+  },
+  {
+   "name": "h1_a",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[screaming] STEP AWAY FROM THE TABLET!",
+   "stability": 0.0
+  },
+  {
+   "name": "h1_b",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[screaming] STEP AWAY FROM THE TABLET!",
+   "stability": 0.0
+  },
+  {
+   "name": "h1_c",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[screaming] STEP AWAY FROM THE TABLET!",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] They shot him forty times. [sighs] A priest came for his last words.",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] They shot him forty times. [sighs] A priest came for his last words.",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[weak] [coughs] Tell my mom...",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[weak] [coughs] Tell my mom...",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[weak] [coughs] Tell my mom...",
+   "stability": 0.0
+  },
+  {
+   "name": "p1_a",
+   "voice": "WdZjiN0nNcik2LBjOHiv",
+   "text": "[gently] Hang on, son. [pause] It's just gonna ask you a question.",
+   "stability": 0.0
+  },
+  {
+   "name": "p1_b",
+   "voice": "WdZjiN0nNcik2LBjOHiv",
+   "text": "[gently] Hang on, son. [pause] It's just gonna ask you a question.",
+   "stability": 0.0
+  },
+  {
+   "name": "p1_c",
+   "voice": "WdZjiN0nNcik2LBjOHiv",
+   "text": "[gently] Hang on, son. [pause] It's just gonna ask you a question.",
+   "stability": 0.0
+  }
+ ]
+}

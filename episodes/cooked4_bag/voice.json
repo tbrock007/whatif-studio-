@@ -1,0 +1,149 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin's suitcase started vibrating.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin's suitcase started vibrating.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Kevin's suitcase started vibrating.",
+   "stability": 0.0
+  },
+  {
+   "name": "t1_a",
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "text": "[serious] Sir. [pause] What's in the bag?",
+   "stability": 0.0
+  },
+  {
+   "name": "t1_b",
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "text": "[serious] Sir. [pause] What's in the bag?",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[whispers] Kevin knew what was in the bag.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[whispers] Kevin knew what was in the bag.",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[nervous] [gulps] ...It's a bomb.",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[nervous] [gulps] ...It's a bomb.",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[nervous] [gulps] ...It's a bomb.",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] They evacuated the airport. Nine hundred people.",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] They evacuated the airport. Nine hundred people.",
+   "stability": 0.0
+  },
+  {
+   "name": "h1_a",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[shouting] [panicked] IT'S GOT SPEEDS!",
+   "stability": 0.0
+  },
+  {
+   "name": "h1_b",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[shouting] [panicked] IT'S GOT SPEEDS!",
+   "stability": 0.0
+  },
+  {
+   "name": "h1_c",
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "text": "[shouting] [panicked] IT'S GOT SPEEDS!",
+   "stability": 0.0
+  },
+  {
+   "name": "k2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[crying] [screaming] JUST BLOW IT UP!",
+   "stability": 0.0
+  },
+  {
+   "name": "k2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[crying] [screaming] JUST BLOW IT UP!",
+   "stability": 0.0
+  },
+  {
+   "name": "k2_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[crying] [screaming] JUST BLOW IT UP!",
+   "stability": 0.0
+  },
+  {
+   "name": "c4_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] He got twenty years. [sighs] Never said a fucking word.",
+   "stability": 0.0
+  },
+  {
+   "name": "c4_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] He got twenty years. [sighs] Never said a fucking word.",
+   "stability": 0.0
+  },
+  {
+   "name": "c4_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] He got twenty years. [sighs] Never said a fucking word.",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_a",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[sweetly] Kevin, honey? [pause] You grabbed MY bag.",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_b",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[sweetly] Kevin, honey? [pause] You grabbed MY bag.",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_c",
+   "voice": "7NsaqHdLuKNFvEfjpUno",
+   "text": "[sweetly] Kevin, honey? [pause] You grabbed MY bag.",
+   "stability": 0.0
+  }
+ ]
+}

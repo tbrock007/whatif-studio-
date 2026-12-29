@@ -1,0 +1,44 @@
+{
+ "sfx": [
+  {
+   "name": "fire",
+   "secs": 5,
+   "prompt": "a person on fire, roaring crackling flames close up, cartoon"
+  },
+  {
+   "name": "siren",
+   "secs": 6,
+   "prompt": "ambulance siren wailing while driving fast, chase"
+  },
+  {
+   "name": "exting",
+   "secs": 2,
+   "prompt": "fire extinguisher blast, long powerful spray of gas"
+  },
+  {
+   "name": "buzz",
+   "secs": 4,
+   "prompt": "small electric motor vibrating loudly inside a hard plastic suitcase rattling on a metal table"
+  },
+  {
+   "name": "panic",
+   "secs": 5,
+   "prompt": "huge crowd screaming and running in panic in an airport"
+  },
+  {
+   "name": "boom",
+   "secs": 4,
+   "prompt": "massive cartoon explosion with debris raining down"
+  },
+  {
+   "name": "guns",
+   "secs": 4,
+   "prompt": "absurd overkill barrage of dozens of machine guns firing at once then stopping"
+  },
+  {
+   "name": "error",
+   "secs": 1.5,
+   "prompt": "harsh loud error buzzer, wrong answer, ominous"
+  }
+ ]
+}

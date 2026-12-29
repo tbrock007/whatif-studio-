@@ -1,0 +1,167 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Gary was on fire.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Gary was on fire.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] Gary was on fire.",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[panicked] [shouting] I'm calling an ambulance!",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[panicked] [shouting] I'm calling an ambulance!",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_a",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[screaming] DON'T YOU FUCKING DARE! [furious] You know what those COST?!",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_b",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[screaming] DON'T YOU FUCKING DARE! [furious] You know what those COST?!",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_c",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[screaming] DON'T YOU FUCKING DARE! [furious] You know what those COST?!",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So he ran from it. [sighs] On fire. [pause] For six miles.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So he ran from it. [sighs] On fire. [pause] For six miles.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So he ran from it. [sighs] On fire. [pause] For six miles.",
+   "stability": 0.0
+  },
+  {
+   "name": "g2_a",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[screaming] I'LL WALK IT OFF!",
+   "stability": 0.0
+  },
+  {
+   "name": "g2_b",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[screaming] I'LL WALK IT OFF!",
+   "stability": 0.0
+  },
+  {
+   "name": "g2_c",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[screaming] I'LL WALK IT OFF!",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] He took an Uber.",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[tired] He took an Uber.",
+   "stability": 0.0
+  },
+  {
+   "name": "d1_a",
+   "voice": "bIHbv24MWmeRgasZH58o",
+   "text": "[annoyed] Bro. [pause] The seats.",
+   "stability": 0.0
+  },
+  {
+   "name": "d1_b",
+   "voice": "bIHbv24MWmeRgasZH58o",
+   "text": "[annoyed] Bro. [pause] The seats.",
+   "stability": 0.0
+  },
+  {
+   "name": "d1_c",
+   "voice": "bIHbv24MWmeRgasZH58o",
+   "text": "[annoyed] Bro. [pause] The seats.",
+   "stability": 0.0
+  },
+  {
+   "name": "c4_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[relieved] The hospital put him out. [warmly] Saved his life.",
+   "stability": 0.0
+  },
+  {
+   "name": "c4_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[relieved] The hospital put him out. [warmly] Saved his life.",
+   "stability": 0.0
+  },
+  {
+   "name": "r1_a",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[cheerful] Oh! [pause] He's out of network.",
+   "stability": 0.0
+  },
+  {
+   "name": "r1_b",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[cheerful] Oh! [pause] He's out of network.",
+   "stability": 0.0
+  },
+  {
+   "name": "r1_c",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[cheerful] Oh! [pause] He's out of network.",
+   "stability": 0.0
+  },
+  {
+   "name": "c5_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So they lit him back up.",
+   "stability": 0.0
+  },
+  {
+   "name": "c5_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So they lit him back up.",
+   "stability": 0.0
+  },
+  {
+   "name": "c5_c",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] So they lit him back up.",
+   "stability": 0.0
+  }
+ ]
+}
