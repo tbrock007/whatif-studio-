@@ -58,6 +58,8 @@ Then load the `video-ear-check` skill: transcript vs script, LUFS -14..-15, peak
 | Wan 2.2 local (ComfyUI Desktop, ROCm on Windows, RX 7900 XT) | ~$0 | ON HOLD 12/28: driver OK (32.0.32031) but C: only 59GB free and stream VODs record there. Revisit only with an external SSD. Never touch the gaming driver |
 | Blender low-poly (episodes/, GitHub Actions) | $0 | custom scene work |
 
+**ElevenLabs route (12/28):** creative_generate_video with model minimax-h3, resolution 768p (default is 2K and costs 2x), 9:16, 10 s = 1,818 credits each with the MCP promo. Download hosts (elevenlabsusercontent.com, storage.googleapis.com, videogen.vidiq.com) are blocked from the cloud shell unless Brock allows them in claude.ai Settings > Capabilities.
+
 **Default route (12/28):** vidIQ MiniMax H3 for shots where the character must hold on screen, Kling 480p drafts for cheap filler.
 
 ## 7. Accounts
