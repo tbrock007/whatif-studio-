@@ -24,11 +24,13 @@ for k in range(3): put(step,o+.12+k*.52,.42)
 for k in(0,1): put(coin([1800,2100][k],.06),o+z['tick']+k*.16,.10)
 trem(o+z['cut'][1],o+z['sneeze'],[466.,493.9,698.5],.12)
 for i in range(9): put(rate(step,1.2+.1*(i%3)),o+z['cut'][1]+.35+i*.095,.24+.02*i,.6*(-1)**i)
-sn=lx('sneeze_c'); put(sn,o+z['sneeze']+.05-abs(sn).argmax()/SR,1.05); put(cr[:int(.25*SR)],o+z['sneeze']+.02,.16); put(rate(wh,.8),o+z['hit']-.32,.6,-.3); put(lx('punch'),o+z['hit']-.01,1.05,.2); put(hit,o+z['hit'],.6,.2); put(rate(wh,.62),o+z['hit']+.25,.35,.4)
+; put(rate(wh,.8),o+z['hit']-.32,.6,-.3); put(lx('punch'),o+z['hit']-.01,1.05,.2); put(hit,o+z['hit'],.6,.2); put(rate(wh,.62),o+z['hit']+.25,.35,.4)
 put(rate(wh,.9),o+z['cut'][3],.35,.4); put(rate(wd,.7),o+z['land2'],.95,.3); put(rate(wd,.9),o+z['land2']+.16,.4,.4)
 put(rate(wh,1.1),o+z['bonk']-.22,.4); put(rate(wd,1.7),o+z['bonk'],.9); put(hit,o+z['bonk']+.01,.65); put(coin(1244,.5),o+z['bonk']+.02,.12); put(rate(wh,.7),o+z['bonk']+.12,.4,-.4); put(rate(wd,.65),o+z['land1'],.95,-.4)
 put(cloth,o+z['wipe']-.35,.4,fo=.1); put(cloth,o+z['wipe'],.3,fo=.1); strut(o+z['cut'][5]+.25,o+LEN[1]-.05,.9)
 for t in z['walk']: put(step,o+t,.5)
+e=np.ones(N); i0,i1=int((o+z['sneeze']-1.0)*SR),int((o+z['hit']-.03)*SR); e[i0:i1]=.16; r_=int(.12*SR); e[i0-r_:i0]=np.linspace(1,.16,r_); mix*=e[:,None]
+sn=lx('sneeze_c'); put(sn,max(0,o+z['sneeze']+.05-abs(sn).argmax()/SR),1.35)
 # ---- martini
 o=T0[3]; z=tm['martini']
 for t in z['steps']: put(step,o+t,.42)
