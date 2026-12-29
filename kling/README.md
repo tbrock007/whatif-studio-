@@ -55,8 +55,10 @@ Then load the `video-ear-check` skill: transcript vs script, LUFS -14..-15, peak
 | Kling app 480p draft | $0.70 | best value; Pro $25.99 = 3000 credits |
 | vidIQ MiniMax H3 768p | $1.00-1.15 | 60 credits / 10 s; free 150/mo. WON the 12/28 head-to-head: held the character and action for all 10 s where Kling cut away. Slightly more anime than painted |
 | fal.ai API | $1.40-3.10 | automatable by code |
-| Wan 2.2 local (ComfyUI Desktop, ROCm on Windows, RX 7900 XT) | ~$0 | slow, batch overnight; to test |
+| Wan 2.2 local (ComfyUI Desktop, ROCm on Windows, RX 7900 XT) | ~$0 | ON HOLD 12/28: driver OK (32.0.32031) but C: only 59GB free and stream VODs record there. Revisit only with an external SSD. Never touch the gaming driver |
 | Blender low-poly (episodes/, GitHub Actions) | $0 | custom scene work |
+
+**Default route (12/28):** vidIQ MiniMax H3 for shots where the character must hold on screen, Kling 480p drafts for cheap filler.
 
 ## 7. Accounts
 Deep Fried Cinema (TikTok/Reels/Shorts). Bio: "sports, but deep fried. you vote, we cook." Post to all three with the clean file.
