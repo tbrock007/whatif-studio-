@@ -1,0 +1,80 @@
+[
+ [
+  "00_hook",
+  "[excited] What if an NFL game ran on GTA rules? Every fuck-up gets you a star. [whispers] Five stars... they send the big ref."
+ ],
+ [
+  "01_pick",
+  "[hyped] First drive. [gasps] The quarterback throws it straight to the wrong fucking team."
+ ],
+ [
+  "01_ref",
+  "[deadpan] Interception. One star.",
+  "ref"
+ ],
+ [
+  "02_qb",
+  "[offended] A star? [shouting] For a PICK?",
+  "qb"
+ ],
+ [
+  "02_ref",
+  "[calm] Arguing. Two stars.",
+  "ref"
+ ],
+ [
+  "03_cart",
+  "[laughing] So he runs. Three stars. [hyped] And carjacks the Gatorade cart... mid drive!"
+ ],
+ [
+  "03_ref",
+  "[deadpan] Grand theft hydration. Four stars.",
+  "ref"
+ ],
+ [
+  "04_qb",
+  "[screaming] I'M HAVING A BAD GAME!",
+  "qb"
+ ],
+ [
+  "04_coach",
+  "[wheezing] Then he flattens his own coach."
+ ],
+ [
+  "05_qb",
+  "[nervous] Oh shit. [whispers] That's five.",
+  "qb"
+ ],
+ [
+  "05_big",
+  "[furious] [screaming] PULL THE FUCK OVER!",
+  "big"
+ ],
+ [
+  "06_qb",
+  "[panicked] [shouting] HOW DO I LOSE FIVE STARS?",
+  "qb"
+ ],
+ [
+  "06_nar",
+  "[whispers] Same as the game. [smug] Change your clothes."
+ ],
+ [
+  "07_swap",
+  "[giggling] So he steals the other team's jersey. [amazed] And the stars just... disappear."
+ ],
+ [
+  "08_big",
+  "[confused] Hold on. He's on their team now?",
+  "big"
+ ],
+ [
+  "08_ref",
+  "[deadpan] Then that's not a pick. [smug] That's a completion.",
+  "ref"
+ ],
+ [
+  "09_end",
+  "[wheezing] His only one all day."
+ ]
+]
