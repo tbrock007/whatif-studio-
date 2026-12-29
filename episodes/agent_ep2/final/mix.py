@@ -41,7 +41,7 @@ for k in range(4): put(bass([73.42,0,77.78,69.3][k] or 73.42,.5,k+3),S('lounge',
 trem(S('lounge',0)+.2,S('lounge',1)+.38,[293.7,311.1,466.2],.045)
 strut(S('lounge',2)+.12,S('closet',7)-.02,.95); trem(S('closet',7),plan.PULL,[349.2,370.,523.3],.035); trem(S('lounge',4),plan.PULL,[698.5,740.],.05)
 pad(S('lounge',5)+.55,S('closet',8)+2.6,[174.6,261.6,349.2,440.,523.3],.10); pad(S('closet',8)+2.4,S('lounge',6)+.2,[196.,293.7,392.,493.9,587.3],.10); strut(S('lounge',7)+.05,plan.REPLUG-.1,.75)
-strut(plan.BOOM+.75,S('outside',1)+.25,1.0); sting(plan.VT('g3')+.74,.95)
+strut(plan.BOOM+1.25,S('outside',1)+.25,1.0); sting(plan.VT('g3')+.74,.95)
 # ---- lobby and stairs
 for k in(0,1): put(step,S('lobby',1)+.50+.52*k,.45)
 put(rate(wd,1.1),S('lobby',1)+.40,.55,-.2)
@@ -86,4 +86,4 @@ for id,(sc,k,off,tp) in plan.VO.items():
 for y,t in VO: put(y,t,1.)
 json.dump(sorted([(i,plan.VT(i),plan.VO[i][3]) for i in plan.VO],key=lambda e:e[1]),open(D+'/voices.json','w'))
 mix=np.tanh(mix*.9)/.9; mix[-int(.12*SR):]*=np.linspace(1,0,int(.12*SR))[:,None]; sf.write('/tmp/raw2.wav',mix,SR)
-subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw2.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11,volume=1.2dB,alimiter=limit=0.82:level=false','-ar','48000',sys.argv[1]]); print('END',END)
+subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw2.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11,volume=0.2dB,alimiter=limit=0.82:level=false','-ar','48000',sys.argv[1]]); print('END',END)

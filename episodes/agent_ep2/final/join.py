@@ -2,7 +2,14 @@
 import sys,os,subprocess,math,numpy as np,cv2
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+'/..'); import plan
 W,H=1080,1920; FPS=24; V=sys.argv[1]
-def frames(s): p=subprocess.run(['ffmpeg','-v','error','-i',f'{V}/{s}.mp4','-vf',f'scale={W}:{H}:flags=lanczos','-f','rawvideo','-pix_fmt','bgr24','-'],capture_output=True).stdout; return np.frombuffer(p,np.uint8).reshape(-1,H,W,3)
+def frames(s): p=subprocess.run(['ffprobe','-v','error','-count_packets','-show_entries','stream=nb_read_packets','-of','csv=p=0',f'{V}/{s}.mp4'],capture_output=True,text=True).stdout; return int(p.strip().strip(','))
+def shot(s,a,b):
+    p=subprocess.Popen(['ffmpeg','-v','error','-i',f'{V}/{s}.mp4','-vf',f'trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+    while True:
+        x=p.stdout.read(W*H*3)
+        if len(x)<W*H*3: break
+        yield np.frombuffer(x,np.uint8).reshape(H,W,3)
+    p.wait()
 A={}; cuts={}
 SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abfgcd'}; g_=np.random.default_rng(3); JIT={(i,k):g_.uniform(-1.6,1.6,(6,2)) for i in range(4) for k in 'abcdefg'}
 def seg(k,x,y,w,h,t):
@@ -12,7 +19,7 @@ def seg(k,x,y,w,h,t):
 def timer(im,g):
     if g>=plan.BOOM: return im
     s_,k_=next((s,k) for s,k,d in plan.ORDER if plan.ST[s,k][0]<=g+1e-6<plan.ST[s,k][0]+d)
-    if (s_,k_) in(('lobby',0),('dining',2),('dining',4),('dining',5)): return im
+    if (s_,k_) in(('lobby',0),('dining',2),('dining',4),('dining',5),('lounge',6)): return im
     v=plan.clock_at(g); n=max(0,math.ceil(v-1e-6)); live=g<plan.PULL or g>=plan.REPLUG+.45; hot=n<=10; txt='%02d%02d'%divmod(n,60); fr=v-math.floor(v) if live else .5; pop=1+(.10 if hot else .05)*max(0,(fr-.75)/.25)*(g<plan.PULL)
     sh=(3.5 if hot else 1.6)*(g>plan.FAST and live); ox=sh*math.sin(g*71); oy=sh*math.sin(g*83+1); cx,cy=540+ox,232+oy; S=2; L=np.zeros((300*S,620*S,3),np.float32); M=np.zeros((300*S,620*S),np.float32); T=lambda P:np.int32(((np.array(P,float)-[540,232])*pop+[310+ox,150+oy])*S*8)
     def rr(x0,y0,x1,y1,r): return [(x+r*math.cos(a+b*math.pi/16),y+r*math.sin(a+b*math.pi/16)) for x,y,a in((x1-r,y0+r,-math.pi/2),(x1-r,y1-r,0),(x0+r,y1-r,math.pi/2),(x0+r,y0+r,math.pi)) for b in range(9)]
@@ -25,9 +32,11 @@ def timer(im,g):
 if __name__=='__main__':
     p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',sys.argv[2]],stdin=subprocess.PIPE); n=0; last=None
     for s,k,d in plan.ORDER:
-        if s not in A: A[s]=frames(s); c=np.cumsum([0]+plan.DUR(s)); cuts[s]=c; print(s,len(A[s]),'expected',round(c[-1]*FPS))
+        if s not in A: A[s]=frames(s); c=np.cumsum([0]+plan.DUR(s)); cuts[s]=c; print(s,A[s],'expected',round(c[-1]*FPS))
     for s,k,d in plan.ORDER:
         t,d=plan.ST[s,k]; a=round(cuts[s][k]*FPS); b=round(cuts[s][k+1]*FPS)
-        while n<round((t+d)*FPS): j=min(b-1,a+n-round(t*FPS)); last=A[s][min(j,len(A[s])-1)]; p.stdin.write(timer(last,n/FPS).tobytes()); n+=1
+        it=shot(s,a,b)
+        while n<round((t+d)*FPS): last=next(it,last); p.stdin.write(timer(last,n/FPS).tobytes()); n+=1
+        for _x in it: pass
     for _ in range(6): p.stdin.write(last.tobytes()); n+=1
     p.stdin.close(); p.wait(); print('frames',n,n/FPS)
