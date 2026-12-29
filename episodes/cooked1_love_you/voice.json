@@ -1,0 +1,220 @@
+{
+ "audition": [
+  {
+   "name": "c1_a",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[conspiratorial] What's the worst way to end a call with your boss? [pause] [casual] Kevin's on the phone.",
+   "stability": 0.0
+  },
+  {
+   "name": "c1_b",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[conspiratorial] What's the worst way to end a call with your boss? [pause] [casual] Kevin's on the phone.",
+   "stability": 0.5
+  },
+  {
+   "name": "c1_c",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[conspiratorial] What's the worst way to end a call with your boss? [pause] [casual] Kevin's on the phone.",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_a",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[deadpan] Silence. [long pause] [nervous] Then his boss goes...",
+   "stability": 0.0
+  },
+  {
+   "name": "c2_b",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[deadpan] Silence. [long pause] [nervous] Then his boss goes...",
+   "stability": 0.5
+  },
+  {
+   "name": "c2_c",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[deadpan] Silence. [long pause] [nervous] Then his boss goes...",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_a",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[curious] Does Kevin say it was an accident? [shouting] Fuck no! [excited] He panics and brings him flowers! [laughing] The boss panics and says yes to dinner! [hysterical] Eight months later, they're picking out COUNTERTOPS!",
+   "stability": 0.0
+  },
+  {
+   "name": "c3_b",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[curious] Does Kevin say it was an accident? [shouting] Fuck no! [excited] He panics and brings him flowers! [laughing] The boss panics and says yes to dinner! [hysterical] Eight months later, they're picking out COUNTERTOPS!",
+   "stability": 0.5
+  },
+  {
+   "name": "c3_c",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[curious] Does Kevin say it was an accident? [shouting] Fuck no! [excited] He panics and brings him flowers! [laughing] The boss panics and says yes to dinner! [hysterical] Eight months later, they're picking out COUNTERTOPS!",
+   "stability": 0.0
+  },
+  {
+   "name": "c4_a",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[whispers] Now they're at the altar. [pause] [tense] And Kevin finally cracks.",
+   "stability": 0.0
+  },
+  {
+   "name": "c4_b",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[whispers] Now they're at the altar. [pause] [tense] And Kevin finally cracks.",
+   "stability": 0.5
+  },
+  {
+   "name": "c4_c",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[whispers] Now they're at the altar. [pause] [tense] And Kevin finally cracks.",
+   "stability": 0.0
+  },
+  {
+   "name": "c5_a",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[deadpan] They still got married. [pause] [flatly] The deposit was nonrefundable.",
+   "stability": 0.0
+  },
+  {
+   "name": "c5_b",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[deadpan] They still got married. [pause] [flatly] The deposit was nonrefundable.",
+   "stability": 0.5
+  },
+  {
+   "name": "c5_c",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[deadpan] They still got married. [pause] [flatly] The deposit was nonrefundable.",
+   "stability": 0.0
+  },
+  {
+   "name": "c6_a",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[smug] So... who's cooked? [long pause] [laughing] Both of 'em!",
+   "stability": 0.0
+  },
+  {
+   "name": "c6_b",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[smug] So... who's cooked? [long pause] [laughing] Both of 'em!",
+   "stability": 0.5
+  },
+  {
+   "name": "c6_c",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[smug] So... who's cooked? [long pause] [laughing] Both of 'em!",
+   "stability": 0.0
+  },
+  {
+   "name": "c7_a",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[quietly] Be honest. [pause] [mischievously] Have you ever done this shit?",
+   "stability": 0.0
+  },
+  {
+   "name": "c7_b",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[quietly] Be honest. [pause] [mischievously] Have you ever done this shit?",
+   "stability": 0.5
+  },
+  {
+   "name": "c7_c",
+   "voice": "gnPxliFHTp6OK6tcoA6i",
+   "text": "[quietly] Be honest. [pause] [mischievously] Have you ever done this shit?",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[cheerful] Yep! I'll send it over. [sweetly] Love you, bye!",
+   "stability": 0.0
+  },
+  {
+   "name": "k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[cheerful] Yep! I'll send it over. [sweetly] Love you, bye!",
+   "stability": 0.5
+  },
+  {
+   "name": "k1_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[cheerful] Yep! I'll send it over. [sweetly] Love you, bye!",
+   "stability": 0.0
+  },
+  {
+   "name": "k2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[gasps] [whispers] Oh, fuck.",
+   "stability": 0.0
+  },
+  {
+   "name": "k2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[gasps] [whispers] Oh, fuck.",
+   "stability": 0.5
+  },
+  {
+   "name": "k2_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[gasps] [whispers] Oh, fuck.",
+   "stability": 0.0
+  },
+  {
+   "name": "k3_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[nervous] Gary... [voice cracking] I said it by accident!",
+   "stability": 0.0
+  },
+  {
+   "name": "k3_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[nervous] Gary... [voice cracking] I said it by accident!",
+   "stability": 0.5
+  },
+  {
+   "name": "k3_c",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[nervous] Gary... [voice cracking] I said it by accident!",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_a",
+   "voice": "pqHfZKP75CyOlwmvUXUO",
+   "text": "[confused] ...Love you too?",
+   "stability": 0.0
+  },
+  {
+   "name": "g1_b",
+   "voice": "pqHfZKP75CyOlwmvUXUO",
+   "text": "[confused] ...Love you too?",
+   "stability": 0.5
+  },
+  {
+   "name": "g1_c",
+   "voice": "pqHfZKP75CyOlwmvUXUO",
+   "text": "[confused] ...Love you too?",
+   "stability": 0.0
+  },
+  {
+   "name": "g2_a",
+   "voice": "pqHfZKP75CyOlwmvUXUO",
+   "text": "[exhales] [relieved] Oh, thank GOD! [laughing] Me too!",
+   "stability": 0.0
+  },
+  {
+   "name": "g2_b",
+   "voice": "pqHfZKP75CyOlwmvUXUO",
+   "text": "[exhales] [relieved] Oh, thank GOD! [laughing] Me too!",
+   "stability": 0.5
+  },
+  {
+   "name": "g2_c",
+   "voice": "pqHfZKP75CyOlwmvUXUO",
+   "text": "[exhales] [relieved] Oh, thank GOD! [laughing] Me too!",
+   "stability": 0.0
+  }
+ ]
+}
