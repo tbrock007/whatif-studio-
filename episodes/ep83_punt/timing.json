@@ -3,212 +3,119 @@
   "id": "00_hook",
   "text": "What if every punt put a drunk fan in the game? A starter goes up to section three forty... and a drunk comes down.",
   "start": 0.2,
-  "end": 7.148,
-  "pauses": [
-   [
-    2.81,
-    3.28
-   ],
-   [
-    5.3,
-    5.63
-   ]
-  ]
+  "end": 6.588,
+  "pauses": []
  },
  {
   "id": "01_punt",
   "text": "First drive. Three and out. Punt!",
-  "start": 7.398,
-  "end": 9.554,
-  "pauses": [
-   [
-    8.07,
-    8.28
-   ],
-   [
-    8.91,
-    9.19
-   ]
-  ]
+  "start": 6.838,
+  "end": 8.714,
+  "pauses": []
  },
  {
   "id": "01_donny",
   "text": "I'M GOING IN, BITCHES!",
-  "start": 9.804,
-  "end": 11.4,
+  "start": 8.964,
+  "end": 10.56,
   "pauses": []
  },
  {
   "id": "02_meet",
   "text": "That's Donny. Fourteen beers. Left tackle.",
-  "start": 11.65,
-  "end": 15.59,
-  "pauses": [
-   [
-    12.03,
-    12.27
-   ],
-   [
-    13.07,
-    13.25
-   ],
-   [
-    14.42,
-    14.67
-   ]
-  ]
+  "start": 10.81,
+  "end": 14.35,
+  "pauses": []
  },
  {
   "id": "02_qb",
   "text": "Sir... are you wearing jeans?",
-  "start": 15.84,
-  "end": 18.597,
-  "pauses": [
-   [
-    16.13,
-    16.61
-   ],
-   [
-    17.06,
-    17.52
-   ]
-  ]
+  "start": 14.6,
+  "end": 16.977,
+  "pauses": []
  },
  {
   "id": "02_donny",
   "text": "And no fucking underwear!",
-  "start": 18.847,
-  "end": 20.64,
+  "start": 17.227,
+  "end": 19.02,
   "pauses": []
  },
  {
   "id": "03_snap",
   "text": "Snap! Donny flattens his own quarterback. Punt!",
-  "start": 20.89,
-  "end": 24.542,
-  "pauses": [
-   [
-    21.6,
-    21.81
-   ],
-   [
-    23.58,
-    24.09
-   ]
-  ]
+  "start": 19.27,
+  "end": 22.342,
+  "pauses": []
  },
  {
   "id": "04_coach",
   "text": "WHO THE FUCK BROUGHT NACHOS?",
-  "start": 24.792,
-  "end": 27.325,
+  "start": 22.592,
+  "end": 25.125,
   "pauses": []
  },
  {
   "id": "04_ten",
   "text": "Ten punts later, it's all drunks. Donny's the quarterback.",
-  "start": 27.575,
-  "end": 30.857,
-  "pauses": [
-   [
-    29.54,
-    29.77
-   ]
-  ]
+  "start": 25.375,
+  "end": 28.537,
+  "pauses": []
  },
  {
   "id": "05_beer",
   "text": "And up in three forty... somebody hands the real one a beer.",
-  "start": 31.107,
-  "end": 35.162,
-  "pauses": [
-   [
-    32.47,
-    32.73
-   ]
-  ]
+  "start": 28.787,
+  "end": 32.562,
+  "pauses": []
  },
  {
   "id": "06_fourth",
   "text": "Fourth and one. The whole stadium wants it.",
-  "start": 35.412,
-  "end": 37.713,
-  "pauses": [
-   [
-    36.18,
-    36.38
-   ]
-  ]
+  "start": 32.812,
+  "end": 35.013,
+  "pauses": []
  },
  {
   "id": "06_qb",
   "text": "GO FOR IT, YOU PUSSY!",
-  "start": 37.963,
-  "end": 40.483,
+  "start": 35.263,
+  "end": 37.783,
   "pauses": []
  },
  {
   "id": "07_donny",
   "text": "Those guys are fucking huge. Punt it.",
-  "start": 40.733,
-  "end": 43.48,
-  "pauses": [
-   [
-    42.53,
-    42.95
-   ]
-  ]
+  "start": 38.033,
+  "end": 40.5,
+  "pauses": []
  },
  {
   "id": "07_who",
   "text": "He punted! So who's coming down?",
-  "start": 43.73,
-  "end": 46.474,
-  "pauses": [
-   [
-    44.0,
-    44.4
-   ],
-   [
-    45.24,
-    45.53
-   ]
-  ]
+  "start": 40.75,
+  "end": 43.014,
+  "pauses": []
  },
  {
   "id": "08_qb",
   "text": "I'M GOING IN, BITCHES!",
-  "start": 46.724,
-  "end": 49.883,
-  "pauses": [
-   [
-    47.07,
-    47.31
-   ]
-  ]
+  "start": 43.264,
+  "end": 46.323,
+  "pauses": []
  },
  {
   "id": "09_td",
   "text": "Fifteen beers. One throw. Touchdown!",
-  "start": 50.133,
-  "end": 54.126,
-  "pauses": [
-   [
-    51.44,
-    51.7
-   ]
-  ]
+  "start": 46.573,
+  "end": 50.346,
+  "pauses": []
  },
  {
   "id": "10_end",
   "text": "Best game of his fucking life.",
-  "start": 54.376,
-  "end": 57.197,
-  "pauses": [
-   [
-    54.8,
-    55.13
-   ]
-  ]
+  "start": 50.596,
+  "end": 53.197,
+  "pauses": []
  }
 ]
