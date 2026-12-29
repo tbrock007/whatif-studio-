@@ -1,6 +1,9 @@
 import ctypes,numpy as np,math,random,cv2
 from PIL import Image,ImageDraw,ImageFont
-lib=ctypes.CDLL('/home/claude/paper/r.so'); FONT='/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'
+import os,subprocess
+_D=os.path.dirname(os.path.abspath(__file__));_so='/tmp/paper_r.so'
+if not os.path.exists(_so) or os.path.getmtime(_so)<os.path.getmtime(_D+'/r.c'):subprocess.run(['gcc','-O3','-march=native','-ffast-math','-fopenmp','-shared','-fPIC',_D+'/r.c','-o',_so,'-lm'],check=True)
+lib=ctypes.CDLL(_so); FONT=_D+'/Anton-Regular.ttf'
 INK=(34,28,30); PX=500
 TX=[];TK={}
 fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); ip=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_int))
