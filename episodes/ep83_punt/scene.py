@@ -280,7 +280,7 @@ T_p1 = W("01_punt", "punt"); T_under = W("02_donny", "underwear")
 T_snap = W("03_snap", "snap"); T_flat = W("03_snap", "flattens") + 0.1; T_p2 = W("03_snap", "punt")
 T_ten = W("04_ten", "ten"); T_allq = W("04_ten", "donny's"); T_beer = W("05_beer", "beer")
 T_pit = W("07_donny", "punt"); T_p3 = W("07_who", "punted"); T_who = W("07_who", "so")
-T_throw = W("09_td", "throw") + 0.1; T_td = W("09_td", "touchdown")
+T_throw = W("09_td", "throw") - 0.28; T_td = W("09_td", "touchdown")
 WHIPS = [T_who - 0.05]
 
 
@@ -565,17 +565,17 @@ def s09_throw(t):
     giants(t)
     aim = face_to(QP2, CATCH); sway = 0.06 * math.sin(t * 2.2)
     grip = {"R": ((-0.25, 0.7, -0.6), (-0.5, 0.75, 0.55)), "L": ((0.25, 0.7, -0.6), (0.5, 0.75, 0.55))}
-    if t < rel - 0.5:
+    if t < rel - 0.3:
         stand(QBD, t, QP2.x + sway, QP2.y, aim, "flop", hold=grip)
     else:
-        stand(QBD, t - (rel - 0.5), QP2.x + sway * (1 - CO.ramp(t, rel - 0.5, rel - 0.4)), QP2.y, aim, "determined", MC.THROW, 1.0)
+        stand(QBD, t - (rel - 0.3), QP2.x + sway * (1 - CO.ramp(t, rel - 0.3, rel - 0.2)), QP2.y, aim, "determined", MC.THROW, 0.6)
     WD.settle(); bpy.context.view_layer.update(); h = QBD.limbs["R"]["hand"].matrix_world.translation
     if t < rel:
         BALL.location = h + V(0, 0, 0.06); spiral(t, (0.3, 1, 0.2))
     else:
-        u = clamp((t - rel) / 1.3); BALL.location = ball_arc(QP2 + V(0.3, 0.3, 1.9), V(CATCH.x, CATCH.y, 1.8), u, 5.0); spiral(t, (0, 1, 0.4))
-    c = CO.Op((-1.7, QP2.y + 2.7, 1.3), (QP2.x, QP2.y, 1.5), 27, t, 19).orbit(a, rel, 14).push(a, rel - 0.2, 0.15)
-    k = 0.45 * CO.ramp(t, rel + 0.02, rel + 0.4); c.tgt = [u + (v - u) * k for u, v in zip(c.tgt, BALL.location)]
+        u = clamp((t - rel) / 1.5); BALL.location = ball_arc(QP2 + V(0.3, 0.3, 1.9), V(CATCH.x, CATCH.y, 1.8), u, 5.0); spiral(t, (0, 1, 0.4))
+    c = CO.Op((-2.3, QP2.y + 3.7, 0.75), (QP2.x, QP2.y, 1.6), 34, t, 19).orbit(a, rel, 14).push(a, rel - 0.2, 0.15)
+    k = 0.02 * CO.ramp(t, rel + 0.02, rel + 0.5); c.tgt = [u + (v - u) * k for u, v in zip(c.tgt, BALL.location)]
     return c
 
 
