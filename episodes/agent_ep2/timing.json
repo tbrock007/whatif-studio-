@@ -1,0 +1,140 @@
+[
+ {
+  "id": "d1",
+  "text": "Gary. Where's the key?",
+  "start": 0.2,
+  "end": 2.097,
+  "pauses": [
+   [
+    1.08,
+    1.41
+   ]
+  ]
+ },
+ {
+  "id": "g1",
+  "text": "In the bomb.",
+  "start": 2.347,
+  "end": 3.378,
+  "pauses": []
+ },
+ {
+  "id": "d2",
+  "text": "Why is it in the bomb?!",
+  "start": 3.628,
+  "end": 5.004,
+  "pauses": []
+ },
+ {
+  "id": "d3",
+  "text": "Oh, thank God. It's him.",
+  "start": 5.254,
+  "end": 8.309,
+  "pauses": [
+   [
+    7.33,
+    7.66
+   ]
+  ]
+ },
+ {
+  "id": "d4",
+  "text": "He walked past it. He walked past it!",
+  "start": 8.559,
+  "end": 11.313,
+  "pauses": [
+   [
+    9.49,
+    10.02
+   ]
+  ]
+ },
+ {
+  "id": "b1",
+  "text": "Who the fuck is on the stairs?",
+  "start": 11.563,
+  "end": 14.887,
+  "pauses": [
+   [
+    12.39,
+    12.71
+   ]
+  ]
+ },
+ {
+  "id": "d5",
+  "text": "Everybody, boss!",
+  "start": 15.137,
+  "end": 16.661,
+  "pauses": [
+   [
+    15.73,
+    15.93
+   ]
+  ]
+ },
+ {
+  "id": "d6",
+  "text": "He's eating soup?!",
+  "start": 16.911,
+  "end": 18.066,
+  "pauses": []
+ },
+ {
+  "id": "g2",
+  "text": "What kind?",
+  "start": 18.316,
+  "end": 18.999,
+  "pauses": []
+ },
+ {
+  "id": "d7",
+  "text": "He fights in the dark.",
+  "start": 19.249,
+  "end": 21.454,
+  "pauses": [
+   [
+    20.01,
+    20.55
+   ]
+  ]
+ },
+ {
+  "id": "d8",
+  "text": "One second. He waited until one second. For fun.",
+  "start": 21.704,
+  "end": 28.392,
+  "pauses": [
+   [
+    22.99,
+    23.51
+   ],
+   [
+    24.49,
+    25.04
+   ],
+   [
+    26.03,
+    26.37
+   ],
+   [
+    26.82,
+    27.32
+   ]
+  ]
+ },
+ {
+  "id": "d9",
+  "text": "Oh, you mother",
+  "start": 28.642,
+  "end": 30.029,
+  "pauses": []
+ },
+ {
+  "id": "g3",
+  "text": "Door's open.",
+  "start": 30.279,
+  "end": 31.01,
+  "pauses": []
+ }
+]
