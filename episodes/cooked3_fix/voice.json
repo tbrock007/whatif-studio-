@@ -1,0 +1,23 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "r1_a",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[cheerful] Oh! [pause] His insurance won't cover that.",
+   "stability": 0.0
+  },
+  {
+   "name": "r1_b",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[cheerful] [sweetly] Oh! His insurance won't cover that!",
+   "stability": 0.0
+  },
+  {
+   "name": "r1_c",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "text": "[cheerful] Ohhh. [pause] His insurance won't cover that.",
+   "stability": 0.0
+  }
+ ]
+}
