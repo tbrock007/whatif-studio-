@@ -2,7 +2,7 @@
 import subprocess,numpy as np,soundfile as sf
 SR=48000;B=60/134.98;PH=0.
 rd=lambda af:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','../hist3_music/music.mp3','-af',af,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float)
-y=rd('bass=g=3:f=75:w=.8,equalizer=f=1800:t=q:w=.8:g=-2,treble=g=-4:f=5000');raw=rd('anull').mean(1);n=len(y);sub=np.zeros(n)
+y=rd('bass=g=4:f=85:w=.8,equalizer=f=1800:t=q:w=.8:g=-2,treble=g=-7:f=4500');raw=rd('anull').mean(1);n=len(y);sub=np.zeros(n)
 S=[36.71,41.2,49.,55.,61.74]
 def note(f,d):
     t=np.arange(int(d*SR))/SR;g=f*(1+1.6*np.exp(-t*38));x=np.sin(2*np.pi*np.cumsum(g)/SR);x=np.tanh(2.3*x)/np.tanh(2.3);e=np.minimum(1,t*400)*np.exp(-t*1.6)*np.clip((d-t)/.05,0,1);return x*e
