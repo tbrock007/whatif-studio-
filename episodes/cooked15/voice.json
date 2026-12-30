@@ -1,0 +1,113 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "d_c1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] What if future you showed up every time you were about to fuck up?",
+   "stability": 0.0
+  },
+  {
+   "name": "d_c1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] What if future you showed up every time you were about to fuck up?",
+   "stability": 0.0
+  },
+  {
+   "name": "d_k1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[drunk] [slurring] I'm texting my ex.",
+   "stability": 0.0
+  },
+  {
+   "name": "d_k1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[drunk] [slurring] I'm texting my ex.",
+   "stability": 0.0
+  },
+  {
+   "name": "d_f1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] DON'T!",
+   "stability": 0.0
+  },
+  {
+   "name": "d_f1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] DON'T!",
+   "stability": 0.0
+  },
+  {
+   "name": "d_k2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[annoyed] Fine. [pause] Gas station sushi.",
+   "stability": 0.0
+  },
+  {
+   "name": "d_k2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[annoyed] Fine. [pause] Gas station sushi.",
+   "stability": 0.0
+  },
+  {
+   "name": "d_f2_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[crying] [screaming] DOOON'T!",
+   "stability": 0.0
+  },
+  {
+   "name": "d_f2_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[crying] [screaming] DOOON'T!",
+   "stability": 0.0
+  },
+  {
+   "name": "d_c2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] By noon, there were forty of them.",
+   "stability": 0.0
+  },
+  {
+   "name": "d_c2_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] By noon, there were forty of them.",
+   "stability": 0.0
+  },
+  {
+   "name": "d_k3_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[crying] [shouting] What am I supposed to do?!",
+   "stability": 0.0
+  },
+  {
+   "name": "d_k3_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[crying] [shouting] What am I supposed to do?!",
+   "stability": 0.0
+  },
+  {
+   "name": "d_o1_a",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[wheezing] Nothing. [pause] Just... sit down.",
+   "stability": 0.0
+  },
+  {
+   "name": "d_o1_b",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "[wheezing] Nothing. [pause] Just... sit down.",
+   "stability": 0.0
+  },
+  {
+   "name": "d_l1_a",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] NOT THAT CHAIR!",
+   "stability": 0.0
+  },
+  {
+   "name": "d_l1_b",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "text": "[screaming] NOT THAT CHAIR!",
+   "stability": 0.0
+  }
+ ]
+}
