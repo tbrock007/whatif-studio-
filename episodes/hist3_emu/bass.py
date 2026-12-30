@@ -11,4 +11,4 @@ for h in range(66):
     if b>=132:break
     w=raw[int((PH+b*B)*SR):int((PH+(b+2)*B)*SR)];X=abs(np.fft.rfft(w*np.hanning(len(w)),1<<18));f=np.fft.rfftfreq(1<<18,1/SR);k=(f>33)&(f<72);p=f[k][X[k].argmax()];p=min(S,key=lambda q:abs(np.log(q/p)))
     for o,d in(((0,1.45),(1.5,.45)) if h%2==0 else ((0,1.2),(1.25,.7))):z=note(p,d*B);i=int((PH+(b+o)*B)*SR);sub[i:i+len(z)]+=z[:n-i]*(1 if o==0 else .8)
-sub/=abs(sub).max();y/=abs(y).max();lv=float(__import__('os').environ.get('SUB','.28'));y=y+lv*sub[:,None];y=np.tanh(y*1.15);sf.write('music_bass.wav',y/abs(y).max(),SR)
+sub/=abs(sub).max();y/=abs(y).max();lv=float(__import__('os').environ.get('SUB','.42'));y=y+lv*sub[:,None];y=np.tanh(y*1.15);sf.write('music_bass.wav',y/abs(y).max(),SR)

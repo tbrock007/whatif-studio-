@@ -4,7 +4,7 @@ try:import cv2,numpy,PIL
 except ImportError:
     import subprocess;subprocess.run([sys.executable,'-m','pip','install','-q','opencv-python-headless','numpy','pillow'],check=True)
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);import plan,json;from scenes import *
-EX={};FPS=24;W,H=1080,1920;NF=round(plan.END*FPS);B=plan.B;KEYS=[s[0] for s in plan.SH];CAPS={s[0]:s for s in plan.SH};WORDS=json.load(open(D+'/words.json')) if os.path.exists(D+'/words.json') else {}
+EX={};W_=plan.W_;FPS=24;W,H=1080,1920;NF=round(plan.END*FPS);B=plan.B;KEYS=[s[0] for s in plan.SH];CAPS={s[0]:s for s in plan.SH};WORDS=json.load(open(D+'/words.json')) if os.path.exists(D+'/words.json') else {}
 yy,xx=np.mgrid[0:H,0:W];VIG=(1-.40*np.clip(((xx/W-.5)**2*1.5+(yy/H-.46)**2*1.25)*1.7,0,1))[...,None].astype('float32');FC={}
 def font(z):
     z=int(z)
@@ -37,7 +37,7 @@ def frame(i):
     C_=[(q-x*B+.02,s,c,z) for x,s,c,z in CAPS[k][2]]
     if k[0]=='h':C_=hookcaps(t,'n1')
     if k==plan.TURN:C_=hookcaps(t,'n2')
-    y=1400 if len(C_)>1 else 1440
+    y=1540 if k==plan.TURN else 1400 if len(C_)>1 else 1440
     return caps(im,C_,y)
 if __name__=='__main__':
     m=sys.argv[1]
