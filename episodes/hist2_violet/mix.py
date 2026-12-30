@@ -12,9 +12,9 @@ def rate(y,k):i=np.arange(0,len(y)-1,k);return np.interp(i,np.arange(len(y)),y)
 def put(y,t,g,pan=0.,fo=.02,d=None):
     y=y.copy();y=y[:int(d*SR)] if d else y;n=min(len(y),int(fo*SR));y[-n:]*=np.linspace(1,0,n);i=int(max(0,t)*SR);y=y[:max(0,N-i)];mix[i:i+len(y),0]+=y*g*np.sqrt((1-pan)/2)*1.41;mix[i:i+len(y),1]+=y*g*np.sqrt((1+pan)/2)*1.41
 def loop(y,d):return np.tile(y,int(d*SR/len(y))+1)[:int(d*SR)]
-song=plan.MUSIC if os.path.isabs(plan.MUSIC) else P+'/'+plan.MUSIC;m=rd(song,2);m/=abs(m).max()
+m=rd(P+'/'+plan.MUSIC,2);ml=rd(P+'/'+plan.MUSIC,2,'lowpass=f=420,lowpass=f=900');k=abs(m).max();m/=k;ml/=k
 for v,s,l in plan.SONG:
-    a=int(round((plan.PH+s*plan.SB)*SR));n=int(round(l*B*SR));f=int(.012*SR);seg=m[a-f if a>=f else 0:a+n].copy()
+    a=int(round((plan.PH+s*plan.SB)*SR));n=int(round(l*B*SR));f=int(.012*SR);seg=(ml if v<plan.ST['s1'] else m)[a-f if a>=f else 0:a+n].copy()
     if a>=f:seg[:f]*=np.linspace(0,1,f)[:,None]
     seg[-f:]*=np.linspace(1,0,f)[:,None];i=int(round(v*B*SR))-(f if a>=f else 0);j=max(0,i);seg=seg[j-i:][:N-j];mix[j:j+len(seg)]+=seg*.62*(plan.HOOKG if v<plan.ST['s1'] else 1.)
 S=lambda k,b=0:(plan.ST[k]+b)*B
@@ -56,7 +56,12 @@ put(loop(water,8*B),S('s36'),.14,fo=.4);put(rate(groan,.7),S('s36')+.2,.25,d=2.2
 for i in range(12):put(rate(sta,2.0),S('s36')+1.1+.16*i,.10,.3)
 def vo(y,id,g):
     f='/tmp/_v.wav';sf.write(f,y,SR);y=rd(f,1,f'atempo={plan.TEMPO[id]},highpass=f=80,acompressor=threshold=-20dB:ratio=4:attack=4:release=120:makeup=6,equalizer=f=2600:t=q:w=1:g=2.5');y=y/abs(y).max();t=plan.VT[id];i=int(t*SR);e=np.ones(N);a=max(0,i-4000);b=min(N,i+len(y)+4000);e[a:b]=.42;e[a:a+4000]=np.linspace(1,.42,4000);e[b-4000:b]=np.linspace(.42,1,4000);mix[:]*=e[:,None];put(y,t,g)
-for id in('n1','n2'):vo(rd(f'{D}/audition/{id}_cut.wav'),id,(.95,1.0)[id=='n2'])
+def cut(f,id):
+    y=rd(f);o=np.zeros(int(8*SR))
+    for a,b,d in plan.CUT[id]:
+        z=y[int(a*SR):int(b*SR)];z=z*np.minimum(1,np.minimum(np.arange(len(z))/480,np.arange(len(z))[::-1]/960));i=int((a+d)*SR);o[i:i+len(z)]+=z
+    return o[:np.nonzero(o)[0][-1]]
+vo(cut(D+'/audition/n1_b.mp3','n1'),'n1',.95);vo(cut(D+'/audition/n2_a.mp3','n2'),'n2',1.0)
 dr=int(S('s1')*SR);q0=int(S('s25')*SR);q1=int(S('s26')*SR);G=np.full(N,1.6);r=int(.03*SR);G[:dr]=.80;G[dr-r:dr]=np.linspace(.80,1.6,r);G[q0:q1]=1.0;G[q1-r:q1]=np.linspace(1.0,1.6,r);mix*=G[:,None]
 mix=np.tanh(mix*.8)/.8;mix[-int(.05*SR):]*=np.linspace(1,0,int(.05*SR))[:,None];sf.write('/tmp/raw3.wav',mix,SR)
 subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw3.wav','-af','volume=-1.0dB,alimiter=limit=0.79:attack=3:release=60:level=false','-ar','48000',sys.argv[1]]);print('END',plan.END)
