@@ -13,6 +13,15 @@ Needs ffmpeg, Chrome at /usr/bin/google-chrome, playwright at /opt/npm-tools, an
 ## Second example: kicked for being idle
 `bash run_idle.sh`. Uses `idle_mix.py`, `mk8.py` (scene), `r9.sh`, `pup8.cjs` and `v10.py`. A regular Roblox one with no trend song. Has reusable pieces: the giant boot, spawn pad, idle clock, day to night time lapse, living room with a TV that turns into the nature clip.
 
+## Fastest way to make a new one
+Four small files per video, then one command:
+- `<name>_def.py`: line timings, shot times, sound effects, which score (a or b), `town=` for the In This Town song
+- `mk<N>.py`: the scene. Copy `mk9.py` (sky world, lava, arena, scoreboard, speech bubbles) or `mk10.py` (town, gym, phone chat, tearing calendar)
+- `<name>_cap.py`: captions, nature clips, end words and the transition into the first clip
+- `bash build.sh lag scene9.html mk9.py 534` or `bash build.sh monday scene10.html mk10.py 507` (last number is frames before the drop)
+
+Run one build at a time. Two at once runs out of memory.
+
 ## Files to copy and edit for a new video
 - `leave_mix.py`: line timings cut from the voice take (`L`), shot times (`Q`), sound effects, music levels.
 - `mk6.py`: the shots. Everything between `new=r'''` and `'''` is the scene. World, people and props come from `scene5.html`.
@@ -33,7 +42,7 @@ Needs ffmpeg, Chrome at /usr/bin/google-chrome, playwright at /opt/npm-tools, an
 - Rhythm: 2 regular Roblox flips, then 1 In This Town flip. BigTimeBot never appears on this account.
 
 ## Done so far
-respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town), kicked for being idle.
-Next: skip stage.
+respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town), kicked for being idle, it was never the lag, starting Monday (In This Town).
+Next ideas: skip stage, default skin, pay to win.
 
 Never commit numbers.mp3, stock clips or finished videos here: this repo is public.

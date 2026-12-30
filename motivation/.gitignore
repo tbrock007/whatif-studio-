@@ -15,3 +15,10 @@ __pycache__/
 seg8/
 idle.json
 idle_px.json
+sg_*/
+*_px.json
+lag.json
+monday.json
+*_mix.py
+!leave_mix.py
+!idle_mix.py
