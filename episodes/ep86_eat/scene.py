@@ -300,7 +300,7 @@ def s01_run(t):
     stand(RET, t, x, RUNY, 90, "hyped" if t < T_bit - 0.42 else "shocked", MC.SPRINT, 1.0, hold={"R": ((-0.1, 0.35, -0.9), (-0.7, 0.7, 0.15))}); MV.fresh()
     BALL.location = MV.hand(RET, "R") + V(0.08, 0.05, 0.02); spiral(t, (1, 0.2, 0.3)); sx = -1.5 + 6.0 * (T_bit - 0.12 - a) + 1.55
     stand(BIG, t, sx, RUNY, -90, "hyped", hold={"R": CLAW, "L": mir(CLAW)})
-    c = CO.Op((x + 1.7, RUNY + 3.5, 1.0), (x + 0.45, RUNY, 1.35), 24, t, 4)
+    c = CO.Op((x + 2.9, RUNY + 2.7, 1.05), (x + 0.35, RUNY, 1.35), 24, t, 4)
     return c
 
 
