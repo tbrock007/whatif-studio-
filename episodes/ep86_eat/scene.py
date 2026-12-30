@@ -477,14 +477,14 @@ def s09_ann(t):
 def s09_scale(t):
     a = T_whr - 0.1; T160.location = PARK; T0.location = T_HOME; SHOE.location = (SCP.x - 0.2, 0.15, SZ + 0.02); SHOE.rotation_euler = (0, 0, 0.7)
     stand(REF, t, SCP.x + 1.7, -0.3, -60, "stare")
-    return CO.Op((SCP.x - 1.0, 4.6, 1.5), (SCP.x + 0.3, 0, 1.75), 27, t, 23).refocus(a + 0.35, a + 1.1, (SCP.x + 0.1, 0, 0.75), lens=31)
+    return CO.Op((SCP.x - 1.0, 4.6, 1.5), (SCP.x + 0.3, 0, 1.75), 27, t, 23).refocus(a + 0.35, a + 1.1, (SCP.x + 0.1, 0, 1.55), lens=29)
 
 
 def s09_end(t):
     a = L["09_end"] - 0.12; ABIB.hide_render = False; PLATE.location = (300.02, 1.0, DZ); SHOE.location = (300.05, 1.02, DZ + 0.03); SHOE.rotation_euler = (0, 0, 0.9); RANCH.location = (300.62, 0.95, DZ + 0.14)
     booth(t, "stare" if t < T_kick + 0.35 else "smug", look=(0, 6 * CO.ramp(t, T_kick, T_kick + 0.4)))
-    c = CO.Op((300.15, 3.1, 1.95), (300, 0.1, 1.95), 46, t, 24).push(a, T_kick - 0.35, 0.12)
-    return c.refocus(T_kick - 0.3, T_kick + 0.3, (300.03, 0.55, 1.5), pos=(300.25, 3.35, 2.25), lens=35)
+    c = CO.Op((300.15, 3.1, 1.95), (300, 0.1, 2.15), 46, t, 24).push(a, T_kick - 0.35, 0.12)
+    return c.refocus(T_kick - 0.3, T_kick + 0.3, (300.03, 0.55, 1.24), pos=(300.25, 3.35, 2.25), lens=34)
 
 
 E_ = 0.12

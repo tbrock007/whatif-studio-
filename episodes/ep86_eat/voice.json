@@ -10,21 +10,21 @@
    "sts": null,
    "tempo": 1.08,
    "stability": 0.0,
-   "model": "eleven_v3"
+   "model": "eleven_v4"
   },
   "tackle": {
    "voice": "iP95p4xoKVk53GoZ742B",
    "sts": null,
    "tempo": 1.08,
    "stability": 0.0,
-   "model": "eleven_v3"
+   "model": "eleven_v4"
   },
   "kicker": {
    "voice": "SOYHLrjzK2X1ezoPC6cr",
    "sts": null,
    "tempo": 1.08,
    "stability": 0.0,
-   "model": "eleven_v3"
+   "model": "eleven_v4"
   },
   "big": {
    "voice": "nPczCjzI2devNBz1zQrb",
@@ -38,7 +38,7 @@
    "sts": null,
    "tempo": 1.08,
    "stability": 0.0,
-   "model": "eleven_v3"
+   "model": "eleven_v4"
   }
  }
 }

@@ -1,0 +1,121 @@
+[
+ {
+  "id": "00_hook",
+  "text": "WHAT IF THE WINNERS GOT TO EAT THE LOSERS?! Oh, I skipped LUNCH for this!",
+  "start": 0.2,
+  "end": 4.757,
+  "pauses": []
+ },
+ {
+  "id": "01_kick",
+  "text": "KICKOFF! OHHH, HE BIT HIM! He bit the returner!",
+  "start": 5.007,
+  "end": 8.44,
+  "pauses": []
+ },
+ {
+  "id": "01_ref",
+  "text": "Personal foul. Eating early.",
+  "start": 8.69,
+  "end": 10.496,
+  "pauses": []
+ },
+ {
+  "id": "02_half",
+  "text": "HALFTIME! Blue's down thirty! They're BUTTERING the left tackle! LOOK at that marbling!",
+  "start": 10.746,
+  "end": 15.776,
+  "pauses": []
+ },
+ {
+  "id": "02_tackle",
+  "text": "Why am I on a bun?",
+  "start": 16.026,
+  "end": 17.759,
+  "pauses": []
+ },
+ {
+  "id": "03_kicker",
+  "text": "And the kicker! A buck sixty! That's not a meal, that's a MOZZARELLA STICK!",
+  "start": 18.009,
+  "end": 23.42,
+  "pauses": []
+ },
+ {
+  "id": "03_k",
+  "text": "I have a family!",
+  "start": 23.67,
+  "end": 24.943,
+  "pauses": []
+ },
+ {
+  "id": "03_a",
+  "text": "BRING 'EM! WE GOT RANCH!",
+  "start": 25.193,
+  "end": 27.027,
+  "pauses": []
+ },
+ {
+  "id": "04_qb",
+  "text": "Fourth quarter! The quarterback's rolling in the PORTA POTTY! He's making himself GROSS! He's a GENIUS!",
+  "start": 27.277,
+  "end": 33.163,
+  "pauses": []
+ },
+ {
+  "id": "05_final",
+  "text": "FORTY-EIGHT NOTHING! IT'S OVER! GET THE FUCKING FORKS!",
+  "start": 33.413,
+  "end": 37.049,
+  "pauses": []
+ },
+ {
+  "id": "06_big",
+  "text": "Nah. We're good.",
+  "start": 37.299,
+  "end": 39.556,
+  "pauses": []
+ },
+ {
+  "id": "06_a",
+  "text": "THEY DON'T WANT 'EM?!",
+  "start": 39.806,
+  "end": 41.134,
+  "pauses": []
+ },
+ {
+  "id": "07_big",
+  "text": "You guys suck. That shit might be contagious.",
+  "start": 41.384,
+  "end": 43.941,
+  "pauses": []
+ },
+ {
+  "id": "07_qb",
+  "text": "Eat me, you fucking coward!",
+  "start": 44.191,
+  "end": 45.744,
+  "pauses": []
+ },
+ {
+  "id": "08_grill",
+  "text": "HE'S CLIMBING ON THE GRILL! HE'S SEASONING HIMSELF!",
+  "start": 45.994,
+  "end": 49.408,
+  "pauses": []
+ },
+ {
+  "id": "09_where",
+  "text": "Wait! Where's the kicker?!",
+  "start": 49.658,
+  "end": 51.186,
+  "pauses": []
+ },
+ {
+  "id": "09_end",
+  "text": "Folks... I had the kicker.",
+  "start": 51.436,
+  "end": 54.343,
+  "pauses": []
+ }
+]
