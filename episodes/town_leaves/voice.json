@@ -1,0 +1,19 @@
+{
+ "audition_text": "unused",
+ "audition": [
+  {
+   "name": "d1",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "text": "[casual] [amused] In this town... nobody ever leaves.\n[chuckles] That's Dave. Dave's been on that bench since the day I got here.\n[playful] And her? She walks that same loop. [laughs] Every. Single. Day.\n[sighs] [quietly] They're not lazy, man. They were built that way.\n[long pause] [serious] You weren't.\n[long pause] [low voice] [intense] So why does your today... look exactly like your yesterday?",
+   "stability": 0.0,
+   "model": "eleven_v4"
+  },
+  {
+   "name": "d2",
+   "voice": "pNInz6obpgDQGcFmaJgB",
+   "text": "[casual] [amused] In this town... nobody ever leaves.\n[chuckles] That's Dave. Dave's been on that bench since the day I got here.\n[playful] And her? She walks that same loop. [laughs] Every. Single. Day.\n[sighs] [quietly] They're not lazy, man. They were built that way.\n[long pause] [serious] You weren't.\n[long pause] [low voice] [intense] So why does your today... look exactly like your yesterday?",
+   "stability": null,
+   "model": "eleven_v4"
+  }
+ ]
+}
