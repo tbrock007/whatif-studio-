@@ -43,5 +43,5 @@ if __name__=='__main__':print(BEATS,END,{k:round(v*B,2) for k,v in ST.items()})
 GROUPS=dict(n1=(2,1,2,3,1,2,3),n2=(2,2));HOOKC={'THE TITANIC':Y_,'SHIP DISASTER':R_,'OR HER LAST':Y_,'A HEADACHE':Y_}
 VT=dict(n1=0.,n2=ST['s25']*B+.10);TEMPO=dict(n1=1.0,n2=1.0)
 CUT=dict(n1=[(.12,2.35,-.08),(3.42,5.75,-.785),(6.38,7.44,-1.045)],n2=[(0,2.48,0)])   # narrator take b: (from, to, shift)
-MUSIC='hist2_music/music.mp3';SB=60/135.04;PH=.450;HOOKG=1.25          # downbeat of the song is beat 1 mod 4
+MUSIC='hist2_violet/music_bass.wav';SB=60/135.04;PH=.450;HOOKG=1.25          # downbeat of the song is beat 1 mod 4
 SONG=[(0,1,16),(16,17,88),(110,97,44)]                                  # (video beat, song beat, length); muffled under the narrator, silent for the headache, natural ending on the last shot

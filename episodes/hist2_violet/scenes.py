@@ -25,8 +25,8 @@ def trio(S,t,k):
     else:
         bg(S,TEAL,18);clouds(S,t,c=(226,236,236));ship(S,(.4,9.5,.7),1.05,ry(-10*ea((t-.2)*1.2)),'bri','BRITANNIC',lit=0,hole=t>.2);burst(S,(-.2,8.2,1.0),t-.2,2.6,22)
     br=k==2;ph=t*10
-    r=man(S,'vin' if br else 'vio',(0,.12,-.42+b),0,eyes='half',gaze=((0,0) if k!=1 else (.5*(t<.5),0)),brow='flat',mouth=('m1' if int(ph)%2 else 'flat') if br else 'flat',legs=False,lean=(0,1.6*sn(t*1.7)),head=(0,0,2*sn(t*1.7)),hl=(-.12,-.42,1.16),hr=(.12,-.42,1.16) if not br else (.30+.03*sn(ph*3),-.50,1.60))
-    if br:toothbrush(S,r['R'][0]+A([-.12+.05*sn(ph*3),-.10,.05]),ry(8),.95);[S.box((.05,.04,.05),r['h']((-.10+.05*i,-.24,-.20-.02*(i%2))),(255,255,255),ink=False) for i in range(5)]
+    r=man(S,'vin' if br else 'vio',(0,.12,-.42+b),0,eyes='half',gaze=((0,0) if k!=1 else (.5*(t<.5),0)),brow='flat',mouth=('m1' if int(ph)%2 else 'flat') if br else 'flat',legs=False,lean=(0,1.6*sn(t*1.7)),head=(0,0,2*sn(t*1.7)),hl=(-.12,-.42,1.16),hr=(.12,-.42,1.16) if not br else (.55+.05*sn(ph*3),-.46,1.60))
+    if br:toothbrush(S,r['R'][0]+A([-.27+.05*sn(ph*3),-.10,.10]),rz(180)@ry(6),.95);[S.box((.05,.04,.05),r['h']((-.10+.05*i,-.24,-.20-.02*(i%2))),(255,255,255),ink=False) for i in range(5)]
     boat(S,(0,0,.12+b),R,2.9,'16' if k==0 else None)
     ocean(S,t+3,NSEA if k==0 else SEA,y0=-2.0,y1=-.6,z=.06)
     L=dict(COLD if k==0 else DAY,ext=4.);return C((.35-.35*k,-4.3,1.75),(.05,-3.5+.2*k,1.95),(0,.6,1.75),(0,.6,1.85),42,40,-2+2*k,1.5-k),L
@@ -222,6 +222,6 @@ def s35(S,t,u):
     for i in range(5):v=max(0,t-.17);S.box((.05,.03,.2),A([0,.0,1.6])+ry(-60+30*i)@A([0,0,.35+.8*min(v,.2)]),(255,226,110),ry(-60+30*i),flag=3,lw=5) if .17<t<.5 else None
     return C((.4,-2.6,2.0),(.0,-1.9,1.8),(0,.2,1.45),(0,.2,1.42),42,38,6,-2),dict(SPOT,amb=(.32,.30,.40))
 def s36(S,t,u):
-    bg(S,NIGHT,18);stars(S,z=(4,11));ocean(S,t,NSEA,y0=1.6);ship(S,(1.0,9.5,1.5-.5*t),1.05,ry(-(26+5*t)),'tit','TITANIC');k=ea((t-.4)*4);r=man(S,'old',(0,.12,-.42),0,eyes='half',gaze=(.7*(1-k),0),brow='flat',mouth=('m1' if int(t*10)%2 else 'flat') if t>.9 else 'flat',legs=False,hl=(-.12,-.42,1.16),hr=(.30+.03*sn(t*30),-.50,1.60) if t>.9 else (.12,-.42,1.16),head=(14*(1-k),0,0))
-    if t>.9:toothbrush(S,r['R'][0]+A([-.12+.05*sn(t*30),-.10,.05]),ry(8),.95)
+    bg(S,NIGHT,18);stars(S,z=(4,11));ocean(S,t,NSEA,y0=1.6);ship(S,(1.0,9.5,1.5-.5*t),1.05,ry(-(26+5*t)),'tit','TITANIC');k=ea((t-.4)*4);r=man(S,'old',(0,.12,-.42),0,eyes='half',gaze=(.7*(1-k),0),brow='flat',mouth=('m1' if int(t*10)%2 else 'flat') if t>.9 else 'flat',legs=False,hl=(-.12,-.42,1.16),hr=(.55+.05*sn(t*30),-.46,1.60) if t>.9 else (.12,-.42,1.16),head=(14*(1-k),0,0))
+    if t>.9:toothbrush(S,r['R'][0]+A([-.27+.05*sn(t*30),-.10,.10]),rz(180)@ry(6),.95)
     boat(S,(0,0,.12),ry(1.6*sn(t*1.7)),2.9,'16');phone(S,(.92,-.05,.80),0,0,t);ocean(S,t+3,NSEA,y0=-2.0,y1=-.6,z=.06);return C((0,-4.6,2.0),(.05,-3.6,1.95),(0,.6,1.8),(0,.6,1.85),43,40,1,-1.5),dict(COLD,ext=4.)
