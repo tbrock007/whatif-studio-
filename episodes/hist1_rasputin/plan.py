@@ -2,7 +2,7 @@
 B=60/135.;W_,Y_,R_,G_=(255,250,236),(255,206,60),(255,92,72),(150,226,96)
 N=lambda *a:a
 # id, beats, captions [(beat it lands on, text, colour, size)]
-SH=[('h1',5,[]),('h2',5,[]),('h3',5,[]),('h4',5,[]),
+SH=[('h1',5,[]),('h2',4,[]),('h3',6,[]),('h4',5,[]),
 ('s1',4,[(0,'PETROGRAD,',W_,.8),(1,'DECEMBER 1916.',Y_,1.1)]),
 ('s2',4,[(0,'RASPUTIN HAD',W_,.8),(2,"THE EMPRESS'S EAR.",Y_,1.)]),
 ('s3',4,[(0,'THE NOBLES',W_,.8),(2,'HATED HIM.',R_,1.3)]),
@@ -40,5 +40,5 @@ ST={};t=0
 for s,b,_ in SH:ST[s]=t;t+=b
 BEATS=t;END=BEATS*B
 SONG=[(0,12,20),(20,32,32),(52,96,12),(64,112,12),(76,80,16),(98,32,12),(110,96,12),(122,112,32)]   # video beat, song beat, length
-VT=dict(n1=.10,n2=(ST['s22']+1.65)*B);TEMPO=dict(n1=1.12,n2=1.0)
+VT=dict(n1=.10,n2=(ST['s22']+1.65)*B);TEMPO=dict(n1=1.08,n2=1.0)
 if __name__=='__main__':print(BEATS,END,{k:round(v*B,2) for k,v in ST.items()})
