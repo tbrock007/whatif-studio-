@@ -1,0 +1,14 @@
+clips/*
+!clips/PUT-CLIPS-HERE.txt
+assets/numbers.mp3
+*.mp4
+seg7/
+*.wav
+frames.json
+pup.json
+leave.json
+q.png
+brand/r_*.png
+brand/banner*
+brand/preview.jpg
+__pycache__/

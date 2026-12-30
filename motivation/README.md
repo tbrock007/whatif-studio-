@@ -1,0 +1,36 @@
+# Roblox motivation kit
+
+30 second vertical videos: a funny low-poly Roblox-style town opens, one serious line flips it, music drops, nature clips take over.
+
+## Before you start (not in this public repo)
+- `assets/numbers.mp3`: the In This Town trend song. Ask Brock to attach it. Only In This Town videos use it.
+- `clips/`: the Mixkit nature clips. They are in the Downloads folder on his PC, or he can attach them.
+
+## Rebuild the approved video
+Put the Mixkit nature clips in `clips/` (keep their original names, the code finds them by the number in the name), then `bash run.sh`. About 4 minutes, no paid credits.
+Needs ffmpeg, Chrome at /usr/bin/google-chrome, playwright at /opt/npm-tools, and python with numpy, scipy, opencv, pillow and soundfile.
+
+## Files to copy and edit for a new video
+- `leave_mix.py`: line timings cut from the voice take (`L`), shot times (`Q`), sound effects, music levels.
+- `mk6.py`: the shots. Everything between `new=r'''` and `'''` is the scene. World, people and props come from `scene5.html`.
+- `r8.sh`: renders 461 frames in 12 pieces. Change 461 and 39 if the town half changes length. `pup.cjs` uses the last 17 frames.
+- `v9.py`: captions, eye transition, nature clip list (`CL`: clip number, start second, crop 0-1, speed), end words.
+- `shoot6.cjs`: draws single test frames: `PG=scene6.html node shoot6.cjs 3.0 9.1`
+- `v8.py`, `cut4.py`, `cap11.py`, `mix10.py`: older scripts the new ones borrow functions from. Do not run them.
+- `words.py`: speech check on a 16 kHz mono wav. Needs the whisper model from the video-ear-check skill, run from the folder that holds it.
+- `brand.py`, `mk7.py`, `pic.cjs`: profile pictures and banners. `brand/pfp-dave.png` is one finished picture; the rest use stock photos, so Brock has them.
+
+## Locked style
+- Narrator: ElevenLabs Adam `pNInz6obpgDQGcFmaJgB`, model `eleven_v4`, through the ElevenLabs connector. Tags must be sounds or delivery: [laughs], [sighs], [chuckles], [low voice]. Played 1.25x with pitch in the funny half, 1.12x for serious lines.
+- Funny half: `assets/numbers.mp3` about 11 dB under the voice, winds down like a tape at the flip. Regular Roblox ones do not use it.
+- Flip: near silence, then a score drops on the exact cut (score-b drops at 11.985 s, score-a at 15.85 s). Score 5 to 6 dB under the one serious line.
+- One short hard line, then clips and music only. No clip twice in a video. End on two or three serif words.
+- Loudness about -13.5 LUFS, peak under -1 dB.
+- Moving camera, no random hands, nothing clipping through anything. No hiker clip (Mixkit 87).
+- Rhythm: 2 regular Roblox flips, then 1 In This Town flip. BigTimeBot never appears on this account.
+
+## Done so far
+respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town).
+Next: kicked for being idle, then skip stage.
+
+Never commit numbers.mp3, stock clips or finished videos here: this repo is public.
