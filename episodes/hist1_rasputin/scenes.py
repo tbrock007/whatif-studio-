@@ -2,7 +2,7 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../kit/paper'))
 from sets import *
 W_=(255,250,236);Y_=(255,206,60);R_=(255,92,72);G_=(150,226,96)
-WARM=dict(light=(-2.2,-3.2,4.4),col=(.95,.74,.50),amb=(.36,.30,.36));COLD=dict(light=(-2.6,-3.4,4.6),col=(.66,.74,.95),amb=(.42,.46,.60),bg=(.11,.16,.33));DAY=dict(light=(-2.4,-3.4,4.6),col=(.92,.84,.72),amb=(.42,.40,.40));SPOT=dict(light=(-1.2,-3.6,5.),col=(1.05,.88,.62),amb=(.20,.18,.26))
+WARM=dict(light=(-2.2,-3.2,4.4),col=(.95,.74,.50),amb=(.36,.30,.36));COLD=dict(light=(-2.6,-3.4,4.6),col=(.66,.74,.95),amb=(.42,.46,.60),bg=(.11,.16,.33));DAY=dict(light=(-2.4,-3.4,4.6),col=(.92,.84,.72),amb=(.42,.40,.40));RIGHT=dict(light=(2.4,-3.6,4.2),col=(.95,.76,.54),amb=(.40,.34,.38));SPOT=dict(light=(-1.2,-3.6,5.),col=(1.05,.88,.62),amb=(.20,.18,.26))
 def C(a,b,la,lb=None,f=36,f2=None,r=0,r2=None,e=ea):
     lb=la if lb is None else lb;f2=f if f2 is None else f2;r2=r if r2 is None else r2
     return lambda u,t:(mixp(a,b,e(u)),mixp(la,lb,e(u)),lp(f,f2,e(u)),lp(r,r2,e(u)))
@@ -37,8 +37,8 @@ def s1(S,t,u):
     bg(S,NIGHT);ground(S);S.box((1.5,.05,1.5),(3.6,11.5,7.2),(250,240,200),ry(20),flag=1);city(S,lambda i:bk((t-.05*abs(i-6))*3.2));snow(S,t,60,(-5,5,-2,7,0,8));return C((0,-6.5,1.1),(0,-3.4,2.0),(0,7,3.0),(0,7,3.7),44,42,-2,1),COLD
 def s2(S,t,u):
     S.box((9,.1,6),(0,2.2,3),(52,92,120),ink=False,jit=0);[S.box((.14,.06,6),(x,2.12,3),(66,112,142)) for x in(-3,-2,-1,0,1,2,3)];S.box((9,7,.06),(0,-1,-.03),(150,54,60),ink=False,jit=0);S.box((1.2,.3,3.3),(.55,1.3,1.65),(150,44,54));S.box((1.36,.24,.2),(.55,1.3,3.35),(238,198,84));[S.box((.16,.3,.34),(.55+q*.66,1.3,3.4),(238,198,84),top=.2) for q in(-1,1)]
-    k=ea(t*3);man(S,'emp',(.55,.7,0),-6,eyes='wide',gaze=(-.6*k,0),brow='up',mouth='o' if t>.7 else 'smile',head=(-10*k,0,-4*k),hl=(-.1,-.38,1.3),hr=(.1,-.38,1.3));man(S,'ras',(-.62+.10*k,.42,0),58,eyes='half',gaze=(.6,0),brow='sly',mouth=chew(t*1.4),lean=(8,0),head=(0,4,0),hr=(.25,-.52,1.95),hl=(-.12,-.60,1.9))
-    return C((-.5,-3.3,2.1),(.05,-2.5,2.15),(.0,.6,1.85),(.0,.6,2.0),36,34,-2,2),WARM
+    k=ea(t*3);man(S,'emp',(.55,.7,0),-6,eyes='wide',gaze=(-.6*k,0),brow='up',mouth='o' if t>.7 else 'smile',head=(-10*k,0,-4*k),hl=(-.1,-.38,1.3),hr=(.1,-.38,1.3));man(S,'ras',(-.62+.10*k,.42,0),38,eyes='half',gaze=(.6,0),brow='sly',mouth=chew(t*1.4),lean=(8,0),head=(0,4,0),hr=(.25,-.52,1.95),hl=(-.12,-.60,1.9))
+    return C((-.5,-3.3,2.1),(.05,-2.5,2.15),(.0,.6,1.85),(.0,.6,2.0),36,34,-2,2),RIGHT
 def s3(S,t,u):
     cellar(S,.8);b=.03*abs(sn(t*2*math.pi/.4412))
     for who,x,y,yw in(('pur',-.95,.35,14),('fel',0,.0,0),('dmi',.95,.4,-14)):man(S,who,(x,y,0),yw,eyes='half',brow='angry',mouth='frown',lean=(5,0),hl=(-.02,-.36,1.32+b),hr=(.06,-.40,1.24+b),head=(0,6,0))
@@ -56,10 +56,10 @@ def s5(S,t,u):
         W,H=im.size;d.ellipse([.06*W,.06*H,.94*W,.94*H],fill=(250,244,226),outline=INK,width=14)
         for i in range(12):x,y=.5+.36*sn(i*math.pi/6),.5-.36*cs(i*math.pi/6);d.ellipse([x*W-9,y*H-9,x*W+9,y*H+9],fill=INK)
         wob(d,(.5*W,.5*H),(.5*W,.24*H),16);wob(d,(.5*W,.5*H),(.53*W,.16*H),10)
-    card(S,(1.62,1.9,2.8),.9,.9,'clk',(110,66,44),clk);snow(S,t,16,(-.6,.6,1.0,1.7,.2,2.9),3);return C((.9,-3.4,1.5),(.35,-2.3,1.7),(.35,1.2,1.7),(.12,1.0,1.85),40,38,3,-2),dict(WARM,light=(-2.4,-3.2,4.4))
+    card(S,(1.08,1.40,2.55),.62,.62,'clk',(110,66,44),clk);snow(S,t,16,(-.6,.6,1.0,1.7,.2,2.9),3);return C((.9,-3.4,1.5),(.35,-2.3,1.7),(.35,1.2,1.7),(.12,1.0,1.85),40,38,3,-2),dict(WARM,light=(-2.4,-3.2,4.4))
 def s6(S,t,u):
     cellar(S);table(S,cakes=3);k=ea((t-.05)*3.4);j=ea((t-.42)*3);r=man(S,'ras',(0,.55,0),0,eyes='wide',gaze=(0,1),brow='up',mouth='grin',lean=(10,0),hr=('w',mixp((.6,-.35,1.75),(.02,-.70,1.36),k) if j<=0 else mixp((.02,-.70,1.36),(.12,-.55,1.8),j)),hl=(-.4,-.5,1.22));cake(S,r['R'][0]+A([-.02,-.02,-.16+.24*j]),poison=1) if k>.9 else None
-    return C((-.7,-2.3,1.95),(-.35,-1.7,1.75),(0,-.55,1.25),(.02,-.4,1.45),36,34,-5,0),WARM
+    return C((-.7,-2.3,1.95),(-.35,-1.7,1.75),(0,-.35,1.45),(.02,-.2,1.62),40,38,-5,0),WARM
 def s7(S,t,u):
     cellar(S);b=ea((t-.12)*8);r=man(S,'ras',(0,.2,0),0,eyes='closed' if t>.2 else 'open',brow='up',mouth='yell' if t<.18 else chew(t),hr=(.15,-.5,1.98),head=(0,-3+5*sn(t*13),0));cake(S,r['R'][0]+A([-.03,-.1,.07]),bite=b,s=1.3,poison=1)
     if t>.15:crumbs(S,r['h']((0,-.24,-.2)),t,(150,206,96))
@@ -82,36 +82,37 @@ def s11(S,t,u):
     k=ea(t*3);man(S,'fel',(1.5-.62*k,.1,0),-38,eyes='wide',brow='worried',mouth='yell' if int(t*8)%3 else 'o',sweat=4,hl=(-.36,-.4,1.85+.08*sn(t*26)),hr=(.36,-.4,1.85-.08*sn(t*26)),walk=None if k>.98 else k*1.0,head=(0,-4,0))
     return C((-.6,-3.4,1.8),(.2,-2.5,1.95),(.1,.6,1.75),(.4,.4,1.9),40,36,-4,3),WARM
 def s12(S,t,u):
-    cellar(S,.8);r=man(S,'fel',(0,.6,0),0,eyes='wide',brow='worried',mouth='wob',sweat=4,hr=(.05+.02*sn(t*50),-.68,1.80+.015*sn(t*61)),hl=(-.10,-.52,1.72),gun='R',elb=(.2,.2));return C((.55,-2.2,1.85),(.28,-1.7,1.9),(.02,.3,1.9),(.02,.3,1.92),36,32,-4,2),SPOT
+    cellar(S,.8);r=man(S,'fel',(0,.6,0),0,eyes='wide',brow='worried',mouth='wob',sweat=4,hr=(.05+.02*sn(t*50),-.70,1.66+.015*sn(t*61)),hl=(-.10,-.54,1.58),gun='R',elb=(.2,.2));return C((.55,-2.2,1.85),(.28,-1.7,1.9),(.02,.3,1.9),(.02,.3,1.92),36,32,-4,2),SPOT
 def s13(S,t,u):
     cellar(S);k=ea((t-.10)*2.6);R=rx(-80*k);man(S,'ras',(0,.2,0),0,eyes='wide' if t<.4 else 'x',brow='up',mouth='o',root=R,holes=1,hl=(-.75,-.2,1.9),hr=(.75,-.2,1.9))
     if t<.17:flash(S,(-.05,-1.0,1.7),.8)
-    return C((0,-3.0,1.9),(0,-2.9,2.5),(0,.2,1.6),(0,1.0,.8),40,42,0,4),WARM
+    return C((0,-3.0,1.9),(.2,-2.3,2.5),(0,.2,1.6),(0,1.1,.35),40,40,0,5),WARM
 def s14(S,t,u):
+    S.box((12,.1,8),(0,5,3),(92,46,44),ink=False,jit=0)
     S.box((9,9,.06),(0,1,-.03),(96,70,60),ink=False,jit=0);[S.box((8,.02,.02),(0,-2+i*.7,.005),(74,52,46),ink=False) for i in range(10)];S.box((2.6,3.4,.03),(0,1.2,.01),(140,44,50));S.box((2.2,3.0,.03),(0,1.2,.02),(196,150,80));S.box((2.0,2.8,.03),(0,1.2,.03),(130,40,50))
-    man(S,'ras',(0,.1,.28),0,eyes='closed',brow='flat',mouth='flat',root=rx(-90),holes=1,hl=(-.7,-.05,1.35),hr=(.7,-.05,1.35));k=ea(t*1.6);r=man(S,'fel',(1.05,1.35,0),-70,eyes='wide',gaze=(-.3,1),brow='worried',mouth='flat',lean=(26*k,0),head=(0,26*k,0),hr=(.15,-.72,1.05),hl=(-.18,-.3,1.3))
-    return C((-.6,-1.2,4.2),(-.1,-.5,3.5),(.1,1.2,.2),(.05,1.5,.4),40,36,-6,3),WARM
+    man(S,'ras',(0,.1,.28),0,eyes='closed',brow='flat',mouth='flat',root=rx(-90),holes=1,hl=(-.7,-.05,1.35),hr=(.7,-.05,1.35));k=ea(t*1.6);r=man(S,'fel',(1.0,2.35,0),-28,eyes='wide',gaze=(-.3,1),brow='worried',mouth='wob',lean=(14*k,0),head=(0,20*k,0),hr=(.15,-.62,1.25),hl=(-.18,-.4,1.3))
+    return C((-.7,-2.6,3.3),(-.3,-1.7,3.0),(.2,1.2,.6),(.25,1.6,.9),36,34,-5,3),WARM
 def s15(S,t,u):
     S.box((6,6,.06),(0,1,-.03),(130,40,50),ink=False,jit=0);o=t>.72;man(S,'ras',(0,.0,.28),0,eyes='wide' if o else 'closed',brow='angry' if o else 'flat',mouth='flat',root=rx(-90),hl=(-.7,-.05,1.2),hr=(.7,-.05,1.2));j=0 if not o else math.exp(-(t-.72)*6)
     return (lambda u,q:((0,1.75-.0*u,lp(2.5,2.0,ea(u))-.35*ea((q-.72)*9)),(0,2.02,.3),34,lp(-5,2,u)+5*j*sn(q*50))),dict(WARM,light=(-2.,-1.2,4.4),at=(0,2,.3))
 def s16(S,t,u):
-    cellar(S);k=ea(t*4);sh=.03*sn(t*42);r=man(S,'ras',(-.62,.35,0),66,eyes='wide',gaze=(.5,0),brow='angry',mouth='yell',holes=1,lean=(8,0),hr=('w',(lp(.0,.34,k)+sh,.16,1.72)),hl=('w',(lp(-.1,.34,k)+sh,.52,1.74)))
-    man(S,'fel',(.62+.0*k,.35,.10*k),-62,eyes='wide',brow='up',mouth='yell',sweat=4,head=(4*sn(t*40),-12,0),hl=(-.55,-.1,2.0+.15*sn(t*22)),hr=(.6,-.1,2.05-.15*sn(t*22)));return C((-.6,-3.3,1.7),(.2,-2.2,1.95),(0,.3,1.75),(.02,.3,1.95),38,34,-7,5),WARM
+    cellar(S);k=ea(t*4);sh=.03*sn(t*42);r=man(S,'ras',(-.66,.35,0),40,eyes='wide',gaze=(.5,0),brow='angry',mouth='yell',holes=1,lean=(8,0),hr=('w',(lp(.0,.34,k)+sh,.16,1.72)),hl=('w',(lp(-.1,.34,k)+sh,.52,1.74)))
+    man(S,'fel',(.66,.35,.10*k),-40,eyes='wide',brow='up',mouth='yell',sweat=4,head=(4*sn(t*40),-12,0),hl=(-.55,-.1,2.0+.15*sn(t*22)),hr=(.6,-.1,2.05-.15*sn(t*22)));return C((-.6,-3.3,1.7),(.2,-2.2,1.95),(0,.3,1.75),(.02,.3,1.95),38,34,-7,5),RIGHT
 def court(S):
     bg(S,NIGHT);ground(S);S.box((16,.4,3.0),(0,6,1.5),(196,150,70));S.box((16.2,.6,.16),(0,6,3.05),(236,244,252))
     for i in range(9):S.box((.9,.06,1.5),(-6.4+i*1.6,5.77,1.2),(110,80,50));S.box((.7,.07,1.2),(-6.4+i*1.6,5.75,1.2),(255,204,90) if i%3==0 else (50,60,100),flag=1)
 def s17(S,t,u):
-    court(S);x=2.6-2.9*t;man(S,'ras',(x,1.4,0),-72,eyes='wide',gaze=(-.5,0),brow='up',mouth='yell',walk=t*2.6,amp=44,lean=(14,0),holes=1)
+    court(S);x=2.6-2.9*t;man(S,'ras',(x,1.4,0),-50,eyes='wide',gaze=(-.5,0),brow='up',mouth='yell',walk=t*2.6,amp=44,lean=(14,0),holes=1)
     for i in range(9):
         q=t-i*.19
         if q>0:S.box((.22,.32,.02),(2.6-2.9*(i*.19)+.1,1.4+(.13 if i%2 else -.13),.01),(150,170,206),ink=False)
     for i in range(10):v=(t*3+i*.1)%1;S.box((.07,.07,.07),(x+.2+.7*v,1.3+.3*rnd(i),.05+.5*v*(1-v)*2),(255,255,255),ry(i*40),ink=False)
     snow(S,t,60,(-4,4,-2,5,0,5));return (lambda u,q:((lp(1.6,-1.7,u),-3.3,1.0),(2.6-2.9*q-.2,1.4,1.35),40,lp(4,-4,u))),COLD
 def s18(S,t,u):
-    court(S);B=.4412;q=t%B;n=int(t/B);r=man(S,'pur',(-.25,1.2,0),16,eyes='half' if q>.1 else 'closed',brow='angry',mouth='yell' if q<.2 else 'frown',hr=(.10,-.80,1.78+.14*math.exp(-q*14)),hl=(-.04,-.64,1.70),gun='R',elb=(.2,.2),lean=(4-7*math.exp(-q*12),0))
-    if q<.09 and n in(0,1,2,3):flash(S,r['muz']+A([0,-.06,0]),.34)
+    court(S);B=.4412;q=t%B;n=int(t/B);r=man(S,'pur',(-.25,1.2,0),16,eyes='half' if q>.1 else 'closed',brow='angry',mouth='yell' if q<.2 else 'frown',hr=(.72,-.62,1.66+.14*math.exp(-q*14)),hl=(.50,-.62,1.58),gun='R',elb=(.2,.2),lean=(4-7*math.exp(-q*12),0))
+    if q<.09 and n in(0,1,2,3):flash(S,r['muz']+A([.08,-.06,0]),.22)
     if q>.05:[S.box((.07+.1*q,.02,.07+.1*q),r['muz']+A([.05*rnd(i)+.05*q,-.02*i,.1+q*(.5+.3*i)]),(200,206,220),ry(i*30+t*60),ink=False) for i in range(4)]
-    snow(S,t,50,(-3,3,-2,5,0,5));return C((1.0,-1.9,1.55),(.5,-1.6,1.75),(.05,.8,1.75),(.02,.7,1.8),38,36,6,-2),COLD
+    snow(S,t,50,(-3,3,-2,5,0,5));return C((1.0,-1.9,1.55),(.5,-1.6,1.75),(.25,.8,1.75),(.22,.7,1.8),38,36,6,-2),COLD
 def bundle(S,p,R=I3,ropes=3):
     q=lambda v:A(p,float)+R@A(v);S.box((1.75,.56,.5),q((0,0,0)),(96,112,150),R,name='bundle');S.box((.34,.40,.36),q((-1.0,0,-.02)),(44,32,28),R,name='bh');[S.box((.30,.17,.22),q((1.0,s*.14,.02)),(110,66,44),R) for s in(-1,1)]
     for i in range(ropes):S.box((.09,.62,.56),q((-.5+.5*i,0,0)),(222,186,110),R)
@@ -146,7 +147,7 @@ def morgue(S):
 def slab(S,y=-.1):S.box((2.7,.95,.12),(0,y,.92),(176,186,196));[S.box((.14,.14,.9),(q*1.1,y,.45),(110,120,130)) for q in(-1,1)]
 def s22(S,t,u):
     morgue(S);slab(S);S.box((2.2,.7,.34),(.0,-.1,1.15),(244,246,244),name='sheet',top=.9);[S.box((.16,.14,.3),(1.2,-.1+q*.12,1.2),(226,184,150),ry(12)) for q in(-1,1)];S.box((.02,.2,.26),(1.32,-.3,1.12),(250,236,190))
-    k=ea((t-.55)*5);man(S,'doc',(-.1,.75,0),0,eyes='open' if k<.5 else 'half',gaze=(0,.9*(1-k)),brow='flat' if k<.5 else 'up',mouth='m2' if .75<t<.95 or 1.05<t<1.25 else 'flat',head=(0,20*(1-k),0),lean=(8*(1-k),0),hl=(-.32,-.5,1.32),hr=(.32,-.5,1.32));return C((.0,-3.6,1.9),(.0,-3.0,1.95),(0,.5,1.6),(0,.5,1.72),36,34,0,0,e=lambda x:x),dict(DAY,amb=(.44,.46,.46))
+    k=ea((t-.55)*5);man(S,'doc',(-.1,.75,0),0,eyes='open' if k<.5 else 'half',gaze=(0,.9*(1-k)),brow='flat' if k<.5 else 'up',mouth='m2' if .75<t<.95 or 1.05<t<1.25 else 'flat',head=(0,20*(1-k),0),lean=(8*(1-k),0),hl=(-.32,-.5,1.32),hr=(.32,-.5,1.32));return C((.0,-3.4,2.75),(.0,-2.9,2.5),(0,.4,1.45),(0,.5,1.65),36,34,0,0,e=lambda x:x),dict(DAY,amb=(.44,.46,.46))
 def rep(im,d):
     txt(im,'AUTOPSY',.5,.09,150);W,H=im.size;wob(d,(.12*W,.165*H),(.88*W,.165*H),9)
     for y,s in((.26,'STABBED'),(.36,'DROWNED'),(.46,'POISON')):d.text((.12*W,y*H),s,font=ImageFont.truetype(FONT,86),fill=INK,anchor='lm');wob(d,(.62*W,(y+.03)*H),(.88*W,(y+.03)*H),6)
@@ -163,9 +164,13 @@ def body(im,d,n):
     for i,(x,y) in enumerate(((.59,.33),(.43,.45),(.5,.10))[:n]):d.ellipse([x*W-30,y*H-30,x*W+30,y*H+30],outline=(240,70,60),width=12);d.ellipse([x*W-13,y*H-13,x*W+13,y*H+13],fill=(240,70,60))
 def s24(S,t,u):
     B=.4412;n=min(3,1+int(t/B));S.box((9,.1,7),(0,2.4,3),(30,38,56),ink=False,jit=0);S.box((9,8,.06),(0,-1,-.03),(40,44,60),ink=False,jit=0);card(S,(0,1.2,1.75),2.0,3.0,('xr',n),(48,74,112),lambda im,d:body(im,d,n),flag=1,px=420,edge=(200,206,214));S.box((2.2,.1,.14),(0,1.18,3.32),(200,206,214))
-    man(S,'doc',(1.35,.45,0),-34,eyes='open',gaze=(-.6,-.2),brow='up',mouth='flat',hl=('w',(.72,.55,1.95+.25*(n-2))),hr=(.2,-.4,1.2));return C((-.7,-3.4,1.7),(-.1,-2.9,1.9),(.25,.9,1.75),(.2,.9,1.9),40,38,-3,2),dict(SPOT,amb=(.30,.32,.42))
+    man(S,'doc',(1.35,.45,0),-34,eyes='open',gaze=(-.6,-.2),brow='up',mouth='flat',hl=('w',(.72,.55,1.95+.25*(n-2))),hr=(.2,-.4,1.2));return C((-.5,-3.7,1.7),(.2,-3.3,1.9),(.42,.9,1.75),(.42,.9,1.85),40,38,-3,2),dict(SPOT,amb=(.30,.32,.42))
 def s25(S,t,u):
     morgue(S);man(S,'ras',(0,.2,0),0,eyes='closed',brow='flat',mouth='flat',hole=1,holes=1);return C((.2,-1.6,2.1),(.0,-.75,2.26),(0,.2,2.05),(0,.2,2.25),34,30,-4,3),dict(DAY,amb=(.46,.48,.50))
+def s25b(S,t,u):
+    S.box((9,.1,6),(0,2.2,3),(214,160,92),ink=False,jit=0);S.box((9,8,.06),(0,-1,-.03),(150,104,72),ink=False,jit=0);S.box((1.3,.06,1.1),(-.2,2.1,2.75),(110,66,44));S.box((1.14,.07,.94),(-.2,2.09,2.75),(150,196,220),flag=1);[S.box((.06,.08,1.1),(-.2,2.07,2.75),(110,66,44),ry(a)) for a in(0,90)];table(S,cakes=0,bot=0)
+    k=ea((t-.45)*3);r=man(S,'ras',(.62,.3,0),-6,eyes='closed',brow='worried',mouth='frown',head=(26*k+4*sn(t*16)*k,-6*k,-8*k),hr=(.3,-.4,1.3),hl=(-.30-.20*k,-.78,1.36));cake(S,(.12-.42*k,-.62,1.16),s=1.5);man(S,'mar',(-.85,.35,0),16,eyes='half',gaze=(.5,0),brow='flat',mouth='m1' if int(t*7)%2 else 'flat',hr=(.30,-.42,1.62),hl=(-.05,-.36,1.2),head=(0,0,-6))
+    return C((-.6,-4.2,1.95),(.35,-3.3,1.95),(-.1,.2,1.6),(.1,.2,1.65),36,35,-3,2),DAY
 def s26(S,t,u):
     S.box((9,.1,6),(0,2.0,2.5),(110,70,50),ink=False,jit=0);S.box((3.6,.08,3.3),(0,1.9,2.0),(204,160,104));S.box((3.8,.06,3.5),(0,1.94,2.0),(110,66,44));B=.4412
     I=[(-1.05,2.95,'cake'),(1.05,2.95,'wine'),(-1.05,1.15,'gun'),(1.05,1.15,'ice')]
@@ -184,14 +189,14 @@ def s27(S,t,u):
     S.box((12,.1,8),(0,3,3),(26,20,34),ink=False,jit=0);S.box((12,9,.06),(0,-1,-.03),(44,34,48),ink=False,jit=0);S.box((2.4,1.7,.02),(0,.5,.01),(236,214,150),ink=False);B=.4412;k=ea((t-.15)*3.2);man(S,'fel',(0,.5,0),180*(1-k),eyes='half',brow='sly',mouth='smirk' if t>.8 else 'flat',hr=(.34,-.42,1.25),hl=(-.05,-.34,1.86) if t>.9 else (-.34,-.2,1.1));return C((-.9,-3.6,1.5),(.0,-2.0,1.95),(0,.5,1.5),(0,.5,1.88),36,33,4,0),SPOT
 def book(S,p,R=I3,s=1.):
     def f(im,d):
-        W,H=im.size;d.rectangle([.07*W,.05*H,.93*W,.95*H],outline=(238,198,84),width=8);txt(im,'HOW I',.5,.17,int(78*s),(250,240,214));txt(im,'KILLED',.5,.32,int(96*s),(255,206,60));txt(im,'RASPUTIN',.5,.47,int(80*s),(250,240,214));skull(im,d,.5,.68,.13);txt(im,'BY FELIX',.5,.90,int(50*s),(238,198,84))
+        W,H=im.size;d.rectangle([.07*W,.05*H,.93*W,.95*H],outline=(238,198,84),width=8);txt(im,'HOW I',.5,.14,int(72*s),(250,240,214));txt(im,'KILLED',.5,.30,int(92*s),(255,206,60));txt(im,'RASPUTIN',.5,.46,int(80*s),(250,240,214));skull(im,d,.5,.68,.13);txt(im,'BY FELIX',.5,.90,int(50*s),(238,198,84))
     S.box((.72*s,.11*s,.98*s),p,(120,26,36),R,front=img(('bk',s),.72*s,.98*s,(120,26,36),f))
 def s28(S,t,u):
     S.box((9,.1,6),(0,2.2,3),(120,60,70),ink=False,jit=0)
     for j in range(4):
         S.box((6.4,.4,.08),(0,1.95,.9+j*.85),(110,66,44))
         for i in range(26):r=random.Random(i+j*50);S.box((.18,.3,.52+.18*r.random()),(-3.1+i*.245,1.9,1.24+j*.85),[(196,70,60),(70,110,150),(222,176,90),(90,130,100),(120,26,36)][r.randrange(5)],ry(4*rnd(i+j)),lw=5)
-    S.box((9,8,.06),(0,-1,-.03),(110,76,60),ink=False,jit=0);b=.05*abs(sn(t*math.pi/.4412));r=man(S,'fel',(0,.4,b),0,eyes='happy',brow='up',mouth='grin',hr=(.27,-.55,1.62),hl=(-.27,-.55,1.62),head=(0,-4,5*sn(t*7)));book(S,(0,-.26,1.55+b),ry(3*sn(t*7)));bills(S,t,34,(-2.2,2.2,-.9,1.6));return C((.8,-3.2,1.55),(.0,-2.3,1.8),(0,.2,1.75),(0,.2,1.85),38,36,4,-3),WARM
+    S.box((9,8,.06),(0,-1,-.03),(110,76,60),ink=False,jit=0);b=.05*abs(sn(t*math.pi/.4412));r=man(S,'fel',(0,.4,b),0,eyes='happy',brow='up',mouth='grin',hr=(.30,-.55,1.42),hl=(-.30,-.55,1.42),head=(0,-4,5*sn(t*7)));book(S,(0,-.30,1.38+b),ry(3*sn(t*7)),s=.84);bills(S,t,34,(-2.2,2.2,.9,1.7));return C((.8,-3.2,1.55),(.0,-2.5,1.6),(0,.2,1.5),(0,.2,1.42),38,36,4,-3),WARM
 def screen(S,key,fn,c=(236,226,196),w=4.4,h=3.0,y=4.4,z=2.75):S.box((w+.4,.2,h+.4),(0,y+.12,z),(120,30,40));card(S,(0,y,z),w,h,key,c,fn,flag=1,px=300)
 def seats(S,rows,y0=.9):
     for j in range(rows):
@@ -204,13 +209,13 @@ def hall(S):S.box((14,.1,8),(0,5,3.5),(38,24,42),ink=False,jit=0);S.box((14,14,.
 def s29(S,t,u):
     hall(S)
     def f(im,d):
-        W,H=im.size;txt(im,'RASPUTIN',.5,.30,300,(40,30,34));txt(im,'THE MOVIE',.5,.60,150,(196,50,46));txt(im,'1932',.5,.82,120,(40,30,34));[d.rectangle([x*W,0,x*W+36,H],fill=(40,30,34)) for x in(0,.976)];[d.rectangle([x*W+7,y*H,x*W+29,y*H+26],fill=(236,226,196)) for x in(0,.976) for y in np.arange(.03,1,.09)]
-    screen(S,'mv',f);seats(S,3,.6);heads(S,0,1.0,t=t);heads(S,1,1.8,t=t);heads(S,2,2.6,t=t)
+        W,H=im.size;txt(im,'RASPUTIN',.5,.30,215,(40,30,34));txt(im,'THE MOVIE',.5,.57,120,(196,50,46));txt(im,'1932',.5,.80,110,(40,30,34));[d.rectangle([x*W,0,x*W+36,H],fill=(40,30,34)) for x in(0,.96)];[d.rectangle([x*W+7,y*H,x*W+29,y*H+26],fill=(236,226,196)) for x in(0,.976) for y in np.arange(.03,1,.09)]
+    screen(S,'mv',f,w=2.9,h=2.9);seats(S,3,.6);heads(S,0,1.0,t=t);heads(S,1,1.8,t=t);heads(S,2,2.6,t=t)
     return C((-.9,-3.4,2.1),(.2,-1.6,2.2),(0,4,2.5),(0,4,2.7),44,40,-3,2),dict(light=(0,3.6,4.2),at=(0,0,1.),col=(.75,.70,.58),amb=(.34,.30,.40))
 def s30(S,t,u):
     hall(S);S.box((14,.1,8),(0,3.4,3.5),(50,30,50),ink=False,jit=0);seats(S,2,1.1);heads(S,0,1.5,(0,),t);k=ea((t-.75)*5);S.box((.62,.16,.95),(0,.95,.55),(150,36,48),rx(-6),top=.9)
     man(S,'iri',(0,.45,-.55+.55*k),0,eyes='wide',brow='flat' if t<.4 else 'angry',mouth='o' if t<.4 else 'yell' if k>.4 else 'frown',legs=k>.2,hr=(.32,-.5,1.95) if k>.3 else (.25,-.4,1.35),hl=(-.25,-.35,1.3),head=(0,-3,0));q=max(0,t-.8)
-    for i in range(18 if t>.8 else 0):r=random.Random(i);S.box((.08,.08,.08),(.0+(r.random()-.5)*2.4*q,.0-.5*q*r.random(),1.5+(2.2+1.6*r.random())*q-4.9*q*q),(250,236,190),ry(i*50+q*300),lw=5)
+    for i in range(18 if t>.8 else 0):r=random.Random(i);S.box((.08,.08,.08),(.45*(1 if i%2 else -1)+(1 if i%2 else -1)*r.random()*1.6*q,.1-.2*q*r.random(),1.2+(2.2+1.6*r.random())*q-4.9*q*q),(250,236,190),ry(i*50+q*300),lw=5)
     if t<=.8:S.box((.3,.26,.4),(-.02,.0,.80),(206,60,56),top=1.2);[S.box((.09,.09,.09),(-.08+.07*(i%3),-.03,1.03+.03*(i//3)),(250,236,190),ry(i*30),lw=5) for i in range(6)]
     return C((.5,-2.8,1.35),(.0,-1.8,1.75),(0,.45,1.35),(0,.45,1.75),38,36,4,-4),dict(WARM,amb=(.36,.32,.42))
 def courtrm(S):
@@ -219,18 +224,18 @@ def s31(S,t,u):
     courtrm(S);B=.4412;q=t%B;h=lp(.75,0,min(1,q/(B*.85))**2) if q<B*.85 else 0;h=.75*abs(cs(math.pi*t/B))**.6 if t<B*2.2 else 0;r=man(S,'jud',(0,.95,.25),0,eyes='half',brow='angry',mouth='yell' if t<.5 else 'frown',hr=(.42,-.62,1.32+h),hl=(-.4,-.6,1.2),legs=False,head=(0,4,0));p=r['R'][0]+A([-.02,-.16,.02]);S.box((.06,.5,.06),p+A([0,-.10,0]),(120,70,46),rx(-50*h));S.box((.24,.2,.2),p+rx(-50*h)@A([0,-.34,0]),(150,90,58),rx(-50*h));S.box((.36,.36,.06),(.40,-.02,1.37),(120,70,46))
     return C((-.5,-3.0,1.7),(.0,-2.3,2.0),(0,.6,1.9),(.05,.6,2.05),38,36,-4,3),DAY
 def s32(S,t,u):
-    courtrm(S);b=.08*abs(sn(t*math.pi/.4412));man(S,'iri',(0,-.7,b),0,eyes='happy',brow='up',mouth='grin',hr=(.62,-.15,2.15),hl=(-.62,-.15,2.15),head=(0,-5,6*sn(t*7)));bills(S,t+3,44,(-2.2,2.2,-1.7,.6),g=2.0);S.box((1.5,.03,.5),(0,-1.25,1.0),(150,200,140),ry(-3+4*sn(t*6)),front=img('25k',1.5,.5,(214,236,196),lambda im,d:txt(im,'£25,000',.5,.5,190,(40,96,60))));return C((.3,-3.9,1.4),(.0,-3.3,1.7),(0,-.7,1.6),(0,-.7,1.75),38,36,-3,3),DAY
+    courtrm(S);b=.08*abs(sn(t*math.pi/.4412));man(S,'iri',(0,-.7,b),0,eyes='happy',brow='up',mouth='grin',hr=(.62,-.15,2.15),hl=(-.62,-.15,2.15),head=(0,-5,6*sn(t*7)));bills(S,t+3,44,(-2.2,2.2,-1.7,.6),g=2.0);S.box((1.2,.03,.4),(0,-1.25,1.12),(150,200,140),ry(-3+4*sn(t*6)),front=img('25k',1.2,.4,(214,236,196),lambda im,d:txt(im,'£25,000',.5,.5,150,(40,96,60))));return C((.3,-4.6,1.4),(.0,-4.1,1.6),(0,-.7,1.5),(0,-.7,1.6),38,36,-3,3),DAY
 def s33(S,t,u):
     hall(S)
     def f(im,d):
-        W,H=im.size;txt(im,'THE END',.5,.5,320,(250,240,214))
-    screen(S,'end',f,(34,26,40));seats(S,3,.6);heads(S,0,1.0,t=t);heads(S,1,1.8,t=t);heads(S,2,2.6,t=t);return C((1.0,-3.0,2.0),(.1,-.6,2.4),(0,4,2.6),(0,4,2.75),44,38,4,0),dict(light=(0,3.6,4.2),at=(0,0,1.),col=(.55,.5,.6),amb=(.34,.30,.40))
+        W,H=im.size;txt(im,'THE END',.5,.5,250,(250,240,214))
+    screen(S,'end',f,(34,26,40),w=2.9,h=2.9);seats(S,3,.6);heads(S,0,1.0,t=t);heads(S,1,1.8,t=t);heads(S,2,2.6,t=t);return C((1.0,-3.0,2.0),(.1,-.6,2.4),(0,4,2.6),(0,4,2.75),44,38,4,0),dict(light=(0,3.6,4.2),at=(0,0,1.),col=(.55,.5,.6),amb=(.34,.30,.40))
 TXT_=['ANY RESEMBLANCE','TO REAL PEOPLE','IS PURELY','COINCIDENTAL.']
 def s34(S,t,u):
     S.box((12,.1,10),(0,4.6,2.7),(20,16,26),ink=False,jit=0);B=.4412;n=min(4,1+int(t/B))
     def f(im,d):
         W,H=im.size
-        for i,s in enumerate(TXT_[:n]):txt(im,s,.5,.17+.22*i,205 if i<3 else 225,(255,206,60) if i==3 else (250,240,214))
-    screen(S,('dis',n),f,(34,26,40),w=4.4,h=3.2,y=4.4,z=2.75);return C((-.3,-1.4,2.4),(.0,.4,2.7),(0,4,2.7),(0,4,2.75),46,45,-1.5,.5),dict(light=(0,-3.6,4.2),at=(0,2,2),col=(.6,.6,.6),amb=(.5,.5,.5))
+        for i,s in enumerate(TXT_[:n]):txt(im,s,.5,.17+.22*i,106 if i<3 else 132,(255,206,60) if i==3 else (250,240,214))
+    screen(S,('dis',n),f,(34,26,40),w=2.7,h=2.7,y=4.4,z=2.75);return C((-.3,-2.4,2.4),(.0,-1.4,2.7),(0,4,2.6),(0,4,2.65),38,38,-1.5,.5),dict(light=(0,-3.6,4.2),at=(0,2,2),col=(.6,.6,.6),amb=(.5,.5,.5))
 def s35(S,t,u):
     hall(S);S.box((14,.1,8),(0,3.4,3.5),(50,30,50),ink=False,jit=0);seats(S,2,1.1);heads(S,0,1.5,(0,),t);S.box((.62,.16,.95),(0,.95,.55),(150,36,48),rx(-6),top=.9);k=ea((t-.55)*5);r=man(S,'ras',(0,.45,-.55),0,eyes='wide',gaze=(.8*(1-k),-.3*(1-k)),brow='flat',mouth=chew(t) if t<1.25 or t>1.6 else 'flat',legs=False,hr=(.22,-.46,1.62),hl=(-.3,-.45,1.2),head=(16*(1-k),0,0));cake(S,r['R'][0]+A([-.02,-.1,.08]),bite=1,s=1.3,poison=1);crumbs(S,r['h']((0,-.24,-.24)),t,(150,206,96));return C((.0,-3.2,1.55),(.0,-1.35,1.62),(0,.45,1.4),(0,.45,1.52),38,33,-2,0),dict(WARM,amb=(.36,.32,.42))
