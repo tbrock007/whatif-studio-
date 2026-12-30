@@ -1,0 +1,23 @@
+{
+ "audition_text": "x",
+ "audition": [
+  {
+   "name": "n1_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[casual] This woman survived the Titanic. [pause] [amused] It wasn't her first ship disaster. [pause] [whispers] Or her last.",
+   "stability": 0.0
+  },
+  {
+   "name": "n1_b",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[casual] This woman survived the Titanic. [pause] [amused] It wasn't her first ship disaster. [pause] [whispers] Or her last.",
+   "stability": 0.0
+  },
+  {
+   "name": "n2_a",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "text": "[deadpan] She had... a headache.",
+   "stability": 0.0
+  }
+ ]
+}
