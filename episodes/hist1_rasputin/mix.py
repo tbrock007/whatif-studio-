@@ -54,5 +54,7 @@ def vo(y,id,g):
 q=lambda y,a,b:(lambda z:z*np.minimum(1,np.minimum(np.arange(len(z))/480,np.arange(len(z))[::-1]/960)))(y[int(a*SR):int(b*SR)])
 a=rd(D+'/audition/n1_a.mp3');w=q(a,7.65,9.70);w=w/abs(w).max()*abs(a).max()*.8;vo(np.concatenate([q(a,0,6.05),np.zeros(int(.95*SR)),w]),'n1',.95)
 b=rd(D+'/audition/n2_b.mp3');vo(q(b,.12,1.32),'n2',1.0)
-mix=np.tanh(mix*.95)/.95;mix[-int(.05*SR):]*=np.linspace(1,0,int(.05*SR))[:,None];sf.write('/tmp/raw3.wav',mix,SR)
-subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw3.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false','-ar','48000',sys.argv[1]]);print('END',plan.END)
+# main part louder than the hook: quiet story, then the song hits (Brock, Dec 30)
+dr=int(plan.ST['s1']*B*SR);q0=int(plan.ST['s22']*B*SR);q1=int(plan.ST['s23']*B*SR);G=np.full(N,1.6);r=int(.03*SR);G[:dr]=.80;G[dr-r:dr]=np.linspace(.80,1.6,r);G[q0:q1]=1.0;G[q1-r:q1]=np.linspace(1.0,1.6,r);mix*=G[:,None]
+mix=np.tanh(mix*.8)/.8;mix[-int(.05*SR):]*=np.linspace(1,0,int(.05*SR))[:,None];sf.write('/tmp/raw3.wav',mix,SR)
+subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw3.wav','-af','volume=-1.0dB,alimiter=limit=0.79:attack=3:release=60:level=false','-ar','48000',sys.argv[1]]);print('END',plan.END)
