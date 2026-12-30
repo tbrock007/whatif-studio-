@@ -9,3 +9,4 @@ episodes/*/*.mp4
 frames/
 __pycache__/
 episodes/hist2_violet/music_bass.wav
+episodes/hist3_emu/music_bass.wav
