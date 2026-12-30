@@ -37,7 +37,7 @@ def frame(i):
     C_=[(q-x*B+.02,s,c,z) for x,s,c,z in CAPS[k][2]]
     if k[0]=='h':C_=hookcaps(t,'n1')
     if k==plan.TURN:C_=hookcaps(t,'n2')
-    y=1400 if len(C_)>1 else 1440
+    y=1500 if k=='s36' else 1400 if len(C_)>1 else 1440
     return caps(im,C_,y)
 if __name__=='__main__':
     m=sys.argv[1]

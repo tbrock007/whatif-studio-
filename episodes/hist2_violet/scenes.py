@@ -210,7 +210,7 @@ def cottage(S,d=1.,t=0,ny=NIGHT):
 def side(S,x=.95,y=.35):S.box((.8,.7,.08),(x,y,1.12),(140,86,58));S.box((.14,.14,1.1),(x,y,.55),(110,66,44));S.box((.17,.17,.22),(x+.26,y+.12,1.27),(236,232,220),top=1.1);toothbrush(S,(x+.27,y+.12,1.50),ry(-80),.75)
 def s33(S,t,u):
     r_=t>.88;cottage(S,1.);S.box((1.05,.3,1.9),(-.25,1.05,1.0),(110,130,96));[S.box((.24,.8,.8),(-.25+q*.58,.75,.6),(110,130,96)) for q in(-1,1)];side(S);phone(S,(.86,.28,1.16),0,r_,t);man(S,'old',(-.25,.62,-.42),0,eyes='half' if not r_ else 'wide',gaze=(0,.8) if not r_ else (.9,.2),brow='flat' if not r_ else 'up',mouth='smile' if not r_ else 'o',legs=False,head=(0,8,0) if not r_ else (22,0,0),hl=(-.22,-.45,1.25),hr=(.22,-.45,1.25))
-    [hen(S,(x,y,0),t,yw,i) for i,(x,y,yw) in enumerate(((-1.15,-.35,30),(1.0,-.5,-40)))]
+    [hen(S,(x,y,0),t,yw,i) for i,(x,y,yw) in enumerate(((-.62,-.55,30),(.62,-.75,-40)))]
     if r_:
         for i in range(6):q=(-1)**i;a=q*(25+15*(i//2));S.box((.05,.03,.26),A([.86,.1,1.62])+ry(a)@A([0,0,.35+.05*sn(t*60)]),(255,214,90),ry(a),flag=3,lw=5)
     return C((-.6,-3.6,1.5),(.25,-2.9,1.6),(.1,.6,1.55),(.3,.6,1.6),48,45,-3,3),WARM
