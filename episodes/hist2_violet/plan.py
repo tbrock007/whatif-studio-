@@ -40,5 +40,6 @@ for s,b,_ in SH:ST[s]=t;t+=b
 BEATS=t;END=BEATS*B
 TURN='s25';DROP='s1'
 if __name__=='__main__':print(BEATS,END,{k:round(v*B,2) for k,v in ST.items()})
-GROUPS=dict(n1=(2,1,2,3,2,1,2),n2=(2,2));HOOKC={'THE TITANIC':Y_,'SHIP DISASTER':R_,'HER LAST':Y_,'A HEADACHE':Y_}
-VT=dict(n1=.10,n2=(ST['s25']+1.2)*B);TEMPO=dict(n1=1.0,n2=1.0)
+GROUPS=dict(n1=(2,1,2,3,1,2,3),n2=(2,2));HOOKC={'THE TITANIC':Y_,'SHIP DISASTER':R_,'OR HER LAST':Y_,'A HEADACHE':Y_}
+VT=dict(n1=0.,n2=ST['s25']*B+.10);TEMPO=dict(n1=1.0,n2=1.0)
+CUT=dict(n1=[(.12,2.35,-.08),(3.42,5.75,-.785),(6.38,7.44,-1.045)],n2=[(0,2.48,0)])   # narrator take b: (from, to, shift)
