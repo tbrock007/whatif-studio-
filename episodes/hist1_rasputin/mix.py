@@ -19,6 +19,8 @@ for v,s,l in plan.SONG:
     if a>=f:seg[:f]*=np.linspace(0,1,f)[:,None]
     seg[-f:]*=np.linspace(1,0,f)[:,None];i=int(round(v*B*SR))-(f if a>=f else 0);g=1.55 if v==0 else 1.;j=max(0,i);seg=seg[j-i:][:N-j];mix[j:j+len(seg)]+=seg*.62*g
 S=lambda k,b=0:(plan.ST[k]+b)*B
+for t0,d,g in((S('s13'),.62,.18),(S('s18'),1.72,.55),(S('s20')+1.02,.45,.40),(S('s7')+.08,.35,.6),(S('s35')+.05,.5,.7)):
+    a=int(t0*SR);n=int(d*SR);e=np.full(n,g);k=int(.10*SR);e[-k:]=np.linspace(g,1,k);mix[a:a+n]*=e[:,None]
 gun,ice,pap,flip,gav,reg,pro,sta,pour,door=[fx(n) for n in('gun','ice','paper','flip','gavel','register','projector','stamp','pour','door')]
 bite,gulp,thud,cr,step=fx('bite'),fx('gulp_a'),fx('body_hitting_wood_thud.wav'),fx('wooden_table_crash_smash.wav'),fx('footstep_leather_shoe_on_carpet.wav');spl=fx('splash');gasp=fx('gasp');wh=fx('whoosh.mp3')
 for k in('h2','h3','h4'):put(rate(pap,1.1),S(k)-.10,.30)

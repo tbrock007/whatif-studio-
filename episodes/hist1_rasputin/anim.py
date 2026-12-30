@@ -23,15 +23,12 @@ def caps(im,L,y0=1400):                                               # [(age, t
 def hookcaps(t,id):
     w=WORDS.get(id)
     if not w:return []
-    w=[(a/plan.TEMPO[id]+plan.VT[id],b/plan.TEMPO[id]+plan.VT[id],x) for a,b,x in w];G=[];cur=[]
-    for x in w:
-        cur.append(x)
-        if len(' '.join(q[2] for q in cur))>11 or x[2][-1:] in '.,!?':G.append(cur);cur=[]
-    if cur:G.append(cur)
+    w=[(a/plan.TEMPO[id]+plan.VT[id],b/plan.TEMPO[id]+plan.VT[id],x) for a,b,x in w];G=[];j=0
+    for n in dict(n1=(3,2,3,2,2,2,1,1,1),n2=(1,1))[id]:G.append(w[j:j+n]);j+=n
     for i,g in enumerate(G):
         e=G[i+1][0][0] if i+1<len(G) and G[i+1][0][0]-g[-1][1]<.6 else g[-1][1]+.5
         if g[0][0]-.03<=t<e:
-            s=' '.join(q[2] for q in g).upper().rstrip('.,');c=G_ if 'POISON' in s else Y_ if i>=len(G)-2 or id=='n2' else W_;return [(t-g[0][0]+.03,s,c,1.25)]
+            s=' '.join(q[2] for q in g).upper().rstrip('.,');c=G_ if 'POISON' in s else R_ if 'KILL' in s else Y_ if i>=len(G)-3 and id=='n1' or i==1 else W_;return [(t-g[0][0]+.03,s,c,1.25)]
     return []
 def frame(i):
     t=i/FPS;b=t/B+1e-6;k=next(s for s in reversed(KEYS) if plan.ST[s]<=b);a=plan.ST[k]*B;T=CAPS[k][1]*B;q=t-a;u=min(1,q/T)

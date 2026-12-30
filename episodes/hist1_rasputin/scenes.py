@@ -12,7 +12,9 @@ def crumbs(S,p,t,c=(232,150,170)):
         u=(t*1.3+i/7)%1;S.box((.03,.03,.03),A(p)+A([.18*rnd(i)*u*2,-.05-.1*u,-.9*u*u+.05]),[c,(255,246,232)][i%2],ry(i*40),ink=False)
 # ---------------- hook
 def h1(S,t,u):
-    cellar(S);man(S,'ras',(0,.2,0),0,eyes='wide' if t>.5 else 'open',brow='flat',mouth='flat',head=(0,2*sn(t*2),0));return C((0,-3.3,2.0),(.0,-1.75,2.12),(0,.2,1.92),(0,.2,2.12),36,34,-1.5,1.5),WARM
+    cellar(S);k=ea((t-.15)*2.2);r=man(S,'ras',(0,.2,0),0,eyes='wide' if t>.35 else 'open',gaze=(.45*k,.55*k),brow='up' if t>.35 else 'flat',mouth='flat' if t<1.5 else 'grin',hr=(.30,-.55,lp(1.15,1.62,k)),head=(0,3*k,0));h=r['R'][0];cake(S,h+A([-.02,-.08,.12]),s=1.7,poison=1)
+    for i in range(6):v=(t*.6+i/6)%1;S.box((.035*(1-v)+.01,.01,.035*(1-v)+.01),h+A([-.02+.07*sn(t*3+i*2),-.1,.36+.34*v]),(150,230,96),ry(45),flag=3,ink=False)
+    return C((.35,-2.9,1.95),(.05,-1.95,2.05),(.05,.2,1.85),(.08,.2,2.0),36,34,-2,1.5),WARM
 def h2(S,t,u):
     cellar(S);z=1.02;S.box((2.5,.8,.08),(0,-.62,z),(248,240,224));S.box((.8,.5,.04),(0,-.62,z+.06),(214,222,232),top=1.1)
     for i,x in enumerate((-.24,0,.24)):cake(S,(x,-.64,z+.12),poison=t>.35+.25*i)
@@ -29,8 +31,8 @@ def h3(S,t,u):
             if k>.02:cake(S,(-.66+i*.44,-.46+j*.44,.10+.6*(1-k)),s=2.1,poison=1);S.box((.13,.13,.02),(-.66+i*.44,-.46+j*.44-.02,.33+.6*(1-k)),(250,248,236),rz(rnd(i+j*7)*20),topt=img('sk',.13,.13,(150,206,96),lambda im,d:skull(im,d,.5,.42,.36),4))
     return C((.9,-2.9,2.3),(-.5,-2.3,2.0),(0,.05,.1),(0,0,.15),34,32,6,-3),WARM
 def h4(S,t,u):
-    cellar(S);b=ea((t-.3)*3) if t<1 else 1;up=1-ea((t-.45)*4);r=man(S,'ras',(0,.2,0),0,eyes='open' if t<1.9 else 'half',gaze=(0,.4*up),brow='up' if t>1.9 else 'flat',mouth='grin' if t<.42 else chew(t),hr=(.16+.2*(1-up),-.52,1.98 if up>.3 else 1.75),head=(3*sn(t*7),2*sn(t*14),0));h=r['R'][0];cake(S,h+A([-.02,-.10,.08]),bite=b,s=1.3)
-    if t>.45:crumbs(S,r['h']((0,-.24,-.24)),t)
+    cellar(S);b=ea((t-.3)*3) if t<1 else 1;up=1-ea((t-.45)*4);r=man(S,'ras',(0,.2,0),0,eyes='open' if t<1.9 else 'half',gaze=(0,.4*up),brow='up' if t>1.9 else 'flat',mouth='grin' if t<.42 else chew(t),hr=(.16+.2*(1-up),-.52,1.98 if up>.3 else 1.75),head=(3*sn(t*7),2*sn(t*14),0));h=r['R'][0];cake(S,h+A([-.02,-.10,.08]),bite=b,s=1.3,poison=1)
+    if t>.45:crumbs(S,r['h']((0,-.24,-.24)),t,(150,206,96))
     return C((.25,-2.2,2.10),(.0,-1.35,2.08),(0,.2,1.98),(0,.2,2.06),36,32,2,-2),WARM
 # ---------------- the story
 def s1(S,t,u):
