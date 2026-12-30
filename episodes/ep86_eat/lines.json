@@ -1,0 +1,76 @@
+[
+ [
+  "00_hook",
+  "[screaming] WHAT IF THE WINNERS GOT TO EAT THE LOSERS?! [shouting] Oh, I skipped LUNCH for this!"
+ ],
+ [
+  "01_kick",
+  "[screaming] KICKOFF! OHHH, HE BIT HIM! He bit the returner!"
+ ],
+ [
+  "01_ref",
+  "[deadpan] Personal foul. Eating early.",
+  "ref"
+ ],
+ [
+  "02_half",
+  "[shouting] HALFTIME! Blue's down thirty! They're BUTTERING the left tackle! LOOK at that marbling!"
+ ],
+ [
+  "02_tackle",
+  "[nervous] Why am I on a bun?",
+  "tackle"
+ ],
+ [
+  "03_kicker",
+  "[laughing] And the kicker! A buck sixty! That's not a meal, that's a MOZZARELLA STICK!"
+ ],
+ [
+  "03_k",
+  "[scared] I have a family!",
+  "kicker"
+ ],
+ [
+  "03_a",
+  "[screaming] BRING 'EM! WE GOT RANCH!"
+ ],
+ [
+  "04_qb",
+  "[shouting] Fourth quarter! The quarterback's rolling in the PORTA POTTY! He's making himself GROSS! He's a GENIUS!"
+ ],
+ [
+  "05_final",
+  "[screaming] FORTY-EIGHT NOTHING! IT'S OVER! GET THE FUCKING FORKS!"
+ ],
+ [
+  "06_big",
+  "[sniffs] [disgusted] Nah. We're good.",
+  "big"
+ ],
+ [
+  "06_a",
+  "[gasps] THEY DON'T WANT 'EM?!"
+ ],
+ [
+  "07_big",
+  "[deadpan] You guys suck. That shit might be contagious.",
+  "big"
+ ],
+ [
+  "07_qb",
+  "[furious] Eat me, you fucking coward!",
+  "qb"
+ ],
+ [
+  "08_grill",
+  "[screaming] HE'S CLIMBING ON THE GRILL! HE'S SEASONING HIMSELF!"
+ ],
+ [
+  "09_where",
+  "[shouting] Wait! Where's the kicker?!"
+ ],
+ [
+  "09_end",
+  "[burps] [whispers] Folks... I had the kicker."
+ ]
+]

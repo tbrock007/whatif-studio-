@@ -215,7 +215,7 @@ for spk, sc in CFG.get("speakers", {}).items():
     best = None
     for k in range(C_.get("takes", 1)):
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{TTS_}?output_format=mp3_44100_128", headers=H,
-                          json={"text": text_, "model_id": "eleven_v3", "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=240)
+                          json={"text": text_, "model_id": C_.get("model", "eleven_v3"), "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=240)
         if not r.ok:
             print("batch take failed", spk, k, r.status_code, r.text[:200], flush=True); continue
         tp = f"/tmp/batch_{spk}_{k}.mp3"; open(tp, "wb").write(r.content)
@@ -250,7 +250,7 @@ for row in lines:
         pre = f"atempo={C_.get('tempo', 1.0)}," + C_.get("eq", "anull")
         for k in range(C_["takes"]):
             r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{TTS_}?output_format=mp3_44100_128", headers=H,
-                              json={"text": C_.get("prefix", "") + text, "model_id": "eleven_v3",
+                              json={"text": C_.get("prefix", "") + text, "model_id": C_.get("model", "eleven_v3"),
                                     "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=180)
             if not r.ok:
                 print("take failed", name, k, r.status_code, r.text[:200], flush=True); continue
@@ -266,7 +266,7 @@ for row in lines:
         print("recorded", name, "best gap", round(best[0], 2), "ref", {k: round(v, 2) for k, v in ref.items()}, flush=True)
         continue
     r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{TTS_}?output_format=mp3_44100_128", headers=H,
-                      json={"text": C_.get("prefix", "") + text, "model_id": "eleven_v3", "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=180)
+                      json={"text": C_.get("prefix", "") + text, "model_id": C_.get("model", "eleven_v3"), "voice_settings": {"stability": C_.get("stability", 0.0)}}, timeout=180)
     if not r.ok:
         sys.exit(f"ElevenLabs text-to-speech failed {r.status_code}: {r.text[:400]}")
     open(f"{EP}/voice/raw/{name}.mp3", "wb").write(r.content)
