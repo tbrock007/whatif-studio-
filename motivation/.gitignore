@@ -12,3 +12,6 @@ brand/r_*.png
 brand/banner*
 brand/preview.jpg
 __pycache__/
+seg8/
+idle.json
+idle_px.json

@@ -10,6 +10,9 @@
 Put the Mixkit nature clips in `clips/` (keep their original names, the code finds them by the number in the name), then `bash run.sh`. About 4 minutes, no paid credits.
 Needs ffmpeg, Chrome at /usr/bin/google-chrome, playwright at /opt/npm-tools, and python with numpy, scipy, opencv, pillow and soundfile.
 
+## Second example: kicked for being idle
+`bash run_idle.sh`. Uses `idle_mix.py`, `mk8.py` (scene), `r9.sh`, `pup8.cjs` and `v10.py`. A regular Roblox one with no trend song. Has reusable pieces: the giant boot, spawn pad, idle clock, day to night time lapse, living room with a TV that turns into the nature clip.
+
 ## Files to copy and edit for a new video
 - `leave_mix.py`: line timings cut from the voice take (`L`), shot times (`Q`), sound effects, music levels.
 - `mk6.py`: the shots. Everything between `new=r'''` and `'''` is the scene. World, people and props come from `scene5.html`.
@@ -30,7 +33,7 @@ Needs ffmpeg, Chrome at /usr/bin/google-chrome, playwright at /opt/npm-tools, an
 - Rhythm: 2 regular Roblox flips, then 1 In This Town flip. BigTimeBot never appears on this account.
 
 ## Done so far
-respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town).
-Next: kicked for being idle, then skip stage.
+respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town), kicked for being idle.
+Next: skip stage.
 
 Never commit numbers.mp3, stock clips or finished videos here: this repo is public.
