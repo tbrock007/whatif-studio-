@@ -1,0 +1,473 @@
+{
+"526": {
+"x": 0.5,
+"sec": 10.0,
+"look": "waterfall",
+"used": []
+},
+"539": {
+"x": 0.55,
+"sec": 10.0,
+"look": "waterfall",
+"used": []
+},
+"1085": {
+"x": 0.94,
+"sec": 10.0,
+"look": "beach",
+"used": []
+},
+"1610": {
+"x": 0.5,
+"sec": 10.0,
+"look": "stars",
+"used": []
+},
+"1952": {
+"x": 0.24,
+"sec": 10.0,
+"look": "ocean-aerial",
+"used": []
+},
+"2091": {
+"x": 0.5,
+"sec": 10.0,
+"look": "ocean-aerial",
+"used": []
+},
+"2168": {
+"x": 0.38,
+"sec": 10.0,
+"look": "sunset",
+"used": []
+},
+"2359": {
+"x": 0.33,
+"sec": 10.0,
+"look": "waterfall",
+"used": []
+},
+"3308": {
+"x": 0.5,
+"sec": 10.0,
+"look": "snow",
+"used": []
+},
+"3317": {
+"x": 0.28,
+"sec": 10.0,
+"look": "road",
+"used": []
+},
+"3370": {
+"x": 0.5,
+"sec": 10.0,
+"look": "snow",
+"used": []
+},
+"3383": {
+"x": 0.6,
+"sec": 10.0,
+"look": "snow",
+"used": []
+},
+"3384": {
+"x": 0.5,
+"sec": 10.0,
+"look": "snow",
+"used": []
+},
+"3520": {
+"x": 0.47,
+"sec": 10.0,
+"look": "ocean-cliff",
+"used": []
+},
+"4033": {
+"x": 0.45,
+"sec": 10.0,
+"look": "aurora",
+"used": []
+},
+"4034": {
+"x": 0.85,
+"sec": 6.9,
+"look": "aurora",
+"used": []
+},
+"4036": {
+"x": 0.5,
+"sec": 6.5,
+"look": "aurora",
+"used": []
+},
+"4040": {
+"x": 0.57,
+"sec": 10.0,
+"look": "aurora",
+"used": []
+},
+"4048": {
+"x": 0.5,
+"sec": 9.0,
+"look": "desert",
+"used": []
+},
+"4049": {
+"x": 0.91,
+"sec": 10.0,
+"look": "desert",
+"used": []
+},
+"4096": {
+"x": 0.86,
+"sec": 10.0,
+"look": "canyon",
+"used": []
+},
+"4115": {
+"x": 0.0,
+"sec": 10.0,
+"look": "peaks",
+"used": []
+},
+"4119": {
+"x": 0.53,
+"sec": 9.3,
+"look": "sunset",
+"used": []
+},
+"4132": {
+"x": 0.5,
+"sec": 10.0,
+"look": "peaks",
+"used": []
+},
+"4166": {
+"x": 0.22,
+"sec": 9.0,
+"look": "moon",
+"used": []
+},
+"4266": {
+"x": 0.35,
+"sec": 10.0,
+"look": "ocean-cliff",
+"used": []
+},
+"4283": {
+"x": 0.35,
+"sec": 10.0,
+"look": "peaks",
+"used": []
+},
+"4285": {
+"x": 0.87,
+"sec": 10.0,
+"look": "camels",
+"used": []
+},
+"4323": {
+"x": 0.87,
+"sec": 6.9,
+"look": "waterfall",
+"used": []
+},
+"4357": {
+"x": 0.35,
+"sec": 5.3,
+"look": "night-mountain",
+"used": []
+},
+"4358": {
+"x": 0.94,
+"sec": 5.4,
+"look": "night-mountain",
+"used": []
+},
+"4396": {
+"x": 0.28,
+"sec": 10.0,
+"look": "peaks",
+"used": []
+},
+"4426": {
+"x": 0.6,
+"sec": 10.0,
+"look": "lava",
+"used": []
+},
+"4695": {
+"x": 0.4,
+"sec": 10.0,
+"look": "above-clouds",
+"used": []
+},
+"4998": {
+"x": 0.43,
+"sec": 8.4,
+"look": "lake",
+"used": []
+},
+"5002": {
+"x": 0.2,
+"sec": 8.0,
+"look": "lake",
+"used": []
+},
+"5012": {
+"x": 0.67,
+"sec": 10.0,
+"look": "ocean-cliff",
+"used": []
+},
+"5360": {
+"x": 0.86,
+"sec": 10.0,
+"look": "jungle",
+"used": []
+},
+"25542": {
+"x": 0.5,
+"sec": 9.0,
+"look": "waterfall",
+"used": []
+},
+"40657": {
+"x": 0.5,
+"sec": 8.1,
+"look": "forest",
+"used": []
+},
+"41537": {
+"x": 0.4,
+"sec": 10.0,
+"look": "road",
+"used": []
+},
+"44616": {
+"x": 0.86,
+"sec": 9.9,
+"look": "forest",
+"used": []
+},
+"49567": {
+"x": 0.65,
+"sec": 10.0,
+"look": "lava",
+"used": []
+},
+"50134": {
+"x": 0.5,
+"sec": 8.6,
+"look": "road",
+"used": []
+},
+"50847": {
+"x": 0.5,
+"sec": 10.0,
+"look": "forest",
+"used": []
+},
+"51502": {
+"x": 0.5,
+"sec": 8.7,
+"look": "ocean-aerial",
+"used": []
+},
+"51669": {
+"x": 0.53,
+"sec": 10.0,
+"look": "peaks",
+"used": []
+},
+"51689": {
+"x": 0.55,
+"sec": 10.0,
+"look": "peaks",
+"used": []
+},
+"51506": {
+"x": 0.5,
+"sec": 24.6,
+"look": "ocean-aerial",
+"used": [
+"stuck-at-99",
+"missed-turn",
+"kicked-for-idle",
+"monday"
+]
+},
+"4282": {
+"x": 0.43,
+"sec": 12.0,
+"look": "peaks",
+"used": [
+"missed-turn",
+"nobody-ever-leaves",
+"lag"
+]
+},
+"4200": {
+"x": 0.5,
+"sec": 20.8,
+"look": "road",
+"used": [
+"stuck-at-99",
+"missed-turn",
+"nobody-ever-leaves",
+"lag"
+]
+},
+"4149": {
+"x": 0.6,
+"sec": 11.4,
+"look": "desert",
+"used": [
+"missed-turn",
+"nobody-ever-leaves",
+"monday"
+]
+},
+"4423": {
+"x": 0.5,
+"sec": 11.2,
+"look": "storm",
+"used": []
+},
+"44370": {
+"x": 0.5,
+"sec": 30.1,
+"look": "sunset",
+"used": [
+"stuck-at-99",
+"vending-machine",
+"kicked-for-idle",
+"monday"
+]
+},
+"28339": {
+"x": 0.12,
+"sec": 30.1,
+"look": "forest",
+"used": [
+"missed-turn",
+"nobody-ever-leaves",
+"lag"
+]
+},
+"4305": {
+"x": 0.5,
+"sec": 63.6,
+"look": "moon",
+"used": [],
+"skip": "mostly black"
+},
+"4051": {
+"x": 0.5,
+"sec": 16.8,
+"look": "balloon",
+"used": [
+"vending-machine",
+"kicked-for-idle"
+]
+},
+"1704": {
+"x": 0.5,
+"sec": 12.1,
+"look": "stars",
+"used": [
+"stuck-at-99",
+"nobody-ever-leaves"
+]
+},
+"4038": {
+"x": 0.72,
+"sec": 7.1,
+"look": "aurora",
+"used": [
+"stuck-at-99",
+"vending-machine",
+"lag"
+]
+},
+"4204": {
+"x": 0.42,
+"sec": 28.8,
+"look": "plane",
+"used": [
+"vending-machine",
+"kicked-for-idle",
+"monday"
+]
+},
+"18312": {
+"x": 0.5,
+"sec": 15.0,
+"look": "water",
+"used": []
+},
+"26070": {
+"x": 0.12,
+"sec": 20.0,
+"look": "valley",
+"used": [
+"missed-turn",
+"kicked-for-idle"
+]
+},
+"4113": {
+"x": 0.42,
+"sec": 14.5,
+"look": "peaks",
+"used": [
+"stuck-at-99",
+"vending-machine",
+"kicked-for-idle",
+"monday"
+]
+},
+"51492": {
+"x": 0.2,
+"sec": 18.5,
+"look": "beach",
+"used": [
+"missed-turn",
+"nobody-ever-leaves",
+"lag"
+]
+},
+"4444": {
+"x": 0.62,
+"sec": 16.5,
+"look": "peaks",
+"used": [
+"missed-turn",
+"monday"
+]
+},
+"4397": {
+"x": 0.42,
+"sec": 8.3,
+"look": "person",
+"used": [
+"missed-turn"
+]
+},
+"3133": {
+"x": 0.5,
+"sec": 10.9,
+"look": "sunset",
+"used": [
+"vending-machine",
+"lag"
+]
+},
+"87": {
+"x": 0.5,
+"sec": 17.6,
+"look": "person",
+"used": [],
+"skip": "hiker, Brock said no"
+}
+}

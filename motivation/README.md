@@ -6,6 +6,9 @@
 - `assets/numbers.mp3`: the In This Town trend song. Ask Brock to attach it. Only In This Town videos use it.
 - `clips/`: the Mixkit nature clips. They are in the Downloads folder on his PC, or he can attach them.
 
+## Nature clips: 66 usable, logged so they do not repeat
+`python3 clips_db.py 6` suggests the six least used clips with six different looks, with the crop to use. After a video is done, log it: `python3 clips_db.py use <video> <ids>`, then commit `clips.json`. The 48 new ones are in `Downloads/nature-clips` on Brock's PC, about 10 seconds each, all Mixkit Free License. To add more: check the license on each clip page (many are Restricted, skip those), go slow or the site blocks you, and pack them into zips under 400 MB because every download opens a Save window.
+
 ## Rebuild the approved video
 Put the Mixkit nature clips in `clips/` (keep their original names, the code finds them by the number in the name), then `bash run.sh`. About 4 minutes, no paid credits.
 Needs ffmpeg, Chrome at /usr/bin/google-chrome, playwright at /opt/npm-tools, and python with numpy, scipy, opencv, pillow and soundfile.

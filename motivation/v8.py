@@ -54,7 +54,7 @@ s_=(ev>.8)&(t>FLIP);print('voice over music dB',20*np.log10((vo[s_]*.8).std()/(M
 c=open('cut4.py').read();g={'np':np,'cv2':cv2,'W':W,'H':H,'f30':f30};from PIL import Image,ImageDraw,ImageFont;g.update(Image=Image,ImageDraw=ImageDraw,ImageFont=ImageFont)
 exec(c[c.index("OS='/usr"):c.index("sm=fn(MS")],g);fn,spr,draw,eo,cl,AN,OS=(g[k] for k in('fn','spr','draw','eo','cl','AN','OS'));bg=lambda z:fn('serif-italic.ttf',z);CR=(255,236,205)
 fz=lambda q,w:next(fn(AN,z) for z in range(560,60,-6) if fn(AN,z).getlength(q)<=w)
-G=lambda i:glob.glob(f'clips/*-{i}-full*')[0]
+G=lambda i:(glob.glob(f'clips/*-{i}-full*'))[0]
 rich=("scale=-2:1920:flags=lanczos,crop=1080:1920:(iw-1080)*{x}:0,eq=contrast=1.14:saturation=1.22:gamma=1.02,colorbalance=rs=.02:bs=-.01:rh=.05:bh=-.05,vignette=PI/6,format=rgb24")
 def load(id_,ss,x,sp,N):                                  # speed ramp: rips in, then settles
     uu=np.arange(N)/30;src=sp*uu+.55*sp*(1-np.exp(-uu*6))/1.5;M=int(src[-1]*30)+3
