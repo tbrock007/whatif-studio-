@@ -67,6 +67,6 @@ def cut(f,id):
         z=y[int(a*SR):int(b*SR)];z=z*np.minimum(1,np.minimum(np.arange(len(z))/480,np.arange(len(z))[::-1]/960));i=int((a+d)*SR);o[i:i+len(z)]+=z
     return o[:np.nonzero(o)[0][-1]]
 vo(cut(D+'/audition/n1_a.mp3','n1'),'n1',.95);vo(cut(D+'/audition/n2_b.mp3','n2'),'n2',1.0)
-dr=int(S('s1')*SR);q0=int(S('s22')*SR);q1=int(S('s23')*SR);G=np.full(N,.98);r=int(.03*SR);G[:dr]=.95;G[dr-r:dr]=np.linspace(.95,.98,r);G[q0:q1]=1.0;G[q1-r:q1]=np.linspace(1.0,.98,r);mix*=G[:,None]
+dr=int(S('s1')*SR);q0=int(S('s22')*SR);q1=int(S('s23')*SR);G=np.full(N,1.10);r=int(.03*SR);G[:dr]=.95;G[dr-r:dr]=np.linspace(.95,1.10,r);G[q0:q1]=1.0;G[q1-r:q1]=np.linspace(1.0,1.10,r);mix*=G[:,None]
 mix=np.tanh(mix*.8)/.8;mix[-int(.05*SR):]*=np.linspace(1,0,int(.05*SR))[:,None];sf.write('/tmp/raw3.wav',mix,SR)
 subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw3.wav','-af','volume=-1.0dB,alimiter=limit=0.79:attack=3:release=60:level=false','-ar','48000',sys.argv[1]]);print('END',plan.END)

@@ -5,8 +5,8 @@ s=Song(sys.argv[1],66.6);V=1
 for i in range(4):
     b=4*i;c=['Em','Am','Em','B7'][i];r,v=CH[c]
     if i:s.mel('pizz',b,A[i-1 if i<3 else 2],84,-12);s.mel('bassoon',b,A[i-1 if i<3 else 2],70,-24)
-    for q in range(4):s.add('tuba',b+q,.35,(r if r>=35 else r+12)+(7 if q%2 else 0),76);s.add('kit',b+q+.5,.1,54,58);[s.add('chunk',b+q+.5,.2,P(x),62) for x in v]
-s.roll(14,2,34,112)
+    for q in range(4):s.add('tuba',b+q,.35,(r if r>=35 else r+12)+(7 if q%2 else 0),76);s.add('kit',b+q+.5,.1,70,64);[s.add('chunk',b+q+.5,.2,P(x),62) for x in v]
+s.roll(15.25,.75,40,112)
 L1=('acc','clar','pizz','glock');L2=('fiddle','acc','whistle');L3=('harm','banjo','acc');LOW=('bassoon','bone','clarlow');BIG=('acc','clar','tpt','fiddle','glock')
 def run(b,n,part,lead,k=0,at=0,**kw):
     for i in range(n):s.bar(b+4*i,at+i,part,k,lead,fill=(i==n-1),**kw)

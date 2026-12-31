@@ -29,7 +29,7 @@ class Song:
             if chunk:
                 for x in v:s.add('stab',nb+.5,.22,P(x)+k,100);s.add('chunk',nb+.5,.2,P(x)+k,92)
                 s.add('tuba',nb,.42,(r if r>=35 else r+12)+k+(0 if q%2==0 else 7 if r<38 else -5),104)
-            if hat:s.add('kit',nb+.5,.12,54,108);s.add('kit',nb+.5,.12,69,70);s.add('kit',nb+.25,.06,54,46);s.add('kit',nb+.75,.06,54,54)
+            if hat:s.add('kit',nb+.5,.12,70,118);s.add('kit',nb+.5,.12,69,100);s.add('kit',nb+.5,.1,37,70);s.add('kit',nb+.25,.06,70,66);s.add('kit',nb+.75,.06,70,74)
             if fill and q==n-1:[s.add('kit',nb+.25*j,.1,x,100+6*j) for j,x in enumerate((38,45,43,41))]
     def hit(s,b,c='Em',k=0,g=1.,d=.5):
         r,v=CH[c];s.kick.append((b,1.2));s.clap.append((b,1.2));s.bass.append((b,d,r+k,1.05));s.add('upr',b,d,r+k,126,.001)
