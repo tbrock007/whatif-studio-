@@ -27,6 +27,14 @@ Four small files per video, then one command:
 - `keywin.py`: shared transition. Paint a magenta disc in the scene and call `circ(x,y,z,...)`; the first nature clip plays inside it and grows to full frame. Used as a portal (skip), the boss's eye (skin) and a tree stump (pay to win). Pick something new each time.
 - `bash build.sh skip scene11.html mk11.py 558`, `bash build.sh skin scene12.html mk12.py 566`, `bash build.sh p2w scene13.html mk13.py 624`
 
+- In This Town base: `townbase.py`. `build(name, scene, (town name, population line), props, draw, nopalm=((a,b),..))`. Has the street, the pink sign, `car()`, `sit()` and `dusk()`. `nopalm` clears palm trees from a stretch of street. The scene needs an `ME` list (new people) and a `MINE` list (new props).
+- `keywin.py` with `make('h', wide=True)` for doors, windshields and any opening that is not a circle. Without it the corners stay pink.
+- Dust or glow over the opening turns pink. Give the magenta material `transparent=true` and `renderOrder=60` so it draws last.
+- Batch from Dec 31: `red scene14.html mk14.py 597`, `inv scene15.html mk15.py 606`, `stat scene16.html mk16.py 540`, `wall scene17.html mk17.py 555`, `tut scene18.html mk18.py 528`, `back scene19.html mk19.py 573`
+- Change only captions, clips or the transition: `python3 comp.py <name>`, no render. Change only the last shot: `PT=8805 PG=<scene> OUT=sg_<name>/s11 A=<start> B=<end> node shoot6.cjs full 16` (OUT has no .mp4), join with `sg_<name>/list.txt` into `<name>_town.mp4`, then comp.py.
+- Look at it: `python3 csheet.py <video> <sheet.jpg> <seconds...>` (write 0.5, not .5). Include every tenth of a second through the transition.
+- Test the sound: `bash check.sh <video> <second the quiet part starts>` from a folder with `ears/` (the video-ear-check setup plus words.py). It checks the quiet half separately because the speech reader stops at long pauses.
+
 Run one build at a time. Two at once runs out of memory.
 
 ## Files to copy and edit for a new video
@@ -49,6 +57,8 @@ Run one build at a time. Two at once runs out of memory.
 - Rhythm: 2 regular Roblox flips, then 1 In This Town flip. BigTimeBot never appears on this account.
 
 ## Done so far
-respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town), kicked for being idle, it was never the lag, starting Monday (In This Town), skip stage, default skin, pay to win.
+respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town), kicked for being idle, it was never the lag, starting Monday (In This Town), skip stage, default skin, pay to win, red light (In This Town), inventory full, almost Dale (In This Town), edge of the map, stuck in the tutorial, driving backwards (In This Town).
+
+Transitions used: portal, boss eye, tree stump, traffic light, item slot, hole in the statue base, invisible wall ripple, exit door, windshield. Opening clips used lately: 41537, 4166, 4358, 3308, 50134, 3317. Pick others next.
 
 Never commit numbers.mp3, stock clips or finished videos here: this repo is public.

@@ -11,7 +11,9 @@
 "x": 0.55,
 "sec": 10.0,
 "look": "waterfall",
-"used": []
+"used": [
+"stuck-in-the-tutorial"
+]
 },
 "1085": {
 "x": 0.94,
@@ -26,21 +28,26 @@
 "sec": 10.0,
 "look": "stars",
 "used": [
-"default-skin"
+"default-skin",
+"edge-of-the-map"
 ]
 },
 "1952": {
 "x": 0.24,
 "sec": 10.0,
 "look": "ocean-aerial",
-"used": []
+"used": [
+"red-light",
+"driving-backwards"
+]
 },
 "2091": {
 "x": 0.5,
 "sec": 10.0,
 "look": "ocean-aerial",
 "used": [
-"default-skin"
+"default-skin",
+"stuck-in-the-tutorial"
 ]
 },
 "2168": {
@@ -48,27 +55,33 @@
 "sec": 10.0,
 "look": "sunset",
 "used": [
-"default-skin"
+"default-skin",
+"driving-backwards"
 ]
 },
 "2359": {
 "x": 0.33,
 "sec": 10.0,
 "look": "waterfall",
-"used": []
+"used": [
+"edge-of-the-map"
+]
 },
 "3308": {
 "x": 0.5,
 "sec": 10.0,
 "look": "snow",
-"used": []
+"used": [
+"edge-of-the-map"
+]
 },
 "3317": {
 "x": 0.28,
 "sec": 10.0,
 "look": "road",
 "used": [
-"skip-stage"
+"skip-stage",
+"driving-backwards"
 ]
 },
 "3370": {
@@ -84,14 +97,18 @@
 "x": 0.6,
 "sec": 10.0,
 "look": "snow",
-"used": [],
+"used": [
+"inventory-full"
+],
 "note": "starts black, start at 0.5 s or later"
 },
 "3384": {
 "x": 0.5,
 "sec": 10.0,
 "look": "snow",
-"used": []
+"used": [
+"driving-backwards"
+]
 },
 "3520": {
 "x": 0.47,
@@ -113,13 +130,16 @@
 "x": 0.85,
 "sec": 6.9,
 "look": "aurora",
-"used": []
+"used": [
+"red-light"
+]
 },
 "4036": {
 "x": 0.5,
 "sec": 6.5,
 "look": "aurora",
-"used": []
+"used": [],
+"note": "very dark on a phone, avoid"
 },
 "4040": {
 "x": 0.57,
@@ -133,13 +153,17 @@
 "x": 0.5,
 "sec": 9.0,
 "look": "desert",
-"used": []
+"used": [
+"inventory-full"
+]
 },
 "4049": {
 "x": 0.91,
 "sec": 10.0,
 "look": "desert",
-"used": []
+"used": [
+"red-light"
+]
 },
 "4096": {
 "x": 0.86,
@@ -153,7 +177,9 @@
 "x": 0.0,
 "sec": 10.0,
 "look": "peaks",
-"used": [],
+"used": [
+"driving-backwards"
+],
 "note": "fogs to white, do not open with it"
 },
 "4119": {
@@ -161,57 +187,73 @@
 "sec": 9.3,
 "look": "sunset",
 "used": [
-"pay-to-win"
+"pay-to-win",
+"almost-dale"
 ]
 },
 "4132": {
 "x": 0.5,
 "sec": 10.0,
 "look": "peaks",
-"used": []
+"used": [
+"inventory-full"
+]
 },
 "4166": {
 "x": 0.22,
 "sec": 9.0,
 "look": "moon",
-"used": []
+"used": [
+"inventory-full"
+]
 },
 "4266": {
 "x": 0.35,
 "sec": 10.0,
 "look": "ocean-cliff",
-"used": []
+"used": [
+"inventory-full"
+]
 },
 "4283": {
 "x": 0.35,
 "sec": 10.0,
 "look": "peaks",
-"used": []
+"used": [
+"stuck-in-the-tutorial"
+]
 },
 "4285": {
 "x": 0.87,
 "sec": 10.0,
 "look": "camels",
-"used": [],
+"used": [
+"almost-dale"
+],
 "note": "camel walks out of frame, use early seconds only"
 },
 "4323": {
 "x": 0.87,
 "sec": 6.9,
 "look": "waterfall",
-"used": []
+"used": [
+"red-light"
+]
 },
 "4357": {
 "x": 0.35,
 "sec": 5.3,
 "look": "night-mountain",
-"used": []
+"used": [],
+"note": "very dark on a phone, avoid"
 },
 "4358": {
 "x": 0.94,
 "sec": 5.4,
 "look": "night-mountain",
-"used": []
+"used": [
+"almost-dale"
+]
 },
 "4396": {
 "x": 0.28,
@@ -234,7 +276,8 @@
 "sec": 10.0,
 "look": "above-clouds",
 "used": [
-"pay-to-win"
+"pay-to-win",
+"driving-backwards"
 ]
 },
 "4998": {
@@ -249,13 +292,17 @@
 "x": 0.2,
 "sec": 8.0,
 "look": "lake",
-"used": []
+"used": [
+"red-light"
+]
 },
 "5012": {
 "x": 0.67,
 "sec": 10.0,
 "look": "ocean-cliff",
-"used": []
+"used": [
+"edge-of-the-map"
+]
 },
 "5360": {
 "x": 0.86,
@@ -269,37 +316,49 @@
 "x": 0.5,
 "sec": 9.0,
 "look": "waterfall",
-"used": []
+"used": [
+"stuck-in-the-tutorial"
+]
 },
 "40657": {
 "x": 0.5,
 "sec": 8.1,
 "look": "forest",
-"used": []
+"used": [
+"inventory-full"
+]
 },
 "41537": {
 "x": 0.4,
 "sec": 10.0,
 "look": "road",
-"used": []
+"used": [
+"red-light"
+]
 },
 "44616": {
 "x": 0.86,
 "sec": 9.9,
 "look": "forest",
-"used": []
+"used": [
+"almost-dale"
+]
 },
 "49567": {
 "x": 0.65,
 "sec": 10.0,
 "look": "lava",
-"used": []
+"used": [
+"almost-dale"
+]
 },
 "50134": {
 "x": 0.5,
 "sec": 8.6,
 "look": "road",
-"used": []
+"used": [
+"stuck-in-the-tutorial"
+]
 },
 "50847": {
 "x": 0.5,
@@ -313,19 +372,25 @@
 "x": 0.5,
 "sec": 8.7,
 "look": "ocean-aerial",
-"used": []
+"used": [
+"edge-of-the-map"
+]
 },
 "51669": {
 "x": 0.53,
 "sec": 10.0,
 "look": "peaks",
-"used": []
+"used": [
+"edge-of-the-map"
+]
 },
 "51689": {
 "x": 0.55,
 "sec": 10.0,
 "look": "peaks",
-"used": []
+"used": [
+"stuck-in-the-tutorial"
+]
 },
 "51506": {
 "x": 0.5,
@@ -373,7 +438,8 @@
 "x": 0.5,
 "sec": 11.2,
 "look": "storm",
-"used": []
+"used": [],
+"note": "very dark on a phone, avoid"
 },
 "44370": {
 "x": 0.5,
@@ -445,7 +511,9 @@
 "x": 0.5,
 "sec": 15.0,
 "look": "water",
-"used": []
+"used": [
+"almost-dale"
+]
 },
 "26070": {
 "x": 0.12,
