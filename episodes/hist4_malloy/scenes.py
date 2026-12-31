@@ -1,6 +1,7 @@
 """Mike Malloy : every shot. f(S,t,u) draws the scene at pose time t and returns camera(real u,real t) and light."""
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../kit/paper'))
 from speakeasy import *
+from sea import burst
 BARL=dict(light=(-1.8,-3.6,4.4),col=(1.0,.82,.60),amb=(.44,.38,.40),ext=5.);DARK=dict(light=(-1.4,-3.6,4.2),col=(.86,.62,.44),amb=(.30,.26,.34),ext=5.);NIGHT=dict(light=(-2.2,-3.6,4.4),col=(.74,.74,.90),amb=(.42,.42,.56),ext=7.);SNOWL=dict(light=(-2.2,-3.6,4.4),col=(.72,.80,1.0),amb=(.46,.50,.64),ext=7.);ROOM=dict(light=(-1.8,-3.6,4.2),col=(.98,.86,.68),amb=(.44,.40,.40));GREY=dict(light=(-2,-3.6,4.4),col=(.80,.80,.84),amb=(.48,.48,.54),ext=7.);SPOT=dict(light=(-1.2,-3.6,5.),col=(1.05,.90,.66),amb=(.30,.28,.34))
 RED=(196,60,56);AMB=(206,140,60);ICE=(130,190,225);GANG=(('mar2',-1.30),('pas',-.66),('kri',0),('mur',.64),('gre',1.26))
 def C(a,b,la,lb=None,f=44,f2=None,r=0,r2=None,e=ea):
