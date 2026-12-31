@@ -42,5 +42,5 @@ GROUPS=dict(n1=(2,1,3,2,3),n2=(2,));HOOKC={'AUSTRALIA':Y_,'WITH BIRDS':Y_,'THE B
 VT=dict(n1=0.,n2=ST['s22']*B+.95);TEMPO=dict(n1=1.0,n2=1.0)
 if __name__=='__main__':print(BEATS,END,{k:round(v*B,2) for k,v in ST.items()})
 CUT=dict(n1=[(.04,1.68,0),(1.74,3.62,-.14),(5.04,6.56,-1.46),(7.94,9.36,-2.54)],n2=[(0,1.45,0)])
-MUSIC='hist3_emu/music_bass.wav';SB=60/134.98;PH=0.;HOOKG=1.25
-SONG=[(0,0,16),(16,16,80),(102,88,44)]     # (video beat, song beat, length): muffled hook, main, silence for the medal, straight through to the song's own ending
+MUSIC='hist3_emu/song.wav';SB=B;PH=0.;HOOKG=1.3          # song.py writes the tune straight to the cut, stops included
+SONG=[(0,0,146)]
