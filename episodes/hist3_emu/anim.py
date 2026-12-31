@@ -27,6 +27,8 @@ def hookcaps(t,id):
     for n in plan.GROUPS[id]:G.append(w[j:j+n]);j+=n
     for i,g in enumerate(G):
         e=G[i+1][0][0] if i+1<len(G) and G[i+1][0][0]-g[-1][1]<.6 else g[-1][1]+.5
+        for c_ in(plan.ST['h2']*B,plan.ST['h3']*B,plan.ST['s1']*B):
+            if g[0][0]<c_-.05<e:e=c_
         if g[0][0]-.03<=t<e:
             s=' '.join(q[2] for q in g).upper().rstrip('.,');c=plan.HOOKC.get(s,W_);return [(t-g[0][0]+.03,s,c,1.25)]
     return []

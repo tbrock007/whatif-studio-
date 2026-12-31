@@ -64,7 +64,7 @@ def s9(S,t,u):
 def s10(S,t,u):
     land(S,t=t);f=int(t*12)%2
     for i in range(8):
-        a=i*45+22;d=.6+3.0*ea(t*.8);x=cs(math.radians(a))*d*.62;y=3.4+sn(math.radians(a))*d*.8;emu(S,(x,y,0),a+90,1.0,eyes='wide' if i%2 else 'half',beak=1*(i%2),walk=t*2.8+i*.23,neck=10,i=i,lod=0 if i in(4,5,6,7) else 1)
+        a=i*45+22;d=1.75+2.2*ea(t*.8);x=cs(math.radians(a))*d*.62;y=3.4+sn(math.radians(a))*d*.8;emu(S,(x,y,0),a+90,1.0,eyes='wide' if i%2 else 'half',beak=1*(i%2),walk=t*2.8+i*.23,neck=10,i=i,lod=0 if i in(4,5,6,7) else 1)
     for i in range(12):r=random.Random(i+int(t*12)*7);x=-1.6+3.2*r.random();y=1.6+3*r.random();S.box((.03,.75,.03),(x,y,.8+.8*r.random()),(255,236,130),rz((r.random()-.5)*20),flag=3,ink=False);S.box((.18,.05,.24),(x*1.2,y+1,.1),(226,150,108),ry(45),flag=2,lw=5)
     lewis(S,(0,-.55,.74),rz(180+10*sn(t*7)),1.0,f,0,t);j=.03*sn(t*70);return (lambda u,q:((lp(.5,-.1,u)+.02*sn(q*47),-3.0,lp(1.7,2.3,ea(u))),(0,3,1.15),50,lp(4,-3,u)+.7*sn(q*41))),WIDE
 # ---------------- ambush
@@ -98,7 +98,7 @@ def run(S,t,sp=5.):
     for i in range(10):x=((i*1.7+sp*1.5*t)%17)-8.5;S.box((.7,.08,.03),(x,.2+.1*(i%3),.03),dk_(DIRT,.8),lw=4)
 def s15(S,t,u):
     run(S,t);k=ea((t-.55)*1.1);q,R=truck(S,(.75+.9*k,2.5,0),t,0,1.);crouch(S,'gu2',(2.1+.9*k,2.55,1.0+.05*sn(t*18)),-24,eyes='wide',brow='angry',mouth='yell',hl=(-.5,-.2,1.9));lewis(S,q((.75,-.1,1.42)),rz(-90)@rx(6*sn(t*16)),.95)
-    for i,(x,y) in enumerate(((1.3-2.0*k,1.0),(2.5-2.2*k,1.35))):emu(S,(x,y,0),-90,1.0,eyes='half',walk=t*3.1+i*.4,nyaw=84,neck=6,i=i,amp=46)
+    for i,(x,y) in enumerate(((1.3-2.0*k,.55),(2.6-2.2*k,1.45))):emu(S,(x,y,0),-90,1.0,eyes='half',walk=t*3.1+i*.4,nyaw=84,neck=6,i=i,amp=46)
     dust(S,(2.6,1.0,0),t,9,1.2,dx=1.4);return C((-.3,-3.6,1.3),(.0,-3.3,1.6),(.0,1,1.45),(-.05,1,1.6),50,48,-5,3),WIDE
 def s16(S,t,u):
     run(S,t,6);b=abs(sn(t*13));q,R=truck(S,(-.35,1.7,0),t,0,1.6);z=1.0+.42*b;crouch(S,'gu2',(.62,1.72,z),0,eyes='wide',gaze=(0,sn(t*13)),brow='worried',mouth='yell',sweat=2,root=None,hl=(-.5,-.1,1.7+.4*b),hr=(.5,-.1,2.1-.4*b),head=(0,0,14*sn(t*13)));lewis(S,q((1.75,-.15,1.55+.35*abs(sn(t*13+1)))),rz(-90+30*sn(t*9))@rx(30*sn(t*13)),1.0,int(t*12)%3==0)
