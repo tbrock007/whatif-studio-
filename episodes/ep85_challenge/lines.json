@@ -1,0 +1,80 @@
+[
+ [
+  "00_hook",
+  "[excited] What if a coach could challenge anything? If the ref overturns it, it never happened."
+ ],
+ [
+  "01_catch",
+  "[excited] Second quarter. Incomplete pass."
+ ],
+ [
+  "01_coach",
+  "[smug] Nah. Challenge.",
+  "coach"
+ ],
+ [
+  "01_ref",
+  "[deadpan] Both feet down. That's a catch.",
+  "ref"
+ ],
+ [
+  "02_ticket",
+  "[laughing] He wins! Then he sees his truck. Parking ticket."
+ ],
+ [
+  "02_coach",
+  "[furious] Challenge that shit!",
+  "coach"
+ ],
+ [
+  "02_ref",
+  "[deadpan] Meter was broken. No ticket.",
+  "ref"
+ ],
+ [
+  "03_div",
+  "[excited] Now he's drunk with power. He challenges his divorce."
+ ],
+ [
+  "03_ref",
+  "[deadpan] After review, she did fuck the kicker. But the paperwork's bad. You're still married.",
+  "ref"
+ ],
+ [
+  "03_coach",
+  "[scared] Wait. No.",
+  "coach"
+ ],
+ [
+  "04_fire",
+  "[excited] The owner fires him. Flag!"
+ ],
+ [
+  "04_ref",
+  "[deadpan] He's zero and fourteen. He sucks. But it's a Sunday. Not fired.",
+  "ref"
+ ],
+ [
+  "05_other",
+  "[whispers] Then the other coach reaches in his sock."
+ ],
+ [
+  "05_opp",
+  "[smug] I challenge the first catch.",
+  "opp"
+ ],
+ [
+  "05_ref",
+  "[shouting] Toe was out! Incomplete! None of this happened!",
+  "ref"
+ ],
+ [
+  "06_undo",
+  "[excited] The ticket's back. He's fired. He's divorced."
+ ],
+ [
+  "06_coach",
+  "[gasps] I'm divorced? [screaming] LET'S FUCKING GO!",
+  "coach"
+ ]
+]

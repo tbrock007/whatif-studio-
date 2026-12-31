@@ -1,0 +1,86 @@
+[
+ [
+  "00_hook",
+  "[excited] What if a ref enforced your New Year's resolution? Three flags, and you're kicked out of the year."
+ ],
+ [
+  "01_mid",
+  "[excited] Midnight. Greg quits junk food. Twelve oh four."
+ ],
+ [
+  "01_ref",
+  "[shouting] ILLEGAL NACHOS!",
+  "ref"
+ ],
+ [
+  "01_greg",
+  "[guilty] It's a salad.",
+  "greg"
+ ],
+ [
+  "02_gym",
+  "[laughing] January second. The gym."
+ ],
+ [
+  "02_ref",
+  "[furious] Delay of game! He's been texting on that bench for forty fucking minutes!",
+  "ref"
+ ],
+ [
+  "02_greg",
+  "[annoyed] I'm resting!",
+  "greg"
+ ],
+ [
+  "03_two",
+  "[whispers] One flag left. Two a.m. Greg opens his ex's texts."
+ ],
+ [
+  "03_ref",
+  "[whispers] Don't do it, Greg.",
+  "ref"
+ ],
+ [
+  "03_greg",
+  "[nervous] You up?",
+  "greg"
+ ],
+ [
+  "03_s",
+  "[screaming] UNNECESSARY FUCKING DESPERATION! HE'S OUTTA HERE!",
+  "ref"
+ ],
+ [
+  "04_greg",
+  "[furious] What's YOUR resolution, asshole?",
+  "greg"
+ ],
+ [
+  "04_ref",
+  "[sad] To stop being an asshole.",
+  "ref"
+ ],
+ [
+  "05_rev",
+  "[gasps] Oh, he's reviewing it."
+ ],
+ [
+  "05_ref",
+  "[crying] Three flags. On me.",
+  "ref"
+ ],
+ [
+  "06_out",
+  "[excited] Both of them, kicked back to twenty twenty-six."
+ ],
+ [
+  "06_greg",
+  "[sighs] Nachos?",
+  "greg"
+ ],
+ [
+  "06_ref",
+  "[crying] Extra cheese.",
+  "ref"
+ ]
+]
