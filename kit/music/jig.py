@@ -43,3 +43,35 @@ class Jig(Song):
     def run(s,b,n,part='hook',lead=('acc','fiddle'),k=0,at=0,**kw):
         for i in range(n):s.bar(b+4*i,at+i,part,k,lead,fill=(i==n-1),**kw)
     def stop(s,b,g=1.2,k=0,hold=1.35,c='B7'):s.hit(b,c,k,g,.3);s.mute.append((b+.6,b+.6+hold))
+# ---- the real backing band. one paid take, reused for every episode. episodes/theme2/bed.mp3 : 135.10 bpm, first beat at .066 s
+BASS=((0,0,2.4,1.),(3,0,2.2,.95),(6,12,1.4,.85),(8,0,2.4,1.),(11,0,2.2,.95),(14,7,1.5,.85))      # same 3+3+2 as the band
+BED=os.path.dirname(os.path.abspath(__file__))+'/../../episodes/theme2/bed.mp3';BP,BB=.066,60/135.10
+class Band(Jig):
+    """a song = the real band under our hook. bed() lays the band, bar(drums=0) plays the tune, stop() cuts everything"""
+    def __init__(s,*a,**k):super().__init__(*a,**k);s.beds=[]
+    def bed(s,b,n,src=100,g=1.,lo=1.,k=0):s.beds.append((b,n,src,g,lo,k))          # src: 4-28 drums only, 100-150 with the chord chops
+    def groove(s,b,n,part='hook',lead=('acc','fiddle'),k=0,at=0,src=100,g=1.,lo=1.,**kw):
+        """n bars of band and tune together"""
+        kw.setdefault('drums',0);cl=kw.pop('claps',1);s.run(b,n,part,lead,k,at,**kw)
+        for q in range(n*4):                                       # our own stomp clap on two and four; the band has none
+            if q%2 and cl:s.clap.append((b+q,1.3*cl));s.add('kit',b+q,.2,38,int(100*cl));s.add('kit',b+q,.2,39,int(96*cl))
+        for i in range(0,n,2):s.bed(b+4*i,min(8,4*(n-i)),src+(8*((i//2)%5) if src>=96 else 8*((i//2)%3)),g,lo,k)
+    def phrase(s,b,i,part='hook',lead=('acc','fiddle'),beats=4,k=0,src=100,g=1.,lo=1.,claps=1,ans=1,**kw):
+        """one bar (or the first beats of one) of band and tune"""
+        s.bar(b,i,part,k,lead,n=beats*4,drums=0,ans=ans,**kw);s.bed(b,beats,src,g,lo,k)
+        for q in range(beats):
+            if q%2 and claps:s.clap.append((b+q,1.3*claps));s.add('kit',b+q,.2,38,int(100*claps));s.add('kit',b+q,.2,39,int(96*claps))
+    def finish(s,out,tune=1.,band=1.,bass_db=1.):
+        s.render(out,bass_db,0.);y,_=sf.read(out);N=len(y);X=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',BED,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,'f4').reshape(-1,2).astype(float);z=np.zeros((N,2));f=int(.006*SR)
+        from pedalboard import PitchShift
+        V={}                                                       # the band moves key with the tune
+        for k in {q[5] for q in s.beds}:x=PB([PitchShift(k)])(X.T.astype('f4'),SR).T.astype(float) if k else X;V[k]=(x,PB([LowpassFilter(170),LowpassFilter(170)])(x.T.astype('f4'),SR).T)
+        for b,n,c,g,lo,k in s.beds:
+            X,L=V[k]
+            m=int(n*s.B*SR);i=int(b*s.B*SR);src=(BP+c*BB)*SR+np.arange(-f,m)*BB/s.B;src=np.clip(src,0,len(X)-2);q=src.astype(int);w=(src-q)[:,None];v=X[q]*(1-w)+X[q+1]*w;v=(v+(lo-1)*L[q])*g;v[:f]*=np.linspace(0,1,f)[:,None];v[-f:]*=np.linspace(1,0,f)[:,None];a=max(0,i-f);v=v[a-(i-f):][:max(0,N-a)];z[a:a+len(v)]+=v
+        G=np.ones(N)
+        for a,b in s.mute:i,j=int(a*s.B*SR),int(b*s.B*SR);k=int(.035*SR);G[i:j]=0;G[max(0,i-k):i]=np.linspace(1,0,k)[-min(k,i):] if i else 1
+        rms=lambda q:np.sqrt((q[np.abs(q).sum(1)>1e-4]**2).mean()+1e-12);y=y/rms(y)*.125*tune;z=z/rms(z)*.150*band if len(s.beds) else z
+        # the band breathes under the tune
+        e=np.abs(y).mean(1);e=np.convolve(e,np.ones(2400)/2400,'same');z*=(1-.18*np.clip(e/(e.max()+1e-9)*2,0,1))[:,None]
+        o=PB([PeakFilter(65,2.0,.9),PeakFilter(2600,1.2,.7),HighShelfFilter(7500,-1.5),Compressor(-12,2.4,10,100),Gain(3.5),Limiter(-1,60)])((y+z).T.astype('f4'),SR).T;sf.write(out,o*G[:,None],SR);return out
