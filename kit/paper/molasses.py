@@ -45,7 +45,7 @@ def bloke(S,who,pos,yaw=0,hat=None,goo=0,**k):
     if goo:goohead(S,r,who,H,4 if goo<2 else 5,1. if goo<2 else 1.15)
     return r
 def street19(S,t=0,sky=DAY,y=10,g=(156,146,138),goo=0,low=1,sun=1):
-    bg(S,sky,y+3);S.box((40,30,.1),(0,8,-.05),g if not goo else GOO,ink=False,jit=0)
+    bg(S,sky,y+3);S.box((60,.1,24),(0,y+3.02,30.9),sky,ink=False,jit=0,flag=1);S.box((40,30,.1),(0,8,-.05),g if not goo else GOO,ink=False,jit=0)
     if sun:S.box((1.3,.05,1.3),(-1.6,y+2.6,8.0),(255,232,150),ry(20),flag=1);S.box((1.3,.05,1.3),(-1.6,y+2.55,8.0),(255,232,150),ry(65),flag=1)
     for i in range(9):
         r=random.Random(i+3);h=2.6+2.2*r.random();x=-6+1.5*i;c=[(172,86,68),(196,150,106),(150,74,62),(184,120,84)][i%4];S.box((1.46,.8,h),(x,y-.4*(i%2),h/2),c);S.box((1.56,.9,.16),(x,y-.4*(i%2),h),dk_(c,.7))
