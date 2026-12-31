@@ -23,6 +23,10 @@ Four small files per video, then one command:
 - `<name>_cap.py`: captions, nature clips, end words and the transition into the first clip
 - `bash build.sh lag scene9.html mk9.py 534` or `bash build.sh monday scene10.html mk10.py 507` (last number is frames before the drop)
 
+- Newest and easiest base: `mkbase.py`. A scene file is just `props` (new things) and `draw` (shots), then `build(name, scene, props, draw)`. Everything is hidden each frame, so a shot only switches on what it needs. Has moods (`MOOD='day' / 'dusk' / 'red'`), name tags, signs, puffs, confetti, camera shake.
+- `keywin.py`: shared transition. Paint a magenta disc in the scene and call `circ(x,y,z,...)`; the first nature clip plays inside it and grows to full frame. Used as a portal (skip), the boss's eye (skin) and a tree stump (pay to win). Pick something new each time.
+- `bash build.sh skip scene11.html mk11.py 558`, `bash build.sh skin scene12.html mk12.py 566`, `bash build.sh p2w scene13.html mk13.py 624`
+
 Run one build at a time. Two at once runs out of memory.
 
 ## Files to copy and edit for a new video
@@ -45,7 +49,6 @@ Run one build at a time. Two at once runs out of memory.
 - Rhythm: 2 regular Roblox flips, then 1 In This Town flip. BigTimeBot never appears on this account.
 
 ## Done so far
-respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town), kicked for being idle, it was never the lag, starting Monday (In This Town).
-Next ideas: skip stage, default skin, pay to win.
+respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town), kicked for being idle, it was never the lag, starting Monday (In This Town), skip stage, default skin, pay to win.
 
 Never commit numbers.mp3, stock clips or finished videos here: this repo is public.

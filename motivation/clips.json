@@ -3,7 +3,9 @@
 "x": 0.5,
 "sec": 10.0,
 "look": "waterfall",
-"used": []
+"used": [
+"pay-to-win"
+]
 },
 "539": {
 "x": 0.55,
@@ -15,13 +17,17 @@
 "x": 0.94,
 "sec": 10.0,
 "look": "beach",
-"used": []
+"used": [
+"skip-stage"
+]
 },
 "1610": {
 "x": 0.5,
 "sec": 10.0,
 "look": "stars",
-"used": []
+"used": [
+"default-skin"
+]
 },
 "1952": {
 "x": 0.24,
@@ -33,13 +39,17 @@
 "x": 0.5,
 "sec": 10.0,
 "look": "ocean-aerial",
-"used": []
+"used": [
+"default-skin"
+]
 },
 "2168": {
 "x": 0.38,
 "sec": 10.0,
 "look": "sunset",
-"used": []
+"used": [
+"default-skin"
+]
 },
 "2359": {
 "x": 0.33,
@@ -57,19 +67,25 @@
 "x": 0.28,
 "sec": 10.0,
 "look": "road",
-"used": []
+"used": [
+"skip-stage"
+]
 },
 "3370": {
 "x": 0.5,
 "sec": 10.0,
 "look": "snow",
-"used": []
+"used": [
+"default-skin"
+],
+"note": "starts black, start at 0.5 s or later"
 },
 "3383": {
 "x": 0.6,
 "sec": 10.0,
 "look": "snow",
-"used": []
+"used": [],
+"note": "starts black, start at 0.5 s or later"
 },
 "3384": {
 "x": 0.5,
@@ -81,13 +97,17 @@
 "x": 0.47,
 "sec": 10.0,
 "look": "ocean-cliff",
-"used": []
+"used": [
+"skip-stage"
+]
 },
 "4033": {
 "x": 0.45,
 "sec": 10.0,
 "look": "aurora",
-"used": []
+"used": [
+"pay-to-win"
+]
 },
 "4034": {
 "x": 0.85,
@@ -105,7 +125,9 @@
 "x": 0.57,
 "sec": 10.0,
 "look": "aurora",
-"used": []
+"used": [
+"skip-stage"
+]
 },
 "4048": {
 "x": 0.5,
@@ -123,19 +145,24 @@
 "x": 0.86,
 "sec": 10.0,
 "look": "canyon",
-"used": []
+"used": [
+"default-skin"
+]
 },
 "4115": {
 "x": 0.0,
 "sec": 10.0,
 "look": "peaks",
-"used": []
+"used": [],
+"note": "fogs to white, do not open with it"
 },
 "4119": {
 "x": 0.53,
 "sec": 9.3,
 "look": "sunset",
-"used": []
+"used": [
+"pay-to-win"
+]
 },
 "4132": {
 "x": 0.5,
@@ -165,7 +192,8 @@
 "x": 0.87,
 "sec": 10.0,
 "look": "camels",
-"used": []
+"used": [],
+"note": "camel walks out of frame, use early seconds only"
 },
 "4323": {
 "x": 0.87,
@@ -189,25 +217,33 @@
 "x": 0.28,
 "sec": 10.0,
 "look": "peaks",
-"used": []
+"used": [
+"skip-stage"
+]
 },
 "4426": {
 "x": 0.6,
 "sec": 10.0,
 "look": "lava",
-"used": []
+"used": [
+"skip-stage"
+]
 },
 "4695": {
 "x": 0.4,
 "sec": 10.0,
 "look": "above-clouds",
-"used": []
+"used": [
+"pay-to-win"
+]
 },
 "4998": {
 "x": 0.43,
 "sec": 8.4,
 "look": "lake",
-"used": []
+"used": [
+"pay-to-win"
+]
 },
 "5002": {
 "x": 0.2,
@@ -225,7 +261,9 @@
 "x": 0.86,
 "sec": 10.0,
 "look": "jungle",
-"used": []
+"used": [
+"default-skin"
+]
 },
 "25542": {
 "x": 0.5,
@@ -267,7 +305,9 @@
 "x": 0.5,
 "sec": 10.0,
 "look": "forest",
-"used": []
+"used": [
+"pay-to-win"
+]
 },
 "51502": {
 "x": 0.5,
