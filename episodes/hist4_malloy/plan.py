@@ -40,8 +40,8 @@ ST={};t=0
 for s,b,_ in SH:ST[s]=t;t+=b
 BEATS=t;END=BEATS*B
 TURN='s22'
-GROUPS=dict(n1=(2,2,1,2,4,4),n2=(3,));HOOKC={'MURDER':R_,'THEIR FRIEND':R_,'HE ASKED FOR SECONDS':Y_,'SO THEY TRIED AGAIN':R_,'HE WAS THIRSTY':Y_}
-VT=dict(n1=0.,n2=ST['s22']*B+.95);TEMPO=dict(n1=1.0,n2=1.0);CUT={}
+GROUPS=dict(n1=(2,2,1,2,4,4),n2=(2,1));HOOKC={'MURDER':R_,'THEIR FRIEND':R_,'HE ASKED FOR SECONDS':Y_,'SO THEY TRIED AGAIN':R_,'THIRSTY':Y_}
+VT=dict(n1=0.,n2=ST['s22']*B+.40);TEMPO=dict(n1=1.0,n2=1.0);CUT=dict(n1=[(.20,2.95,-.12),(4.20,5.80,-.60),(6.50,8.16,-1.22)],n2=[(0,.86,0),(1.78,2.40,-.50)])
 MUSIC='hist4_malloy/song.wav';SB=B;PH=0.;HOOKG=.50
 SONG=[(0,0,16),(16,16,BEATS-16)]
 if __name__=='__main__':print(BEATS,END,{k:round(v*B,2) for k,v in ST.items()})

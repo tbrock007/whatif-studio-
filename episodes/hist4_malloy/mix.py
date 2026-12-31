@@ -49,7 +49,7 @@ for q in(0,2):eng(S('s17',q)*1.,.8,.55,1.3);horn(S('s17',q)+.05,.35,.55);put(rat
 eng(S('s18'),.86,.7,1.4);horn(S('s18')+.35,.48,.6);put(rate(boom,1.2),S('s18')+.85,.75,d=.6,fo=.2);put(rate(thud,.6),S('s18')+.85,1.5);put(cr,S('s18')+.86,.7,d=.6,fo=.1);put(rate(wh,.8),S('s18')+1.0,.6)
 eng(S('s19'),1.75,.6,1.05);[put(rate(ding,.72),S('s19',i),.30,d=.2) for i in range(3)];put(rate(thud,.7),S('s19')+1.32,1.2);put(rate(thud,.8),S('s19')+1.55,.9);put(rate(steel,1.3),S('s19')+1.32,.35,d=.3)
 put(coins,S('s20')+.02,.45,d=.9,fo=.1);[clink(S('s20')+.05+.10*i,.45,1+.06*i,(i-2)*.3) for i in range(5)];[clink(S('s20',2)+.02+.09*i,.45,1.1+.06*i,(i-2)*.3) for i in range(5)]
-put(rate(door,.8),S('s21',2),1.15);w=np.convolve(rg.normal(0,1,int(7.9*B*SR)),np.ones(150)/150,'same');w*=.6+.4*np.sin(np.arange(len(w))/SR*2.1);put(w/abs(w).max(),S('s21',2),.13,fo=.2);[put(rate(step,.8),S('s21',2)+.45+.24*i,.35) for i in range(2)];clink(S('s22',5.1),.5)
+put(rate(door,.8),S('s21',2),1.15);w=np.convolve(rg.normal(0,1,int(7.9*B*SR)),np.ones(150)/150,'same');w*=.6+.4*np.sin(np.arange(len(w))/SR*2.1);put(w/abs(w).max(),S('s21',2),.13,fo=.2);[put(rate(step,.8),S('s21',2)+.45+.24*i,.35) for i in range(2)];clink(S('s22',5.45),.3)
 put(rate(wh,.55),S('s23')-.55,.6);put(rate(boom,1.1),S('s23'),.5,d=.8,fo=.2);[put(rate(thud,.6),S('s23',i),.8) for i in range(4)]
 [put(rate(latch,.7+.05*i),S('s24')+.25+.16*i,.5) for i in range(5)];put(rate(skid,.7),S('s24')+.3,.25,d=.5);hiss(S('s24')+.75,2.*B+.2,.24);clink(S('s25')+.05,.25,.8)
 run(S('s26'),1.7,.55,13);[put(rate(thud,1.4),S('s26')+.2+.42*i,.4) for i in range(4)];put(rate(wh,.9),S('s26')+.05,.4);put(ding,S('s27')+.05,.5);put(reg,S('s27',2),.75);put(rate(coins,.9),S('s27',2)+.05,.4,d=.6)

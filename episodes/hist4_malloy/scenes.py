@@ -128,8 +128,8 @@ def s21(S,t,u):
     if k>.05:bloke(S,'mal',(0,3.3,0),0,wrap=2,eyes='happy',mouth='grin')
     return C((0,-3.6,1.5),(0,-3.1,1.65),(0,1.5,1.45),(0,1.5,1.55),46,42,0,0),DARK
 def s22(S,t,u):
-    doorway(S,1,.72);r=bloke(S,'mal',(0,1.0+.0*t,0),0,wrap=2,eyes='closed' if 1.75<t<1.86 or .5<t<.6 else 'happy',brow='up',mouth='smile' if t<.9 else 'grin',hl=(-.30,-.40,1.10),hr=(.34,-.50,1.62) if t>.9 else None,head=(0,0,3*sn(t*1.4)));S.box((.14,.12,.90),(-.42,.62,.62),(150,108,72)) if 0 else None
-    if t>.9:drink(S,r,'R',AMB,0,1.5)
+    doorway(S,1,.72);r=bloke(S,'mal',(0,1.0+.0*t,0),0,wrap=2,eyes='closed' if 1.2<t<1.3 or .5<t<.6 else 'happy',brow='up',mouth='smile' if t<1.66 else 'grin',hl=(-.30,-.40,1.10),hr=(.34,-.50,1.62) if t>1.66 else None,head=(0,0,3*sn(t*1.4)));S.box((.14,.12,.90),(-.42,.62,.62),(150,108,72)) if 0 else None
+    if t>1.66:drink(S,r,'R',AMB,0,1.5)
     h,Rh=r['L'];S.limb(h+Rh@A([0,0,-.06]),h+Rh@A([0,0,-.40]),.19,(248,244,232));S.limb(A([-.24,.78,1.60]),h+A([.02,.02,.06]),.05,(236,228,208));return C((0,-3.0,1.75),(0,-1.9,1.92),(0,1,1.62),(0,1,1.90),46,42,0,0,e=lambda x:x),dict(BARL,col=(.96,.82,.66))
 # ---------------- the last try
 def s23(S,t,u):
