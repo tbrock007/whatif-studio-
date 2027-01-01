@@ -61,7 +61,7 @@ class Band(Jig):
         s.bar(b,i,part,k,lead,n=beats*4,drums=0,ans=ans,**kw);s.bed(b,beats,src,g,lo,k)
         for q in range(beats):
             if q%2 and claps:s.clap.append((b+q,1.3*claps));s.add('kit',b+q,.2,38,int(100*claps));s.add('kit',b+q,.2,39,int(96*claps))
-    def finish(s,out,tune=1.,band=1.,bass_db=1.):
+    def finish(s,out,tune=1.,band=1.,bass_db=1.,air=0.,drive=3.5):
         s.render(out,bass_db,0.);y,_=sf.read(out);N=len(y);X=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',BED,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,'f4').reshape(-1,2).astype(float);z=np.zeros((N,2));f=int(.006*SR)
         from pedalboard import PitchShift
         V={}                                                       # the band moves key with the tune
@@ -74,4 +74,6 @@ class Band(Jig):
         rms=lambda q:np.sqrt((q[np.abs(q).sum(1)>1e-4]**2).mean()+1e-12);y=y/rms(y)*.125*tune;z=z/rms(z)*.150*band if len(s.beds) else z
         # the band breathes under the tune
         e=np.abs(y).mean(1);e=np.convolve(e,np.ones(2400)/2400,'same');z*=(1-.18*np.clip(e/(e.max()+1e-9)*2,0,1))[:,None]
-        o=PB([PeakFilter(65,2.0,.9),PeakFilter(2600,1.2,.7),HighShelfFilter(7500,-1.5),Compressor(-12,2.4,10,100),Gain(3.5),Limiter(-1,60)])((y+z).T.astype('f4'),SR).T;sf.write(out,o*G[:,None],SR);return out
+        if air:                                                    # air : the band ducks out before every half beat, so the next hit has room
+            x=(np.arange(N)/SR/s.B*2)%1;gp=1-air*np.clip((x-.42)/.30,0,1)*np.clip((1-x)/.05,0,1);z*=gp[:,None];y*=(1-.55*air*np.clip((x-.5)/.3,0,1)*np.clip((1-x)/.05,0,1))[:,None]
+        o=PB([PeakFilter(65,2.0,.9),PeakFilter(2600,1.2,.7),HighShelfFilter(7500,-1.5),Compressor(-12,2.4,10,100),Gain(drive),Limiter(-1,60)])((y+z).T.astype('f4'),SR).T;sf.write(out,o*G[:,None],SR);return out
