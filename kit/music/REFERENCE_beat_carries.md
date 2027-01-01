@@ -23,3 +23,27 @@
 - Order of work : 20 to 35 s beat demo first, Brock listens, then script, scenes, render.
 - Check with the level map (two numbers a beat). Single hits about 15 dB over the gaps, build, silence, riff at -10.
 - Import `outback` before `berlin` in a new kit or every shirt goes blank.
+
+# The music is the selling point (Brock, Jan 1 2027)
+He wants it bumping, with a good beat and a sound that gets stuck in your head. Keep improving it on every episode.
+## Start of every session
+`bash kit/music/setup.sh` gets a fresh workspace ready: synth, shouts, ear check, frame tools. Nothing else to install.
+## Version 3 : `earworm.py`, class `Ear`. Example to copy: `episodes/music_v3/demo.py`
+1. Tease the riff in the first second, small, under the narrator.
+2. First drop by about 0:10 to 0:15. Beer Night and Dancing Plague waited until 0:25. Wait longer only when the story needs it.
+3. Strip back to riff, claps and feet once, so people find the tune.
+4. Last chorus two notes up with a second tune under it, then the tease again so the video loops.
+Same riff and band every time. Change the lead instruments, the action drum and where the stops land, so a daily channel does not sound like one song.
+## Gate, run on the song and again on the finished mix
+`python3 kit/music/score.py song.wav episodes/hist9_beer/song.mp3` and `python3 kit/music/hear.py song.wav`
+- dip 3.3 or more (Beer Night 3.3, Dancing Plague 3.7, demo 3.9). Under 3 means go back and open gaps.
+- low .64 to .78. repeat .78 or more. electronic no higher than Beer Night (.32).
+- The drop is at least 4 dB over the bar before it, and quiet parts sit well under it.
+- The numbers only catch mistakes. They do not say a song is good. Brock's ears and watch time decide.
+## Keep evolving
+Try ONE new musical idea per episode (an instrument, a fill, a different stop, a new counter tune) and write it below with the result. Keep what Brock or the numbers like, drop the rest.
+| Date | Tried | Result |
+|---|---|---|
+| Jan 1 2027 | crowd of free voices singing the riff | dropped: the checker heard meows and trumpets |
+| Jan 1 2027 | second limiter on a finished song | never: dip fell from 3.6 to 1.6 |
+| Jan 1 2027 | tease, early drop, strip, bigger last chorus | passed the gate, demo sent to Brock |

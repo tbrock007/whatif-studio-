@@ -20,6 +20,9 @@ Next episode number: hist11.
 
 YouTube: new videos go through Zernio (no monthly cap). Metricool holds the seven already scheduled.
 
+## Music
+The music is the selling point. Run `bash kit/music/setup.sh` first, build songs with `kit/music/earworm.py` and pass the gate in `kit/music/REFERENCE_beat_carries.md` before rendering. Log the one new idea you tried.
+
 ## What is working
 - Nothing measured yet. Brock rates story and animation 10 out of 10. Best songs: Rasputin, Emu War, Beer Night, Dancing Plague.
 
