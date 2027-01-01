@@ -41,7 +41,7 @@ def play(song,hits,B,out,duck=.45,act=1.,room=None,songg=1.,lufs_drive=2.,auto=(
         n=min(int(.16*SR),N-i);e=1-duck*min(1,g)*np.exp(-np.arange(n)/SR*16);env[i:i+n]=np.minimum(env[i:i+n],e)
     w=Pedalboard([HighpassFilter(140),Reverb(room_size=.78,damping=.45,wet_level=1.,dry_level=0.,width=1.)])(wet.T.astype('f4'),SR).T
     o=y*env[:,None]+(dry+w*.42)*act
-    if room is not None:o=o+room[:N]
+    if room is not None:n=min(N,len(room));o[:n]+=room[:n]
     o=Pedalboard([Compressor(-7,1.6,12,90),Limiter(-1.2,70)])((o*lufs_drive/2).T.astype('f4'),SR).T;sf.write(out,o,SR);return o
 def murmur(d,g,f=40,seed=3):
     r=np.random.default_rng(seed);n=int(d*SR);y=np.convolve(r.normal(0,1,n),np.ones(f)/f,'same');x=np.arange(n)/SR;y*=.7+.3*np.sin(x*7.3)*np.sin(x*4.1+1);y/=abs(y).max();return np.stack([y,np.roll(y,900)],1)*g
