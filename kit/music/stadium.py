@@ -82,19 +82,20 @@ class Stadium:
     def stop(s,a,b):s.cut.append((a,b))
     # ---- mix
     def mix(s,out,auto=((0,1.),),lv=None,drive=1.):
-        L=dict(kick=-15.,bass=-11.5,tuba=-18.5,line=-19.,brass=-12.5,high=-16.,crowd=-23.,fx=-26.,rave=-18.,hoov=-16.,hat=-24.5);L.update(lv or {});N=s.N;t=np.arange(N)/SR;G=np.ones(N);duck=np.ones(N)
+        L=dict(kick=-15.,bass=-11.5,tuba=-18.5,line=-19.,brass=-12.5,high=-16.,crowd=-23.,fx=-26.,rave=-18.,hoov=-16.,hat=-24.5,donk=-13.5,hook=-15.5,chop=-20.,perc=-25.);L.update(lv or {});N=s.N;t=np.arange(N)/SR;G=np.ones(N);duck=np.ones(N)
         for b in s.kicks:
             i=int(b*s.B*SR);m=min(int(.20*SR),N-i)
             if m>0:duck[i:i+m]=np.minimum(duck[i:i+m],np.linspace(0,1,m)**.7)
-        C=dict(kick=[PeakFilter(58,2.5,.9),Compressor(-16,3,4,80)],bass=[LowShelfFilter(55,2.),PeakFilter(160,2,.8),LowpassFilter(1400)],tuba=[PeakFilter(110,3,.8),PeakFilter(700,3,.8),Compressor(-20,3.5,6,90),Distortion(4)],line=[HighpassFilter(120),PeakFilter(210,2,.9),PeakFilter(3800,2,.7),Compressor(-20,4,3,60)],brass=[HighpassFilter(75),PeakFilter(450,-1.5,.8),PeakFilter(1500,3.,.7),Compressor(-20,3.5,5,90),Distortion(3)],high=[HighpassFilter(220),PeakFilter(2400,2.,.7),HighShelfFilter(8000,-2),Compressor(-20,3.5,4,90),Distortion(2)],crowd=[HighpassFilter(200),Compressor(-18,4,3,80)],fx=[HighpassFilter(300)],rave=[HighpassFilter(110),PeakFilter(700,-3,.6),Compressor(-18,3,4,80)],hoov=[HighpassFilter(90),PeakFilter(900,-2.5,.7),HighShelfFilter(4000,2),Compressor(-18,3,5,90)],hat=[HighpassFilter(350)])
+        C=dict(kick=[PeakFilter(58,2.5,.9),Compressor(-16,3,4,80)],bass=[LowShelfFilter(55,2.),PeakFilter(160,2,.8),LowpassFilter(1400)],tuba=[PeakFilter(110,3,.8),PeakFilter(700,3,.8),Compressor(-20,3.5,6,90),Distortion(4)],line=[HighpassFilter(120),PeakFilter(210,2,.9),PeakFilter(3800,2,.7),Compressor(-20,4,3,60)],brass=[HighpassFilter(75),PeakFilter(450,-1.5,.8),PeakFilter(1500,3.,.7),Compressor(-20,3.5,5,90),Distortion(3)],high=[HighpassFilter(220),PeakFilter(2400,2.,.7),HighShelfFilter(8000,-2),Compressor(-20,3.5,4,90),Distortion(2)],crowd=[HighpassFilter(200),Compressor(-18,4,3,80)],fx=[HighpassFilter(300)],rave=[HighpassFilter(110),PeakFilter(700,-3,.6),Compressor(-18,3,4,80)],hoov=[HighpassFilter(90),PeakFilter(900,-2.5,.7),HighShelfFilter(4000,2),Compressor(-18,3,5,90)],hat=[HighpassFilter(350)],donk=[PeakFilter(90,2,.8),Compressor(-16,3,4,70)],hook=[HighpassFilter(140),Compressor(-18,2.5,5,90)],chop=[HighpassFilter(300),Compressor(-18,3,3,60)],perc=[HighpassFilter(250)])
         o=np.zeros((N,2));send=np.zeros((N,2))
         for k,y in s.bus.items():
             if not abs(y).max():continue
             y=fx(y,*C[k]);e=np.abs(y).sum(1)>1e-3;y*=10**(L[k]/20)/np.sqrt((y[e]**2).mean()+1e-12)
-            if k in('bass','tuba'):y*=(.10+.90*duck)[:,None]
+            if k in('bass','tuba','donk'):y*=(.10+.90*duck)[:,None]
             elif k in('rave','hoov'):y*=(.12+.88*duck**1.5)[:,None]
+            elif k in('hook','chop'):y*=(.35+.65*duck)[:,None]
             elif k in('brass','high'):y*=(.70+.30*duck)[:,None]
-            o+=y;send+=y*dict(kick=.10,bass=0,tuba=.15,line=.30,brass=.34,high=.40,crowd=.55,fx=.45,rave=.22,hoov=.22,hat=.10)[k]
+            o+=y;send+=y*dict(kick=.10,bass=0,tuba=.15,line=.30,brass=.34,high=.40,crowd=.55,fx=.45,rave=.22,hoov=.22,hat=.10,donk=.05,hook=.26,chop=.16,perc=.25)[k]
         o+=fx(send,HighpassFilter(220),Reverb(room_size=.72,damping=.55,wet_level=1.,dry_level=0.,width=1.))*.50                          # the stadium
         a=np.array(auto,float);o*=np.interp(t/s.B,a[:,0],a[:,1])[:,None]
         for a,b in s.cut:i,j=int(a*s.B*SR),min(N,int(b*s.B*SR));k=int(.06*SR);G[i:j]=0;G[max(0,i-k):i]=np.linspace(1,0,k)[-min(k,i):] if i else 1

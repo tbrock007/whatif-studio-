@@ -37,7 +37,16 @@ He wants it bumping, with a good beat and a sound that gets stuck in your head. 
 - A new layer about every 4 bars: bass and kick, then claps, then fast top end at about 0:20. The middle drops out at about 0:36 and comes back at about 0:53 while the bass keeps going.
 - One or two bars of near silence at about 0:33 and again around 0:50, then it slams back.
 Copy the method, never their tune or audio.
-## THE SOUND (Brock, Jan 1 2027): the stadium band and a 90s rave had a baby : `rave.py`, class `Rave`. Example to copy: `episodes/music_v3/baby_demo.py`
+## START HERE. If this file and the music skill disagree, this file wins.
+Brock on the stadium rave demo, Jan 1 2027: "Maybe its the riff. still seems too brassy. Not enough stadium rave. If anything just try to mimic bizarre history. A funky lil beat that people like."
+So: NO brass riff. Lean and funky. `funk.py`, class `Funk`. Examples: `episodes/music_v3/three_beats.py`
+- A bounce: kick, rubber bass between the kicks, round organ hook. Closest to Bizarre History. DEFAULT until he picks one.
+- B rave: pounding bass note, gated rave stabs, sliding synth hook.
+- C funk: slap bass, choppy keys, cowbell, sliding hook.
+He has all three and is choosing. Check the table at the bottom for his pick before building.
+What Bizarre History does on top of the drums (measured): one smooth hook at a time, notes on the beats and half beats, dead straight, few notes, everything dips with the kick. Space is the sound. Never stack more than about five parts.
+Write a new hook for each video and never copy their tune or anyone else's.
+## Earlier: THE SOUND (Brock, Jan 1 2027): the stadium band and a 90s rave had a baby : `rave.py`, class `Rave`. Example to copy: `episodes/music_v3/baby_demo.py`
 He said the stadium demo was "so close, starting to get really good" and that the perfect sound is that demo mixed with Stadium Rave from SpongeBob.
 - Measured from that track: about 125 bpm, one pounding bass note, nearly nonstop 16ths, half the energy under 90 Hz, scooped middle, bright top. The brass sits in the empty middle. That is why the two fit.
 - NEVER use its tune, chords or audio. Only the energy. Every riff is ours.
@@ -53,7 +62,7 @@ He said the stadium demo was "so close, starting to get really good" and that th
 - Drop by 0:07 unless the narrator hook needs a second or two more.
 ## Gate, run on the song and again on the finished mix
 `python3 kit/music/score.py song.wav episodes/hist9_beer/song.mp3` and `python3 kit/music/hear.py song.wav`
-- For stadium.py and rave.py: dip about 3, low .42 or more, `hear.py` game .12 or less. Electronic up to about .40 is right for rave.py. Brass should still show up in the tags. Run score.py as `song.wav:136`.
+- For stadium.py and rave.py: dip about 3, low .42 or more, `hear.py` game .12 or less. Electronic up to about .55 is right for funk.py and rave.py, as long as game stays near 0. Run score.py as `song.wav:136`.
 - repeat .78 or more.
 - The drop is at least 4 dB over the bar before it, and quiet parts sit well under it.
 - The numbers only catch mistakes. They do not say a song is good. Brock's ears and watch time decide.
@@ -65,4 +74,5 @@ Try ONE new musical idea per episode (an instrument, a fill, a different stop, a
 | Jan 1 2027 | second limiter on a finished song | never: dip fell from 3.6 to 1.6 |
 | Jan 1 2027 | tease, early drop, strip, bigger last chorus | rejected by Brock: too basic, video game loading screen |
 | Jan 1 2027 | stadium band from real recordings over off beat bass | liked: "so close, starting to get really good" |
-| Jan 1 2027 | stadium band x 90s rave (`baby_demo.py`) | his exact ask, demo sent |
+| Jan 1 2027 | stadium band x 90s rave (`baby_demo.py`) | too brassy, not enough rave |
+| Jan 1 2027 | three lean beats: bounce, rave, funk (`three_beats.py`) | sent, waiting for his pick. Default is bounce |
