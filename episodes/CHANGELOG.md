@@ -9,16 +9,34 @@ The skill `lowpoly-whatif-episode` holds the rules. This file holds the history 
 - [x] `kit/bowl.py`: the stadium and crowd in one call
 - [x] `kit/align_local.py`: word timing without GitHub, within 0.05 s of words.yml
 - [x] `kit/captions.py`: caption system rebuilt after Brock's note (Jan 1 2027). Whole phrases instead of two words, forced-aligned to the voice at 10 ms, gone at the scene change, text only from the script, report flags QUICK, DENSE, LINGERS, WRONG SCENE
-- [ ] Switch ep82, ep83 and ep86 to the new captions if he wants them reposted
+- [x] ep82, ep83 and ep86 captions: left as is, already posted (Brock, Jan 1)
 - [x] `kit/sets.py`: indoor rooms, referee stripes, headset, thrown flags with their arm pose
 - [x] `kit/split_takes.py`: one long take per speaker becomes one file per line, cut by the word times the connector returns
 - [x] `kit/beats.py`: silent beat before a punchline line, set in beats.json, last voice step
-- [ ] Empty sky above field scenes: fill it (scoreboard, blimp, upper deck) or frame tighter
+- [x] Empty sky above field scenes: clouds in `kit/bowl.py`
+- [x] `kit/scene_base.py`, `kit/compose_base.py`, `kit/sfx_base.py`: everything every episode used to copy. A new episode is now only its cast, shots, graphics and gags
+- [x] `kit/check_final.py`: loudness, line-by-line transcript and a sheet with the first and last frame of every caption, in one command
+- [x] `ONLY=s_truck python3 scene.py audit`: recheck one shot in seconds
+- [x] `longhair` and `muscle` in `kit/sets.py`
+- [ ] Put the trapdoor (`drop`, `door`) and the cartwheel from ep90 in `kit/moves.py` if they get used again
 - [ ] After a big hit or kick, cut sooner: the boot in ep87 lingers
 - [ ] Move `kick` and `hurdle` from ep83 into `kit/moves.py`
 - [ ] Hits need a closer second angle: the ep83 quarterback hit reads small on a phone
 - [ ] Follow shots on a kick should keep a person or the stands in frame, never empty sky
 - [ ] More body reactions in the background: teammates react to hits and punchlines, not only the lead
+
+## ep88 to ep91: four trending ideas in one night (Jan 1 2027)
+Brock: "Go ahead and build them", "A few more fuck words in each and then you're good. Also don't forget about that emotion in the script". Reactions to the finished videos: not in yet.
+- New: one long take per voice, several episodes recorded in the same session. 12 takes, about 3,490 ElevenLabs credits for all four
+- **ep88_booster** "What if your quarterback failed the booster seat test?" Tracker: sacks and boosters. Tied to the California booster law, post Jan 2 or 3
+- **ep89_gym** "What if you had to beat an NFL defense to cancel your gym membership?" Tracker: years left. Post Jan 7, before Quitter's Day
+  - Broke: a trainer landed in the front desk. Five nudges of one body failed, moving the whole pile 14 cm fixed it. Long hair read as bald, the jacked version read as fat
+- **ep90_trapdoor** "What if a coach got fired the second he fucked up?" Tracker: head coach number. Post Jan 10, before Black Monday
+  - Broke: the cartwheel orbited the wrong way, and the drop after it was cut before it read. Fix: give every fall at least 0.6 s on screen
+  - Broke: the door slam landed on the B of "Bye". Fix: a hit on the first letter of a word gets a quarter of the level
+- **ep91_checkout** "What if self-checkout had a ref?" Tracker: employees, flips to stolen steaks. Post any time
+  - Broke: people looked away from each other. Facing 90 is +x, which is the LEFT of the frame: someone on the right looking at someone on the left needs a positive angle
+- Weak: ep91 stays in one room the whole way, ep90 on one patch of sideline
 
 ## ep85_challenge: "What if a coach could challenge anything?" (Dec 31 2026)
 - New: reality board, four facts on screen (catch, ticket, married, job) that flip on each ruling and all flip back in the twist. Ref hides in a truck bed, a judge's bench and a potted plant
