@@ -1,33 +1,33 @@
 [
  [
   "00_hook",
-  "[excited] What if a coach got fired the second he fucked up? Bad call... trapdoor. And whoever's standing closest gets the job."
+  "[excited] What if a coach got fired the second he fucked up? Bad call... [laughing] trapdoor. And whoever's standing closest gets the job."
  ],
  [
   "01_coach",
-  "[smug] Fourth and thirty. Run it.",
+  "[smug] Fourth and thirty. [confident] Run it.",
   "coach"
  ],
  [
   "01_bye",
-  "[laughing] Bye!"
+  "[laughing] Bye, dipshit!"
  ],
  [
   "02_oc",
-  "[excited] I'm head coach! Punt it!",
+  "[ecstatic] Holy shit, I'm head coach! [shouting] PUNT IT!",
   "oc"
  ],
  [
   "02_n",
-  "[deadpan] It's first down."
+  "[deadpan] It's first fucking down."
  ],
  [
   "03_mascot",
-  "[excited] Next man up. The mascot. A giant pickle. He says nothing. He does nothing. Best coach they've had all year."
+  "[excited] Next man up. The mascot. [confused] A giant pickle. He says nothing. He does nothing. [amazed] Best fucking coach they've had all year."
  ],
  [
   "03_cart",
-  "[laughing] Then he tried a cartwheel."
+  "[sighs] Then he tried a cartwheel."
  ],
  [
   "04_dog",
@@ -35,7 +35,7 @@
  ],
  [
   "04_hd",
-  "[deadpan] Throw it to the tall guy.",
+  "[bored] Throw it to the tall guy.",
   "hotdog"
  ],
  [
@@ -44,12 +44,12 @@
  ],
  [
   "04_hd2",
-  "[deadpan] Do it again.",
+  "[bored] Fuckin' do it again.",
   "hotdog"
  ],
  [
   "04_n",
-  "[excited] Seventy points. One play."
+  "[hysterical] Seventy points! One fucking play!"
  ],
  [
   "05_hd",
@@ -58,7 +58,7 @@
  ],
  [
   "05_own",
-  "[furious] DENTAL?",
+  "[furious] DENTAL? [screaming] GET THE FUCK OUT!",
   "owner"
  ],
  [
@@ -67,7 +67,7 @@
  ],
  [
   "06_own",
-  "[nervous] Uh... fourth and thirty. Run it.",
+  "[nervous] Uh... [gulps] fourth and thirty. Run it.",
   "owner"
  ]
 ]

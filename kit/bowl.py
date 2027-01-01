@@ -42,4 +42,10 @@ def build(home, trim, away, dark, seed=1, wall=(0.05, 0.12, 0.32)):
             B.box((2 * HW + 14, 0.9, 0.55), (0, sgn * (GL + EZ + 9 + r * 0.9), 3.0 + r * 0.55), STP)
         B.box((2 * HW + 16, 0.4, 3.3), (0, sgn * (GL + EZ + 8), 1.65), WL)
     B.done()
+    C, CL, cr = STR.Batch("clouds"), m("cloud", (0.93, 0.95, 1.0)), random.Random(seed + 1)          # the sky behind every field shot used to be empty
+    for sgn in (-1, 1):
+        for k in range(16):
+            x0, z0 = -210 + k * 28 + cr.uniform(-8, 8), cr.uniform(48, 120)
+            for j in range(5): C.ico(cr.uniform(4, 8) * (1 - 0.13 * abs(j - 2)), (x0 + (j - 2) * 5.5, sgn * 190 + cr.uniform(-3, 3), z0 + cr.uniform(-1.5, 1.5)), CL)
+    C.done()
     return dict(crowd=crowd)

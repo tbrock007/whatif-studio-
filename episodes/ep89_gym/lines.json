@@ -1,11 +1,11 @@
 [
  [
   "00_hook",
-  "[excited] What if you had to beat an NFL defense to cancel your gym membership? Carry the form to the desk, you're free. Get tackled... one more year."
+  "[excited] What if you had to beat an NFL defense to cancel your gym membership? Carry the form to the desk, you're free. [ominous] Get tackled... one more fucking year."
  ],
  [
   "01_doug_n",
-  "[excited] This is Doug. Joined in January. Went once."
+  "[amused] This is Doug. Joined in January. [laughing] Went once."
  ],
  [
   "01_doug",
@@ -23,12 +23,12 @@
  ],
  [
   "02_doug",
-  "[determined] Fine. I hired a fullback.",
+  "[groaning] Fuck. [determined] Fine. I hired a fullback.",
   "doug"
  ],
  [
   "02_fb",
-  "[excited] Dude. They have TANNING?",
+  "[amazed] Dude. They have fucking TANNING?",
   "fullback"
  ],
  [
@@ -37,7 +37,7 @@
  ],
  [
   "03_years",
-  "[excited] Eleven years later. He's trained every day just to quit. He's fucking jacked."
+  "[dramatic] Eleven years later. He's trained every day just to quit. [amazed] He's fucking jacked."
  ],
  [
   "03_doug",
@@ -46,7 +46,7 @@
  ],
  [
   "04_fake",
-  "[excited] He fakes the run... and hands it to Grandma from water aerobics!"
+  "[excited] He fakes the run... [shouting] and hands it to Grandma from water aerobics!"
  ],
  [
   "04_gran",
@@ -55,7 +55,7 @@
  ],
  [
   "04_td",
-  "[screaming] TOUCHDOWN!"
+  "[screaming] TOUCHDOWN! [laughing] She fucking trucked him!"
  ],
  [
   "05_desk",
@@ -64,12 +64,17 @@
  ],
  [
   "05_doug",
-  "[sad] She's cancelled?",
+  "[confused] She's cancelled?",
   "doug"
  ],
  [
   "05_desk2",
-  "[smug] Her form now. See you Monday, Doug.",
+  "[smug] Her hands, her form. [sweetly] See you Monday, Doug.",
   "desk"
+ ],
+ [
+  "05_doug2",
+  "[crying] FUCK!",
+  "doug"
  ]
 ]

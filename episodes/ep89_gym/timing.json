@@ -1,0 +1,121 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if you had to beat an NFL defense to cancel your gym membership? Carry the form to the desk, you're free. Get tackled... one more fucking year.",
+  "start": 0.2,
+  "end": 8.48,
+  "pauses": []
+ },
+ {
+  "id": "01_doug_n",
+  "text": "This is Doug. Joined in January. Went once.",
+  "start": 8.73,
+  "end": 11.98,
+  "pauses": []
+ },
+ {
+  "id": "01_doug",
+  "text": "Hi! I'd like to cancel.",
+  "start": 12.23,
+  "end": 13.466,
+  "pauses": []
+ },
+ {
+  "id": "01_desk",
+  "text": "Sure! BLITZ!",
+  "start": 13.716,
+  "end": 15.241,
+  "pauses": []
+ },
+ {
+  "id": "02_flat",
+  "text": "Flattened by the front desk girl. One more year.",
+  "start": 15.491,
+  "end": 18.676,
+  "pauses": []
+ },
+ {
+  "id": "02_doug",
+  "text": "Fuck. Fine. I hired a fullback.",
+  "start": 18.926,
+  "end": 21.988,
+  "pauses": []
+ },
+ {
+  "id": "02_fb",
+  "text": "Dude. They have fucking TANNING?",
+  "start": 22.488,
+  "end": 24.597,
+  "pauses": []
+ },
+ {
+  "id": "02_n",
+  "text": "The fullback joined.",
+  "start": 24.847,
+  "end": 26.463,
+  "pauses": []
+ },
+ {
+  "id": "03_years",
+  "text": "Eleven years later. He's trained every day just to quit. He's fucking jacked.",
+  "start": 26.713,
+  "end": 31.783,
+  "pauses": []
+ },
+ {
+  "id": "03_doug",
+  "text": "Trick play.",
+  "start": 32.033,
+  "end": 32.699,
+  "pauses": []
+ },
+ {
+  "id": "04_fake",
+  "text": "He fakes the run... and hands it to Grandma from water aerobics!",
+  "start": 32.949,
+  "end": 36.084,
+  "pauses": []
+ },
+ {
+  "id": "04_gran",
+  "text": "MOVE, BITCH!",
+  "start": 36.334,
+  "end": 37.544,
+  "pauses": []
+ },
+ {
+  "id": "04_td",
+  "text": "TOUCHDOWN! She fucking trucked him!",
+  "start": 37.794,
+  "end": 40.957,
+  "pauses": []
+ },
+ {
+  "id": "05_desk",
+  "text": "Congrats! She's cancelled.",
+  "start": 41.207,
+  "end": 43.1,
+  "pauses": []
+ },
+ {
+  "id": "05_doug",
+  "text": "She's cancelled?",
+  "start": 43.85,
+  "end": 44.713,
+  "pauses": []
+ },
+ {
+  "id": "05_desk2",
+  "text": "Her hands, her form. See you Monday, Doug.",
+  "start": 45.163,
+  "end": 48.447,
+  "pauses": []
+ },
+ {
+  "id": "05_doug2",
+  "text": "FUCK!",
+  "start": 49.047,
+  "end": 49.831,
+  "pauses": []
+ }
+]

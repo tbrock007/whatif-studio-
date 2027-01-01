@@ -46,8 +46,8 @@ def phrases(words, cuts):
             if len(txt) > MAXC and j - i > 1: continue
             c = 1.0 + 12 * max(0, MINT - dur) + 0.03 * max(0, len(txt) - 24)
             c += sum(1.5 for q in cuts if words[i][1] + 0.3 < q < words[j - 1][2] - 0.3)        # phrase carried across a cut
-            if j < n and words[j - 1][0][-1] not in ",;:" and key(words[j - 1][0]) in ("a", "the", "his", "your", "of", "to", "and", "on", "for", "in", "an"): c += 0.8
-            if j < n and words[j - 1][0][-1] in ",;:" and dur >= 0.55: c -= 0.95                 # a comma is a free place to breathe
+            if j < n and words[j - 1][0][-1] not in ",;:." and key(words[j - 1][0]) in ("a", "the", "his", "your", "of", "to", "and", "on", "for", "in", "an", "whole", "fucking", "one", "no", "had", "got"): c += 0.8
+            if j < n and words[j - 1][0][-1] in ",;:." and dur >= 0.55: c -= 0.95                 # a comma is a free place to breathe
             if j < n and key(words[j - 1][0]) in ("twenty", "thirty", "forty", "fifty", "zero", "she", "he", "it", "you're", "i", "they"): c += 0.8
             if best[i] + c < best[j]: best[j], frm[j] = best[i] + c, i
     res = []; j = n
@@ -61,7 +61,7 @@ def build():
         sent, cur = [], []
         for w in W[l["id"]]:
             cur.append(w)
-            if re.search(r"[.?!]$", w[0]) and key(w[0]) not in ("am", "pm"): sent.append(cur); cur = []
+            if re.search(r"[.?!]$", w[0]) and not w[0].endswith("...") and key(w[0]) not in ("am", "pm"): sent.append(cur); cur = []
             elif key(w[0]) in ("am", "pm") and w[0].endswith("."): sent.append(cur); cur = []
         if cur: sent.append(cur)
         if cfg.get("title") == l["id"]: sent.pop(0); title_end = sent[0][0][1] - LEAD if sent else l["end"]

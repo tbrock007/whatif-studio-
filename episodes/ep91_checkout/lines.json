@@ -1,7 +1,7 @@
 [
  [
   "00_hook",
-  "[excited] What if self-checkout had a ref? Get flagged... and you work here now."
+  "[excited] What if self-checkout had a ref? Get flagged... [ominous] and you fucking work here now."
  ],
  [
   "01_mach",
@@ -10,12 +10,12 @@
  ],
  [
   "01_ref",
-  "[screaming] ILLEGAL AVOCADO! He rang it up as an ONION!",
+  "[screaming] ILLEGAL AVOCADO! [furious] He rang it up as a fucking ONION!",
   "ref"
  ],
  [
   "01_guy",
-  "[scared] It's a weird onion!",
+  "[panicked] It's a weird onion!",
   "guy"
  ],
  [
@@ -24,7 +24,7 @@
  ],
  [
   "02_n",
-  "[excited] Next. Dad. One beer."
+  "[excited] Next. Dad. [amused] One beer."
  ],
  [
   "02_mach",
@@ -33,7 +33,7 @@
  ],
  [
   "02_dad",
-  "[furious] I'm FIFTY-THREE!",
+  "[furious] I'm FIFTY-FUCKING-THREE!",
   "dad"
  ],
  [
@@ -47,7 +47,7 @@
  ],
  [
   "03_n",
-  "[whispers] Then... Grandma. Twelve steaks. One birthday card."
+  "[whispers] Then... Grandma. Twelve steaks. [suspicious] One birthday card."
  ],
  [
   "03_ref",
@@ -56,12 +56,12 @@
  ],
  [
   "03_gran",
-  "[sweetly] Your mother.",
+  "[sweetly] Your fucking mother.",
   "gran"
  ],
  [
   "04_n",
-  "[laughing] Undefeated since nineteen eighty-seven!"
+  "[hysterical] Undefeated since nineteen eighty-seven!"
  ],
  [
   "04_mach",
@@ -70,16 +70,16 @@
  ],
  [
   "04_n2",
-  "[whispers] Oh no. He works here now."
+  "[gasps] Oh no. [laughing] He fucking works here now."
  ],
  [
   "05_ref",
-  "[sighs] Paper or plastic?",
+  "[defeated] Paper or plastic?",
   "ref"
  ],
  [
   "05_gran",
-  "[smug] Neither. It's all in my coat.",
+  "[smug] Neither. [whispers] It's all in my coat, dumbass.",
   "gran"
  ]
 ]

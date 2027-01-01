@@ -1,0 +1,37 @@
+{
+ "voice": "gnPxliFHTp6OK6tcoA6i",
+ "sts": null,
+ "tempo": 1.08,
+ "stability": 0.0,
+ "model": "eleven_v4",
+ "speakers": {
+  "coach": {
+   "voice": "SOYHLrjzK2X1ezoPC6cr",
+   "sts": null,
+   "tempo": 1.04,
+   "stability": 0.0,
+   "model": "eleven_v4"
+  },
+  "oc": {
+   "voice": "iP95p4xoKVk53GoZ742B",
+   "sts": null,
+   "tempo": 1.04,
+   "stability": 0.0,
+   "model": "eleven_v4"
+  },
+  "hotdog": {
+   "voice": "CwhRBWXzGAHq8TQ4Fs17",
+   "sts": null,
+   "tempo": 1.04,
+   "stability": 0.0,
+   "model": "eleven_v4"
+  },
+  "owner": {
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "sts": null,
+   "tempo": 1.04,
+   "stability": 0.0,
+   "model": "eleven_v4"
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "voice": "gnPxliFHTp6OK6tcoA6i",
+ "sts": null,
+ "tempo": 1.08,
+ "stability": 0.0,
+ "model": "eleven_v4",
+ "speakers": {
+  "doug": {
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "sts": null,
+   "tempo": 1.04,
+   "stability": 0.0,
+   "model": "eleven_v4"
+  },
+  "desk": {
+   "voice": "FGY2WhTYpPnrIDTdsKH5",
+   "sts": null,
+   "tempo": 1.04,
+   "stability": 0.0,
+   "model": "eleven_v4"
+  },
+  "fullback": {
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "sts": null,
+   "tempo": 1.04,
+   "stability": 0.0,
+   "model": "eleven_v4"
+  },
+  "gran": {
+   "voice": "vFLqXa8bgbofGarf6fZh",
+   "sts": null,
+   "tempo": 1.04,
+   "stability": 0.0,
+   "model": "eleven_v4"
+  }
+ }
+}

@@ -1,0 +1,114 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if a coach got fired the second he fucked up? Bad call... trapdoor. And whoever's standing closest gets the job.",
+  "start": 0.2,
+  "end": 7.683,
+  "pauses": []
+ },
+ {
+  "id": "01_coach",
+  "text": "Fourth and thirty. Run it.",
+  "start": 7.933,
+  "end": 9.603,
+  "pauses": []
+ },
+ {
+  "id": "01_bye",
+  "text": "Bye, dipshit!",
+  "start": 9.853,
+  "end": 10.717,
+  "pauses": []
+ },
+ {
+  "id": "02_oc",
+  "text": "Holy shit, I'm head coach! PUNT IT!",
+  "start": 10.967,
+  "end": 13.59,
+  "pauses": []
+ },
+ {
+  "id": "02_n",
+  "text": "It's first fucking down.",
+  "start": 14.14,
+  "end": 15.536,
+  "pauses": []
+ },
+ {
+  "id": "03_mascot",
+  "text": "Next man up. The mascot. A giant pickle. He says nothing. He does nothing. Best fucking coach they've had all year.",
+  "start": 15.786,
+  "end": 23.398,
+  "pauses": []
+ },
+ {
+  "id": "03_cart",
+  "text": "Then he tried a cartwheel.",
+  "start": 23.948,
+  "end": 25.805,
+  "pauses": []
+ },
+ {
+  "id": "04_dog",
+  "text": "So now it's the hot dog guy.",
+  "start": 26.055,
+  "end": 27.434,
+  "pauses": []
+ },
+ {
+  "id": "04_hd",
+  "text": "Throw it to the tall guy.",
+  "start": 27.684,
+  "end": 29.048,
+  "pauses": []
+ },
+ {
+  "id": "04_td",
+  "text": "TOUCHDOWN!",
+  "start": 29.298,
+  "end": 30.591,
+  "pauses": []
+ },
+ {
+  "id": "04_hd2",
+  "text": "Fuckin' do it again.",
+  "start": 30.841,
+  "end": 32.144,
+  "pauses": []
+ },
+ {
+  "id": "04_n",
+  "text": "Seventy points! One fucking play!",
+  "start": 32.394,
+  "end": 34.697,
+  "pauses": []
+ },
+ {
+  "id": "05_hd",
+  "text": "Can I get dental?",
+  "start": 34.947,
+  "end": 35.78,
+  "pauses": []
+ },
+ {
+  "id": "05_own",
+  "text": "DENTAL? GET THE FUCK OUT!",
+  "start": 36.38,
+  "end": 38.28,
+  "pauses": []
+ },
+ {
+  "id": "06_n",
+  "text": "But look who's standing closest.",
+  "start": 38.53,
+  "end": 40.119,
+  "pauses": []
+ },
+ {
+  "id": "06_own",
+  "text": "Uh... fourth and thirty. Run it.",
+  "start": 40.819,
+  "end": 43.822,
+  "pauses": []
+ }
+]
