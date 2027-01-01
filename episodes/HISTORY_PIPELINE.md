@@ -23,6 +23,14 @@ YouTube: new videos go through Zernio (no monthly cap). Metricool holds the seve
 ## Music
 The music is the selling point. Run `bash kit/music/setup.sh` first, build every song from the approved rave and funk blocks in `kit/music/blocks.py` (copy `episodes/music_v3/blocks_demo.py`) and pass the gate in `kit/music/REFERENCE_beat_carries.md` before rendering. Log the one new idea you tried.
 
+## Rough cut, before every full render
+`python3 kit/paper/rough.py episodes/histN_name` makes a small moving version of the whole video with its sound, plus a sheet with one picture a second. Look through all of it like a stranger with a thumb on the screen and write down:
+1. The second where someone would swipe, and why. Fix that one first.
+2. Any stretch over about 2 seconds where nothing new happens.
+3. Whether the picture changes when the music changes, and the stops hit the punchlines.
+4. Whether the story makes sense with the sound off.
+Fix the worst three, then do the full render. One round is enough unless something is broken.
+
 ## What is working
 - Nothing measured yet. Brock rates story and animation 10 out of 10. Best songs so far: Rasputin, Emu War, Beer Night, Dancing Plague. From hist11 on: the rave and funk blocks he called perfect.
 
