@@ -1,7 +1,8 @@
 # leavespawn pipeline
 
-Status is one of: posted, scheduled (approved by Brock), waiting (built, Brock has not said yes), rejected.
-Last approved date: 2027-01-15. New videos take the next free day at 7 PM Mountain.
+Status is one of: posted, scheduled, waiting (built and passed, not on the morning list yet), held (failed a check, show Brock), rejected.
+Brock cleared new videos to be scheduled without asking on Jan 1 2027. He can pull any of them before its date.
+Last scheduled date: 2027-01-15. New videos take the next free day at 7 PM Mountain.
 
 | date | video | type | status |
 |---|---|---|---|

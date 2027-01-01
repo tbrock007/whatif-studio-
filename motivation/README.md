@@ -77,6 +77,6 @@ Never commit numbers.mp3, stock clips or finished videos here: this repo is publ
 ## Posting system
 
 - Two cloud tasks run every day with no end date and do not need the PC on. "leavespawn morning queue fill" (5:37 AM Mountain) sends up to 3 videos to YouTube and tops up TikTok and Instagram to 10 each. "leavespawn nightly post check" (7:23 PM Mountain) confirms all three posts went up and reports problems.
-- The morning task only posts what is on its APPROVED LIST. After Brock approves a batch: upload each video to Buffer, import it to vidIQ, create the YouTube draft, then add one line per video to that list (date, caption, tags, draft, Buffer video). Remove lines whose date has passed.
+- The morning task only posts what is on its APPROVED LIST. Brock cleared new videos to be built and scheduled without asking (Jan 1 2027), as long as they pass every check. To schedule a batch: upload each video to Buffer, import it to vidIQ, create the YouTube draft, then add one line per video to that list (date, caption, tags, draft, Buffer video). Remove lines whose date has passed.
 - AI label: off on every post, TikTok and Instagram (Brock, Jan 1 2027). Buffer metadata `isAiGenerated: false`.
 - Before trusting a queue, match each post's video length to the file its caption belongs to.
