@@ -28,16 +28,25 @@
 He wants it bumping, with a good beat and a sound that gets stuck in your head. Keep improving it on every episode.
 ## Start of every session
 `bash kit/music/setup.sh` gets a fresh workspace ready: synth, shouts, ear check, frame tools. Nothing else to install.
-## Version 3 : `earworm.py`, class `Ear`. Example to copy: `episodes/music_v3/demo.py`
-1. Tease the riff in the first second, small, under the narrator.
-2. First drop by about 0:10 to 0:15. Beer Night and Dancing Plague waited until 0:25. Wait longer only when the story needs it.
-3. Strip back to riff, claps and feet once, so people find the tune.
-4. Last chorus two notes up with a second tune under it, then the tease again so the video loops.
-Same riff and band every time. Change the lead instruments, the action drum and where the stops land, so a daily channel does not sound like one song.
+## Brock rejected version 3 (`earworm.py`) on Jan 1 2027
+"too basic, sounds like a video game loading screen". Do not use earworm.py or a synth-instrument lead again. He wants more hype, more beats, more bass, like a college football band, and it still has to fit the video. Songs do not have to sound the same from video to video.
+## What Bizarre History does (measured from the 17.8M, 5.1M and 2.8M view videos, tiktok.com/@bizzarehistory.tv)
+- 136 bpm in all three. The drop is at 0:05 to 0:07.
+- Kick on every beat, bass note BETWEEN the kicks. That off beat bass is the jiggy part. Two bass notes trade places most of the song.
+- 42 to 53 percent of the energy is under 90 Hz.
+- A new layer about every 4 bars: bass and kick, then claps, then fast top end at about 0:20. The middle drops out at about 0:36 and comes back at about 0:53 while the bass keeps going.
+- One or two bars of near silence at about 0:33 and again around 0:50, then it slams back.
+Copy the method, never their tune or audio.
+## The sound to use now : `stadium.py`, class `Stadium`. Example to copy: `episodes/music_v3/stadium_demo.py`
+- Real recorded drumline, bass drums, clash cymbals, trumpets, trombones, horns and tubas in `kit/music/band` (VSCO 2 CE, CC0).
+- Trombones, horns and tubas own the riff. Trumpets only punch chords and falls in the gaps. A trumpet melody is what sounded like a game.
+- Few notes in the snare part when the band plays. Save the fast rolls for the drumline break, or they read as gunfire.
+- Write a NEW riff for each video, and pick the flavor from the story (stadium band, New Orleans brass, balkan brass, drumline with low brass only). Keep the engine: kick, off beat bass, layers, stops.
+- Drop by 0:07 unless the narrator hook needs a second or two more.
 ## Gate, run on the song and again on the finished mix
 `python3 kit/music/score.py song.wav episodes/hist9_beer/song.mp3` and `python3 kit/music/hear.py song.wav`
-- dip 3.3 or more (Beer Night 3.3, Dancing Plague 3.7, demo 3.9). Under 3 means go back and open gaps.
-- low .64 to .78. repeat .78 or more. electronic no higher than Beer Night (.32).
+- For stadium.py: dip 3 or more, low .42 or more, `hear.py` game .12 or less, electronic .35 or less. Run score.py as `song.wav:136`.
+- repeat .78 or more.
 - The drop is at least 4 dB over the bar before it, and quiet parts sit well under it.
 - The numbers only catch mistakes. They do not say a song is good. Brock's ears and watch time decide.
 ## Keep evolving
@@ -46,4 +55,5 @@ Try ONE new musical idea per episode (an instrument, a fill, a different stop, a
 |---|---|---|
 | Jan 1 2027 | crowd of free voices singing the riff | dropped: the checker heard meows and trumpets |
 | Jan 1 2027 | second limiter on a finished song | never: dip fell from 3.6 to 1.6 |
-| Jan 1 2027 | tease, early drop, strip, bigger last chorus | passed the gate, demo sent to Brock |
+| Jan 1 2027 | tease, early drop, strip, bigger last chorus | rejected by Brock: too basic, video game loading screen |
+| Jan 1 2027 | stadium band from real recordings over off beat bass | demo sent to Brock, waiting on his ears |
