@@ -84,6 +84,7 @@ def finish(shots, marks, lead, walls=(), allow=(), on_reset=None):
     for i, (n, a, fn) in enumerate(shots):
         b = st[i + 1] if i + 1 < len(st) else DUR; S.append((n, a, b, wrap(fn, a, b), False))
     json.dump([[n, x, y] for n, x, y, f, q in S], open(os.path.join(HERE, "shots.json"), "w")); json.dump(dict(whips=[], tail=TAIL, **marks), open(os.path.join(HERE, "marks.json"), "w"))
+    only = [x for x in os.environ.get("ONLY", "").split(",") if x]; S = [r for r in S if r[0] in only] if only and {"audit", "faces"} & set(sys.argv) else S   # ONLY=s_truck python3 scene.py audit: recheck one shot in seconds
     if "audit" in sys.argv: MV.audit(S, PEOPLE, walls, allow=allow)
     if "faces" in sys.argv: MV.faces(S, lead)
     if not {"audit", "faces"} & set(sys.argv): run(S, DUR)

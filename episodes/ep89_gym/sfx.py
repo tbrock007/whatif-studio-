@@ -6,7 +6,7 @@ while tt < SH["s_she"][0]:
     if not T_("03_doug") - 0.2 < tt < T_("04_fake"): clink(tt, 0.035); at(tt + 0.05, thump(85, 0.06), 0.09)
     tt += rng.uniform(1.2, 2.1)
 ding(MK["free"], 1400, 0.05); steps(SH["s_get"][0], MK["hit1"], 0.13, 0.25); tackle(MK["hit1"]); flip(MK["hit1"] + 0.1, False); ding(T_("01_doug") - 0.08, 2000, 0.06)
-whistle(MK["blitz"] - 0.03, 0.08); stomp(MK["blitz"], 0.45); steps(SH["s_flat"][0], MK["hit2"], 0.1, 0.25); tackle(MK["hit2"], 1.15); flip(MK["year2"], False); at(T_("02_doug") - 0.1, thump(60, 0.1), 0.2)
+whistle(LE["01_desk"] + 0.02, 0.08); stomp(MK["blitz"], 0.16); steps(SH["s_flat"][0], MK["hit2"], 0.1, 0.25); tackle(MK["hit2"], 1.15); flip(MK["year2"], False); at(T_("02_doug") - 0.1, thump(60, 0.1), 0.2)
 steps(MK["full"] - 0.7, MK["full"], 0.24, 0.4); a, b = SH["s_tan"]; tone(a, 120, b - a, 0.02, "saw"); tone(a, 240.7, b - a, 0.012, "sq"); ding(MK["tan"], 1760, 0.05); flip(MK["joined"], False)
 a, b = SH["s_years"]; tt = a + 0.1
 while tt < b: clink(tt, 0.06); noise(tt + 0.1, 0.16, 400, 1600, 0.02, 0.03, 0.06); tt += 0.45

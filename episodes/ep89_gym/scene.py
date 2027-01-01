@@ -158,10 +158,10 @@ def s_truck(t, a, b):
     """three trainers, one grandmother"""
     v = 4.2; x = G - 1.7 + v * (t - a); hits = [a + (G + k_ * 0.95 - 0.95 - (G - 1.7)) / v for k_ in range(1, 4)]
     for k, g in enumerate((D1, D2, D3)):
-        gx = G + (k + 1) * 0.95; gy = 0.62 + (-0.5, 0.55, -0.45)[k]
+        gx = G + (k + 1) * 0.95; gy = 0.76 + (-0.5, 0.55, -0.45)[k]
         if t < hits[k]: stand(g, t + k, gx, gy, -90, "shocked", amp=0.5, hold=SET3)
-        else: g.set_face("flop"); w = t - hits[k]; lie(g, "Hit_Knockback", min(0.95, w * 2), gx + 0.3 * min(1, w / 0.25), gy + math.copysign((0.95, 0.95, 0.42)[k], gy - 0.62) * min(1, w / 0.25), -90)
-    stand(GRAN, t, min(x, G + 3.3), 0.62, 90, "determined", MC.SPRINT, 1.0, hold={"L": mir(TUCK)}); form(GRAN, "L", 90, 0.0)
+        else: g.set_face("flop"); w = t - hits[k]; lie(g, "Hit_Knockback", min(0.95, w * 2), gx + (0.3, 0.3, 0.1)[k] * min(1, w / 0.25), gy + math.copysign((0.95, 0.95, 0.38)[k], gy - 0.76) * min(1, w / 0.25), -90)
+    stand(GRAN, t, min(x, G + 3.3), 0.76, 90, "determined", MC.SPRINT, 1.0, hold={"L": mir(TUCK)}); form(GRAN, "L", 90, 0.0)
     cx = G - 0.9 + 0.8 * min(x, G + 3.3) - 0.8 * (G - 1.7); c = CO.Op((cx, 5.6, 1.25), (cx, 0.5, 1.05), 29, t, 17)
     for h in hits: c = c.jolt(h, 1.0)
     return c
