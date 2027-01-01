@@ -1,0 +1,121 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if a coach could challenge anything? If the ref overturns it, it never happened.",
+  "start": 0.2,
+  "end": 4.524,
+  "pauses": []
+ },
+ {
+  "id": "01_catch",
+  "text": "Second quarter. Incomplete pass.",
+  "start": 4.774,
+  "end": 6.582,
+  "pauses": []
+ },
+ {
+  "id": "01_coach",
+  "text": "Nah. Challenge.",
+  "start": 6.832,
+  "end": 8.106,
+  "pauses": []
+ },
+ {
+  "id": "01_ref",
+  "text": "Both feet down. That's a catch.",
+  "start": 8.356,
+  "end": 10.312,
+  "pauses": []
+ },
+ {
+  "id": "02_ticket",
+  "text": "He wins! Then he sees his truck. Parking ticket.",
+  "start": 10.562,
+  "end": 14.114,
+  "pauses": []
+ },
+ {
+  "id": "02_coach",
+  "text": "Challenge that shit!",
+  "start": 14.364,
+  "end": 15.534,
+  "pauses": []
+ },
+ {
+  "id": "02_ref",
+  "text": "Meter was broken. No ticket.",
+  "start": 15.784,
+  "end": 17.371,
+  "pauses": []
+ },
+ {
+  "id": "03_div",
+  "text": "Now he's drunk with power. He challenges his divorce.",
+  "start": 17.621,
+  "end": 20.831,
+  "pauses": []
+ },
+ {
+  "id": "03_ref",
+  "text": "After review, she did fuck the kicker. But the paperwork's bad. You're still married.",
+  "start": 21.081,
+  "end": 25.741,
+  "pauses": []
+ },
+ {
+  "id": "03_coach",
+  "text": "Wait. No.",
+  "start": 26.341,
+  "end": 27.38,
+  "pauses": []
+ },
+ {
+  "id": "04_fire",
+  "text": "The owner fires him. Flag!",
+  "start": 27.63,
+  "end": 29.416,
+  "pauses": []
+ },
+ {
+  "id": "04_ref",
+  "text": "He's zero and fourteen. He sucks. But it's a Sunday. Not fired.",
+  "start": 29.666,
+  "end": 33.896,
+  "pauses": []
+ },
+ {
+  "id": "05_other",
+  "text": "Then the other coach reaches in his sock.",
+  "start": 34.146,
+  "end": 36.085,
+  "pauses": []
+ },
+ {
+  "id": "05_opp",
+  "text": "I challenge the first catch.",
+  "start": 36.335,
+  "end": 38.099,
+  "pauses": []
+ },
+ {
+  "id": "05_ref",
+  "text": "Toe was out! Incomplete! None of this happened!",
+  "start": 38.599,
+  "end": 41.497,
+  "pauses": []
+ },
+ {
+  "id": "06_undo",
+  "text": "The ticket's back. He's fired. He's divorced.",
+  "start": 41.747,
+  "end": 44.392,
+  "pauses": []
+ },
+ {
+  "id": "06_coach",
+  "text": "I'm divorced? LET'S FUCKING GO!",
+  "start": 45.092,
+  "end": 47.938,
+  "pauses": []
+ }
+]
