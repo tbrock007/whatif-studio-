@@ -69,7 +69,7 @@ def build():
             for p in phrases(s, cuts): caps.append(dict(line=l["id"], shout=l["id"].endswith("_s"), words=p))
     for i, c in enumerate(caps):
         a, b = c["words"][0][1], c["words"][-1][2]; c["t0"] = round(max(0, a - LEAD), 3); nxt = caps[i + 1]["words"][0][1] - LEAD if i + 1 < len(caps) else 1e9
-        end = max(b + HOLD, c["t0"] + MINT); cut = [q for q in cuts if q >= b - 0.06]       # words are done: the next cut clears it
+        end = max(b + HOLD, c["t0"] + MINT); cut = [q for q in cuts if q >= b - 0.16]       # words are done: the next cut clears it
         if nxt - b < 0.3: end = nxt                                                    # straight into the next phrase, no blink
         c["t1"] = round(min(end, nxt, cut[0] if cut else 1e9), 3)
     json.dump(dict(title_end=round(title_end, 3), caps=caps), open("caps.json", "w"), indent=0); report(caps, cuts)

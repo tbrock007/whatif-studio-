@@ -8,6 +8,8 @@ The skill `lowpoly-whatif-episode` holds the rules. This file holds the history 
 - [x] `kit/moves.py`: stand, lie, carry, weld (long props), arm poses, audit and faces, shared by every episode
 - [x] `kit/bowl.py`: the stadium and crowd in one call
 - [x] `kit/align_local.py`: word timing without GitHub, within 0.05 s of words.yml
+- [x] `kit/captions.py`: caption system rebuilt after Brock's note (Jan 1 2027). Whole phrases instead of two words, forced-aligned to the voice at 10 ms, gone at the scene change, text only from the script, report flags QUICK, DENSE, LINGERS, WRONG SCENE
+- [ ] Switch ep82, ep83 and ep86 to the new captions if he wants them reposted
 - [x] `kit/sets.py`: indoor rooms, referee stripes, headset, thrown flags with their arm pose
 - [x] `kit/split_takes.py`: one long take per speaker becomes one file per line, cut by the word times the connector returns
 - [x] `kit/beats.py`: silent beat before a punchline line, set in beats.json, last voice step
@@ -22,14 +24,15 @@ The skill `lowpoly-whatif-episode` holds the rules. This file holds the history 
 - New: reality board, four facts on screen (catch, ticket, married, job) that flip on each ruling and all flip back in the twist. Ref hides in a truck bed, a judge's bench and a potted plant
 - New: kit/sets.py and kit/split_takes.py
 - Broke: headset floated over the cap, court and office shots cropped people at the edges, the flag looked like it came from a pocket and not a sock. Fix: two people plus a prop in portrait need 2.5 m or less between the outer two, and a small prop needs its source in close-up
-- Brock: not in yet
+- Brock: "Those 2 new ones are great!" Same caption note as ep87, fixed Jan 1
 
 ## ep87_resolution: "What if a ref enforced your New Year's resolution?" (Dec 31 2026)
 - New: three-flag meter and date plate, five small sets in a row, wall burst, kit/beats.py
 - Broke: vidIQ audio could not be downloaded in the workspace (host blocked), and the Mac save window went unanswered, so Ref and Greg were recorded twice (4 vidIQ credits wasted, 418 ElevenLabs credits). Fix: record on ElevenLabs only
 - Learned: three long takes, one per speaker, are faster than a take per line. ElevenLabs half price ended, about 850 to 900 credits an episode now
+- Captions fixed Jan 1: "four" and "twenty" were 0.75 s late, the rule in the hook had no captions, HE'S was missing from the shout
 - Weak: "Delay of game" is slightly mushy
-- Brock: not in yet
+- Brock: "Those 2 new ones are great!" Fix the captions: timed to their scene, not too quick, not too long, right words
 
 ## ep86_eat: "What if the winners got to eat the losers?" (Dec 30 2026)
 - New: on-screen announcer with a booth, headset, bib and ranch. Narrator voice on ElevenLabs v4 at stability 0 (Brock picked take B by ear). Score bug with a hunger bar that empties on the punchline word
