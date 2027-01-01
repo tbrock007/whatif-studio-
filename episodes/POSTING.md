@@ -1,0 +1,13 @@
+# Posting One Problem History (set up Jan 1 2027)
+
+- Instagram and TikTok @oneproblemhistory are linked in vidIQ and scheduled there, free. Leave Spawn keeps TikTok and Instagram on Buffer and YouTube on vidIQ. Never mix the two.
+- YouTube: the free vidIQ plan holds one channel (Leave Spawn has it) and Buffer's free plan will not auto-post to YouTube. Brock uploads in YouTube Studio with Schedule. Give him the files named by date plus one sheet of titles and descriptions.
+- Steps per batch: copy the mp4 to outputs/post, upload to Buffer as storage (`upload_client_file`, under 100 MB), import that link with `vidiq_video_upload`, one `vidiq_social_post_draft_create` with both destinations and their own publishAt, check the answer, publish that revision, then `vidiq_social_post_list` and match every caption, date and account. Uploading straight to vidIQ storage is blocked from the workspace.
+- Settings he approved: public, comments on, music usage confirmed, AI label off, 7 PM Mountain, one a day.
+- Captions: lowercase, one line, blank line, 4 hashtags. TikTok #history #funnyhistory #historytok #learnontiktok. Instagram #history #funnyhistory #historyfacts #reels.
+- Show him captions, dates and YouTube titles as one list and get one yes. He never presses schedule.
+- "one problem history nightly check" runs 7:34 PM Mountain every day.
+- Hold a video for its anniversary when it is close (Molasses, Jan 15).
+
+Posted by hand before this: Rasputin, Mona Lisa, McDonald's Monopoly.
+Scheduled: Beer Night Jan 2, Emu War Jan 3, Dancing Plague Jan 4, Violet Jessop Jan 5, Mike Malloy Jan 6, Berlin Wall Jan 7, Molasses Jan 15. Jan 8 to 14 is open.
