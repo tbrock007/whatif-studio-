@@ -24,32 +24,8 @@ DUR = TM[-1]["end"] + 0.35
 from edl import EDL
 E = EDL(BASE, DUR)
 SHOTS = [(n, a_) for n, a_, b_ in json.load(open(f"{BASE}/shots.json"))]
-SHOUT = ("_s",)
-
-
-def word_chunks(max_words=2):
-    """captions from the real word timestamps; the FUCKING BRILLIANT shouts are left to the stamp"""
-    words = []
-    for ln in TM:
-        if ln["id"].endswith(SHOUT):
-            continue
-        for s, e, w in WJ[ln["id"]]:
-            s, e = ln["start"] + s, ln["start"] + e
-            words.append(dict(w=w.lstrip("-"), s=s, e=e, line=ln["id"]))
-    chunks, cur = [], []
-    for wd in words:
-        if cur and (cur[-1]["line"] != wd["line"] or len(cur) == max_words or cur[-1]["w"][-1] in ".?!,"):
-            chunks.append(cur); cur = []
-        cur.append(wd)
-    chunks.append(cur)
-    for i, c in enumerate(chunks):
-        c_end = chunks[i + 1][0]["s"] if i + 1 < len(chunks) else c[-1]["e"] + 0.6
-        for wd in c:
-            wd["chunk_end"] = min(c_end, c[-1]["e"] + 0.45)
-    return chunks
-
-
-CHUNKS = word_chunks()
+import captions as CP
+CAPS = CP.load(BASE)                                       # kit/captions.py: python3 ../../kit/captions.py
 GOLDY = (250, 200, 40); XRED = (215, 30, 40); DARK = (10, 12, 26); GRN = (40, 190, 80); WHITE_ = (245, 245, 245); PINK = (240, 90, 160)
 _cache = {}
 
@@ -133,7 +109,7 @@ def bug(img, t):
 
 
 def title(img, t):
-    if t >= MK["toast"] - 0.1:
+    if t >= CAPS["title_end"]:                              # the rule gets its own captions
         return
     L_, d = layer()
     rows = [("WHAT IF A REF", WHITE, 0.0, 104), ("ENFORCED YOUR", GOLD_, 0.0, 112), ("NEW YEAR'S RESOLUTION?!", (235, 60, 60), Wt("00_hook", "new") - 0.05, 68)]
@@ -151,21 +127,17 @@ TAG = {"ref": ("REF", (245, 245, 245)), "greg": ("GREG", (120, 210, 255))}
 def overlays(img, t):
     title(img, t); bug(img, t)
     for lid, who in SPK.items():
-        tag(img, t, LS[lid] - 0.05, TE[lid] + 0.1, TAG[who][0], TAG[who][1], (W / 2, 1560), 46)
+        a, b = CP.span(CAPS, lid); tag(img, t, a, b, TAG[who][0], TAG[who][1], (W / 2, 1585), 46)
     y = 400
     stamp(img, t, MK["f1"], LS["01_greg"] - 0.12, "FLAG", (230, 165, 10), y=y, size=190, rot=-5)
     stamp(img, t, MK["f2"], LS["03_two"] - 0.12, "FLAG 2", (230, 165, 10), y=y, size=180, rot=4)
-    stamp(img, t, MK["s1"], MK["s2"], "UNNECESSARY", RED_, y=1360, size=112, rot=-3)
-    stamp(img, t, MK["s2"], MK["out0"], "FUCKING", RED_, y=1310, size=160, rot=3)
-    stamp(img, t, MK["desp"], MK["out0"], "DESPERATION", RED_, y=1480, size=108, rot=-2)
-    stamp(img, t, MK["outta"] - 0.12, LS["04_greg"] - 0.12, "OUTTA HERE!", RED_, y=1400, size=150, rot=-4)
 
 
 def frame(T):
     t = E.new_to_old(T)
     img = CO.smear(base_frame(t, T), t, MK["whips"]).convert("RGBA")
     overlays(img, t)
-    draw_captions(img, t, CHUNKS)
+    CP.draw(img, t, CAPS)
     return img.convert("RGB")
 
 
