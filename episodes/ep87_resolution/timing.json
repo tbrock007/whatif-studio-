@@ -1,0 +1,128 @@
+[
+ {
+  "id": "00_hook",
+  "text": "What if a ref enforced your New Year's resolution? Three flags, and you're kicked out of the year.",
+  "start": 0.2,
+  "end": 4.844,
+  "pauses": []
+ },
+ {
+  "id": "01_mid",
+  "text": "Midnight. Greg quits junk food. Twelve oh four.",
+  "start": 5.094,
+  "end": 8.177,
+  "pauses": []
+ },
+ {
+  "id": "01_ref",
+  "text": "ILLEGAL NACHOS!",
+  "start": 8.427,
+  "end": 9.773,
+  "pauses": []
+ },
+ {
+  "id": "01_greg",
+  "text": "It's a salad.",
+  "start": 10.023,
+  "end": 11.047,
+  "pauses": []
+ },
+ {
+  "id": "02_gym",
+  "text": "January second. The gym.",
+  "start": 11.297,
+  "end": 13.354,
+  "pauses": []
+ },
+ {
+  "id": "02_ref",
+  "text": "Delay of game! He's been texting on that bench for forty fucking minutes!",
+  "start": 13.604,
+  "end": 17.352,
+  "pauses": []
+ },
+ {
+  "id": "02_greg",
+  "text": "I'm resting!",
+  "start": 17.602,
+  "end": 18.418,
+  "pauses": []
+ },
+ {
+  "id": "03_two",
+  "text": "One flag left. Two a.m. Greg opens his ex's texts.",
+  "start": 18.668,
+  "end": 22.819,
+  "pauses": []
+ },
+ {
+  "id": "03_ref",
+  "text": "Don't do it, Greg.",
+  "start": 23.269,
+  "end": 24.311,
+  "pauses": []
+ },
+ {
+  "id": "03_greg",
+  "text": "You up?",
+  "start": 24.561,
+  "end": 25.13,
+  "pauses": []
+ },
+ {
+  "id": "03_s",
+  "text": "UNNECESSARY FUCKING DESPERATION! HE'S OUTTA HERE!",
+  "start": 25.38,
+  "end": 28.308,
+  "pauses": []
+ },
+ {
+  "id": "04_greg",
+  "text": "What's YOUR resolution, asshole?",
+  "start": 28.558,
+  "end": 30.464,
+  "pauses": []
+ },
+ {
+  "id": "04_ref",
+  "text": "To stop being an asshole.",
+  "start": 31.264,
+  "end": 32.805,
+  "pauses": []
+ },
+ {
+  "id": "05_rev",
+  "text": "Oh, he's reviewing it.",
+  "start": 33.055,
+  "end": 34.425,
+  "pauses": []
+ },
+ {
+  "id": "05_ref",
+  "text": "Three flags. On me.",
+  "start": 34.975,
+  "end": 37.373,
+  "pauses": []
+ },
+ {
+  "id": "06_out",
+  "text": "Both of them, kicked back to twenty twenty-six.",
+  "start": 37.623,
+  "end": 40.131,
+  "pauses": []
+ },
+ {
+  "id": "06_greg",
+  "text": "Nachos?",
+  "start": 40.731,
+  "end": 42.004,
+  "pauses": []
+ },
+ {
+  "id": "06_ref",
+  "text": "Extra cheese.",
+  "start": 42.604,
+  "end": 44.202,
+  "pauses": []
+ }
+]

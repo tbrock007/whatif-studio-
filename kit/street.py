@@ -53,8 +53,8 @@ class Batch:
         for f in {f for v in verts for f in v.link_faces}:
             f.material_index = i
 
-    def box(self, size, loc, m, rz=0.0, rx=0.0):
-        M = Matrix.LocRotScale(Vector(loc), Euler((rx, 0, rz)), Vector(size))
+    def box(self, size, loc, m, rz=0.0, rx=0.0, ry=0.0):
+        M = Matrix.LocRotScale(Vector(loc), Euler((rx, ry, rz)), Vector(size))
         self._paint(bmesh.ops.create_cube(self.bm, size=1.0, matrix=M)["verts"], m)
 
     def cyl(self, r, h, loc, m, seg=8, r2=None, rot=(0, 0, 0)):
