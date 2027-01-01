@@ -61,3 +61,22 @@ def fly(o, t, t0, p0, p1, dur=0.3, top=0.25, spin=9.0):
 
 def crown(g, dz=0.0):
     MV.fresh(); return g.neck.matrix_world @ V(0, 0, 0.76 * g.s + dz)
+
+
+def longhair(g, col):
+    """blockify's long styles read as bald from the front: side curtains, fringe and a back panel"""
+    s = g.s; m = smat(g.root.name + "lh", col, "slab"); q = STR.Batch(g.root.name + "_lh")
+    for e in (-1, 1): q.box((0.07 * s, 0.3 * s, 0.56 * s), (e * 0.235 * s, -0.03 * s, 0.4 * s), m); q.box((0.17 * s, 0.05 * s, 0.1 * s), (e * 0.1 * s, 0.2 * s, 0.6 * s), m, ry=e * 0.35)
+    q.box((0.5 * s, 0.1 * s, 0.66 * s), (0, -0.21 * s, 0.34 * s), m)
+    return wear(q.done(), g.neck)
+
+
+def muscle(g, skin):
+    """shirtless and jacked: pecs, abs and traps as geometry. Use with a skin-coloured jersey"""
+    s, bd = g.s, g.build; d = 0.14 * s * bd ** 1.2; hi = smat("mus", tuple(min(1, c * 1.08) for c in skin), "slab"); lo = smat("musd", tuple(c * 0.72 for c in skin), "slab"); q = STR.Batch(g.root.name + "_mus")
+    for e in (-1, 1):
+        q.box((0.15 * s * bd, 0.07, 0.15 * s), (e * 0.085 * s * bd, d + 0.01, 0.36 * s), hi); q.box((0.15 * s * bd, 0.075, 0.018), (e * 0.085 * s * bd, d + 0.012, 0.28 * s), lo)
+        for k in range(3): q.box((0.062 * s * bd, 0.06, 0.055 * s), (e * 0.038 * s * bd, d, (0.22 - 0.075 * k) * s), hi)
+        q.box((0.05 * s * bd, 0.05, 0.03), (e * 0.11 * s * bd, d - 0.01, 0.12 * s), lo, ry=e * 0.6)
+    q.box((0.014, 0.075, 0.36 * s), (0, d + 0.004, 0.22 * s), lo)
+    return wear(q.done(), g.torso)

@@ -26,8 +26,19 @@ def align():
                 if w in PRON: d.add_word(w, PRON[w], True); continue
                 d.add_word(w, base + (" IH Z" if base.split()[-1] in ("S", "Z", "SH", "CH", "JH") else " S" if base.split()[-1] in ("P", "T", "K", "F", "TH") else " Z"), True)
         a = max(0.0, l["start"] - 0.1); seg = x[int(a * 16000):int((l["end"] + 0.1) * 16000)]; pad = np.zeros(3200, np.float32); seg = np.concatenate([pad, seg / max(0.01, np.abs(seg).max()) * 0.9, pad])
-        d.set_align_text(" ".join(flat)); d.start_utt(); d.process_raw((seg * 32767).astype(np.int16).tobytes(), full_utt=True); d.end_utt()
-        r = [(s.start_frame / 100 - 0.2 + a, s.end_frame / 100 - 0.19 + a) for s in d.seg() if s.word[0] not in "<["]; assert len(r) == len(flat), l["id"]
+        r = None
+        for dec in (d, wide()):                            # laughs and screams need a wider search
+            for w in set(flat):
+                if dec.lookup_word(w) is None: dec.add_word(w, d.lookup_word(w), True)
+            try:
+                dec.set_align_text(" ".join(flat)); dec.start_utt(); dec.process_raw((seg * 32767).astype(np.int16).tobytes(), full_utt=True); dec.end_utt()
+                r = [(q.start_frame / 100 - 0.2 + a, q.end_frame / 100 - 0.19 + a) for q in (dec.seg() or []) if q.word[0] not in "<["]
+            except RuntimeError: r = None
+            if r and len(r) == len(flat): break
+        if not r or len(r) != len(flat):                   # last resort: the recognizer's times, and say so
+            print("  ALIGN FALLBACK", l["id"], "check this line by eye"); r = []
+            for (s0, e0, w), q in zip(json.load(open("words.json"))[l["id"]], parts):
+                n = max(1, len(q)); r += [(l["start"] + s0 + (e0 - s0) * i / n, l["start"] + s0 + (e0 - s0) * (i + 1) / n) for i in range(len(q))]
         k = 0; out[l["id"]] = []
         for w, q in zip(ws, parts):
             n = max(1, len(q)); out[l["id"]].append([w, round(r[k][0], 3), round(r[k + n - 1][1], 3)]); k += len(q)
@@ -35,6 +46,13 @@ def align():
 
 
 PRON = {}
+_W = []
+
+
+def wide():
+    from pocketsphinx import Decoder
+    if not _W: _W.append(Decoder(lm=None, samprate=16000, loglevel="FATAL", beam=1e-120, wbeam=1e-100, pbeam=1e-120))
+    return _W[0]
 
 
 def phrases(words, cuts):
