@@ -2,9 +2,12 @@
 
 30 second vertical videos: a funny low-poly Roblox-style town opens, one serious line flips it, music drops, nature clips take over.
 
-## Before you start (not in this public repo)
-- `assets/numbers.mp3`: the In This Town trend song. Ask Brock to attach it. Only In This Town videos use it.
-- `clips/`: the Mixkit nature clips. They are in the Downloads folder on his PC, or he can attach them.
+## Start of every fresh run
+1. Clone this repo and work in `motivation/`.
+2. Copy `numbers.mp3` from `Downloads/leavespawn/kit` on Brock's PC into `assets/`, and only the nature clips you picked from `Downloads/leavespawn/kit/clips/<id>.mp4` into `clips/`. Neither may ever be committed here: this repo is public.
+3. `bash setup_ears.sh` once.
+Everything runs from a clean copy (tested Jan 1 2027: one full video in about 3.5 minutes).
+Needs ffmpeg, Chrome at /usr/bin/google-chrome, playwright at /opt/npm-tools, python with numpy, scipy, opencv, pillow and soundfile.
 
 ## Nature clips: 66 usable, logged so they do not repeat
 `python3 clips_db.py 6` suggests the six least used clips with six different looks, with the crop to use. After a video is done, log it: `python3 clips_db.py use <video> <ids>`, then commit `clips.json`. The 48 new ones are in `Downloads/nature-clips` on Brock's PC, about 10 seconds each, all Mixkit Free License. To add more: check the license on each clip page (many are Restricted, skip those), go slow or the site blocks you, and pack them into zips under 400 MB because every download opens a Save window.

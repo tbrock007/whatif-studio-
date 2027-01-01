@@ -2,7 +2,7 @@
 def mix(name,frames,after,take,L,Q,sfx,score,town=None,b=.6325):
     m=open('idle_mix.py').read()
     m=m.replace("DROP=456/30;BT=.6325;T=round((DROP+14.0)*30)/30",f"DROP={frames}/30;BT={b};T=round((DROP+{after})*30)/30")
-    i=m.index("TK='lv/k1.mp3'");j=m.index("vo,fx=np.zeros(n)");m=m[:i]+f"TK='{take}'\nL={L}\n"+m[j:]
+    i=m.index("TK='");j=m.index("vo,fx=np.zeros(n)");m=m[:i]+f"TK='{take}'\nL={L}\n"+m[j:]
     i=m.index("TD=15.85;HT=");j=m.index("q=np.sqrt(np.convolve(vo**2");m=m[:i]+Q+"\n"+m[j:]
     m=m.replace("idle_cues.js",name+"_cues.js").replace("NB=456",f"NB={frames}").replace("'idle.json'",f"'{name}.json'").replace("'idle.wav'",f"'{name}.wav'")
     i=m.index("S=lambda a,b");j=m.index("k=int(.1*sr);ev=")

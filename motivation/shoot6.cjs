@@ -1,4 +1,4 @@
-const FR=JSON.parse(require('fs').readFileSync('frames.json'));const PT=+(process.env.PT||8123),{chromium}=require('/opt/npm-tools/node_modules/playwright'),http=require('http'),fs=require('fs'),{spawn}=require('child_process');
+const FR=Array.from({length:3000},(_,i)=>i/30);const PT=+(process.env.PT||8123),{chromium}=require('/opt/npm-tools/node_modules/playwright'),http=require('http'),fs=require('fs'),{spawn}=require('child_process');
 (async()=>{const srv=http.createServer((q,r)=>{const f='.'+q.url;r.setHeader('content-type',f.endsWith('js')?'text/javascript':'text/html');fs.existsSync(f)?r.end(fs.readFileSync(f)):(r.statusCode=404,r.end())}).listen(PT);
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1080,height:1920}});
 p.on('console',m=>console.log(m.text()));p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:'+PT+'/'+(process.env.PG||'scene.html')+'');await p.waitForFunction('window.ready');
