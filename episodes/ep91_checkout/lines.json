@@ -1,0 +1,85 @@
+[
+ [
+  "00_hook",
+  "[excited] What if self-checkout had a ref? Get flagged... and you work here now."
+ ],
+ [
+  "01_mach",
+  "[robotic] Unexpected item in the bagging area.",
+  "machine"
+ ],
+ [
+  "01_ref",
+  "[screaming] ILLEGAL AVOCADO! He rang it up as an ONION!",
+  "ref"
+ ],
+ [
+  "01_guy",
+  "[scared] It's a weird onion!",
+  "guy"
+ ],
+ [
+  "01_n",
+  "[laughing] He works here now."
+ ],
+ [
+  "02_n",
+  "[excited] Next. Dad. One beer."
+ ],
+ [
+  "02_mach",
+  "[robotic] Please wait for assistance.",
+  "machine"
+ ],
+ [
+  "02_dad",
+  "[furious] I'm FIFTY-THREE!",
+  "dad"
+ ],
+ [
+  "02_ref",
+  "[shouting] Delay of game!",
+  "ref"
+ ],
+ [
+  "02_n2",
+  "[deadpan] Works here."
+ ],
+ [
+  "03_n",
+  "[whispers] Then... Grandma. Twelve steaks. One birthday card."
+ ],
+ [
+  "03_ref",
+  "[suspicious] Ma'am. What's under the card?",
+  "ref"
+ ],
+ [
+  "03_gran",
+  "[sweetly] Your mother.",
+  "gran"
+ ],
+ [
+  "04_n",
+  "[laughing] Undefeated since nineteen eighty-seven!"
+ ],
+ [
+  "04_mach",
+  "[robotic] Unexpected ref in the bagging area.",
+  "machine"
+ ],
+ [
+  "04_n2",
+  "[whispers] Oh no. He works here now."
+ ],
+ [
+  "05_ref",
+  "[sighs] Paper or plastic?",
+  "ref"
+ ],
+ [
+  "05_gran",
+  "[smug] Neither. It's all in my coat.",
+  "gran"
+ ]
+]

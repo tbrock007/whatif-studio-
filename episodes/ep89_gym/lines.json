@@ -1,0 +1,75 @@
+[
+ [
+  "00_hook",
+  "[excited] What if you had to beat an NFL defense to cancel your gym membership? Carry the form to the desk, you're free. Get tackled... one more year."
+ ],
+ [
+  "01_doug_n",
+  "[excited] This is Doug. Joined in January. Went once."
+ ],
+ [
+  "01_doug",
+  "[cheerful] Hi! I'd like to cancel.",
+  "doug"
+ ],
+ [
+  "01_desk",
+  "[cheerful] Sure! [screaming] BLITZ!",
+  "desk"
+ ],
+ [
+  "02_flat",
+  "[laughing] Flattened by the front desk girl. One more year."
+ ],
+ [
+  "02_doug",
+  "[determined] Fine. I hired a fullback.",
+  "doug"
+ ],
+ [
+  "02_fb",
+  "[excited] Dude. They have TANNING?",
+  "fullback"
+ ],
+ [
+  "02_n",
+  "[laughing] The fullback joined."
+ ],
+ [
+  "03_years",
+  "[excited] Eleven years later. He's trained every day just to quit. He's fucking jacked."
+ ],
+ [
+  "03_doug",
+  "[whispers] Trick play.",
+  "doug"
+ ],
+ [
+  "04_fake",
+  "[excited] He fakes the run... and hands it to Grandma from water aerobics!"
+ ],
+ [
+  "04_gran",
+  "[screaming] MOVE, BITCH!",
+  "gran"
+ ],
+ [
+  "04_td",
+  "[screaming] TOUCHDOWN!"
+ ],
+ [
+  "05_desk",
+  "[cheerful] Congrats! She's cancelled.",
+  "desk"
+ ],
+ [
+  "05_doug",
+  "[sad] She's cancelled?",
+  "doug"
+ ],
+ [
+  "05_desk2",
+  "[smug] Her form now. See you Monday, Doug.",
+  "desk"
+ ]
+]

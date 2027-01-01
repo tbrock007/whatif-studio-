@@ -1,0 +1,73 @@
+[
+ [
+  "00_hook",
+  "[excited] What if a coach got fired the second he fucked up? Bad call... trapdoor. And whoever's standing closest gets the job."
+ ],
+ [
+  "01_coach",
+  "[smug] Fourth and thirty. Run it.",
+  "coach"
+ ],
+ [
+  "01_bye",
+  "[laughing] Bye!"
+ ],
+ [
+  "02_oc",
+  "[excited] I'm head coach! Punt it!",
+  "oc"
+ ],
+ [
+  "02_n",
+  "[deadpan] It's first down."
+ ],
+ [
+  "03_mascot",
+  "[excited] Next man up. The mascot. A giant pickle. He says nothing. He does nothing. Best coach they've had all year."
+ ],
+ [
+  "03_cart",
+  "[laughing] Then he tried a cartwheel."
+ ],
+ [
+  "04_dog",
+  "[excited] So now it's the hot dog guy."
+ ],
+ [
+  "04_hd",
+  "[deadpan] Throw it to the tall guy.",
+  "hotdog"
+ ],
+ [
+  "04_td",
+  "[screaming] TOUCHDOWN!"
+ ],
+ [
+  "04_hd2",
+  "[deadpan] Do it again.",
+  "hotdog"
+ ],
+ [
+  "04_n",
+  "[excited] Seventy points. One play."
+ ],
+ [
+  "05_hd",
+  "[hopeful] Can I get dental?",
+  "hotdog"
+ ],
+ [
+  "05_own",
+  "[furious] DENTAL?",
+  "owner"
+ ],
+ [
+  "06_n",
+  "[whispers] But look who's standing closest."
+ ],
+ [
+  "06_own",
+  "[nervous] Uh... fourth and thirty. Run it.",
+  "owner"
+ ]
+]

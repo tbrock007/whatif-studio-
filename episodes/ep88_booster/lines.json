@@ -1,0 +1,70 @@
+[
+ [
+  "00_hook",
+  "[excited] What if your quarterback failed the booster seat test? Too short... he plays the whole game strapped in."
+ ],
+ [
+  "01_doc",
+  "[deadpan] Feet don't touch the floor. Booster.",
+  "doc"
+ ],
+ [
+  "01_qb",
+  "[furious] I'm TWENTY-NINE!",
+  "qb"
+ ],
+ [
+  "02_snap",
+  "[excited] First snap. Here comes the blitz!"
+ ],
+ [
+  "02_lb",
+  "[screaming] I GOT HIM!",
+  "lb"
+ ],
+ [
+  "03_no",
+  "[laughing] No he doesn't. He's buckled in."
+ ],
+ [
+  "03_lb",
+  "[straining] Where's the fucking BUTTON?",
+  "lb"
+ ],
+ [
+  "04_td",
+  "[excited] Three hundred pounds of man, beaten by a car seat. Touchdown!"
+ ],
+ [
+  "04_qb",
+  "[smug] Juice me.",
+  "qb"
+ ],
+ [
+  "05_half",
+  "[excited] By halftime, everybody wants one."
+ ],
+ [
+  "05_lb",
+  "[pleading] Measure me again. I'm short on the inside.",
+  "lb"
+ ],
+ [
+  "06_all",
+  "[laughing] Twenty-two men. Twenty-two boosters. Nobody can reach anybody."
+ ],
+ [
+  "06_w",
+  "[whispers] It's been nothing nothing... since Tuesday."
+ ],
+ [
+  "07_qb",
+  "[whining] Coach? I gotta pee.",
+  "qb"
+ ],
+ [
+  "07_coach",
+  "[furious] You should've gone at HALFTIME!",
+  "coach"
+ ]
+]
