@@ -1,6 +1,6 @@
 # One Problem History: pipeline log
 
-The daily task "one problem history video builder" reads and updates this file. Lessons only, no view counts: this repo is public.
+The daily task "one problem history video builder v2" reads and updates this file. Lessons only, no view counts: this repo is public.
 
 | Episode | Story | Goes out | Status |
 |---|---|---|---|
@@ -18,7 +18,7 @@ The daily task "one problem history video builder" reads and updates this file. 
 Next free dates: 2027-01-08 to 2027-01-14, then 2027-01-16 on.
 Next episode number: hist11.
 
-YouTube posts used on the free Metricool plan: January 2027, 7 of 20.
+YouTube: new videos go through Zernio (no monthly cap). Metricool holds the seven already scheduled.
 
 ## What is working
 - Nothing measured yet. Brock rates story and animation 10 out of 10. Best songs: Rasputin, Emu War, Beer Night, Dancing Plague.
