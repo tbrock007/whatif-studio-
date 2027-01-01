@@ -10,3 +10,16 @@
 2. Near silence, then the first hit. Let it ring for 4 beats with only a thin bed.
 3. Double the rate in steps, with a number on screen: 1, 2, 4, 8.
 4. Leave headroom: verses about 6-8 dB under the hits.
+
+# The three rules every short follows (instagram.com/reel/DhjUndHChTR, Dec 31 2026)
+1. The hook is there on frame one. No intro, no logo. The strangest picture of the story is the first picture.
+2. Something keeps changing so people stay to see how it ends. In practice : one counter on screen from the first beat to the last (BEERS SOLD, DANCING). It pops on the beat and it has to finish somewhere (60,000. or back to zero).
+3. The ending makes you think of one person you know, so you send it. Last line is about "a guy we all know", never about history.
+
+# How hist9 and hist10 are built on it
+- `kit/music/action.py` : the action kit (cups, feet) and `play()` with `auto`, the level curve. That curve is what makes the drop feel big.
+- `Band.finish(air=.8, drive=-1.5)` opens gaps in the band. Target a dip of 3 to 4 dB inside each beat (Rasputin is 3.4).
+- `kit/music/mixkit.py` : shared effects. Effects stay under the action drums.
+- Order of work : 20 to 35 s beat demo first, Brock listens, then script, scenes, render.
+- Check with the level map (two numbers a beat). Single hits about 15 dB over the gaps, build, silence, riff at -10.
+- Import `outback` before `berlin` in a new kit or every shirt goes blank.
