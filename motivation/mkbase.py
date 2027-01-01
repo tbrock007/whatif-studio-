@@ -19,7 +19,7 @@ def build(name,scene,props,draw):
 const TOP=S.children.filter(o=>!o.isLight&&o.visible&&o!==key.target);const GU=[KY,KD,...ME];LT.forEach(l=>l[0].castShadow=false);
 window.draw=t=>{TOP.forEach(o=>o.visible=false);SM.forEach(o=>o.visible=false);LT.forEach(l=>l[0].visible=false);GU.forEach(p=>{p.G.visible=false;p.rest(t,.6)});BSW.visible=NO.visible=PR.visible=false;torch.intensity=0;C.up.set(0,1,0);C.near=.1;C.far=400;window.PUP=null;MOOD='day';
 '''+draw+r'''
-mood(MOOD);key.position.set(C.position.x-14,C.position.y+26,C.position.z+10);key.target.position.set(C.position.x,0,C.position.z-9);if(window.KT){key.position.set(KT[0]-14,KT[1]+30,KT[2]+16);key.target.position.set(...KT)}key.target.updateMatrixWorld();C.updateProjectionMatrix();R.render(S,C);return R.domElement.toDataURL('image/jpeg',.93).slice(23)};window.ready=1;
+mood(MOOD);if(window.MD)window.MD(t,MOOD);key.position.set(C.position.x-14,C.position.y+26,C.position.z+10);key.target.position.set(C.position.x,0,C.position.z-9);if(window.KT){key.position.set(KT[0]-14,KT[1]+30,KT[2]+16);key.target.position.set(...KT)}key.target.updateMatrixWorld();C.updateProjectionMatrix();R.render(S,C);return R.domElement.toDataURL('image/jpeg',.93).slice(23)};window.ready=1;
 </script>
 '''
     s=s.replace("window.draw=t=>{TOP","let MOOD='day';window.draw=t=>{window.KT=null;TOP");open(scene,'w').write(s)

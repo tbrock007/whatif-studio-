@@ -4,7 +4,8 @@
 "sec": 10.0,
 "look": "waterfall",
 "used": [
-"pay-to-win"
+"pay-to-win",
+"two-hours-in-a-locker"
 ]
 },
 "539": {
@@ -20,7 +21,8 @@
 "sec": 10.0,
 "look": "beach",
 "used": [
-"skip-stage"
+"skip-stage",
+"ghost-with-opinions"
 ]
 },
 "1610": {
@@ -89,7 +91,8 @@
 "sec": 10.0,
 "look": "snow",
 "used": [
-"default-skin"
+"default-skin",
+"ghost-with-opinions"
 ],
 "note": "starts black, start at 0.5 s or later"
 },
@@ -115,7 +118,8 @@
 "sec": 10.0,
 "look": "ocean-cliff",
 "used": [
-"skip-stage"
+"skip-stage",
+"two-hours-in-a-locker"
 ]
 },
 "4033": {
@@ -123,7 +127,8 @@
 "sec": 10.0,
 "look": "aurora",
 "used": [
-"pay-to-win"
+"pay-to-win",
+"living-at-the-checkpoint"
 ]
 },
 "4034": {
@@ -146,7 +151,8 @@
 "sec": 10.0,
 "look": "aurora",
 "used": [
-"skip-stage"
+"skip-stage",
+"ghost-with-opinions"
 ]
 },
 "4048": {
@@ -170,7 +176,8 @@
 "sec": 10.0,
 "look": "canyon",
 "used": [
-"default-skin"
+"default-skin",
+"two-hours-in-a-locker"
 ]
 },
 "4115": {
@@ -188,7 +195,8 @@
 "look": "sunset",
 "used": [
 "pay-to-win",
-"almost-dale"
+"almost-dale",
+"two-hours-in-a-locker"
 ]
 },
 "4132": {
@@ -196,7 +204,8 @@
 "sec": 10.0,
 "look": "peaks",
 "used": [
-"inventory-full"
+"inventory-full",
+"ghost-with-opinions"
 ]
 },
 "4166": {
@@ -220,7 +229,8 @@
 "sec": 10.0,
 "look": "peaks",
 "used": [
-"stuck-in-the-tutorial"
+"stuck-in-the-tutorial",
+"living-at-the-checkpoint"
 ]
 },
 "4285": {
@@ -260,7 +270,8 @@
 "sec": 10.0,
 "look": "peaks",
 "used": [
-"skip-stage"
+"skip-stage",
+"two-hours-in-a-locker"
 ]
 },
 "4426": {
@@ -277,7 +288,8 @@
 "look": "above-clouds",
 "used": [
 "pay-to-win",
-"driving-backwards"
+"driving-backwards",
+"ghost-with-opinions"
 ]
 },
 "4998": {
@@ -285,7 +297,8 @@
 "sec": 8.4,
 "look": "lake",
 "used": [
-"pay-to-win"
+"pay-to-win",
+"living-at-the-checkpoint"
 ]
 },
 "5002": {
@@ -301,7 +314,8 @@
 "sec": 10.0,
 "look": "ocean-cliff",
 "used": [
-"edge-of-the-map"
+"edge-of-the-map",
+"living-at-the-checkpoint"
 ]
 },
 "5360": {
@@ -309,7 +323,8 @@
 "sec": 10.0,
 "look": "jungle",
 "used": [
-"default-skin"
+"default-skin",
+"two-hours-in-a-locker"
 ]
 },
 "25542": {
@@ -365,7 +380,8 @@
 "sec": 10.0,
 "look": "forest",
 "used": [
-"pay-to-win"
+"pay-to-win",
+"ghost-with-opinions"
 ]
 },
 "51502": {
@@ -381,7 +397,8 @@
 "sec": 10.0,
 "look": "peaks",
 "used": [
-"edge-of-the-map"
+"edge-of-the-map",
+"living-at-the-checkpoint"
 ]
 },
 "51689": {
@@ -512,7 +529,8 @@
 "sec": 15.0,
 "look": "water",
 "used": [
-"almost-dale"
+"almost-dale",
+"living-at-the-checkpoint"
 ]
 },
 "26070": {

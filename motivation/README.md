@@ -35,6 +35,14 @@ Four small files per video, then one command:
 - Look at it: `python3 csheet.py <video> <sheet.jpg> <seconds...>` (write 0.5, not .5). Include every tenth of a second through the transition.
 - Test the sound: `bash check.sh <video> <second the quiet part starts>` from a folder with `ears/` (the video-ear-check setup plus words.py). It checks the quiet half separately because the speech reader stops at long pauses.
 
+- `bash syn.sh <scene.html>` right after writing a scene. It catches name clashes and typos in a second instead of a 30 second browser wait. Short names like FG, L1 and lt are already taken by the base.
+- Night or indoor scenes: define `window.MD=(t,mood)=>{...}` in props. It runs after the normal lighting and can set the sky, `hemi` and `key` (see mk20.py).
+- Live signs: draw on a texture every frame (the clock in mk20.py, the round counter in mk21.py).
+- Any shape can be the transition, including the play triangle in mk21.py. Aim the camera at the middle of the widest part. Hide or speed up the runner so he never fills the frame at the end.
+- Pick the brightest clip for the opening shot. Two-line end words fit at about size 215 to 245.
+- Batch from the evening of Dec 31: `hide scene20.html mk20.py 519`, `spec scene21.html mk21.py 548`, `camp scene22.html mk22.py 492`
+- vidIQ: reading a draft never shows its planned time, even when it is set. Right before publishing, send `draft_update` with every setting and the time, check the time in that answer, then publish that revision.
+
 Run one build at a time. Two at once runs out of memory.
 
 ## Files to copy and edit for a new video
@@ -57,8 +65,8 @@ Run one build at a time. Two at once runs out of memory.
 - Rhythm: 2 regular Roblox flips, then 1 In This Town flip. BigTimeBot never appears on this account.
 
 ## Done so far
-respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town), kicked for being idle, it was never the lag, starting Monday (In This Town), skip stage, default skin, pay to win, red light (In This Town), inventory full, almost Dale (In This Town), edge of the map, stuck in the tutorial, driving backwards (In This Town).
+respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This Town), kicked for being idle, it was never the lag, starting Monday (In This Town), skip stage, default skin, pay to win, red light (In This Town), inventory full, almost Dale (In This Town), edge of the map, stuck in the tutorial, driving backwards (In This Town), two hours in a locker, ghost with opinions, living at the checkpoint.
 
-Transitions used: portal, boss eye, tree stump, traffic light, item slot, hole in the statue base, invisible wall ripple, exit door, windshield. Opening clips used lately: 41537, 4166, 4358, 3308, 50134, 3317. Pick others next.
+Transitions used: portal, boss eye, tree stump, traffic light, item slot, hole in the statue base, invisible wall ripple, exit door, windshield, kicked locker door, play button triangle, finish arch. Opening clips used lately: 41537, 4166, 4358, 3308, 50134, 3317, 4119, 4695, 51669. Pick others next.
 
 Never commit numbers.mp3, stock clips or finished videos here: this repo is public.
