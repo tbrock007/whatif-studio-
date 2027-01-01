@@ -1,0 +1,27 @@
+# One Problem History: pipeline log
+
+The daily task "one problem history video builder" reads and updates this file. Lessons only, no view counts: this repo is public.
+
+| Episode | Story | Goes out | Status |
+|---|---|---|---|
+| hist1_rasputin | Rasputin | before Jan 1 2027 | posted by hand |
+| hist6_monalisa | Mona Lisa heist | before Jan 1 2027 | posted by hand |
+| hist7_monopoly | McDonald's Monopoly scam | before Jan 1 2027 | posted by hand |
+| hist9_beer | Ten Cent Beer Night | 2027-01-02 | scheduled |
+| hist3_emu | The Emu War | 2027-01-03 | scheduled |
+| hist10_dance | The Dancing Plague | 2027-01-04 | scheduled |
+| hist2_violet | Violet Jessop | 2027-01-05 | scheduled |
+| hist4_malloy | Mike Malloy | 2027-01-06 | scheduled |
+| hist8_berlin | The Berlin Wall | 2027-01-07 | scheduled |
+| hist5_molasses | The Molasses Flood | 2027-01-15 | scheduled (anniversary) |
+
+Next free dates: 2027-01-08 to 2027-01-14, then 2027-01-16 on.
+Next episode number: hist11.
+
+YouTube posts used on the free Metricool plan: January 2027, 7 of 20.
+
+## What is working
+- Nothing measured yet. Brock rates story and animation 10 out of 10. Best songs: Rasputin, Emu War, Beer Night, Dancing Plague.
+
+## Ideas not used yet
+Add good ones here as they come up, with the hook, the flip and two sources.
