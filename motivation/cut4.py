@@ -1,7 +1,7 @@
 import json,subprocess,glob,re,sys,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 P=json.load(open('p4.json'));C=P['C'];DROP,PAY,T,FL,b0=P['D2'],P['PAY'],P['T'],P['D1'],P['b'];B=2*b0;W,H=1080,1920;f30=lambda t:round(t*30);NT=f30(T)
-G=lambda i:glob.glob(f'/mnt/user-data/uploads/Downloads/*-{i}-full*')[0]
+G=lambda i:(glob.glob(f'clips/{i}.mp4')+glob.glob(f'clips/*-{i}-full*'))[0]
 soft=eval('('+re.search(r'G=\((.*?)\)\nenc',open('final.py').read(),re.S).group(1)+')')
 rich=("scale=-2:1920:flags=lanczos,crop=1080:1920:(iw-1080)*{x}:0,eq=contrast=1.12:saturation=1.18:gamma=1.03,colorbalance=rs=.02:bs=-.01:rh=.05:bh=-.05,vignette=PI/6,noise=alls=3:allf=t,format=yuv420p,setsar=1")
 enc=['-c:v','libx264','-crf','15','-preset','veryfast','-r','30','-pix_fmt','yuv420p','-an'];run=lambda c:subprocess.run(c,check=True)

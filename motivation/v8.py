@@ -42,7 +42,7 @@ CH[4][2]=E['d'][1]+.14;CH[-1][2]=HIT[0]
 x=np.arange(int(1.9*sr))/sr;sub=np.tanh(2.2*np.sin(2*np.pi*np.cumsum(33+95*np.exp(-x*13))/sr))*np.exp(-x*2.6);put(fx,DROP,sub,.40);put(fx,DROP-.34,whoosh(.42,.8),.22)
 for k in BC[1:]:put(fx,DROP+k*b-.18,whoosh(.28),.045)
 # score: its own hit lands on the flip, its own drum run leads into its own drop
-mu=rd('/home/claude/ws/episodes/mb2_score_a/music.mp3',2).reshape(-1,2).copy();mid=mu.mean(1,keepdims=True);mu=mid+(mu-mid)*1.25;mu/=np.sqrt((mu[int(16*sr):int(28*sr)]**2).mean())
+mu=rd('../episodes/mb2_score_a/music.mp3',2).reshape(-1,2).copy();mid=mu.mean(1,keepdims=True);mu=mid+(mu-mid)*1.25;mu/=np.sqrt((mu[int(16*sr):int(28*sr)]**2).mean())
 i0=int((TD-(DROP-FLIP)-.012)*sr);mu=np.concatenate([mu[:int((TD-.012)*sr)],mu[int((TD+8*b-.012)*sr):]]);z=mu[i0:i0+n-int(FLIP*sr)];M_=np.zeros((n,2));M_[int(FLIP*sr):int(FLIP*sr)+len(z)]=z
 k=int(.1*sr);ev=np.clip(np.convolve(np.abs(vo),np.ones(k)/k,'same')/.03,0,1);duck=1-.45*np.convolve(ev,np.ones(int(.2*sr))/int(.2*sr),'same')
 g=np.interp(t,[FLIP,HIT[0]-.05,HIT[0],DROP-.06,DROP-.05,DROP-.012,DROP-.01],[.17,.17,.20,.25,.03,.03,.27])*np.where(t<HIT[0]-.05,duck,1)*np.clip((T-t)/.5,0,1)
@@ -54,7 +54,7 @@ s_=(ev>.8)&(t>FLIP);print('voice over music dB',20*np.log10((vo[s_]*.8).std()/(M
 c=open('cut4.py').read();g={'np':np,'cv2':cv2,'W':W,'H':H,'f30':f30};from PIL import Image,ImageDraw,ImageFont;g.update(Image=Image,ImageDraw=ImageDraw,ImageFont=ImageFont)
 exec(c[c.index("OS='/usr"):c.index("sm=fn(MS")],g);fn,spr,draw,eo,cl,AN,OS=(g[k] for k in('fn','spr','draw','eo','cl','AN','OS'));bg=lambda z:fn('serif-italic.ttf',z);CR=(255,236,205)
 fz=lambda q,w:next(fn(AN,z) for z in range(560,60,-6) if fn(AN,z).getlength(q)<=w)
-G=lambda i:(glob.glob(f'clips/*-{i}-full*'))[0]
+G=lambda i:(glob.glob(f'clips/{i}.mp4')+glob.glob(f'clips/*-{i}-full*'))[0]
 rich=("scale=-2:1920:flags=lanczos,crop=1080:1920:(iw-1080)*{x}:0,eq=contrast=1.14:saturation=1.22:gamma=1.02,colorbalance=rs=.02:bs=-.01:rh=.05:bh=-.05,vignette=PI/6,format=rgb24")
 def load(id_,ss,x,sp,N):                                  # speed ramp: rips in, then settles
     uu=np.arange(N)/30;src=sp*uu+.55*sp*(1-np.exp(-uu*6))/1.5;M=int(src[-1]*30)+3
