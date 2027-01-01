@@ -70,3 +70,9 @@ respawn, stuck at 99, missed turn, vending machine, nobody ever leaves (In This 
 Transitions used: portal, boss eye, tree stump, traffic light, item slot, hole in the statue base, invisible wall ripple, exit door, windshield, kicked locker door, play button triangle, finish arch. Opening clips used lately: 41537, 4166, 4358, 3308, 50134, 3317, 4119, 4695, 51669. Pick others next.
 
 Never commit numbers.mp3, stock clips or finished videos here: this repo is public.
+
+## Posting system
+
+- Two cloud tasks run every day with no end date and do not need the PC on. "leavespawn morning queue fill" (5:37 AM Mountain) sends up to 3 videos to YouTube and tops up TikTok and Instagram to 10 each. "leavespawn nightly post check" (7:23 PM Mountain) confirms all three posts went up and reports problems.
+- The morning task only posts what is on its APPROVED LIST. After Brock approves a batch: upload each video to Buffer, import it to vidIQ, create the YouTube draft, then add one line per video to that list (date, caption, tags, draft, Buffer video). Remove lines whose date has passed.
+- Before trusting a queue, match each post's video length to the file its caption belongs to.
