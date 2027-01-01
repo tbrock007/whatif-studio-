@@ -45,7 +45,7 @@ def align():
     return out
 
 
-PRON = {}
+PRON = {"trapdoor": "T R AE P D AO R", "fuckin'": "F AH K IH N"}
 _W = []
 
 
