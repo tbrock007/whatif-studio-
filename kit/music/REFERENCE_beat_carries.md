@@ -37,7 +37,15 @@ He wants it bumping, with a good beat and a sound that gets stuck in your head. 
 - A new layer about every 4 bars: bass and kick, then claps, then fast top end at about 0:20. The middle drops out at about 0:36 and comes back at about 0:53 while the bass keeps going.
 - One or two bars of near silence at about 0:33 and again around 0:50, then it slams back.
 Copy the method, never their tune or audio.
-## The sound to use now : `stadium.py`, class `Stadium`. Example to copy: `episodes/music_v3/stadium_demo.py`
+## THE SOUND (Brock, Jan 1 2027): the stadium band and a 90s rave had a baby : `rave.py`, class `Rave`. Example to copy: `episodes/music_v3/baby_demo.py`
+He said the stadium demo was "so close, starting to get really good" and that the perfect sound is that demo mixed with Stadium Rave from SpongeBob.
+- Measured from that track: about 125 bpm, one pounding bass note, nearly nonstop 16ths, half the energy under 90 Hz, scooped middle, bright top. The brass sits in the empty middle. That is why the two fit.
+- NEVER use its tune, chords or audio. Only the energy. Every riff is ours.
+- 136 bpm. Band on top (riff in trombones, trumpets punch), rave underneath (hard kick, rolling 16th synth, hoover doubling the riff an octave down, minor stabs, open hats between the beats).
+- Order: riff behind a closed filter, drop at 0:05, a layer every 4 bars, dead stop, drumline break while the synth filter opens, siren and riser, everything back three notes up.
+- Copy LV and drive from the demo. Hotter than that flattens the bounce.
+- Keep the riff as home base and change something real each video: riff variation, key, lead (band heavy or rave heavy), break, stops placed on the story's punchlines. Use `stadium.py` alone when a story suits pure band.
+## The band half : `stadium.py`, class `Stadium`. Example: `episodes/music_v3/stadium_demo.py`
 - Real recorded drumline, bass drums, clash cymbals, trumpets, trombones, horns and tubas in `kit/music/band` (VSCO 2 CE, CC0).
 - Trombones, horns and tubas own the riff. Trumpets only punch chords and falls in the gaps. A trumpet melody is what sounded like a game.
 - Few notes in the snare part when the band plays. Save the fast rolls for the drumline break, or they read as gunfire.
@@ -45,7 +53,7 @@ Copy the method, never their tune or audio.
 - Drop by 0:07 unless the narrator hook needs a second or two more.
 ## Gate, run on the song and again on the finished mix
 `python3 kit/music/score.py song.wav episodes/hist9_beer/song.mp3` and `python3 kit/music/hear.py song.wav`
-- For stadium.py: dip 3 or more, low .42 or more, `hear.py` game .12 or less, electronic .35 or less. Run score.py as `song.wav:136`.
+- For stadium.py and rave.py: dip about 3, low .42 or more, `hear.py` game .12 or less. Electronic up to about .40 is right for rave.py. Brass should still show up in the tags. Run score.py as `song.wav:136`.
 - repeat .78 or more.
 - The drop is at least 4 dB over the bar before it, and quiet parts sit well under it.
 - The numbers only catch mistakes. They do not say a song is good. Brock's ears and watch time decide.
@@ -56,4 +64,5 @@ Try ONE new musical idea per episode (an instrument, a fill, a different stop, a
 | Jan 1 2027 | crowd of free voices singing the riff | dropped: the checker heard meows and trumpets |
 | Jan 1 2027 | second limiter on a finished song | never: dip fell from 3.6 to 1.6 |
 | Jan 1 2027 | tease, early drop, strip, bigger last chorus | rejected by Brock: too basic, video game loading screen |
-| Jan 1 2027 | stadium band from real recordings over off beat bass | demo sent to Brock, waiting on his ears |
+| Jan 1 2027 | stadium band from real recordings over off beat bass | liked: "so close, starting to get really good" |
+| Jan 1 2027 | stadium band x 90s rave (`baby_demo.py`) | his exact ask, demo sent |
