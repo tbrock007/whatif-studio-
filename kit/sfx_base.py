@@ -183,7 +183,7 @@ def steps(a, b, every=0.17, g=0.2):
     while a < b: at(a, thump(80, 0.05), g); a += every
 
 
-def save(duck_lines=(), g=0.6):
+def save(duck_lines=(), g=0.45):
     global out
     duck = np.ones(len(out)); ts = np.arange(len(out)) / SR
     for lid in duck_lines: duck = np.minimum(duck, np.interp(ts, [LS[lid] - 0.1, LS[lid] + 0.05, LE[lid], LE[lid] + 0.15], [1, g, g, 1]))

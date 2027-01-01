@@ -15,4 +15,4 @@ v = 4.2
 for k in range(1, 4): tackle(MK["truck"] + (1.7 + k * 0.95 - 0.95) / v, 0.85)
 crowd(MK["td"], 2.6, 0.13); flip(MK["td2"], True); ding(T_("05_desk") - 0.05, 2000, 0.06); flip(MK["she"], False); sad(T_("05_doug") - 0.35, (311.1, 293.7, 261.6), 0.42, 0.022)
 ding(MK["mon"], 900, 0.04); flip(MK["mon"], False); at(MK["f"] + 0.03, thump(55, 0.3), 0.6); noise(MK["f"] + 0.25, 0.5, 300, 1800, 0.03, 0.05, 0.2)
-save(("03_doug", "05_doug", "05_desk2"))
+save(("01_desk", "03_doug", "05_doug", "05_desk2"))
