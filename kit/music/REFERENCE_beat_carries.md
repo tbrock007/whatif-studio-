@@ -37,16 +37,18 @@ He wants it bumping, with a good beat and a sound that gets stuck in your head. 
 - A new layer about every 4 bars: bass and kick, then claps, then fast top end at about 0:20. The middle drops out at about 0:36 and comes back at about 0:53 while the bass keeps going.
 - One or two bars of near silence at about 0:33 and again around 0:50, then it slams back.
 Copy the method, never their tune or audio.
-## START HERE. If this file and the music skill disagree, this file wins.
-Brock on the stadium rave demo, Jan 1 2027: "Maybe its the riff. still seems too brassy. Not enough stadium rave. If anything just try to mimic bizarre history. A funky lil beat that people like."
-So: NO brass riff. Lean and funky. `funk.py`, class `Funk`. Examples: `episodes/music_v3/three_beats.py`
-- A bounce: kick, rubber bass between the kicks, round organ hook. Closest to Bizarre History. DEFAULT until he picks one.
-- B rave: pounding bass note, gated rave stabs, sliding synth hook.
-- C funk: slap bass, choppy keys, cowbell, sliding hook.
-He has all three and is choosing. Check the table at the bottom for his pick before building.
-What Bizarre History does on top of the drums (measured): one smooth hook at a time, notes on the beats and half beats, dead straight, few notes, everything dips with the kick. Space is the sound. Never stack more than about five parts.
-Write a new hook for each video and never copy their tune or anyone else's.
-## Earlier: THE SOUND (Brock, Jan 1 2027): the stadium band and a 90s rave had a baby : `rave.py`, class `Rave`. Example to copy: `episodes/music_v3/baby_demo.py`
+## START HERE. THE CHANNEL SOUND, settled by Brock on Jan 1 2027
+On Beat B (rave) and Beat C (funk): "perfect. Definitely use those as the two building blocks for each video's music, exactly what I was looking for."
+Every video's song is built from those two blocks with `kit/music/blocks.py`. Copy `episodes/music_v3/blocks_demo.py`. Hear the approved originals in `episodes/music_v3/beat_b.mp3` and `beat_c.mp3`. If a skill or an older note disagrees, this section wins.
+- FUNK block: slap bass, choppy keys, cowbell, shaker, sliding hook. Good for telling the story, sneaking, things going wrong slowly.
+- RAVE block: pounding bass note, gated stabs, rolling synth, sliding synth hook. Good for the payoff, chaos, crowds, chases, the flip.
+- Use BOTH in every video. They trade places, they never play on top of each other. Keep each block's own mix (blocks.py does this). Do not change the sounds themselves.
+- New for every video: the hooks (write them, never reuse a demo hook as is, never copy any real song), which block leads, where it switches, where the stops land, key, one small surprise. That is how a daily channel stays fresh with one identity.
+- 136 bpm. Tease under the narrator, first drop by about 0:05 to 0:07 when the hook allows, a change about every 4 bars, one or two dead stops on punchlines, biggest rave section last.
+- The action drum still works: put the story's action (cups, feet, stamps) on the beat over a funk section, above the song.
+- NO brass riffs, no cute synth tunes, no extra layers. Space is the groove.
+Gate: `python3 kit/music/score.py song.wav:136` and `python3 kit/music/hear.py song.wav`. dip 2.5 or more, low .50 or more, game .05 or less. An electronic score of .35 to .55 is CORRECT for this sound.
+## History, do not build from this: THE SOUND (Brock, Jan 1 2027): the stadium band and a 90s rave had a baby : `rave.py`, class `Rave`. Example to copy: `episodes/music_v3/baby_demo.py`
 He said the stadium demo was "so close, starting to get really good" and that the perfect sound is that demo mixed with Stadium Rave from SpongeBob.
 - Measured from that track: about 125 bpm, one pounding bass note, nearly nonstop 16ths, half the energy under 90 Hz, scooped middle, bright top. The brass sits in the empty middle. That is why the two fit.
 - NEVER use its tune, chords or audio. Only the energy. Every riff is ours.
@@ -75,4 +77,4 @@ Try ONE new musical idea per episode (an instrument, a fill, a different stop, a
 | Jan 1 2027 | tease, early drop, strip, bigger last chorus | rejected by Brock: too basic, video game loading screen |
 | Jan 1 2027 | stadium band from real recordings over off beat bass | liked: "so close, starting to get really good" |
 | Jan 1 2027 | stadium band x 90s rave (`baby_demo.py`) | too brassy, not enough rave |
-| Jan 1 2027 | three lean beats: bounce, rave, funk (`three_beats.py`) | sent, waiting for his pick. Default is bounce |
+| Jan 1 2027 | three lean beats: bounce, rave, funk (`three_beats.py`) | rave and funk approved as "perfect", the two building blocks. bounce not picked |

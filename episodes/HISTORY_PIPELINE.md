@@ -21,10 +21,10 @@ Next episode number: hist11.
 YouTube: new videos go through Zernio (no monthly cap). Metricool holds the seven already scheduled.
 
 ## Music
-The music is the selling point. Run `bash kit/music/setup.sh` first, build songs with `kit/music/funk.py` (copy `episodes/music_v3/three_beats.py`, beat A unless Brock picked another; the brass riffs and earworm.py were turned down) and pass the gate in `kit/music/REFERENCE_beat_carries.md` before rendering. Log the one new idea you tried.
+The music is the selling point. Run `bash kit/music/setup.sh` first, build every song from the approved rave and funk blocks in `kit/music/blocks.py` (copy `episodes/music_v3/blocks_demo.py`) and pass the gate in `kit/music/REFERENCE_beat_carries.md` before rendering. Log the one new idea you tried.
 
 ## What is working
-- Nothing measured yet. Brock rates story and animation 10 out of 10. Best songs: Rasputin, Emu War, Beer Night, Dancing Plague.
+- Nothing measured yet. Brock rates story and animation 10 out of 10. Best songs so far: Rasputin, Emu War, Beer Night, Dancing Plague. From hist11 on: the rave and funk blocks he called perfect.
 
 ## Ideas not used yet
 Add good ones here as they come up, with the hook, the flip and two sources.

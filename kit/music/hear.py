@@ -6,4 +6,4 @@ for f in sys.argv[1:]:
     for a in range(0,len(y)//16000-3,4):
         q=g.create_stream();q.accept_waveform(16000,y[a*16000:(a+4)*16000]);r=g.compute(q);G.append(max([e.prob for e in r if e.name=='Video game music']+[0]));w=max([w]+[e.prob for e in r if e.name in BAD]);print('%3d'%a,[(e.name,round(e.prob,2)) for e in r[:6]])
     print('game %.2f (stadium demo about .06, Rasputin 0, rejected demo .18. over .12 sounds like a loading screen)'%np.mean(G))
-    print('electronic %.2f (Beer Night is .32, the version 3 demo .08. over .35 is too electronic)'%w)
+    print('electronic %.2f (Beer Night is .32, the version 3 demo .08. the approved rave and funk blocks .45 to .55. only a warning for older band songs)'%w)
