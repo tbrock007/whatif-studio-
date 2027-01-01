@@ -9,7 +9,9 @@ def rnd(k):return random.Random(k).uniform(-1,1)
 def img(key,w,h,c,fn,lw=8,px=PX):
     def mk():im=paint(w,h,c,lw=lw,px=px);fn(im,ImageDraw.Draw(im));return im
     return tex(('I',key),mk)
-def card(S,p,w,h,key,c,fn,R=None,flag=0,d=.03,lw=10,px=PX,edge=None):S.box((w,d,h),p,edge or c,R,front=img(key,w,h,c,fn,lw,px),flag=flag,jit=.003)
+def card(S,p,w,h,key,c,fn,R=None,flag=0,d=.03,lw=10,px=PX,edge=None):
+    z=1/max(w,h) if max(w,h)<.25 else 1                          # a card that pops in from nothing must not be painted tiny
+    S.box((w,d,h),p,edge or c,R,front=img(key,w*z,h*z,c,fn,lw,px),flag=flag,jit=.003)
 def poly(d,P,W,H,f,lw=9):P=[(x*W,y*H) for x,y in P];d.polygon(P,fill=f);d.line(P+[P[0]],fill=INK,width=lw,joint='curve')
 def skull(im,d,cx=.5,cy=.45,r=.3,c=(250,248,236)):
     W,H=im.size;q=min(W,H);X,Y,r=cx*W,cy*H,r*q;d.rounded_rectangle([X-r*.55,Y+r*.35,X+r*.55,Y+r*1.15],r*.12,fill=c,outline=INK,width=8);d.ellipse([X-r,Y-r,X+r,Y+r*.75],fill=c,outline=INK,width=9);d.rectangle([X-r*.47,Y+r*.42,X+r*.47,Y+r*.72],fill=c)
