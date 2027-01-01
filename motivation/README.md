@@ -48,6 +48,12 @@ Four small files per video, then one command:
 
 Run one build at a time. Two at once runs out of memory.
 
+## Test looks (`looks.py`, rules and log in `TESTS.md`)
+Extra code that goes in front of a scene's own props. The base files stay as they are. All three were drawn and checked on Jan 1 2027, and movie light went through a full build (about 5 minutes instead of 3.5).
+- **Big world:** `from looks import BIG`, then `build(name, scene, BIG+props, draw)`. Whole game map around x 4000, z 0, island top at y 0, flat ground about 46 by 40. First shot: `dive(t,u,len,[x,y,z],[camx,camy,camz,fov])`, with the character standing at that spot. 2.0 to 2.4 s is a good length, and the first line should land during the dive. Call `world(t)` in every later shot that should show the map, or `world(t,false)` to hide the other players. Keep props inside 18 of the centre and off the strip at z 5 to 20. The marker over the head fades by itself. Sound: wind while it hangs, a rising whoosh on the drop, a thud when it lands. Example: `look_demo.py`.
+- **Movie light:** `from looks import FILM, finish`, `build(name, scene, FILM+props, draw)`, then `finish(scene)`. Set `FOCUS=[x,y,z]` in every shot to what should stay sharp (usually the face). `MOOD='dusk'` still works for the flip. The blur switches off by itself in the transition.
+- **Player view:** `from looks import HUDJS, finish`, same steps. In the funny shots set `HUD={hp:.6,coins:120,obj:'STAGE 29 / 30',chat:[[2.1,'rat_king','bro MOVE']]}`. Keep signs and labels out of the top left (x under 700, y 220 to 700). The chat is a second joke, short and lowercase, made-up names only. `HUD=null` from the serious line on, so the game drops away. `over(x,y,z,ry)` is a camera behind the player.
+
 ## Files to copy and edit for a new video
 - `leave_mix.py`: line timings cut from the voice take (`L`), shot times (`Q`), sound effects, music levels.
 - `mk6.py`: the shots. Everything between `new=r'''` and `'''` is the scene. World, people and props come from `scene5.html`.

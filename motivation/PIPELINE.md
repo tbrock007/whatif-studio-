@@ -2,6 +2,7 @@
 
 Status is one of: posted, scheduled, waiting (built and passed, not on the morning list yet), held (failed a check, show Brock), rejected.
 Brock cleared new videos to be scheduled without asking on Jan 1 2027. He can pull any of them before its date.
+A test video is logged as regular with its look after the name, like `name (test: big world)`. Rules in TESTS.md.
 Last scheduled date: 2027-01-15. New videos take the next free day at 7 PM Mountain.
 
 | date | video | type | status |
