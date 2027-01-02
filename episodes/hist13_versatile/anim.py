@@ -39,7 +39,7 @@ def hud(im,b):
     d.rounded_rectangle([540-w/2,y-90,540+w/2,y+88],22,fill=c,outline=(232,190,80),width=10);d.text((540,y-50),l,font=font(40),fill=(250,246,234),anchor='mm');d.text((540,y+26),v,font=font(100*k),fill=(255,206,60),stroke_width=4,stroke_fill=(28,22,26),anchor='mm');return np.array(p)
 def frame(i):
     t=i/FPS;b=t/B+1e-3;k=next(s for s in reversed(KEYS) if plan.ST[s]<=b);a=plan.ST[k]*B;T=CAPS[k][1]*B;q=t-a;qd=max(0,plan.warp(k,q/B)*plan.D);u=min(1,qd/(plan.DES[k]*plan.D))
-    tp=math.floor(qd*12+1e-6)/12;S=Scene(boil=int(t*6)%3);cam_,L=globals()[k](S,tp,u);pos,to,f,ro=cam_(u,qd);f*=EX.get(k,1.);f-=(4.5 if any(abs(a-x)<.1 for x in plan.BIG) else 1.8)*math.exp(-q*8)*(k!='s23');bb=(b-plan.ST[k])%1*B;beat=int(b-plan.ST[k]);f-=(1.3 if beat==round(plan.unwarp(k,2)) else .0)*math.exp(-bb*9)*(k not in('s22','s23'))
+    tp=math.floor(qd*12+1e-6)/12;tp=max(tp,2*plan.D-.03) if qd>=2*plan.D-.03 else min(tp,2*plan.D-.05);S=Scene(boil=int(t*6)%3);cam_,L=globals()[k](S,tp,u);pos,to,f,ro=cam_(u,qd);f*=EX.get(k,1.);f-=(4.5 if any(abs(a-x)<.1 for x in plan.BIG) else 1.8)*math.exp(-q*8)*(k!='s23');bb=(b-plan.ST[k])%1*B;beat=int(b-plan.ST[k]);f-=(1.3 if beat==round(plan.unwarp(k,2)) else .0)*math.exp(-bb*9)*(k not in('s22','s23'))
     im=render(S,cam(pos,to,f,W,H,ro),W=W,H=H,**L);im=(im*VIG).clip(0,255).astype('uint8')
     C_=[(q-plan.unwarp(k,x)*B+.02,s,c,z) for x,s,c,z in CAPS[k][2]]
     if k=='s20' and q>=plan.unwarp(k,2)*B-.02:C_=[]
