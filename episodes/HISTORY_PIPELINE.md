@@ -14,18 +14,9 @@ The daily task "one problem history video builder v2" reads and updates this fil
 | hist4_malloy | Mike Malloy | 2027-01-06 | scheduled |
 | hist8_berlin | The Berlin Wall | 2027-01-07 | scheduled |
 | hist5_molasses | The Molasses Flood | 2027-01-15 | scheduled (anniversary) |
-| hist11_norton | Emperor Norton | 2027-01-08 (the day he died, 147 years ago) | IN PROGRESS: video finished and passed every check, NOT uploaded or scheduled. See "Left to do" |
+| hist11_norton | Emperor Norton | 2027-01-08 | scheduled (anniversary of his death) |
 
-## Left to do: hist11_norton
-The video is done. Only the upload and the three posts are left. On Jan 2 2027 `upload_client_file` answered "this app can't send files to this connector" and the network settings refused uploads.buffer.com (also storage.googleapis.com and Zernio's upload host).
-1. Rebuild the file: `bash kit/music/setup.sh`, then `python3 episodes/hist11_norton/finish.py /mnt/user-data/outputs/post/one_problem_history_emperor_norton.mp4`. Expect 63.5 s, 1524 frames, about 85 MB, about -12 LUFS, peak under -1 dB.
-2. Try `upload_client_file`. If it refuses, use Buffer `upload_asset` with file name and size and PUT the file to the link it returns. That works once Brock allows uploads.buffer.com.
-3. Post for 2027-01-08 7 PM Mountain. If that is no longer 4 days away, take the next open day and drop "147 years ago today" from the caption.
-   - Caption line: `147 years ago today the emperor of america died broke. tag the friend who thinks they're in charge 👑`
-   - YouTube title: `America Had an Emperor and Nobody Voted for Him`. Tags: history, funny history, emperor norton, san francisco
-4. Set the row above to scheduled and delete this section.
-
-Next free dates: 2027-01-09 to 2027-01-14, then 2027-01-16 on (2027-01-08 is held for hist11).
+Next free dates: 2027-01-09 to 2027-01-14, then 2027-01-16 on.
 Next episode number: hist12.
 
 YouTube: new videos go through Zernio (no monthly cap). Metricool holds the seven already scheduled.
