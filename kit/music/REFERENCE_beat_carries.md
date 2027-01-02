@@ -37,7 +37,8 @@ He wants it bumping, with a good beat and a sound that gets stuck in your head. 
 - A new layer about every 4 bars: bass and kick, then claps, then fast top end at about 0:20. The middle drops out at about 0:36 and comes back at about 0:53 while the bass keeps going.
 - One or two bars of near silence at about 0:33 and again around 0:50, then it slams back.
 Copy the method, never their tune or audio.
-## START HERE. THE CHANNEL SOUND, settled by Brock on Jan 1 2027
+## START HERE. From Jan 3 2027 the default is DEEP, see the DEEP section at the end of this file. Rave and funk below are for loud, silly stories
+## THE RAVE AND FUNK BLOCKS, settled by Brock on Jan 1 2027
 On Beat B (rave) and Beat C (funk): "perfect. Definitely use those as the two building blocks for each video's music, exactly what I was looking for."
 Every video's song is built from those two blocks with `kit/music/blocks.py`. Copy `episodes/music_v3/blocks_demo.py`. Hear the approved originals in `episodes/music_v3/beat_b.mp3` and `beat_c.mp3`. If a skill or an older note disagrees, this section wins.
 - FUNK block: slap bass, choppy keys, cowbell, shaker, sliding hook. Good for telling the story, sneaking, things going wrong slowly.
@@ -88,5 +89,5 @@ Try ONE new musical idea per episode (an instrument, a fill, a different stop, a
 # DEEP, the default sound from Jan 3 2027
 - `from deep import *; d=Deep(beats,bpm)`. `build(a,z,hook)`, `drop(a,z,hook)`, `brk(a,z,hook)`, `end(b)`, `save(out,auto)`, all in beats. Copy `episodes/hist13_versatile/song.py`. 100 bpm is home (93 to 105 works), so the shot plan uses B=60/bpm.
 - Shape: a thin build under the setup, the drop on the biggest reveal around 0:15 to 0:20, a half beat of silence before every drop, one 8 beat break on the most emotional line, then the drop again on the payoff.
-- Write a new HOOK list for every video (8 beats, few notes, F minor home) and change the key with `n+k`. Never copy the melody, words or recording of a real song, and never put a downloaded song in a file.
+- Write new tunes for every video and pass them as `hooks=[...]` (at least 2, 8 beats each, few notes, written in F minor) and move the key with `key=-3 to 4`. Never copy the melody, words or recording of a real song, and never put a downloaded song in a file.
 - RAVE and FUNK stay in the kit for loud, silly stories.
