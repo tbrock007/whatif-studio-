@@ -1,0 +1,53 @@
+name: film-gh
+# Cycles CPU render of a locked project (sealed/<name>.enc). The password comes with the run, is masked and never stored.
+on:
+  workflow_dispatch:
+    inputs:
+      name: {description: "sealed bundle name", required: true}
+      key: {description: "one-time password", required: true}
+      pct: {description: "resolution percent of 1080x1920", default: "80"}
+      spp: {description: "samples", default: "24"}
+      step: {description: "render every Nth frame", default: "1"}
+      range: {description: "first-last frame", default: "0-99999"}
+      tag: {description: "output name", required: true}
+permissions: {contents: write}
+run-name: film ${{ inputs.tag }}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: sealed}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: for i in 1 2 3 4; do sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgomp1 && break; sleep 15; done
+      - run: pip install -q bpy==5.3.0 numpy pillow
+      - name: render
+        run: |
+          set +x
+          K=$(jq -r .inputs.key "$GITHUB_EVENT_PATH"); echo "::add-mask::$K"
+          mkdir -p "$RUNNER_TEMP/p" out; openssl enc -d -aes-256-cbc -pbkdf2 -in "sealed/$(jq -r .inputs.name "$GITHUB_EVENT_PATH").enc" -pass "pass:$K" | tar xz -C "$RUNNER_TEMP/p"
+          R=$(jq -r .inputs.range "$GITHUB_EVENT_PATH"); S=$(jq -r .inputs.step "$GITHUB_EVENT_PATH"); export OUT="$PWD/out" PCT=$(jq -r .inputs.pct "$GITHUB_EVENT_PATH") SPP=$(jq -r .inputs.spp "$GITHUB_EVENT_PATH")
+          cd "$RUNNER_TEMP/p"; python film.py $((${R%-*} + ${{ matrix.i }} * S)) ${R#*-} $((20 * S)) 2>&1 | grep -E "Error|Traceback" || true
+          ls "$OUT" | wc -l; rm -rf "$RUNNER_TEMP/p"; [ "$(ls "$OUT" | wc -l)" -gt 0 ]
+      - uses: actions/upload-artifact@v4
+        with: {name: "film-${{ matrix.i }}", path: out, retention-days: 2}
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: pipeline}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "film-*", path: fr, merge-multiple: true}
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; ls fr | wc -l; ls fr | sort | awk '{print "file fr/"$1}' > l.txt
+          S=${{ inputs.step }}; sed -i "s/$/\nduration $(python3 -c "print($S/24)")/" l.txt
+          ffmpeg -v error -y -r $(python3 -c "print(24/$S)") -f concat -safe 0 -i l.txt -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p "${{ inputs.tag }}.mp4"; ls -la *.mp4
+      - run: bash pipeline/publish.sh "${{ inputs.tag }}.mp4"
+        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
