@@ -1,0 +1,6 @@
+# hist13 : Franz Stigler and Charlie Brown, December 20 1943
+- Air & Space Forces Magazine, "When an Enemy Was a Friend" : 21 years old, first mission as aircraft commander, 27,300 ft, nose shattered, engine 2 dead, woke up under 1,000 ft, Stigler had downed 2 bombers that day and needed 1 more for the Knight's Cross, saluted over the North Sea, about 250 miles to Seething, search from 1986, found 1990.
+- Wikipedia (citing Makos, A Higher Call; CNN) : over a dozen fighters for more than 10 minutes, tail gunner killed (so 9 men alive), Rodel's parachute rule, flew close off the left wing so German flak would not fire, "I was the one".
+- Philadelphia Inquirer 2013 and Aleteia : Stigler's brother August was killed in the war, and Franz wrote that Charlie was "as precious as my brother was". They went fishing together.
+- Snopes rates it TRUE. It calls some retellings embellished (ordered to shoot, crew told never to talk) so none of that is used. One Wikipedia page notes some doubt about his claims that day; the two-bombers line follows the Air Force magazine.
+- Letter dated January 18 1990, 46 years later. Counter steps between real numbers are just counting. The crosses are plain national markings and a plain medal shape, nothing else.
