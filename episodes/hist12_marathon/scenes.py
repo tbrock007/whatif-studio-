@@ -121,7 +121,6 @@ def s15(S,t,u):
     return C((-.4,-3.9,1.1),(.1,-3.5,1.6),(0,1.3,1.7),(0,1.0,1.75),54,51,-4,3),HOT
 def s16(S,t,u):
     h=t>HB;stadium(S,t,8);fl=HB+.05<t<HB+.22;bloke(S,'ali',(-.50,.95,0),6,eyes='open' if not h else 'happy',gaze=(.4,0) if not h else (0,0),brow='up',mouth='smile',hl=(-.3,-.44,1.1),hr=(.26,-.50,1.25));bloke(S,'lor',(.50,.90,0),-6,eyes='half',gaze=(0,0),brow='sly',mouth='grin',hl=(-.30,-.40,1.0),hr=(.56,-.10,1.02))
-    if t>HB and t<HB+.34:flash(S,(.0,-.2,2.75),.5*(1-(t-HB)*2.4),(255,250,220))
     l=dict(DAYL);l['col']=(1.5,1.46,1.34) if fl else DAYL['col'];return C((-.3,-3.2,1.7),(0,-2.9,1.8),(0,.8,1.72),(0,.8,1.78),50,48,-3,2),l
 def s17(S,t,u):
     h=t>HB;stadium(S,t,8,jump=0);bloke(S,'lor',(-.05 if h else -.46,.80 if h else 1.2,0),0 if h else 8,eyes='wide' if not h else 'open',gaze=(.9,0) if not h else (0,0),brow='worried' if not h else 'up',mouth='wob' if not h else ('grin' if int(t*6)%2 else 'smile'),sweat=1 if not h else 4,hl=(-.3,-.3,1.0) if not h else (-.58,-.40,1.34),hr=(.3,-.3,1.0) if not h else (.58,-.40,1.34),head=(0,0,0 if not h else 5))

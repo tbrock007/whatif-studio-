@@ -47,6 +47,7 @@ Every video's song is built from those two blocks with `kit/music/blocks.py`. Co
 - 136 bpm. Tease under the narrator, first drop by about 0:05 to 0:07 when the hook allows, a change about every 4 bars, one or two dead stops on punchlines, biggest rave section last.
 - The action drum still works: put the story's action (cups, feet, stamps) on the beat over a funk section, above the song.
 - NO brass riffs, no cute synth tunes, no extra layers. Space is the groove.
+- LOUDNESS, from Jan 2 2027 (Brock: "increase the volume"): whole video about -10 to -10.5 LUFS, main part -9 to -10, peak under -1 dB on the finished mp4. The song goes up most where it was quiet. Settings are the LV line and the last limiter in `episodes/hist12_marathon/mix.py`. Keep the narrator about 10 dB over the music under it.
 Gate: `python3 kit/music/score.py song.wav:136` and `python3 kit/music/hear.py song.wav`. dip 2.5 or more, low .50 or more, game .05 or less. An electronic score of .35 to .55 is CORRECT for this sound.
 ## History, do not build from this: THE SOUND (Brock, Jan 1 2027): the stadium band and a 90s rave had a baby : `rave.py`, class `Rave`. Example to copy: `episodes/music_v3/baby_demo.py`
 He said the stadium demo was "so close, starting to get really good" and that the perfect sound is that demo mixed with Stadium Rave from SpongeBob.
@@ -78,5 +79,6 @@ Try ONE new musical idea per episode (an instrument, a fill, a different stop, a
 | Jan 1 2027 | stadium band from real recordings over off beat bass | liked: "so close, starting to get really good" |
 | Jan 1 2027 | stadium band x 90s rave (`baby_demo.py`) | too brassy, not enough rave |
 | Jan 1 2027 | three lean beats: bounce, rave, funk (`three_beats.py`) | rave and funk approved as "perfect", the two building blocks. bounce not picked |
-| Jan 2 2027 | hist11: both blocks sing the same small royal motif, rave leads, money stamp as the drum (1, 2, 4 a beat) over funk | dip 3.1, low .58, game .02, electronic .48. Brock has not judged it yet |
+| Jan 2 2027 | hist11: both blocks sing the same small royal motif, rave leads, money stamp as the drum (1, 2, 4 a beat) over funk | dip 3.1, low .58, game .02, electronic .48. Brock: "the music is good! increase the volume" |
+| Jan 2 2027 | hist12: funk leads, and when the car breaks down the rave is chopped into smaller and smaller pieces until it dies | dip 2.9, low .57, game .03, electronic .45. Brock has not judged it yet |
 | Jan 2 2027 | hist13: our own film score (`cinema.py`) on the clock of the trending sound Fragments of Light. an exception, only for rescue stories cut to that sound | game .02, electronic .14, -11 LUFS, silence at 0:40. Brock has not judged it yet |

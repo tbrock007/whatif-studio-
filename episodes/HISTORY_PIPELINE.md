@@ -15,10 +15,11 @@ The daily task "one problem history video builder v2" reads and updates this fil
 | hist8_berlin | The Berlin Wall | 2027-01-07 | scheduled |
 | hist5_molasses | The Molasses Flood | 2027-01-15 | scheduled (anniversary) |
 | hist11_norton | Emperor Norton | 2027-01-08 | scheduled (anniversary of his death) |
+| hist12_marathon | The 1904 Olympic marathon | 2027-01-09 | scheduled |
 | hist13_franz | Franz Stigler and Charlie Brown, the pilot who would not shoot | not scheduled | finished Jan 2 2027, cut to a trending sound, waiting for Brock. do not schedule it in the daily task |
 
-Next free dates: 2027-01-09 to 2027-01-14, then 2027-01-16 on.
-Next episode number: hist14 (hist12 is the marathon, hist13 is Franz and Charlie).
+Next free dates: 2027-01-10 to 2027-01-14, then 2027-01-16 on.
+Next episode number: hist14 (hist13 is Franz and Charlie).
 
 YouTube: new videos go through Zernio (no monthly cap). Metricool holds the seven already scheduled.
 
@@ -34,6 +35,13 @@ The music is the selling point. Run `bash kit/music/setup.sh` first, build every
 - Keep a little silence after the last word when trimming a narrator take, or the last letter is lost.
 - Splice fixed frames with Python (see hist11 `finish.py`). The ffmpeg overlay only replaced one frame.
 
+## Learned building hist12
+- After the render: `python3 kit/paper/finish.py episodes/histN_name out.mp4 [fix_folder]` joins the parts from the `videos` branch, adds the mix and checks length, loudness and glitches. Send the render with tag `_v1`.
+- `kit/paper/marathon.py` : runners with numbers, dirt road, stadium, 1904 car, dogs, well, orchard, poison bottle, finish gate.
+- Do not spoil the twist in the hook. Tease a different strange picture.
+- Cut the picture when the narrator says the word, even if a hook shot is then 2 beats and the next one 6.
+- Import outback by name in a new kit. Names that start with _ do not come through `import *`.
+
 ## Rough cut, before every full render
 `python3 kit/paper/rough.py episodes/histN_name` makes a small moving version of the whole video with its sound, plus a sheet with one picture a second. Look through all of it like a stranger with a thumb on the screen and write down:
 1. The second where someone would swipe, and why. Fix that one first.
@@ -43,7 +51,7 @@ The music is the selling point. Run `bash kit/music/setup.sh` first, build every
 Fix the worst three, then do the full render. One round is enough unless something is broken.
 
 ## What is working
-- Nothing measured yet. Brock rates story and animation 10 out of 10. Best songs so far: Rasputin, Emu War, Beer Night, Dancing Plague. From hist11 on: the rave and funk blocks he called perfect.
+- Nothing measured yet. Brock rates story and animation 10 out of 10. On hist11 he said the music is good and wanted it louder. Best songs so far: Rasputin, Emu War, Beer Night, Dancing Plague. From hist11 on: the rave and funk blocks he called perfect.
 
 ## Ideas not used yet
 Add good ones here as they come up, with the hook, the flip and two sources.
