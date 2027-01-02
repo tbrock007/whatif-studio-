@@ -33,9 +33,8 @@ E0('s15',0,2,.19,f=92,fo=.5);wind(S('s15',2)-.1,1.45,.20,44,.3);put(r(m.pap,1.5)
 passby(S('s16')-.05,1.5,.55,.3,.95,200,90);E0('s16',0,2,.15,f=76);engine(S('s16',2),1.35,.20,f=70,rough=1);put(m.water,S('s16',2),.20,d=1.3,fo=.2);put(r(m.steel,1.3),S('s17')+.38,.34,-.3,d=.35);put(r(m.steel,1.4),S('s17')+.44,.30,.3,d=.35);put(r(m.thud,.7),S('s17')+.38,.9);engine(S('s17'),1.3,.20,f=64,rough=1,fo=.5);m.cheer(S('s17')+.55,1.0,.45);put(r(m.groan,1.5),S('s17',2)+.4,.14,d=.5)
 put(r(m.flip,.9),S('s18')+.38,.6);[put(r(m.flip,1.5),S('s18')+.60+.17*i,.18,(-1)**i*.4) for i in range(10)];put(r(m.latch,.8),S('s19',1)+.2,.7,-.3);put(r(m.pap,1.),S('s19',2)+.03,.9);put(r(m.gasp,1.1),S('s19',2)+.3,.35);put(r(m.pap,1.2),S('s20')+.35,.4);put(r(m.pap,.8),S('s20',2)+.02,.7);put(m.sniff,S('s20',3)+.1,.45)
 put(m.water,S('s21'),.28,d=2.5,fo=.3);put(r(m.splat,1.),S('s21',2)+.02,.55,.1);[put(r(m.splat,1.9),S('s21',2)+.3+.16*i,.14,.1,d=.12) for i in range(5)];m.cheer(S('s21',2)+.1,.7,.18);put(m.sniff,S('s22',2)+.3,.25);put(m.water,S('s23'),.15,d=3.5,fo=1.);engine(S('s23',2.6),2.7,.11,f=80,fo=1.3)
-if not FX:bt=np.arange(m.N)/SR;m.mix*=np.interp(bt,[0,1.0,1.1,3.6,20.55,20.6,39,41.4,57,64],[.8,.8,.72,.55,.66,1.12,1.0,1.2,1.1,1.1])[:,None]
 if FX:
     y=m.fx*.8;y=np.tanh(y*1.1)/1.1;y*=.62/abs(y).max();n=int(.4*SR);y[-n:]*=np.linspace(1,0,n)[:,None];sf.write(sys.argv[1],y,SR)
 else:
-    m.finish(sys.argv[1],D,vo=(),drive=1.4)
-    subprocess.run(['ffmpeg','-y','-v','error','-i',sys.argv[1],'-af','aresample=192000,volume=-1.7dB,alimiter=limit=0.80:attack=3:release=70:level=false,aresample=48000','-ar','48000','/tmp/_lim.wav'],check=True);os.replace('/tmp/_lim.wav',sys.argv[1])
+    m.finish(sys.argv[1],D,vo=(),drive=1.25)
+    subprocess.run(['ffmpeg','-y','-v','error','-i',sys.argv[1],'-af','aresample=192000,alimiter=limit=0.80:attack=3:release=70:level=false,aresample=48000','-ar','48000','/tmp/_lim.wav'],check=True);os.replace('/tmp/_lim.wav',sys.argv[1])

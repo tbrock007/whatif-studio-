@@ -64,5 +64,6 @@ Add good ones here as they come up, with the hook, the flip and two sources.
 - CORRECTION: the first ID (Fragments of Light by Neodigital) was wrong. That song was laid on top by a TikTok reposter. The reel, and five more by the same creator, use L.P. Rhythm, Versatile (Super Slowed), youtu.be/998gtPrpN_Y, which Brock found. The creator runs it about 11 percent slower than the official release.
 - Lesson: never identify a sound from a repost's label. Pull the audio of the ORIGINAL post and match it against the song itself, and compare several posts by the same creator.
 - Versatile (Super Slowed) map: 104.74 bpm, drop at 53.89 s, 8 beat break at 88.27, back in at 92.85. `episodes/hist13_versatile` is the cut for it and starts at 35.56 s of the song. `warp()` in its `plan.py` refits finished shots to a new tempo.
+- Always send the version WITH our own beat first (`song.py`, `mix.py mix.wav`). Brock opened the effects only file and asked where the music was (Jan 2 2027).
 - `episodes/hist13_franz` is the older cut, with our own score, for places where the song cannot be attached.
 - Captions only, no narrator, no credits used. Kit for anything in the air: `kit/paper/sky.py` (B-17, Bf 109 with a pilot, clouds, fields, flak, parachute, flight helmets). Use `noprop=1` on close ups or the blades cross his face.
