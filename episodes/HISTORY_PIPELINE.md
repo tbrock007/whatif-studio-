@@ -16,9 +16,9 @@ The daily task "one problem history video builder v2" reads and updates this fil
 | hist5_molasses | The Molasses Flood | 2027-01-15 | scheduled (anniversary) |
 | hist11_norton | Emperor Norton | 2027-01-08 | scheduled (anniversary of his death) |
 | hist12_marathon | The 1904 Olympic marathon | 2027-01-09 | scheduled |
-| hist13_versatile (hist13_franz = our score) | Franz Stigler and Charlie Brown, the pilot who would not shoot | not scheduled | finished Jan 2 2027, cut to a trending sound, waiting for Brock. do not schedule it in the daily task |
+| hist13_versatile (hist13_franz = first cut) | Franz Stigler and Charlie Brown, the pilot who would not shoot | 2027-01-10 | scheduled, first one with our DEEP track |
 
-Next free dates: 2027-01-10 to 2027-01-14, then 2027-01-16 on.
+Next free dates: 2027-01-11 to 2027-01-14, then 2027-01-16 on.
 Next episode number: hist14 (hist13 is Franz and Charlie).
 
 YouTube: new videos go through Zernio (no monthly cap). Metricool holds the seven already scheduled.
@@ -65,6 +65,6 @@ Add good ones here as they come up, with the hook, the flip and two sources.
 - Lesson: never identify a sound from a repost's label. Pull the audio of the ORIGINAL post and match it against the song itself, and compare several posts by the same creator.
 - Versatile (Super Slowed) map: 104.74 bpm, drop at 53.89 s, 8 beat break at 88.27, back in at 92.85. `episodes/hist13_versatile` is the cut for it and starts at 35.56 s of the song. `warp()` in its `plan.py` refits finished shots to a new tempo.
 - Keep trending sound cuts under 60 s. TikTok warns that library sounds can be muted on videos of a minute or more. hist13 is trimmed to 59.58 s.
-- Always send the version WITH our own beat first (`song.py`, `mix.py mix.wav`). Brock opened the effects only file and asked where the music was (Jan 2 2027).
+- Always send the version WITH our own beat first (`song.py`, `mix.py mix.wav`). Brock opened the effects only file and asked where the music was (Jan 2 2027). He also does not want to add sounds by hand: "it needs to be automated". So the finished file always carries our own track.
 - `episodes/hist13_franz` is the older cut, with our own score, for places where the song cannot be attached.
 - Captions only, no narrator, no credits used. Kit for anything in the air: `kit/paper/sky.py` (B-17, Bf 109 with a pilot, clouds, fields, flak, parachute, flight helmets). Use `noprop=1` on close ups or the blades cross his face.

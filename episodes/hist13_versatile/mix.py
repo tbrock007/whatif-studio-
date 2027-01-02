@@ -36,5 +36,5 @@ put(m.water,S('s21'),.28,d=2.5,fo=.3);put(r(m.splat,1.),S('s21',2)+.02,.55,.1);[
 if FX:
     y=m.fx*.8;y=np.tanh(y*1.1)/1.1;y*=.62/abs(y).max();n=int(.4*SR);y[-n:]*=np.linspace(1,0,n)[:,None];sf.write(sys.argv[1],y,SR)
 else:
-    m.finish(sys.argv[1],D,vo=(),drive=1.25)
-    subprocess.run(['ffmpeg','-y','-v','error','-i',sys.argv[1],'-af','aresample=192000,alimiter=limit=0.80:attack=3:release=70:level=false,aresample=48000','-ar','48000','/tmp/_lim.wav'],check=True);os.replace('/tmp/_lim.wav',sys.argv[1])
+    m.finish(sys.argv[1],D,vo=(),drive=1.3)
+    subprocess.run(['ffmpeg','-y','-v','error','-i',sys.argv[1],'-af','volume=-1.2dB,aresample=192000,alimiter=limit=0.72:attack=3:release=55:level=false,aresample=48000','-ar','48000','/tmp/_lim.wav'],check=True);os.replace('/tmp/_lim.wav',sys.argv[1])

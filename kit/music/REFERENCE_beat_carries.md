@@ -82,3 +82,11 @@ Try ONE new musical idea per episode (an instrument, a fill, a different stop, a
 | Jan 2 2027 | hist11: both blocks sing the same small royal motif, rave leads, money stamp as the drum (1, 2, 4 a beat) over funk | dip 3.1, low .58, game .02, electronic .48. Brock: "the music is good! increase the volume" |
 | Jan 2 2027 | hist12: funk leads, and when the car breaks down the rave is chopped into smaller and smaller pieces until it dies | dip 2.9, low .57, game .03, electronic .45. Brock has not judged it yet |
 | Jan 2 2027 | hist13: our own film score (`cinema.py`) on the clock of the trending sound Fragments of Light. an exception, only for rescue stories cut to that sound | game .02, electronic .14, -11 LUFS, silence at 0:40. Brock has not judged it yet |
+
+| Jan 2 2027 | DEEP (`deep.py`): our own dark slowed house, made because Brock wants the slowed house feel of the rescue reels on every clip without adding sounds by hand | dip 3.0, low .65, game 0, electronic .31. Brock has not judged it yet |
+
+# DEEP, the default sound from Jan 3 2027
+- `from deep import *; d=Deep(beats,bpm)`. `build(a,z,hook)`, `drop(a,z,hook)`, `brk(a,z,hook)`, `end(b)`, `save(out,auto)`, all in beats. Copy `episodes/hist13_versatile/song.py`. 100 bpm is home (93 to 105 works), so the shot plan uses B=60/bpm.
+- Shape: a thin build under the setup, the drop on the biggest reveal around 0:15 to 0:20, a half beat of silence before every drop, one 8 beat break on the most emotional line, then the drop again on the payoff.
+- Write a new HOOK list for every video (8 beats, few notes, F minor home) and change the key with `n+k`. Never copy the melody, words or recording of a real song, and never put a downloaded song in a file.
+- RAVE and FUNK stay in the kit for loud, silly stories.

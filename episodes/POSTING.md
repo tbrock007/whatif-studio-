@@ -13,4 +13,4 @@
 - Hold a video for its anniversary when it is close (Molasses, Jan 15).
 
 Posted by hand before this: Rasputin, Mona Lisa, McDonald's Monopoly.
-Scheduled: Beer Night Jan 2, Emu War Jan 3, Dancing Plague Jan 4, Violet Jessop Jan 5, Mike Malloy Jan 6, Berlin Wall Jan 7, Emperor Norton Jan 8, 1904 marathon Jan 9, Molasses Jan 15. Jan 10 to 14 is open.
+Scheduled: Beer Night Jan 2, Emu War Jan 3, Dancing Plague Jan 4, Violet Jessop Jan 5, Mike Malloy Jan 6, Berlin Wall Jan 7, Emperor Norton Jan 8, 1904 marathon Jan 9, Franz and Charlie Jan 10, Molasses Jan 15. Jan 11 to 14 is open.
