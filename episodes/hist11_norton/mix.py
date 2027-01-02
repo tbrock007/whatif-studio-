@@ -24,4 +24,4 @@ cheer(S('s23'),3.4,.50);run(S('s23'),1.7,.35,16,.9);[m.clank(S('s24',b),.25,2.4,
 [put(r(m.flip,1.7),S('s26')+.70+.05*i,.28) for i in range(4)];[m.tone(S('s26')+.1+.3*i,1500-100*i,1050,.16,.12,-.5) for i in range(2)];put(m.sta,S('s26',2),1.);put(r(m.thud,.7),S('s26',2),.9)
 [(put(r(m.thud,.7),S('s27',b),.7),m.clank(S('s27',b),.5,.6)) for b in(0,.5,1)];cheer(S('s27',2),1.7,.45);m.crowd(S('s28'),1.7,.12,50);put(m.sniff,S('s28',2)+.1,.3);cane(S('s28',5),.5);cane(S('s28',6),.5);cheer(S('s28',4),1.2,.35);put(r(m.groan,1.5),S('s28',4)+.5,.2,d=.5)
 m.finish(sys.argv[1],D,vo=(('n1',.74),('n2',.80)),main=16,hookg=.85,drive=1.06)
-subprocess.run(['ffmpeg','-y','-v','error','-i',sys.argv[1],'-af','alimiter=limit=0.775:attack=3:release=50:level=false','-ar','48000','/tmp/_lim.wav'],check=True);os.replace('/tmp/_lim.wav',sys.argv[1])
+subprocess.run(['ffmpeg','-y','-v','error','-i',sys.argv[1],'-af','alimiter=limit=0.74:attack=3:release=50:level=false','-ar','48000','/tmp/_lim.wav'],check=True);os.replace('/tmp/_lim.wav',sys.argv[1])
