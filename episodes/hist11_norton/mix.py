@@ -23,5 +23,8 @@ m.clank(S('s19',2)+.02,.35,2.6,.1);m.clank(S('s19',2)+.10,.22,3.0,.1);rn=rg.norm
 cheer(S('s23'),3.4,.50);run(S('s23'),1.7,.35,16,.9);[m.clank(S('s24',b),.25,2.4,(-1)**b*.3) for b in(0,1)];put(r(m.thud,.9),S('s24',2),.5);put(r(m.wh,1.4),S('s25')+.0,.3);put(m.sta,S('s25')+.03,.6);put(r(m.flip,.8),S('s25',2),.5)
 [put(r(m.flip,1.7),S('s26')+.70+.05*i,.28) for i in range(4)];[m.tone(S('s26')+.1+.3*i,1500-100*i,1050,.16,.12,-.5) for i in range(2)];put(m.sta,S('s26',2),1.);put(r(m.thud,.7),S('s26',2),.9)
 [(put(r(m.thud,.7),S('s27',b),.7),m.clank(S('s27',b),.5,.6)) for b in(0,.5,1)];cheer(S('s27',2),1.7,.45);m.crowd(S('s28'),1.7,.12,50);put(m.sniff,S('s28',2)+.1,.3);cane(S('s28',5),.5);cane(S('s28',6),.5);cheer(S('s28',4),1.2,.35);put(r(m.groan,1.5),S('s28',4)+.5,.2,d=.5)
-m.finish(sys.argv[1],D,vo=(('n1',.74),('n2',.80)),main=16,hookg=.85,drive=1.06)
-subprocess.run(['ffmpeg','-y','-v','error','-i',sys.argv[1],'-af','alimiter=limit=0.74:attack=3:release=50:level=false','-ar','48000','/tmp/_lim.wav'],check=True);os.replace('/tmp/_lim.wav',sys.argv[1])
+# Brock, Jan 2 2027 : "the music is good, increase the volume". song up everywhere, most where it was quiet
+HG,MG,QG,DR=[float(x) for x in os.environ.get('LV','1.8,1.3,1.7,1.25').split(',')]
+bt=np.arange(m.N)/SR/plan.B;m.mix*=np.interp(bt,[0,15.9,16,95.9,96,111.8,112,144],[HG,HG,MG,MG,QG,QG,MG,MG])[:,None]
+m.finish(sys.argv[1],D,vo=(('n1',.80),('n2',.86)),main=16,hookg=.95,drive=DR)
+subprocess.run(['ffmpeg','-y','-v','error','-i',sys.argv[1],'-af','aresample=192000,alimiter=limit=0.69:attack=3:release=50:level=false,aresample=48000','-ar','48000','/tmp/_lim.wav'],check=True);os.replace('/tmp/_lim.wav',sys.argv[1])

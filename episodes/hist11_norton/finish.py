@@ -6,7 +6,7 @@ R('git','fetch','-q','--depth=1','--filter=blob:none','origin','videos',cwd=D)
 for i in range(7):open(f'{W}/p{i}.mp4','wb').write(subprocess.run(['git','show',f'FETCH_HEAD:videos/hist11_norton_v1.p0{i}.mp4'],cwd=D,capture_output=True,check=True).stdout)
 if not os.path.exists(D+'/song.wav'):R(sys.executable,'song.py','song.wav',cwd=D)
 R(sys.executable,'mix.py','mix.wav',cwd=D);R(sys.executable,'anim.py','chunk','0','1',cwd=D,env={**os.environ,'FRAMES':'551-592','OUT_DIR':W+'/fix'})
-p=subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 24 -i - -i {D}/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -b:v 10.5M -maxrate 14M -bufsize 20M -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -movflags +faststart'.split()+[sys.argv[1]],stdin=subprocess.PIPE);n=0
+p=subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 24 -i - -i {D}/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -b:v 10.5M -maxrate 14M -bufsize 20M -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 320k -movflags +faststart'.split()+[sys.argv[1]],stdin=subprocess.PIPE);n=0
 for i in range(7):
     c=cv2.VideoCapture(f'{W}/p{i}.mp4')
     while 1:
