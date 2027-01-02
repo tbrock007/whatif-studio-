@@ -16,7 +16,7 @@ The daily task "one problem history video builder v2" reads and updates this fil
 | hist5_molasses | The Molasses Flood | 2027-01-15 | scheduled (anniversary) |
 | hist11_norton | Emperor Norton | 2027-01-08 | scheduled (anniversary of his death) |
 | hist12_marathon | The 1904 Olympic marathon | 2027-01-09 | scheduled |
-| hist13_franz | Franz Stigler and Charlie Brown, the pilot who would not shoot | not scheduled | finished Jan 2 2027, cut to a trending sound, waiting for Brock. do not schedule it in the daily task |
+| hist13_versatile (hist13_franz = our score) | Franz Stigler and Charlie Brown, the pilot who would not shoot | not scheduled | finished Jan 2 2027, cut to a trending sound, waiting for Brock. do not schedule it in the daily task |
 
 Next free dates: 2027-01-10 to 2027-01-14, then 2027-01-16 on.
 Next episode number: hist14 (hist13 is Franz and Charlie).
@@ -61,5 +61,8 @@ Add good ones here as they come up, with the hook, the flip and two sources.
 - Brock sends a reel and wants the same sound. Find the song on TikTok's sound page and measure its hits, then cut the shots to them. Do not copy the song into our files: that posts as our own original audio, gets no trend boost and can be muted or claimed.
 - Make two files: effects only (he adds the real sound in the app, from its first second) and one with our own score from `kit/music/cinema.py` (safe for automatic posting and YouTube).
 - Posting tools, checked Jan 2 2027: vidIQ cannot attach a sound. Zernio and Buffer can add Instagram sounds only for an account linked through Facebook Login, and only songs Meta offers them. Zernio can attach TikTok sounds only from the commercial library, on a TikTok for Business connection.
-- hist13 map: Fragments of Light by Neodigital, 92 bpm, hits every 2 beats from 1.04 s, a huge hit every 5.217 s from 20.62 to 57.14, silence 39.9 to 41.4, song ends about 59 s.
+- CORRECTION: the first ID (Fragments of Light by Neodigital) was wrong. That song was laid on top by a TikTok reposter. The reel, and five more by the same creator, use L.P. Rhythm, Versatile (Super Slowed), youtu.be/998gtPrpN_Y, which Brock found. The creator runs it about 11 percent slower than the official release.
+- Lesson: never identify a sound from a repost's label. Pull the audio of the ORIGINAL post and match it against the song itself, and compare several posts by the same creator.
+- Versatile (Super Slowed) map: 104.74 bpm, drop at 53.89 s, 8 beat break at 88.27, back in at 92.85. `episodes/hist13_versatile` is the cut for it and starts at 35.56 s of the song. `warp()` in its `plan.py` refits finished shots to a new tempo.
+- `episodes/hist13_franz` is the older cut, with our own score, for places where the song cannot be attached.
 - Captions only, no narrator, no credits used. Kit for anything in the air: `kit/paper/sky.py` (B-17, Bf 109 with a pilot, clouds, fields, flak, parachute, flight helmets). Use `noprop=1` on close ups or the blades cross his face.
