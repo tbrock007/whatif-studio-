@@ -33,7 +33,7 @@ jobs:
           K=$(jq -r .inputs.key "$GITHUB_EVENT_PATH"); echo "::add-mask::$K"
           mkdir -p "$RUNNER_TEMP/p" out; openssl enc -d -aes-256-cbc -pbkdf2 -in "sealed/$(jq -r .inputs.name "$GITHUB_EVENT_PATH").enc" -pass "pass:$K" | tar xz -C "$RUNNER_TEMP/p"
           R=$(jq -r .inputs.range "$GITHUB_EVENT_PATH"); S=$(jq -r .inputs.step "$GITHUB_EVENT_PATH"); export OUT="$PWD/out" PCT=$(jq -r .inputs.pct "$GITHUB_EVENT_PATH") SPP=$(jq -r .inputs.spp "$GITHUB_EVENT_PATH")
-          cd "$RUNNER_TEMP/p"; python film.py $((${R%-*} + ${{ matrix.i }} * S)) ${R#*-} $((20 * S)) 2>&1 | grep -E "Error|Traceback" || true
+          cd "$RUNNER_TEMP/p"; python $([ -f main.py ] && echo main.py || echo film.py) $((${R%-*} + ${{ matrix.i }} * S)) ${R#*-} $((20 * S)) 2>&1 | grep -E "Error|Traceback" || true
           ls "$OUT" | wc -l; rm -rf "$RUNNER_TEMP/p"; [ "$(ls "$OUT" | wc -l)" -gt 0 ]
       - uses: actions/upload-artifact@v4
         with: {name: "film-${{ matrix.i }}", path: out, retention-days: 2}
