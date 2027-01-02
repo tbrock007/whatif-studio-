@@ -79,3 +79,4 @@ Try ONE new musical idea per episode (an instrument, a fill, a different stop, a
 | Jan 1 2027 | stadium band x 90s rave (`baby_demo.py`) | too brassy, not enough rave |
 | Jan 1 2027 | three lean beats: bounce, rave, funk (`three_beats.py`) | rave and funk approved as "perfect", the two building blocks. bounce not picked |
 | Jan 2 2027 | hist11: both blocks sing the same small royal motif, rave leads, money stamp as the drum (1, 2, 4 a beat) over funk | dip 3.1, low .58, game .02, electronic .48. Brock has not judged it yet |
+| Jan 2 2027 | hist13: our own film score (`cinema.py`) on the clock of the trending sound Fragments of Light. an exception, only for rescue stories cut to that sound | game .02, electronic .14, -11 LUFS, silence at 0:40. Brock has not judged it yet |

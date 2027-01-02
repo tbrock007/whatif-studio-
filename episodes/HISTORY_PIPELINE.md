@@ -15,9 +15,10 @@ The daily task "one problem history video builder v2" reads and updates this fil
 | hist8_berlin | The Berlin Wall | 2027-01-07 | scheduled |
 | hist5_molasses | The Molasses Flood | 2027-01-15 | scheduled (anniversary) |
 | hist11_norton | Emperor Norton | 2027-01-08 | scheduled (anniversary of his death) |
+| hist13_franz | Franz Stigler and Charlie Brown, the pilot who would not shoot | not scheduled | finished Jan 2 2027, cut to a trending sound, waiting for Brock. do not schedule it in the daily task |
 
 Next free dates: 2027-01-09 to 2027-01-14, then 2027-01-16 on.
-Next episode number: hist12.
+Next episode number: hist14 (hist12 is the marathon, hist13 is Franz and Charlie).
 
 YouTube: new videos go through Zernio (no monthly cap). Metricool holds the seven already scheduled.
 
@@ -46,3 +47,11 @@ Fix the worst three, then do the full render. One round is enough unless somethi
 
 ## Ideas not used yet
 Add good ones here as they come up, with the hook, the flip and two sources.
+
+
+## Trending sound episodes (hist13 is the first)
+- Brock sends a reel and wants the same sound. Find the song on TikTok's sound page and measure its hits, then cut the shots to them. Do not copy the song into our files: that posts as our own original audio, gets no trend boost and can be muted or claimed.
+- Make two files: effects only (he adds the real sound in the app, from its first second) and one with our own score from `kit/music/cinema.py` (safe for automatic posting and YouTube).
+- Posting tools, checked Jan 2 2027: vidIQ cannot attach a sound. Zernio and Buffer can add Instagram sounds only for an account linked through Facebook Login, and only songs Meta offers them. Zernio can attach TikTok sounds only from the commercial library, on a TikTok for Business connection.
+- hist13 map: Fragments of Light by Neodigital, 92 bpm, hits every 2 beats from 1.04 s, a huge hit every 5.217 s from 20.62 to 57.14, silence 39.9 to 41.4, song ends about 59 s.
+- Captions only, no narrator, no credits used. Kit for anything in the air: `kit/paper/sky.py` (B-17, Bf 109 with a pilot, clouds, fields, flak, parachute, flight helmets). Use `noprop=1` on close ups or the blades cross his face.
